@@ -1,0 +1,57 @@
+{
+  "global_fit": {
+    "scale_m_per_px": 3.4036453384839356,
+    "R": [
+      [
+        0.9921078640355844,
+        -0.1253873443324757
+      ],
+      [
+        0.12538734433247573,
+        0.9921078640355843
+      ]
+    ],
+    "t": [
+      336020.4684920689,
+      4837586.260521926
+    ],
+    "rms_m": 86.2,
+    "median_m": 64.4,
+    "rotation_deg": 7.203,
+    "init_deg": -4,
+    "n_src": 1200
+  },
+  "validity": {
+    "invalid_repaired": 0,
+    "multipart": 0
+  },
+  "n_parcels": 2094,
+  "area_reconciliation": {
+    "n": 270,
+    "median_ratio": 0.946,
+    "mean_ratio": 3.753,
+    "median_abs_pct_err": 12.4,
+    "within_10pct": 122,
+    "within_25pct": 159,
+    "pct_within_25": 58.9
+  },
+  "overlaps": {
+    "overlapping_pairs": 0,
+    "overlap_acres": 0.0,
+    "any_overlap_pairs": 0,
+    "any_overlap_m2_total": 0.0,
+    "any_overlap_m2_max": 0.0,
+    "note": "any_overlap_* are GEOS float-snap slivers from difference(); negligible"
+  },
+  "georeferenced": {
+    "n_features": 2094,
+    "area_method": "geodesic (GRS80 ellipsoid)",
+    "containment_pct_inside_cousub": 99.99,
+    "parcels_mostly_outside": 0,
+    "town_coverage_pct": 94.9,
+    "cousub_geodesic_m2": 86597222.27,
+    "cousub_geodesic_acres": 21398.6,
+    "cousub_ALAND_plus_AWATER_m2": 86597215,
+    "digitized_in_town_acres": 20316.7
+  }
+}

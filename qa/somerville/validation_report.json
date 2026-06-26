@@ -1,0 +1,46 @@
+{
+  "global_fit": {
+    "R": [
+      [
+        0.9999323859076495,
+        0.011628568830063964
+      ],
+      [
+        -0.01162856883006395,
+        0.9999323859076494
+      ]
+    ],
+    "t": [
+      460909.1530589522,
+      4904000.589285845
+    ],
+    "scale_m_per_ft": 0.3048,
+    "rms_m": 137.9,
+    "median_m": 143.1,
+    "rotation_deg": -0.666,
+    "n_townline_pts": 454
+  },
+  "validity": {
+    "invalid_repaired": 0,
+    "multipart": 1
+  },
+  "area_reconciliation": {
+    "n": 0,
+    "note": "no acreage labels printed on the plats"
+  },
+  "overlaps": {
+    "overlapping_pairs": 37,
+    "overlap_acres": 84.4
+  },
+  "georeferenced": {
+    "n_features": 407,
+    "area_method": "geodesic (GRS80 ellipsoid)",
+    "containment_pct_inside_cousub": 100.0,
+    "parcels_mostly_outside": 0,
+    "town_coverage_pct": 69.7,
+    "cousub_geodesic_m2": 59079207.99,
+    "cousub_geodesic_acres": 14598.8,
+    "cousub_ALAND_m2": 56817709,
+    "digitized_in_town_acres": 10176.9
+  }
+}

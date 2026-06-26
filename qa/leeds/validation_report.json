@@ -1,0 +1,119 @@
+{
+  "validity": {
+    "invalid_repaired": 0,
+    "multipart": 0,
+    "n_parcels": 2183,
+    "with_lot_id": 644
+  },
+  "global_fit": {
+    "scale_parcel": 1.04721376673517,
+    "scale_layout": 0.9160189931508574,
+    "scale_ft_per_in": 523.6,
+    "scale_source": "dimensions",
+    "scale_n_dims": 427,
+    "theta_deg": -8.5,
+    "R": [
+      [
+        0.9890158633619168,
+        0.14780941112961063
+      ],
+      [
+        -0.14780941112961063,
+        0.9890158633619168
+      ]
+    ],
+    "t": [
+      402703.42150503607,
+      4896988.546085345
+    ],
+    "cell_w_m": 4414.52,
+    "cell_h_m": 3532.632,
+    "settled_inside": 2272,
+    "settled_total": 3055,
+    "centers_utm": {
+      "1": [
+        411285.4,
+        4897582.1
+      ],
+      "2": [
+        405741.1,
+        4901676.2
+      ],
+      "3": [
+        409740.4,
+        4901079.3
+      ],
+      "4": [
+        413743.1,
+        4900479.2
+      ],
+      "5": [
+        406220.4,
+        4904877.5
+      ],
+      "6": [
+        410219.2,
+        4904279.6
+      ],
+      "7": [
+        414218.3,
+        4903681.7
+      ],
+      "8": [
+        406697.8,
+        4908077.5
+      ],
+      "9": [
+        410697.3,
+        4907480.6
+      ],
+      "10": [
+        414696.8,
+        4906881.8
+      ],
+      "11": [
+        407176.1,
+        4911277.9
+      ],
+      "12": [
+        411175.8,
+        4910680.2
+      ],
+      "13": [
+        407654.4,
+        4914478.4
+      ],
+      "14": [
+        411653.8,
+        4913880.6
+      ],
+      "15": [
+        415198.4,
+        4910084.9
+      ]
+    }
+  },
+  "overlaps": {
+    "overlapping_pairs": 0,
+    "overlap_acres": 0.0
+  },
+  "containment_coverage": {
+    "n_features": 2183,
+    "area_method": "geodesic (GRS80 ellipsoid)",
+    "containment_pct_inside_cousub": 100.0,
+    "parcels_mostly_outside": 0,
+    "coverage_pct_of_land": 92.7,
+    "coverage_pct_of_cousub": 85.5,
+    "cousub_geodesic_acres": 27783.8,
+    "land_ALAND_acres": 25634.2,
+    "water_AWATER_acres": 2149.6,
+    "digitized_in_town_acres": 23750.8
+  },
+  "dimension_reconciliation": {
+    "n": 455,
+    "median_ratio": 0.984,
+    "mean_ratio": 0.954,
+    "within_15pct": 308,
+    "pct_within_15": 67.7
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "validity": {
+    "invalid_repaired": 0,
+    "multipart": 0
+  },
+  "global_fit": {
+    "theta_deg": -2.0,
+    "res_m": 3.5,
+    "n_placed": 5525,
+    "n_rural": 4189,
+    "n_urban": 1336,
+    "n_fabric": 3549,
+    "n_parcels": 3511
+  },
+  "area_reconciliation": {
+    "n": 299,
+    "median_ratio": 0.961,
+    "mean_ratio": 3.641,
+    "median_abs_pct_err": 11.6,
+    "within_10pct": 140,
+    "within_25pct": 191,
+    "pct_within_25": 63.9
+  },
+  "overlaps": {
+    "overlapping_pairs": 0,
+    "overlap_acres": 0.0
+  },
+  "georeferenced": {
+    "n_features": 3511,
+    "area_method": "geodesic (GRS80 ellipsoid)",
+    "containment_pct_inside_cousub": 100.0,
+    "parcels_mostly_outside": 0,
+    "town_coverage_pct_of_cousub": 95.5,
+    "town_coverage_pct_of_land": 100.0,
+    "cousub_geodesic_acres": 25212.6,
+    "in_town_water_acres": 1135.7,
+    "land_acres": 24076.9,
+    "digitized_in_town_acres": 24086.4
+  },
+  "boundary_match": {
+    "land_uncovered_acres": 15.5,
+    "land_uncovered_pct": 0.06,
+    "land_perimeter_within_5m_pct": 100.0,
+    "note": "water-adjacent perimeter excluded (parcels stop at water, not the line in it)"
+  }
+}

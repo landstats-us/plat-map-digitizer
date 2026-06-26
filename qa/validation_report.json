@@ -1,0 +1,56 @@
+{
+  "area_reconciliation": {
+    "n": 203,
+    "median_ratio": 0.934,
+    "mean_ratio": 1.449,
+    "median_abs_pct_err": 9.2,
+    "within_10pct": 106,
+    "within_25pct": 171,
+    "within_50pct": 193,
+    "pct_within_25": 84.2
+  },
+  "within_sheet_overlaps": {
+    "total_overlapping_pairs": 70,
+    "by_sheet_top": [
+      [
+        "R06",
+        10,
+        0.237
+      ],
+      [
+        "R08",
+        8,
+        0.055
+      ],
+      [
+        "R01",
+        7,
+        0.041
+      ],
+      [
+        "R02",
+        7,
+        0.019
+      ],
+      [
+        "R04",
+        7,
+        0.158
+      ]
+    ]
+  },
+  "georeferenced": {
+    "n_features": 2969,
+    "invalid_repaired": 0,
+    "multipart": 9,
+    "area_method": "geodesic (GRS80 ellipsoid)",
+    "containment_area_pct_inside_cousub": 100.0,
+    "parcels_mostly_outside": 0,
+    "cross_sheet_overlap_pairs": 373,
+    "cross_sheet_overlap_acres": 187.9,
+    "town_coverage_pct": 67.4,
+    "cousub_area_m2": 92003954.7531,
+    "cousub_acres": 22734.7,
+    "digitized_union_in_town_acres": 15325.4
+  }
+}

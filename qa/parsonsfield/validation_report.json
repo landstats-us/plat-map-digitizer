@@ -1,0 +1,29 @@
+{
+  "cousub_area_m2": 155170475.17,
+  "cousub_area_acres": 38343.5,
+  "n_parcels_raw": 2846,
+  "n_parcels_clipped": 2533,
+  "digitized_area_acres_geodesic": 13368.4,
+  "containment_raw_pct": 88.63,
+  "containment_clipped_pct": 100.0,
+  "coverage_pct": 34.83,
+  "overlap_pct": 0.09,
+  "overlap_pairs": 967,
+  "boundary_match": {
+    "perimeter_m": 52909.9,
+    "uncovered_perimeter_m": 43201.3,
+    "uncovered_perimeter_pct": 81.651,
+    "max_gap_m": 1237.387,
+    "mean_gap_m": 351.033,
+    "pct_within_1m": 20.8,
+    "overhang_m2": 2.33,
+    "n_boundary_parcels": 25
+  },
+  "area_reconciliation": null,
+  "targets": {
+    "containment>=99%": true,
+    "coverage_pct (lots only; roads excluded)": 34.83,
+    "overlaps~0 (<1%)": true,
+    "boundary_traced>=99%": false
+  }
+}

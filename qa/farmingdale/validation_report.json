@@ -1,0 +1,94 @@
+{
+  "global_fit": {
+    "s_idx": 9.781979835050496,
+    "B": [
+      921271.6018589971,
+      154197.7350685718
+    ],
+    "deltas": {
+      "Map01": [
+        69.79290548211429,
+        270.025136075099
+      ],
+      "Map03": [
+        37.181480144150555,
+        -301.228764787229
+      ],
+      "Map04": [
+        -3.7230155817233026,
+        -224.3792305215611
+      ],
+      "Map05": [
+        -37.32872983533889,
+        139.5006164588558
+      ],
+      "Map06": [
+        193.04468365432695,
+        220.83431224664673
+      ],
+      "Map11": [
+        12.477175296167843,
+        -274.9789743110887
+      ],
+      "Map16": [
+        -286.5167952030897,
+        -96.39041386108147
+      ],
+      "Map20": [
+        -61.92005192977376,
+        -152.07281706520007
+      ],
+      "Map22": [
+        95.71369331807364,
+        -22.145250973349903
+      ],
+      "Map24": [
+        -69.16210645192768,
+        -112.73946432571393
+      ],
+      "Map29": [
+        94.05855543504003,
+        -103.3292027147254
+      ],
+      "Map31": [
+        94.49178467469756,
+        -41.76959237389383
+      ],
+      "Map33": [
+        104.08227644604631,
+        -105.79316206809017
+      ]
+    },
+    "n_gcp_sheets": 13,
+    "rotation_deg": 0.0,
+    "ft_per_idx_pt": 32.093,
+    "gcp_median_resid_m": 107.0,
+    "median_m": 107.0,
+    "rms_m": 172.2,
+    "method": "cousub-boundary GCP bundle (Index transform refit from town-line locks)"
+  },
+  "validity": {
+    "invalid_repaired": 0,
+    "multipart": 0
+  },
+  "capture": {
+    "n_labels": 2226,
+    "captured": 1387,
+    "capture_pct": 62.3
+  },
+  "overlaps": {
+    "overlapping_pairs": 0,
+    "overlap_acres": 0.0
+  },
+  "georeferenced": {
+    "n_features": 784,
+    "area_method": "geodesic (GRS80 ellipsoid)",
+    "containment_pct_inside_cousub": 100.0,
+    "parcels_mostly_outside": 0,
+    "town_coverage_pct": 34.1,
+    "cousub_geodesic_m2": 29902444.52,
+    "cousub_geodesic_acres": 7389.1,
+    "cousub_ALAND_plus_AWATER_m2": 29902441,
+    "digitized_in_town_acres": 2521.5
+  }
+}

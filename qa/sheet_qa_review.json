@@ -1,0 +1,6 @@
+{"n_sheets":17,"avg_boundary_adherence":3.18,"avg_coverage":2.76,"avg_overall":2.53,
+"high_overseg_sheets":["R05","R06","R11"],
+"missed_large_parcel_sheets":["R02","R03","R04","R05","R06","R08","R09","R10","R11","R12","U01","U02","U03","U04","U05"],
+"method":"17 vision agents, one per sheet, scored vectorized-parcels-over-plat overlays 1-5",
+"top_themes":["missed large parcels leak into road network (coverage)","over-segmentation of single parcels into 2-3 polygons","dashed boundary lines not reliably detected","corner/curve boundary precision imperfect"],
+"best_sheet":"R01 (4/5)"}

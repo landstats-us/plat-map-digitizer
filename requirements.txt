@@ -1,0 +1,12 @@
+# Python deps (Python 3.11+). System tools also required: GDAL CLI (ogr2ogr),
+# poppler (pdfinfo/pdftoppm), tesseract (OCR engine).
+PyMuPDF>=1.24      # fitz: PDF render + vector text + /Measure dict
+opencv-python>=4.9 # cv2: raster vectorization
+numpy>=1.26
+scipy>=1.11        # cKDTree for ICP
+shapely>=2.0       # geometry / overlap / area
+pyproj>=3.6        # CRS transforms (WGS84 <-> UTM 19N)
+fiona>=1.9         # (optional) vector IO
+pytesseract>=0.3.10
+playwright>=1.40   # me_parsonsfield/download.py: clear Cloudflare challenge
+                   #   (after install, run `playwright install chromium`)
