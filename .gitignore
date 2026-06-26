@@ -1,3 +1,4 @@
+.claude/
 data/
 output/
 # regenerable intermediates (per-town layout: data/<town>/{raster,work,georef})
