@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:563c9a39e337fe0f47de171f4c2a4025e21d407024f2aeea8ea084fde0a8c855",
+  "claims": [
+    {
+      "id": "claim_19656f53864b4120bb029338b5a58c46",
+      "statement": "The repo consists of eleven self-contained per-town digitizer packages under src/me_<town>/ (Windsor, Newfield, Parsonsfield, Cornish, Leeds, Otisfield, Pittston, Somerville, Farmingdale, Temple, Livermore); each town shares the goal, output format, and reusable techniques but has no shared Python code between packages.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L1-L14",
+          "version": "repo-lines-v1:sha256:3732923595ee856a9a2844dda0dd89a93135dda1e7366efe36a65cde578db88c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3ZDVkNDUxZGU4YzA0OTUyNzMyMTFkMGNlYmRhMWY0MDk4MjNlYmNkODY3OWY5ZmFjMGI1ZjMxODcwODIwZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmNDg0ZTZhMGI3NjFiNTA4NTAyNDgzZTZkYjgzYWVjMTFkN2ZiZTU3MGMyYjRkZDRmYTdhM2Q3N2I4NjFkNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2NDE0N2FmYjAyYjU3MDA2M2U0OWU4Y2VjZTFjMGUyY2IyODg5NDlkNTU0ZThiZTI1OGE0YjQ0NjEyYjRiOTYifQ"
+        },
+        {
+          "resource": "repo://src/me_livermore/config.py#L34-L48",
+          "version": "repo-lines-v1:sha256:df5a706d01baab3cf115627adf19a89c8bfcfd889f3a738aa6c0a6a450b86ab1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjNDMzNDlmMmVlOTczZjhhMDJjYmE2NGQzZGZjYWEwNWMyOGQ3NGRhMjViNjk1NmNlMWNlNjY3YjEzY2Y3Y2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0OTg3OTAwOWU5OWVkMmM3ZmRiYTAxNGExOGZjZGZkM2QwN2MwYTg3MzhlZTA4MDg4NzQ3NDA0YmFmY2Q1ZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxN2UxMTc4MzI3Yjk2OTdlMzgyMzc5ZmRiZjJhY2EyM2RjYWQzNzk5OTgwNDE4Mjg2YTNhMmRmYTE3NmVjNDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5b61f1b1783c49248d5174083351602d",
+      "statement": "The directory contract is: src/me_<town>/ holds the code with run_all.py as orchestrator; data/<town>/ holds source PDFs and regenerable intermediates (gitignored); output/<town>/ holds the deliverables (parcels.geojsonl, per-sheet files, viewer.html, area CSV); qa/<town>/ holds overlay renders and validation_report.json; data/reference/ holds the shared TIGER cousub shapefile.",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore#L1-L18",
+          "version": "repo-lines-v1:sha256:e002f631ba7b19c0eb7da35c31f970c650469941dfa2723024565721b6f4382e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0Mjc4N2FiM2I0ZGNjMGFlYjU1ZDRkODY2ZWM3MmJjYzIzYjc1NGVmZGUzODE1ZTk3ZjU5OGFlNzljNDJiYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5NjYzZjE1OTkwNWEyNGQ5NjhjOTA3MjUxNjEzZjI2Njc3Mzk3NDFjZjUwODAxODY2ZDhjOTYxOWZhODkzOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://README.md#L138-L160",
+          "version": "repo-lines-v1:sha256:a4501ac8d1653153343b706da6cdf53817d67595eef387d9fd32fed18bf2d592:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzMTQzNzcwMmE3ODBlMTU5ZDk1M2U3ZjE0Y2MzODFjODE4ODE5YmVhMmRmOTQwMDQwYzI4MmExMTlkMzI1ZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0ZWVmZjFkNzA1ODFkZmVjMGY3OGU2N2EzNmNiYTMyYzcxYTk3NWVlMzQyMmUwMzg5MmZlMGM4N2ViMTlhOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1MGM3N2MwOGRkNWI4ZTcyYmZmNWEyNjE1NmU1Yzc2Y2U5MDRmNTU5NWRmNzUyNTgwYjIyYzY5MTM0YWU0NGQifQ"
+        },
+        {
+          "resource": "repo://src/me_cornish/config.py#L30-L44",
+          "version": "repo-lines-v1:sha256:4a9a21cbfe4fd0e4816f1a5493082b1d7d1173b4bba0e4a29ab2b7acafe71fa5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3ZmIwZGFmNzcxZThmMmU4MjI4ZDRjYTM3ODIzMDcyMjA4NmQzOWUyYzc0ZmNmNDEzZGVlZmUzOTNhZjQ5OTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmZjk3NGU2OWRkMTEyODJiZGE4NmQ0YWJhZTczOWU4OThlNDA0MTE1ZjA2ZGQ5NmJiNjBhMzQ2ZGExMmM5MzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczOWU1YzJmZTc1OWRkNjlhZjJkNDRiNDhlZDk1NzJhOWQxOGZjYzM5ZDY2ZDRlN2RhNWIyZTk4ZTIzNTQ1MTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmZGU2ODY1YjBhYTU4N2JkYTYzNzI5ZTIwNjBhZDYwOTM4MWI2MWZlMDlhOGI2Mzg3NDU0MTA2MzhmMGM4Y2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_67f2868a913c4820870db03727b8678a",
+      "statement": "Windsor is the historical root layer: me_windsor/config.py points OUTPUT_DIR at output/ and QA_DIR at qa/ directly, while every other package namespaces its directories under output/<town>/ and qa/<town/> so they never collide with the Windsor layer at the project root.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_leeds/config.py#L39-L40",
+          "version": "repo-lines-v1:sha256:ec44386e3254e9cd6b8d66c5b667b1d46fbc88cf5e257036a184f8614d943c6c:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQ1YmJhNWVkNzU0OGMwNWE5NjMyNTA1OTViYzNkNzBjOTMyM2JhNmZlZjM4ZDNlN2VkMTBmMWU0OWUxMDhhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2M0MzM0OWYyZWU5NzNmOGEwMmNiYTY0ZDNkZmNhYTA1YzI4ZDc0ZGEyNWI2OTU2Y2UxY2U2NjdiMTNjZjdjYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmYwZDA1OTg1MmFjZmE0MDcxODNiMGI2ZDdlNWY5MjUxNDE0OTQ3MzNiMTczNjRmZjc3YWZmNzBlM2I1OTA5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTE3ZTExNzgzMjdiOTY5N2UzODIzNzlmZGJmMmFjYTIzZGNhZDM3OTk5ODA0MTgyODZhM2EyZGZhMTc2ZWM0MSJ9"
+        },
+        {
+          "resource": "repo://src/me_livermore/config.py#L29-L30",
+          "version": "repo-lines-v1:sha256:5c7343614fbbf9c85987a25f543391e2665019a7b315c9b2b3e958ac2ebf1135:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjI3Y2EyMmE3ZmM4Mzk3NjkyZmJjMjIyOTI5MTkwNWY5YTdlN2U4Y2UxNTA2NDdlNDdjNWRhZjk5NDAzZGY5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE1MDUwNWMzZGM3MmJmMjcyOTgyZjU2NzEzYWJlMmJmY2MxN2MzZmM1M2NlMTM1OGY3NjE5ZGUzMWY2NzM1OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWY0NWI5NjkxMzA2Y2Q3OGM1NTA0OGNiZWVjMGYzNWU0MzI5MGRiOWEwNGU1MzZlMjEwODIwYTc2MGQyZGU0YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTQ5ODc5MDA5ZTk5ZWQyYzdmZGJhMDE0YTE4ZmNkZmQzZDA3YzBhODczOGVlMDgwODg3NDc0MDRiYWZjZDVmZiJ9"
+        },
+        {
+          "resource": "repo://src/me_windsor/config.py#L10-L11",
+          "version": "repo-lines-v1:sha256:09a3312dbcbe9be74bb990946d69b33041781526b40dad63dad03f35dd196057:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDhjYzlkMGIyZjNjMTc2M2ZjNmJmZjE1ZmQ0ZTAxZjBiYTcyODc2MTlkMzkzNmE4ODI2NjE1MGU1NjE1MDM2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTUyMDU5NDZlMzAzZTliODFjMGE5NDNhNzBmZDZkNDQ1YzkzMTc0YzhhYzgxMGIwMjhkYzMxM2Y1NjY3NDk5OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDllZDJlOTE4ODg0ZWIwYzllZjEzYmMwZTBjZDAwYmQ2ZGRjOGJjZmQ0NWM5MDM0MmM3ZWNlZjU3YmVhMzY3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWRjYTA2MWRmMTFhYzEyMzZiYjE1Nzk0NTVhNTc4Y2JlOTI1MTg1N2QxNjRhNzgzMTFlZjlkYWU5ZDZhZDlmNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6fbd349b0a904170bc738323e821805a",
+      "statement": "Each package's config.py is the single path/identity authority: it computes PKG_DIR and ROOT (repo root two levels up), derives all data/output/QA paths from ROOT plus a TOWN name, and holds the town's sheet lists, COUSUBFP/GEOID, CRS codes (EPSG:4326 output, EPSG:26919 for geometry work), scale defaults, and TIGER reference constants; config.py makedirs its directories on import.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_cornish/config.py#L23-L44",
+          "version": "repo-lines-v1:sha256:6159f72b6d32a83381bf27a5727bfa7aee7744ea73f29764162b6d301a253cf8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MjdhZGZmNTI0ZTA2MTYwMjJlYWRkOGY0YWYyMWEwNzc4YjI5ZmM0Yzc3YmRmZWZkMWFmY2UyY2JmNWU0YjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmZjk3NGU2OWRkMTEyODJiZGE4NmQ0YWJhZTczOWU4OThlNDA0MTE1ZjA2ZGQ5NmJiNjBhMzQ2ZGExMmM5MzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5OTVhYzVkNjRmOTBmNzUwNGNjMGU4YzMyMjc2NDNhNDVhMTE3YjMxMDY4YTRiMTA2YTUxOTEzYTc3OTZiOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmZGU2ODY1YjBhYTU4N2JkYTYzNzI5ZTIwNjBhZDYwOTM4MWI2MWZlMDlhOGI2Mzg3NDU0MTA2MzhmMGM4Y2EifQ"
+        },
+        {
+          "resource": "repo://src/me_otisfield/config.py#L25-L43",
+          "version": "repo-lines-v1:sha256:41ad89ccbf822ea13ea8da3de728f4c16c3232816d39c8aec02937fe348f3d31:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzODRiZmRiMmRmMzgwYjY1NTdjYzdhNzFkMTY4OTE0MTViY2NhYTg3Njk5NDA2ZTIzNmY3NTJjNjQxNTM4OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5ZGFjN2U3NDY1ZWEyYzNlOThkZGZmY2Q1NDVkOTg3OTJlZmU4ZmM4NjM3MTQ5NmQ4NmE3ZmZjY2Y5ODMyMWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzYWE5NmNkMGNmYmY1NTg3OTM1MjJiNGYwYjdhODY4YmVmMjUxNWY1NjIzMzQ1ZWYyYjVmNzM4ZjJmMDFmMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjYjdiNWU1NzBlNjQ5ODIxOWZhZmJiNzhlNmE1YWYzZjFhZDliNTFiMWQzMzM5ZTU5NGMyOWY1NDJlNjNjMmIifQ"
+        },
+        {
+          "resource": "repo://src/me_pittston/config.py#L60-L80",
+          "version": "repo-lines-v1:sha256:a549bd12705d77c7d5c22a3f964ccc1e38d1bb9e72343d82fb418058c25f15f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4ZGI3OGU2MDJmZTc4ZTAzZTY5MjNjNDg2ZTFiODlmNDIxNDUzOWFhN2ZiYjYxMDg4M2U3MzY1YmRmNDY4N2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0NTU1YzgzZDViMzk5OWY4Y2U1YWI4YzkwNjdiMjc5ZWMyYTIyYmNlYmQ5YTcxY2JkNTVkNWRhYjdiNmM5ZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExYjc0OTQyYmQxMmFmNWZmYWQ2Mjc4YmFiMjQ2MDg1YmU3Njg5ZGEwMTA4OWFlNTNiNGY1YWI2NWE5ZDdkMDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_44595683d2ca4bd4aaefb56a81e885a9",
+      "statement": "Each package's run_all.py orchestrates the stages, accepts stage names as CLI arguments, defaults to all stages except the network download stage, and runs sibling modules as subprocesses with check=True from the package directory (Newfield instead imports stages in-process via importlib); every stage module is also runnable standalone from inside the package dir.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_cornish/run_all.py#L28-L47",
+          "version": "repo-lines-v1:sha256:05dae953a616769841c517fdfa935b19ed068685b38adda9b6a4579ff2ebcf76:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5OTQ0MDEzMTdiNjhmNTZkZWQ1YTE3MmY3Mjk5YTc5NDU4ZmMwYjMyNzgxMjZkNDYxNjJiNjc3MDc1NWYzNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxYTEzZmRlNDk4YTY0MjA3YzJjNzA3MTg1M2FmZTVmYjM5YWJhZTRiZTY0NGE0ZDA4NDUyZGI0MmY3NjRhODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhNWI1ZGU2ZGM5OTU3MTRiMDg0NTRkMjJkNTBjMjIyMTBkNmQzMWI2ODM5Mzc2MzE4NWFmNTZjMGVhMGQzOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/me_newfield/run_all.py#L11-L30",
+          "version": "repo-lines-v1:sha256:ee5a7ffd75337200afd52b16e2b2fce3d62b81f34e500b1d80b74de78f6d1e89:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4ZTk5MjMyY2QzYTMwOWY1MGNiZDZmNjYyMTI3ZWVhYWZjZTFmNzM2MjkyZGVmYjExM2Q5ODFhMjBjN2Q4NTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlMjA2YmJkMTZhMzQxMWMzMTVmNTk4NTY0Y2RlYTAxYmZkOTk3YWRlYjJmYzhlNzY5NWE2N2VlY2M1NjEzZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/me_windsor/run_all.py#L19-L47",
+          "version": "repo-lines-v1:sha256:6880de7edbc6013c096ce860432dc6e645d4f31f54d7699b4c0bf664c3efca61:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlNjA5MDJjOTZiNWViMTY2OWU2NjYwMzA3NWM1NzNjOWFlYjQ2Y2U5MDFiM2NiNjI5Nzc3YjBkZjY0YjQzZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2YjdlZWQyNjRhYWEwN2JmMGE3ODEzNmNhYjBhZjc3N2U4ZTg3OTUwZjllZTRhOWUwZTVjYTQ1ZjY4ODBiNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e7165eb429324ac39ffa3e6d1358c9b4",
+      "statement": "Town modules import siblings flatly ('import config as C') rather than as a package or via relative imports; the documented exception is Windsor, the oldest package, whose modules still use absolute 'import src.me_windsor.config as C' style imports.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L160-L163",
+          "version": "repo-lines-v1:sha256:7e5d21c32873c45831d8f12d9567c088f6d4fd4989255f490f3fb46ad06143f0:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFjZGI0YmRhZTJmOWY3YjNhZjA2MDA0YzdkZmE4ODdhYzg2ZjRiMDA0NGQ5NDA4ZDk0Yjc2N2IwMTA5ZTg0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmVjZGI3MzFlOTIxMzY5ZTE0ODA5ZTA2Njg2NzBhOGQ4YjY0ODFhYWQzMjY4YTk2NTliMWJkMGM1ZTVhN2MxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjhjMjIwN2QyZWQ4YjEzYzRkNDA4ZDI1YzI3MGNlYWMxZjZjYzFmNWYwZDQ5MGVhNjlmNmIwNmViNzIyYmRkOCJ9"
+        },
+        {
+          "resource": "repo://src/me_cornish/config.py#L20-L21",
+          "version": "repo-lines-v1:sha256:e451066bf4ab3d2aaeb2a3eddf35c8892da7940e0b419664e4f5eb2f4c7b3738:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmU1YjYzNWQ1MjA0NDgwZDY0OWFjMTQwNGQ1MjQyMWZhYzU3NjM0Y2E3MGY2MmFiY2Q3YTI2ZmUyNDdkYTk5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMwM2VjZGQ0YTRkMTBmMTljNzNmZDQyZmQxMjQzN2ZkMzM1NGE4MjY4MTYwNWRhNTI1NWE5N2EzOTA2OGRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGI4YmJjYzllNzJiM2UyYmUxMDBhMGJmOGE5M2VmNzllNTVkMmFiYmFhY2U2NGYyMzc2MDc4MzQ5NDk1MjExMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDFhZDNlNTcxMDhjOWJmNTk2OTJkZWU3NmMxZGEyNzAyMzQyYWE0ZjVkYWIwMmU2YzJiMzBlY2YzZGU0ZjE5ZiJ9"
+        },
+        {
+          "resource": "repo://src/me_newfield/vectorize.py#L27-L27",
+          "version": "repo-lines-v1:sha256:f4b8053dead33bafc42567ff877354753335632928157169b53714884af5fd93:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjRiODA1M2RlYWQzM2JhZmM0MjU2N2ZmODc3MzU0NzUzMzM1NjMyOTI4MTU3MTY5YjUzNzE0ODg0YWY1ZmQ5MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjRiODA1M2RlYWQzM2JhZmM0MjU2N2ZmODc3MzU0NzUzMzM1NjMyOTI4MTU3MTY5YjUzNzE0ODg0YWY1ZmQ5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjBkYjk1MDZmMDllZWYzMGNmNDliNThjZGZiZjNkNjkzMzliMjg0MmViN2I2YjQyOWY5OWIyYzgwYTkwMTcxYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGJjZjc0YTM4YTk5MzA5YmQ4NzFhMTM4YzEyNmM5OTlkYjFhMDI0ODgxNjFiMzgwNTU4NmU3NjhkZTZhMWRhZCJ9"
+        },
+        {
+          "resource": "repo://src/me_windsor/validate.py#L25-L26",
+          "version": "repo-lines-v1:sha256:fa40a31ae05f9b770b8edf677f345edc081d0f17a352cf42a4241b805b52673f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU1NTVhMzQ1NzNlZDQzMjllYzMwMjIxZDZjNjc5ZGNmMjk1MDhhOWEyOTE1NGYzZDk4NTBjZjZjMDVmMGFhOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjU4YThhYjI3OGY3MmE1ZmRiYjJjZjBkOWNiZjI2ZWZmZDI0ODcwODFkMGQ0ZjE2MTZkMGUzYzk2NGZiNzI4ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzU4ZjFiMjU5Yjc4Yjk3ZTk4MTk5Mjg0ZWRkYzhkMDM1ZDI3ZjFmMTU2ZjhlMDVkMGYzOTAxZmI4YmQ2NmZiZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWJkZDJhYmMzMzNkNGU2M2U0YTMyNmVmZTUwY2JhZmM3NTY0NWUyMDVkMjlmZTAyZTAyMjViMjFjMDA3MDNjNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e168a49f43d245108835df628e5f79ca",
+      "statement": "geo_utils.py is duplicated into each of the eleven town packages instead of shared from a common module — the README rationale is that the reusable core is the technique, not a single import; the copied helpers include write_geojsonl/read_geojsonl (the newline-delimited GeoJSON output format, coords rounded to 7 dp, GDAL GeoJSONSeq-compatible) and geodesic area functions on the GRS80 ellipsoid, and a technique fix must be applied to each affected town's copy.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L164-L168",
+          "version": "repo-lines-v1:sha256:8b29a1b64668346cec7d19d9a0a63e7f96fc3cfb3103eadbde0349cc73554967:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWU4Yzc2MGNiZGI2MTgwMTQzNTk4NzdmNTlhNzJlOGNmNjhiNmZlNTY3NWQ5ZDRhNTVjNzJjNjIxMTk4MjAzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQ3MjdjMjI2NDc2MzI4MDA5NzNlODExMDk2Y2E0ZWI3YTJkMDdlMGViMzEwMGNkNTM1MWRkOTUwN2VkNmM2ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTUwYzc3YzA4ZGQ1YjhlNzJiZmY1YTI2MTU2ZTVjNzZjZTkwNGY1NTk1ZGY3NTI1ODBiMjJjNjkxMzRhZTQ0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTBjNDU5ZjQ1NTQzMTNkZDJhOGVhMDg0NTRiNjIzZWEyMWFkZTUxZGJmODY5MTZlYTg5YjZhNjk3NDJhZDgxMSJ9"
+        },
+        {
+          "resource": "repo://src/me_cornish/geo_utils.py#L1-L10",
+          "version": "repo-lines-v1:sha256:9ff15703655f9738cc7d8410e146ef5d140bcea1e2f6102d9264fdccb5ffcca8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlZDcxODE0ZmQzOWEzMWY5NTcyNTkwMTQzNGM1MjQ4M2VlODkwYjYzZTMzYzU0ZDZkMmI2NGVlNzEyY2I5NTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4NWQ5ZjI3OTU5MDQyM2NiODg4OTk0NjVmMTA0NTA5NGZmMjc2MDlkYzgzYmU5MDc1YzA4Mjc4NGRjM2I5ZTUifQ"
+        },
+        {
+          "resource": "repo://src/me_windsor/geo_utils.py#L1-L52",
+          "version": "repo-lines-v1:sha256:924295d3032a1ee23e3e3788395a67f0084d8ddeab161d63f9ac559a306a84f4:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4MmRkNDg1YWMwNjM0ODhjMjNmZGQ4YTA4YzhiNzA3MjAxYzg5ZjA1N2Y0ZjY0MzY4NjYwZTU4ZjQxYzNkNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3YjIzYmJiNzJjZDgwODRhZWJkMjQxODI0NWQxYTM5Y2ZiMDZjOTRjOTI2ZjZhOTEwZjVhNmVhMjdiZGIxMDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f2ff3159a4a0455385d9cac921742027",
+      "statement": "validate.py writes qa/<town>/validation_report.json (area reconciliation, overlaps, containment, coverage, geometry validity) plus an area reconciliation CSV into output/<town>/, and every town's build_app.py reads that validation_report.json to embed headline QA metrics into the generated viewer.html.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_newfield/validate.py#L121-L123",
+          "version": "repo-lines-v1:sha256:53dd9adbbef9bbbba4bbc9b6e18341409cd5aa5873277c278ace1a2c7a2e284f:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1ZGVjZWUzMjUxNThmODQ3YzRiOTAyNDRjNDhjMGFiZWU2YzJmY2ZjNWI0MDc5NjdkNDhjMGVlNTU2NDdiOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODYzZGY4MWZkN2Y3OGU0NTg4NTI2MDk2ZDEzODFhOGM3ZjlmZDRmZmQyNmIwMjVkYWE5NjBkN2NiMTZhYTIyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjZkY2UzOGQzZjNjNmYxZDU0YTg0NTBkNzhlMzVhMGI3NzcxMmY1NzVlOTYzZDhmZWVlMmM2MzE1ODFiYzYwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjQ5ZDk1MGVhZmIwNjFjNDFiNzJmNDlkODUzNzIzZDc4NDY1MjY3ZmY3MDU1OGVlMmU4OWEyYjgyNzhiZmQzNCJ9"
+        },
+        {
+          "resource": "repo://src/me_temple/validate.py#L172-L174",
+          "version": "repo-lines-v1:sha256:62378710ea3eccbd989b350f7bcf4dba787a79c5f091cee2896352ba29e8afbe:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1ZGVjZWUzMjUxNThmODQ3YzRiOTAyNDRjNDhjMGFiZWU2YzJmY2ZjNWI0MDc5NjdkNDhjMGVlNTU2NDdiOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk2MjAyODYzNTJiMDI2YjMwODRjNTk2YjFhMWE1NzhjYzFkODIzZDQxMTUzNDYzOGMzZTE2ZjBiOWRkNjdiOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzdlMWE2MzIzM2NmZGJhZjhmZDljN2E4YjAyMjVhNzM0NWE5NGRhN2ZlZTkyMGE4ZWU4MTIzZmZmNTdkOTg4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjQ5ZDk1MGVhZmIwNjFjNDFiNzJmNDlkODUzNzIzZDc4NDY1MjY3ZmY3MDU1OGVlMmU4OWEyYjgyNzhiZmQzNCJ9"
+        },
+        {
+          "resource": "repo://src/me_windsor/build_app.py#L63-L80",
+          "version": "repo-lines-v1:sha256:fd31b2ad13a3e905b8b5e1f66df8e850f0c57c85af5d8e20143ae1b4c4d68ff8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlOWMzYWJiNWVhNDA1NmRlZDA3Y2ZlYzNiZjMzYzZkY2M2OGU2YjJlMzYzYWJmOGY0Yzk3MDk5M2Y2MjM2M2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkN2FlYjg2Yzg1NWRiYWI5NjU5NTE2MmU1ZDUyMDU0NDNkMWYwZmRlNDZhNmU2NmUyYjU2Yzc2NmEwYWU0ZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzOWQ3NGI3NmM5NmMzM2Q1N2YxY2U5OTAzNGY3ZDViNTNiMTc3OWRiNTI0MWQxM2I0YzQ1NmNkY2U0OTlkNzgifQ"
+        },
+        {
+          "resource": "repo://src/me_windsor/validate.py#L1-L17",
+          "version": "repo-lines-v1:sha256:f3de4e75b5bc7ab59feb83b2a688771ee1c3eb48bb16e8f26ff3cbb7c1c4fc9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxYWJiY2QzMmJjZmEyMGQ3ODExZGQyZjMyNGEwYWE5NjIyZWQ1N2ViMTU5ZjBkZjQ5YmIwODljNTZhOTAzODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiZTQ1MmM3NGI2NDdmZTBjZjhiMzc1ZDNjMzUxMmM4NGI2NjY2NDA3NTExZjA3OGQ4ZGVhN2Y3ZmFmZWJiODcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b4bb9f2038a461a99392f10dfc69233",
+      "statement": "The deliverable output/<town>/parcels.geojsonl (newline-delimited GeoJSON, one Feature per line) is written by the georeference/clip stage, and output/<town>/viewer.html is a self-contained Leaflet app written by build_app.py that parses the geojsonl client-side; Windsor's deliverables live at the output/ root because it was the first town.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L23-L27",
+          "version": "repo-lines-v1:sha256:f5c9e302bcf21c30ac96cdec0a4d844df310298f13c2a56d2b3a9a705c92899f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2RiNDA1MjBmNjUzNzdkMjYzOWZkMDJmNjNlOWQzMWQxZmEzNjc5YTRiOGYwNzgwMDU1YWMyMmIzYWQxN2JjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDAxZjJlYzE3NTkzYzEwNTRlYjQ2MzY3ZDg0NTNlZjI0YTE3M2NlOTZiNzExN2Q5MWY5YTY4ZDQ0ZmVmOGIwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGVlYzIwZTAyYmUwZDMwN2U2YjIyNjJmYjZlZWEyOWU3NTU0Yzk2OTExMjQzM2I4YjQzNTY3MTg1NjlhYmVlMiJ9"
+        },
+        {
+          "resource": "repo://src/me_cornish/georeference.py#L138-L147",
+          "version": "repo-lines-v1:sha256:8f40e56539bac7143f1a69b4dc860e3b91c838937f33140d222169ed33e3e6b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhNzY4YTJlMzcwYjM5YzU3ZDE1ZWY2NTEwOTdkODNjYjI4ZmE5ZDRiYTFhZDMzZTBiZGUxNjlmYzRlZGMzMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhMGIzNmQ4ZjRhYThjMDAyY2U1ZjcyZWJiZmUyY2E3NThmZmQzNDQ4Y2Y0MmUyZTIyOTBhMjc3OTk2ZjVhMGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmYjI2NGMwNWFiMTY0NDk5MzIxMTU5MjkyMzg1NjRhYWZlM2M1NTZjZTgyNWZhM2FmMTZjMzdlN2ZlNjgwMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkNDEzNDBjYzIzOWExNTljZTliNjAyMmU5ZjYzMjI4MzJlMmVhZDc2Y2FlOWU0NzU0ZDIxMGViOGZiNmQ1ZTgifQ"
+        },
+        {
+          "resource": "repo://src/me_leeds/clip.py#L306-L316",
+          "version": "repo-lines-v1:sha256:b947b2acefb8ed1f559db0266e28b24997ca5a5cb06265b8daf66c8faf9bafaf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhNzY4YTJlMzcwYjM5YzU3ZDE1ZWY2NTEwOTdkODNjYjI4ZmE5ZDRiYTFhZDMzZTBiZGUxNjlmYzRlZGMzMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzOWI4ZGQwY2UwNzcxY2YxZGJjMTAxYjJlMzVmMzY1MTlkMWU2NmI4MGJiNzhhZjgwNDhkZTAyM2Y0NTMyMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5ZTMwZjRmODJiN2E0MzM0ZmVhZTY3YTMwOWY3OWNhYTdhMzU1YzQyMWZkMWE3MTZkYWNiMWZmOWViM2Y5YWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkNDEzNDBjYzIzOWExNTljZTliNjAyMmU5ZjYzMjI4MzJlMmVhZDc2Y2FlOWU0NzU0ZDIxMGViOGZiNmQ1ZTgifQ"
+        },
+        {
+          "resource": "repo://src/me_windsor/build_app.py#L78-L78",
+          "version": "repo-lines-v1:sha256:1b0878823f7d24a95064122ad884001bb50b26bf8a4506aad430407c3344d121:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWIwODc4ODIzZjdkMjRhOTUwNjQxMjJhZDg4NDAwMWJiNTBiMjZiZjhhNDUwNmFhZDQzMDQwN2MzMzQ0ZDEyMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWIwODc4ODIzZjdkMjRhOTUwNjQxMjJhZDg4NDAwMWJiNTBiMjZiZjhhNDUwNmFhZDQzMDQwN2MzMzQ0ZDEyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDQzYzJhMGM1MTZlNzczNGVkMDlkODE1YTlkZjdmN2E5OWIyNjg3MmYxNGNlNzJiMGE2YWE0ZjBkYWUyM2EyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDc0MmJhN2EyNzU2ZjJkNmQzNDY1MmY4NTA2NzI5MjdhMzg5ZjE5YmZlMTE1MzNmNzBmZmQ0N2U0M2UyNGU1YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e41f1082c9f4d2b83926e438af05fc5",
+      "statement": "All data/, output/, and generated qa/ content is regenerable and gitignored (.gitignore excludes data/, output/, qa/*/overlay/, qa/*/vectorize/, qa/inspect/, and data/reference/*.zip source archives), while data/reference/ holds the one shared TIGER cousub shapefile (tl_2024_23_cousub.shp) referenced by every package via SHARED_REF_DIR.",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore#L1-L18",
+          "version": "repo-lines-v1:sha256:e002f631ba7b19c0eb7da35c31f970c650469941dfa2723024565721b6f4382e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0Mjc4N2FiM2I0ZGNjMGFlYjU1ZDRkODY2ZWM3MmJjYzIzYjc1NGVmZGUzODE1ZTk3ZjU5OGFlNzljNDJiYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5NjYzZjE1OTkwNWEyNGQ5NjhjOTA3MjUxNjEzZjI2Njc3Mzk3NDFjZjUwODAxODY2ZDhjOTYxOWZhODkzOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/me_cornish/config.py#L36-L36",
+          "version": "repo-lines-v1:sha256:e575d7131d29b8349691fad71b27a3b0eafbacd7dc71dbd3ecadc8d7f45aefef:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTU3NWQ3MTMxZDI5YjgzNDk2OTFmYWQ3MWIyN2EzYjBlYWZiYWNkN2RjNzFkYmQzZWNhZGM4ZDdmNDVhZWZlZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTU3NWQ3MTMxZDI5YjgzNDk2OTFmYWQ3MWIyN2EzYjBlYWZiYWNkN2RjNzFkYmQzZWNhZGM4ZDdmNDVhZWZlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWI3NmY3NzMyY2I5YjI5MTdkMjg3NDI3ZWUzYTI5ZjY5MmU3NTQwZDRhMjRkYzkwOGZjZGI5ZTRlMDQ0NzdjYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWQ5Y2UzOGFiNDRjNGMwNjg1YzMwMDBjNjI3M2Q0ZmRmYmM1YzQ0OTA2YzAzZjQ2MDQyNWU1OTBjY2Y3ZjZmZSJ9"
+        },
+        {
+          "resource": "repo://src/me_pittston/config.py#L72-L77",
+          "version": "repo-lines-v1:sha256:7891e30cda9fe47830741d86adc2bd5061e705caf2e473c87ab4b7c587500abc:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQ5NjY5NzYyMWFlMDdjODc2NDVkZGMxYmY2NmY3ZTlmMjdlNDJjMzBhZDIyYTQ4NzE3MmZjMDA0MDhiMDE1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTY2ZTFiODQyNDM0YTI3ZWY3MWM0MzU0YTQ2ZWI5NDc5NDA4NGQzNDQyNmZkOGE2ZmMxNmZiNWZlYTZjNzVkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTUzYmFjMzI2NzIxZDgzY2FjNDUzMDM4NjQ3OTlhM2U4NzVmMzlkZDM2MDdkYzFkZjAyMjVhNjMzNjlmOGQ4ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjU3ODk2OWU4N2U2MWExMDIyNGRiZWNiODU2ZTNiMDY4NjA2OTliNjg4NDAxZTMzNGQ5MjZhZGE4ZjMxOTQ5YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d5ced8d1a8344fc93f7dae55a6a78d8",
+      "statement": "The repo covers eleven Maine towns whose cousubfp codes are set in each config.py (Windsor 86165, Newfield 48750, Parsonsfield 56870, Cornish 14485, Leeds 38565, Otisfield 55960, Pittston 59110, Somerville 69645, Farmingdale 24670, Temple 75980, Livermore 40665), all anchored to the Census 2024 TIGER cousub (tl_2024_23_cousub); eight towns are raster (image-processing recovery via watershed vectorization + OCR) and three (Pittston, Somerville, Farmingdale) are vector (geometry read directly from PDF drawings).",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L20-L58",
+          "version": "repo-lines-v1:sha256:5ca15ad0fa393ca56fd438397728cec2fbcd949cdacab88ef95b263e6cab4126:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNzU5ODU0ODdlNGM5MjBmMDg1NGRmMmNlYjUyMDI2OTNkMDYzYzRiYmI2MWNmMTliZjM5OWE5ZTExMjc0NDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzMjhiM2ZhMGQzY2UxZmI5Njc1YWY4MGMwN2JmZWFhNmM5OTBmOTYzYWE3YTBmNmQ5NTJjNjIyNGJjZDZjYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjNDE3Y2Y1ZTE0MDcxYWEwMTgxOGRlYzA4Y2I3N2E1MDRhZDdlNDdlOWY2NTcxMzc1ZTUzMmRjMjkyOWFhZTQifQ"
+        },
+        {
+          "resource": "repo://src/me_cornish/config.py#L65-L70",
+          "version": "repo-lines-v1:sha256:4eb099e64d6d7701bd3927392882376389ac3c3fcd7c2a4f864ffbeb016adb29:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTFiNTIwYWRhNzQ1MzcwZTRiZWE0MDU1YWYwZGI3NjdkNzEyMzI5YWZhYjQwMmIzMmExNjJhNjRlZTcwODlhZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGY1Njc0Y2RmYzkyYzNlOTM4NjQ2N2VmNDE3NmU2MDgwZjdmYTM5NGY1N2U4NjkwYTFjMjliNzdlMzVlZmE5YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTI5NDk3OWIwZTNlNTBmY2IzMDJlY2FkYTQ5OGNkODhlZDdhMGViOWMzZTA2NGZlNzgxOWVjYTI1MjAwNTk0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzFlNDg3MTMyMTY0M2ViMjIwYTZiMTgyMWJmODIzNzVhNWNiZWVjNTIyYmQxZDJjY2E3MGJjZDkwOGZiY2Q0OCJ9"
+        },
+        {
+          "resource": "repo://src/me_farmingdale/config.py#L1-L11",
+          "version": "repo-lines-v1:sha256:293a93c7d2371548d2bbdf90d74875fb24eb2ca4d70b26001192ee94c2666312:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkNzUwZjQyZjJkNzg5MDQwOGY0MGFlMmY3MDU5ODkyNzQxNjRkYmM4MGQwNWEwODA0YjFjODFhZDhlOWEwM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwMGE3MmUyOTEwZjE3NTRmOTU1Mjk1YjJkOGMzOTY2NTBkMDJmNGNjYmMxYzNmNjE0Y2M4MTVjNDBlZWNhODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2ZTVjZjIzMDc0YTdkYzlkNTEwMjY5MjY1NzBmNGVhNzc0OTEwNTVkNjM0YTZiMTkyNTBiMjMyODMwYjM5ZWUifQ"
+        },
+        {
+          "resource": "repo://src/me_livermore/config.py#L81-L84",
+          "version": "repo-lines-v1:sha256:c6d1a990009f9d5452e1aab887336bec14bae4c4d656e6851d6ec29e28ae6269:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQwZWZlNDNmMjk2NzA5ZjY4ZTI1NjEyZDlkYTQwZTg1ZTllZTAyNzc3NGRlOWM0ODkwOWJiNzFlNTMzZTk1MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmJmMzgwMTJjOGIzNmMwNDhkYWZlMjE4MzY1NTk0ZmQ0YjUzYzU0N2Y0MzBhMmMyMzVlZTBmYjlhNDQwNzUxNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDljZmE4ZTljMDAxOWUxMmQ2YmY3ZTM0NjJlOTM3ZDMyOWY0ZWUzY2JjZGVlOGI5NTcwMzNkZTM2MTU1NTY5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjY5ZWY2ZTg4YzU2ODYzMGVmOTU2ZTY0MjhjNjM1ODU1MmMwNDc2ZmViYjhjYzllNzY1NTRhZDhkOTEwYWVjMCJ9"
+        },
+        {
+          "resource": "repo://src/me_pittston/config.py#L1-L13",
+          "version": "repo-lines-v1:sha256:b34b9ecdc6f3486de337c8a182d6682c1983b94f8e05385e5ceb054256c02cdb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmZGQ3ODkzMjhmMGMwNTRkNDVlZmJkZTcwZDE2YmFmMTAzNjZiOWEyYTY0MmQyYzEwZTgxZTQzNTI5OTBjMmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxYWQzZTU3MTA4YzliZjU5NjkyZGVlNzZjMWRhMjcwMjM0MmFhNGY1ZGFiMDJlNmMyYjMwZWNmM2RlNGYxOWYifQ"
+        },
+        {
+          "resource": "repo://src/me_somerville/config.py#L1-L9",
+          "version": "repo-lines-v1:sha256:cd7b130d9fb38c3cdde08d149370bd063143ec5cc6d86fb55296eb4e4c62ae6d:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTVmNDgxNDczN2IzMDZlNTdlMTFhNjM0OWU1NjczYWI4YmY2MmUwZDIzNjhiMDcwN2NhNTg3M2YyMTNmZGVkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTkwMTc4MzBmYWE1Mzk1NTA1NjZhNzE4ZDljMGE0YjBjZmQyYjk2M2EyNjJkMDI2NzgyNDVkMWI3MjNkZGRjMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjAxM2JmZTY1NzA4MzRkMGU2YmEyYTY0MzU1NDQ3YTIwNzYwNTBiYzkwYmIyODczMjU4ZGRkYTEzZGNiMjc5NyJ9"
+        },
+        {
+          "resource": "repo://src/me_windsor/config.py#L33-L36",
+          "version": "repo-lines-v1:sha256:f06db6154b1476e9710bf0adc94fd9adbff37340b954c642fd5ac5e8affcb51c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2ZlMWRhYjhjMDhlZDJmMTJkZjU0YjQyNjk0ZDQ4YzU4MWEwMzhlZjFlYzBkZTA2MmJkYWYwZWY4MTVjNTAxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDVkMzk0MGY0M2MwYjM3ZTM0MjU1YjgwYjk3ODg2MzU3NWFhOTllODI4Y2Y3OGE5Mjc5MzA2ZGQ0NGI1N2RhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTExODU0YWMxMWZjZWMyYzU3YWExZjZiZDM2OTVkMjhkOWUwOGZmYTExNGI3MTRiNjUxYzI1YTRhMTU2YzdjZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjQ3ZDkxM2FjODhhYzAzYTYwYWI4NGM1ZjgzYWY5MTBkNTdmN2NlZjY1ODdlZTUxN2ZjMjNlODMwOTQyMmFkNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a48334f67844d9c86241cfdec5c81ae",
+      "statement": "Per-sheet placement without ground control varies by town data: Pittston uses a shared-parcel RANSAC translation stitch (~17 m accuracy, best), Cornish chamfer-matches road networks to the georeferenced Overall sheet, Windsor/Newfield/Parsonsfield/Somerville/Farmingdale use grid or index placement from a reviewed layout lookup (coarsest, ~130 m), and Temple places sheets on a true-scale 3x3 grid in the town's oriented frame; the global anchor in all cases is a trimmed rigid/similarity ICP fit of the town silhouette to the cousub with foot-to-meter scale fixed.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L57-L58",
+          "version": "repo-lines-v1:sha256:79dfa11d6c8fdd73f9cf2c711e6bed26fa20671b52461347f461b8a5c45a2418:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmI3NTk4NTQ4N2U0YzkyMGYwODU0ZGYyY2ViNTIwMjY5M2QwNjNjNGJiYjYxY2YxOWJmMzk5YTllMTEyNzQ0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjExY2ZlZWQyZDI3ZWE0MjMyOGQwYTRlODhkNGUxZGZiODJhNWFiYzVmYjM4NmQ1NmNjM2U4ZmFmZWQxYTExMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGM0MTdjZjVlMTQwNzFhYTAxODE4ZGVjMDhjYjc3YTUwNGFkN2U0N2U5ZjY1NzEzNzVlNTMyZGMyOTI5YWFlNCJ9"
+        },
+        {
+          "resource": "repo://README.md#L96-L125",
+          "version": "repo-lines-v1:sha256:93f17290cc030b6d316caff61024726c4677533ed279ff9c9d28697c3f5abec1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0NDk1Yjg3ZTBjZWNmYzY3ODRhZTI5NDUwZGY0YzFjNGU0Nzk5YzNhOTQ1ZWNhZGMwZGYyNGE1NjRlYzhiMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YzkyMmNmNjIxMTliZjg2ZmJiODhhOThkZWZmZTgwNWZjMDU2YTZiYjk3NzI4MmVhYTYzMWUwZGY5YmU2YTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhZDViOGRjMTgyMmRkNzYyODA5Mzg5ZTZmZmUzM2IwNmFkMmQwMGJiMWNmOTE1NTRlYTdmMDUwNmU3NGVkNjAifQ"
+        },
+        {
+          "resource": "repo://src/me_cornish/run_all.py#L16-L20",
+          "version": "repo-lines-v1:sha256:c69cfc5b9e50b99c5a60b612638e1e3f64c0ba89eec7d1527cbb35f20f94e995:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjEzNzIyM2JlNjgwNTdlNWNjZjdmNWY4MzgyZTdkODE4ZDVhOWYyODE2Mzg0Yjg1MTI5NTFhNzBhMmIyNjk4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIzNzliNDEyNWJiNGFkMWY2OGM5ZTI5YTMyZjQ0NzM5MDA2Y2IwMDk4ZTcyZDZlYTgwMjkxNzJiM2I1MjI3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTFkZjNkMzA0MGVkOTE1MjM1ZGE3MGU0NDY2MDA4OTJmNjI3ZjBhZWNmYjBiN2EwM2Q0YTljNmZjZDk2OTk0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjVjODA3MDExM2FmMDdjYWJjOWZiM2ViZmJiODVjZWI4OTg2MDEyZmUxZWM1MzQ5OTg0OTRjZjc5OGUxMTczNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_76b58f297afb46798df23ab6c2ba23f7",
+      "statement": "qa/<town>/ holds PNG overlay renders produced by each package's qa_overlay.py (parcels drawn over the cousub boundary in UTM, colored by sheet or kind), written under qa/<town>/georef/ by reading the town's output GeoJSON.",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore#L12-L14",
+          "version": "repo-lines-v1:sha256:f10726f0708b94f52048deeecb7bcee31b52ba582184265e24af502bcd62640a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGI2NzdkZDNkNGVjODlmZGM5NGM4ZGU3NzllNTQ3MTY5M2EyMjEyNmYzOGE0MDg4M2I5MzE1ZWNlNWE3Y2E0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTFjODhjNDhhYTI2N2ExYjBhOGViMjk0NzI5NWRmZmU0Y2ZmZWQwNWRjMDQxZjY0YzAzNDI2ZDRjMjFhMDk2NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODBjMzEwM2M0ZTNlMTZmNzdmMTc0MTU5ZDBlM2ExZDQ1ZjU3MGRiYmYwOWVhMTYyYzMyYmQ3ZDdjZDZiNGJjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTllNWRjMWFiYmUxYjdjOGM5ZmNiZTUwNjcxMjg4NjAxNzA2NDc5ZDRlMTJkMGI0MjQ0N2MwNmFhNTI2Yzg4ZCJ9"
+        },
+        {
+          "resource": "repo://src/me_windsor/qa_overlay.py#L17-L51",
+          "version": "repo-lines-v1:sha256:d33ee9cd86b55598654126175ac8bfe202fc9d9292e8915c0b24f6c0e37a8916:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyZGIzYTAwMDI4ZmE1MjE4M2I3YTJkYmY2ZTMwMjMyYzA3ZTM5ODU2ZjRlOWVkNzU3Y2VmNzZmZjhhYzlhZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkNWVhY2YzOGM3MWM3ZDY2ODBhZmY1NzA3Y2M0YzkzNTNiZGRhZDRkM2M1ZTE4OThmYjE1MDdiZjJlMTkyZmUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T14:35:40.650Z"
+  }
+}

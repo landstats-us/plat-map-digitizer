@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:46c66e73147bb537c7f7a598b04e9591d938e28fa3898d52aaef536012f74401",
+  "claims": [
+    {
+      "id": "claim_0880d3d315ea4678b73cfffcecd8d57d",
+      "statement": "All eight raster-family towns (Windsor, Newfield, Parsonsfield, Cornish, Leeds, Otisfield, Temple, Livermore) share a stage pipeline of download → render → calibrate → vectorize → labels/OCR → georeference → clip → validate → build_app, with the global anchor always a fit of the drawn town silhouette to the Census cousub boundary and no embedded georeferencing in any source map.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:c18dd2f9de0cb0c1eaa712eeff5ed5b8afb749ba1a95979cedf60dab5bb02931"
+        },
+        {
+          "resource": "repo://src/me_temple/README.md",
+          "version": "repo-file-v1:sha256:920cde3fc530c0f71f7b2279e29ce9956ae76da5a2690eca6608e404befcb316"
+        },
+        {
+          "resource": "repo://src/me_windsor/README.md",
+          "version": "repo-file-v1:sha256:ca1290d88a99666b7111e2d5f9b5395e28f8d542121c6ee4e1de2a8aa7d91299"
+        }
+      ]
+    },
+    {
+      "id": "claim_af2c42d907144c14add4cd3a7d4c5a92",
+      "statement": "Windsor's printed legend scale (rural 1\"=400') is wrong: the embedded /Measure dict proves 1\"=500' (cross-validated by area reconciliation, using 400 made parcels ~0.64× labeled acreage), and R06's degenerate /Measure (C=1/72) falls back to 500; the town is tilted −12.9° from UTM north, so the verified 3×4 sheet grid is tiled in the de-rotated drawing frame and then rotated back.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_windsor/README.md",
+          "version": "repo-file-v1:sha256:ca1290d88a99666b7111e2d5f9b5395e28f8d542121c6ee4e1de2a8aa7d91299"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c5720319cbc42d194771b62fbe32026",
+      "statement": "Windsor's region-polygonization vectorizer (ink = walls, enclosed white = parcels) is disjoint by construction but caps at ~67% town coverage because a single boundary gap lets a lot leak into the road network and get dropped — the coverage ceiling later raster towns attacked; output is 2,969 town-bounded parcels with 100% containment.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:c18dd2f9de0cb0c1eaa712eeff5ed5b8afb749ba1a95979cedf60dab5bb02931"
+        },
+        {
+          "resource": "repo://src/me_windsor/README.md",
+          "version": "repo-file-v1:sha256:ca1290d88a99666b7111e2d5f9b5395e28f8d542121c6ee4e1de2a8aa7d91299"
+        }
+      ]
+    },
+    {
+      "id": "claim_61a32ace16c44701b3bb400053aa8a84",
+      "statement": "Newfield has no /Measure dict, so its scale is calibrated solely from the printed 'SCALE IN FEET 0-200-400' bar (269±2 px = 400 ft ⇒ ft/px = 1.487 at 300 dpi, uniform across all 63 sheets); because OCR of the compressed Index sheet numbers is unreliable, the per-sheet ground centres are a reviewed lookup table (index.SHEET_CENTERS_FRAC) verified with `python3 index.py overlay`, under one shared ~7.2° rotation.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_newfield/README.md",
+          "version": "repo-file-v1:sha256:ad0ca9528b6075da1896a62a0e1f82ab9ee59b61cfd27f935ea660449b90c5c1"
+        },
+        {
+          "resource": "repo://src/me_newfield/index.py",
+          "version": "repo-file-v1:sha256:400366de5c860baa1555de29bf005f0bf597e52dc829fb94d757a33e28e64642"
+        }
+      ]
+    },
+    {
+      "id": "claim_5a440d35aa7a410abfcf6937cea22099",
+      "statement": "Parsonsfield's town site is behind a Cloudflare managed JS challenge, so download.py drives a headless Playwright/Chromium browser to clear it before fetching the 35 PDFs; the faint anti-aliased 1976 scans require a high binarization threshold (INK_THRESH = 195) or boundaries break and parcels leak together, and sheet R7 is a portrait 90°-rotated scan handled with a click-download fallback and rotate-to-landscape placement.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_parsonsfield/README.md",
+          "version": "repo-file-v1:sha256:cbc349af60fb16d7133a3525878b02c4a583925acae53d3f7269d44087c86681"
+        },
+        {
+          "resource": "repo://src/me_parsonsfield/config.py#L69-L70",
+          "version": "repo-lines-v1:sha256:f135d9acb8a2eb311030c3400795fe9214850856315e6451b3e4c4a7e869618d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJlYTJkMDY2MmE0YTY4ZjhiZWY1YTY1OGM0MTlmMWI1OTE2ZGY5YTNiMDRlZTA5ZmE0MTRlNWUzODYwOGNhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjUyODNkMDMxYmJmMDI2YWJmOTEyMWVhYTFmYWJhOGRmYzY4NjY1Y2YxYjM5YmQ3YTlmZDU3M2U2YzY3ZDBjZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTNmNzc0ZWYxYTg4MWVmOWNhODM3M2M1YTU0NDQ4ZTdkMmRhZjZlYzJlYjQ0NzgxYzQ2YWQyOGNmMmI4Mzc5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjliMDRjNmYzYzJkMWQ2MWM2ZWNhODQ4M2YzNTViYTg5MjAyNjU1NTFhMmExYzNmZjlkOGZhYzFlNmUzN2UzNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4865ecd32a754d34ba8d6ab270aac851",
+      "statement": "Parsonsfield publishes no index sheet and its numbering is irregular, so the 3×7 rural grid is reconstructed from matchline edge-labels and sheet content (sheet_layout.py) and the mosaic is fit anisotropically to the cousub bbox; excluding roads drops lots whose gapped boundaries leak into the road network, which is why coverage is reported in two modes — ~35% lots-only vs ~99% lots-to-centreline.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_parsonsfield/README.md",
+          "version": "repo-file-v1:sha256:cbc349af60fb16d7133a3525878b02c4a583925acae53d3f7269d44087c86681"
+        }
+      ]
+    },
+    {
+      "id": "claim_bb294bf4b4214726a1367af9b1c8cfcb",
+      "statement": "Cornish's road-sealing watershed (seal road corridors, flood exterior from the frame, recover swallowed interior parcels by distance-transform neck-cutting) lifted capture from ~64% to 81.3%, and because its sheets are hard-cut at irregular matchlines with no shared parcels, each detail sheet is placed by chamfer-matching its road network to the georeferenced Overall sheet, seeded by its Index-label position in the 2-column layout prior.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_cornish/README.md",
+          "version": "repo-file-v1:sha256:4476a832a35979fc9ed83b70b234dc364577517864f298ad773ae8970437a402"
+        }
+      ]
+    },
+    {
+      "id": "claim_85570467c3274cd0b7e173e76e611140",
+      "statement": "Leeds places its 15 sheets with two decoupled scales — a parcel scale (~524 ft/in) calibrated from printed frontage dimensions (median ratio 0.98 confirms 1\"=500') and a smaller layout scale pinning inter-sheet spacing — so adjacent Sewall sheets overlap in the match-line strip and are cut at match-line cells where straddling lots abut; zoning-district boundary curves are rejected by a container filter (a basin enclosing ≥4 other basins is not a lot), and 7.7% water is excluded via the TIGER AREAWATER mask so coverage (92.7%) is measured against land.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_leeds/README.md",
+          "version": "repo-file-v1:sha256:f62dd241631cdf5485662f0ea7aba33a34a564d9ca7a40462882ac96d3f1f98d"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a1a8eae97ca4284a957585f1a864ba1",
+      "statement": "In Otisfield the Index is drawn north-up (fits the cousub at ~0°) while the detail sheets' content is rotated ~46° from true north; config.CONTENT_ROT_DEG = 46.0 is applied by georeference.py to each sheet's parcels while centres come from the north-up Index lookup, and the town mixes two raster classes — 1-bit CCITT sheets with vector text and /Measure dicts vs flattened RGB sheets (R12 + 15 urban) that are OCR-only — rasterized uniformly to grayscale so both vectorize the same way.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_otisfield/README.md",
+          "version": "repo-file-v1:sha256:b3e225a19ef94ced6c174faaed2ac8e8445ddeb7a29039e3951531bebaa7feb7"
+        },
+        {
+          "resource": "repo://src/me_otisfield/config.py#L99-L107",
+          "version": "repo-lines-v1:sha256:e3d8d74cb891e923c625d7b91276c46feb31c448521ada4f696e3d8239184b14:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBiOTk3OGI3MzUwN2JjYWQ3M2JiOTE5YTAwNjAxZmQ0YzVkMDBlZjRkMTkyMDM3NDFiOGMwYTQyZTY4M2I4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2YxNDY3OWJiNmE2ZGI4NzUyZmRlYjY0MjNiMDI5MTcwYzkyYjIxM2E2MDBlODdlYWEwYzk4MWY2ZWQ5YjdlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjU3ODk2OWU4N2U2MWExMDIyNGRiZWNiODU2ZTNiMDY4NjA2OTliNjg4NDAxZTMzNGQ5MjZhZGE4ZjMxOTQ5YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGE2MzgwMGUzMzgyYjU0ZGYwMmQ4NmY0YjcxN2IxNjhhY2E2YzE1NjYyMjdiZDg2YWI0NzlhNzRkYjQwM2I0MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7842bc1eeeff4b2b9e321eec8a10138d",
+      "statement": "Temple's nine rural sheets carry varying per-sheet scales (500′/600′/800′) and overlap heavily rather than tile, so each is kept at its true ground scale and assigned to its third of a 3×3 grid reconstructed in the town's ~21°-tilted oriented frame (φ recovered by maximizing labelled-parcel in-town coverage); the four urban sheets are village blow-ups of R9 that are vectorized (90 parcels) but deliberately not merged because they have no boundary control.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_temple/README.md",
+          "version": "repo-file-v1:sha256:920cde3fc530c0f71f7b2279e29ce9956ae76da5a2690eca6608e404befcb316"
+        }
+      ]
+    },
+    {
+      "id": "claim_cb35d2f06c6246349f7bf55aee86f5fe",
+      "statement": "Livermore builds its seamless fabric in georeference.py as: per-sheet Voronoi clip → gap-fill every empty land pixel → urban overlay (urban parcels replace rural inside village footprints) → clip to cousub and drop water → 1-px re-vectorize → first-wins planar partition (neighbours share boundaries exactly, zero overlaps across former map seams) → dissolve <14 m slivers, yielding 3,511 parcels, 0 overlaps, 100% containment, and ~100% land coverage; urban sheets are placed by chamfer-matching to a line-reference grid built from the placed rural sheets.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_livermore/README.md",
+          "version": "repo-file-v1:sha256:8c4ffc3120d33aa2da0f65967ef640a53f8391cc9647fa03a4379a2ea1123b34"
+        }
+      ]
+    },
+    {
+      "id": "claim_6fc7f915da4f4115a2262173137fcfc0",
+      "statement": "Across all raster towns the standing constraints are: roads, water, and lettering are never emitted as parcels (per-town filters: aspect/width for road ribbons, compactness for letter loops, TIGER AREAWATER masks), scale is trusted from the /Measure dict, scale bar, or printed dimensions rather than the legend text, and all real-world areas are measured geodesically on the GRS80 ellipsoid, never in a projected CRS.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:c18dd2f9de0cb0c1eaa712eeff5ed5b8afb749ba1a95979cedf60dab5bb02931"
+        },
+        {
+          "resource": "repo://src/me_cornish/README.md",
+          "version": "repo-file-v1:sha256:4476a832a35979fc9ed83b70b234dc364577517864f298ad773ae8970437a402"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T14:35:40.650Z"
+  }
+}

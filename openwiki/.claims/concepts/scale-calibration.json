@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6deaad14d932c0857bbf13b3eca690aa8281f69ccc391ab59eb48c2032d2c71a",
+  "claims": [
+    {
+      "id": "claim_e843ee73541c489190fa3f2f4350f5ac",
+      "statement": "The repo-wide convention is to never trust the printed legend/title scale: Windsor's legend says rural 1in=400ft but its embedded PDF /Measure dict proves 1in=500ft (cross-validated by parcel area vs labeled acreage), and Farmingdale's title block says 1 INCH = 200 FEET but its plotted scale bar measures 200 ft across 32.7 pt, meaning the sheets were photo-reduced ~2.20x to a true scale of ~1in=440ft.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_farmingdale/config.py#L52-L61",
+          "version": "repo-lines-v1:sha256:33ab358699771f099cf1f6694ca4b324c0eca073cf932aab0b0b572f33945410:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwMGJhN2Y1Y2M2MDhiNWJhYjAwZDQ3MGQ5MmI2MGU5ODc4YzhiY2E3ZGJjZGE0MmJhY2EwMTM1OGExMGExMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkNWMzNTllNjY2Mjc5OWRkMDk4ODJhMGVjYjNhNmU4NTBiYTRlZDljM2I0NWQwMjRmOWJiNzYzYmE5N2E1ZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViNTBlYjYxN2NmNTMyMDdmMzkwNDBjODI5N2JlMjA3ZTVhZmZkYzY2NjZjZmUyMTkzYWIyYjNlMGUwNjI4N2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzM2FmMzgwMzdlMzU0NmFlMGYzOWNjNjIzODVjYjBhNDAwNjQ1OGIxZWEyYjE5ODUzNjViYmZkZWE0YWIzZTkifQ"
+        },
+        {
+          "resource": "repo://src/me_windsor/calibrate.py#L1-L6",
+          "version": "repo-lines-v1:sha256:5c68ec559cfff671704b3e127805e64f145547705175d53bb5bc00fcafa4446c:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg4ZDZlMjEzZmJlMzE0ZDY2MWI1M2UwNjUwYjc4NGE5ZTdhMDk2NzZlNGI0OGQzNTU2NzAyZWMyMjI5YjhlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjhlMDc1MmUyMDUwYjI2NGIwNjQ2MDQ1Mjg4Y2NjOTcxNjA0ZjBmMzkxMGNiMjVmMjNmZGY3YWRkN2VjODNiYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODQ2MGY3NDgzYWFlMjNlY2FhNGRlYTgyOTJlMjBhNTEzYTM1ZWM4ZDJmZGM3NDEyOTBhNGFlYWMxNDhmYzk4ZCJ9"
+        },
+        {
+          "resource": "repo://src/me_windsor/config.py#L25-L29",
+          "version": "repo-lines-v1:sha256:de8e89122132666efafa8d34a561887956d611fe4372679d8611ae43d61c613a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTY5N2FjMzQ2MjQ3NjM3MmJhN2EwMmRiNDUxNWZkNWEzNmE1MDUzZDM2YTgxMjI1NDI4M2E2ODBmYWNjMTA0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjhiOWEzMDQ2ZTM0YmI4OGQ2NmE2M2E2ZGU5NjQ5Mjg2MjM0NDdlYzU2YTRlMDQxNWJhZmY1NzBlMDBkYjAwYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODhiMjM4MWNlNzJjOWJiZmRjOTQ2NmNhM2NlNzI2ZjllOWE0MDQ5ODVjMGUwNTVjMWVhNjIzYjE4MGM4MDUzYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTExODU0YWMxMWZjZWMyYzU3YWExZjZiZDM2OTVkMjhkOWUwOGZmYTExNGI3MTRiNjUxYzI1YTRhMTU2YzdjZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b5a2ef748ccb4d26817048bfb727990d",
+      "statement": "For the O'Donnell-lineage towns (Windsor, Cornish, Livermore, Otisfield), calibrate.py's measure_ft_per_in() scans every PDF xref object for a /Measure + /RL rectilinear-coordinate dict, parses the /X [ << /C c entry, computes ft_per_in = c x 72, and rejects degenerate identity dicts (ft_per_in <= 10, e.g. Windsor R06 with C=1/72) before accepting the result as scale_source=\"measure\"; sheets without a usable dict fall back to the per-group config scale with scale_source=\"fallback\", and the result is written to each data/<town>/raster/<sheet>.frame.json.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_cornish/calibrate.py#L17-L47",
+          "version": "repo-lines-v1:sha256:b5b2e3da88213d5e751ce2e82e79b726327b0166e693127b499443c0867c71ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyNTY5NThhMzcxMmQ5YzE2NmYzNDgxNDY0NTY5ZjAyMjZlNTNhMGU3MGEwNDRlNDI3NTRmNTcwNDVmNmFjMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5NTgwMGUzZjVlZTljMzkxZTk5ZTUzMTdlMDBkM2E4ZGE1MDlmYTQ2NDJhZjZmMDM0ZjhiMDhiMTc1MjIwNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwYzQ1OTFkZGJhNjlmYWYwODMwMmJiZjNkNTMzZWMxZDVlODJjMmYyYWMzZTRhN2EyZmJiMzc2ZmM4MWFmOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5M2JkNjZlMmJiNzFmM2I4YTkyNDA2NGJiZjdiMDdjNTkwM2E3NzNmYTRmOGMzNTQ2MDYwMzg2NjcxZDNhNzMifQ"
+        },
+        {
+          "resource": "repo://src/me_livermore/calibrate.py#L17-L47",
+          "version": "repo-lines-v1:sha256:b5b2e3da88213d5e751ce2e82e79b726327b0166e693127b499443c0867c71ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyNTY5NThhMzcxMmQ5YzE2NmYzNDgxNDY0NTY5ZjAyMjZlNTNhMGU3MGEwNDRlNDI3NTRmNTcwNDVmNmFjMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5NTgwMGUzZjVlZTljMzkxZTk5ZTUzMTdlMDBkM2E4ZGE1MDlmYTQ2NDJhZjZmMDM0ZjhiMDhiMTc1MjIwNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwYzQ1OTFkZGJhNjlmYWYwODMwMmJiZjNkNTMzZWMxZDVlODJjMmYyYWMzZTRhN2EyZmJiMzc2ZmM4MWFmOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5M2JkNjZlMmJiNzFmM2I4YTkyNDA2NGJiZjdiMDdjNTkwM2E3NzNmYTRmOGMzNTQ2MDYwMzg2NjcxZDNhNzMifQ"
+        },
+        {
+          "resource": "repo://src/me_otisfield/calibrate.py#L38-L46",
+          "version": "repo-lines-v1:sha256:9ff5974e8331f97b3767457f4de4d5a345d04d9b844229b7f66bfda89f93271f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzE0N2Q0MDYxNzNkNTFlZmVlMDgxMzA1MmQxYmQwYWNiOTlkZTk4YzJjNGQ4NGQyYzNkMjdmYzBiMWYzOGY5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFmYmFiNmZmNjhiNTY5ZWI4N2VmZmY1NWI2YjYxMTlmMzUzZTI1YTAwZTg4OWY0NjI2Zjc4YjdjZWRiMmUwZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTAxZGJmMWM5YWFiMTBiNDA0NzY4YjQ5YWNjODg1MjA4NzY5Yjg5ZjA4YjgzOGRhY2EyMmZlMWNhNTBhOGMxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDAwYTE2OTk1M2U2NTQ4MjE3ZGNkMzY5NWViNmI0YjYwMTJkMTI4ZTNkN2JmMGFjNDY0OWMyNDhmMzViY2JjMSJ9"
+        },
+        {
+          "resource": "repo://src/me_windsor/calibrate.py#L17-L46",
+          "version": "repo-lines-v1:sha256:f49d415e46feb81056a6fc7b3534abfbbbe6641d843f443a9aa84da7fd2c7fc0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyNTY5NThhMzcxMmQ5YzE2NmYzNDgxNDY0NTY5ZjAyMjZlNTNhMGU3MGEwNDRlNDI3NTRmNTcwNDVmNmFjMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkZmQ5NjcyMTM5NTM0ZDZiMzIzZWQ4MWZiYTVjMTA4YjRhNWRmNDk2NzgzOWU0MDNiYmQwMjRjMDg5ZjhmMWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ5YzI1OWEwMzNjZjE1M2JhNjRmNTIzM2YxOTA4NGJhMjViYjJiNTI2Y2YwZjcwYTMzNzc0ZTFkNDUyYjZmMzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f17bb460c88c4a8ca138b386b3382a4b",
+      "statement": "The /Measure calibration yields consistent per-group scales across the O'Donnell towns: rural sheets give C=6.94439 ft/pt -> 1in=500ft and urban village enlargements give C=1.38888 -> 1in=100ft; flattened-RGB sheets (no vector text, no /Measure) always take the group fallback, which their 1-bit siblings prove across the board.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_cornish/calibrate.py#L1-L9",
+          "version": "repo-lines-v1:sha256:401f810acd8c0dbcb349d5df7d417f9fde526fe5ce018762242bc75436eeba56:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjVjOGRlMzVmMTA5MjU2YjAyOTlmM2FiYjQxZmVlYTAzOThlYzc0MWUyMjg4YTUzYmY2MWNiZWYyZjMzYWVkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmVhNjdmMDVhYmM1MWNkYjA3MGI5ZmFhNDBhNDNmNTU4NDVlODA4MTA4OTdiZjBiNWMyMTJmYjcyZjI2M2M3NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODQ2MGY3NDgzYWFlMjNlY2FhNGRlYTgyOTJlMjBhNTEzYTM1ZWM4ZDJmZGM3NDEyOTBhNGFlYWMxNDhmYzk4ZCJ9"
+        },
+        {
+          "resource": "repo://src/me_livermore/calibrate.py#L1-L9",
+          "version": "repo-lines-v1:sha256:c0d89bf9aa17529e4991b52c306c86ecf0685aacedcc9847a17f16ebf797e2c6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjVjOGRlMzVmMTA5MjU2YjAyOTlmM2FiYjQxZmVlYTAzOThlYzc0MWUyMjg4YTUzYmY2MWNiZWYyZjMzYWVkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzZjN2IzY2JhYWUyYmIzYTZhYTIzZGFjMjRlYjdmOTY1YmIzMGM0NzVlMTg5MzM3ZThjZTUwNjMwYjg4NDZlNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODQ2MGY3NDgzYWFlMjNlY2FhNGRlYTgyOTJlMjBhNTEzYTM1ZWM4ZDJmZGM3NDEyOTBhNGFlYWMxNDhmYzk4ZCJ9"
+        },
+        {
+          "resource": "repo://src/me_otisfield/config.py#L59-L74",
+          "version": "repo-lines-v1:sha256:0b1a8a6263f1f7c3d629fd4d1fff2cdb6120f45f446a24f5b5af667457d8c647:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmNTRmNGJjZjgwYzgxZTk4MWM5NjgxNDFiYjNlN2IxOWM4YTI1YmRkYmNhNjFhOTQwNGEzMWJjYmE0NDJhOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMTQ2ZDkwMDBiMzZiYjZkMDc0YTE1OGU3NjE0NWJmZWRiMzYxMGExNDNjNDlmZWIxOTAxZTUxOTFjYTU1YTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkYzRlNWU1MWFlZjE4NGQ5OTVkNjA1YjM1MzBmYjdiZmI1NGFjY2YxYjA2NWY0NDI2MmY0MTc0N2E2Zjc2Y2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0OGQxZDYyYzJlODE5YTE5NGM3ZGIxMjEwNmE0ZjNiOTcxY2Q1YmJhNTRiYTk0NDg3OTA0MjAxNDVmN2YzY2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_319c1419dfef4ca2b3fd3140de1ff1d3",
+      "statement": "Otisfield sheet U21 plots at 1in=200ft rather than the usual urban 100ft; this per-sheet exception survives calibration because the /Measure read is per-sheet, not per-group (documented in run_all.py, georeference.py, and the town README).",
+      "evidence": [
+        {
+          "resource": "repo://src/me_otisfield/README.md#L43-L47",
+          "version": "repo-lines-v1:sha256:b59fc5622a31d6f52a3452637506d295a8275cdf6d949d0ea5025917d40ebb68:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmFlZDNlZjQ5ZDRjN2Y4YzliZTU0ZDNmNDg5ZDZmMjc3YzFhNzA0NDA4MTk3NDc1MGMwZTdjMWQ2Y2EzYzFmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWZjZTIyZDllMDhkOTM1ODc4MzQ2MDNhZGMxNzgzOWMwYzE4NWIzYTg2NGE2ODhlZTIzMTczYWY5MTVmYzJjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmU3Mjc5NDUzMDJmOTJkNzM1OWVkOWUyM2JkNWJhNjg3YmFhMGYyNDNiYTJmNTZlMzcxNDI0MjI5ODQ3NDg4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzUzYjFlNjI3YWUwMjZiZmI4Y2NiYjRjYWY4MWEzZDRhYWMzMDg1ZTdmYTI5ZDg3N2VhNzI2Yjk2ZTdhZDkzNiJ9"
+        },
+        {
+          "resource": "repo://src/me_otisfield/georeference.py#L10-L10",
+          "version": "repo-lines-v1:sha256:a51b0a969a047abe394433271ea750dff73924d3b924607686771ced169df975:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTUxYjBhOTY5YTA0N2FiZTM5NDQzMzI3MWVhNzUwZGZmNzM5MjRkM2I5MjQ2MDc2ODY3NzFjZWQxNjlkZjk3NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTUxYjBhOTY5YTA0N2FiZTM5NDQzMzI3MWVhNzUwZGZmNzM5MjRkM2I5MjQ2MDc2ODY3NzFjZWQxNjlkZjk3NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzZkNDNiNDgxNDUxNTFlNDdmNGE2MmU1ZDIzODhlYzNhZTZjNTE0ODZkMmQ3NDhlZmViOGM1OTRlNzhhMzNiMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmMxNjYzNDhhMjhhNzVjZjVhNzkwODVjN2QyMGYzNjI3MjMxMGM2ZWQ0NzRjZDk5Y2NkN2YxMzVlOTYxMzdjNCJ9"
+        },
+        {
+          "resource": "repo://src/me_otisfield/run_all.py#L6-L6",
+          "version": "repo-lines-v1:sha256:d769906a0a55feade7a9d294838d61157ac1ef77c724e649e71841c65826d72c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDc2OTkwNmEwYTU1ZmVhZGU3YTlkMjk0ODM4ZDYxMTU3YWMxZWY3N2M3MjRlNjQ5ZTcxODQxYzY1ODI2ZDcyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDc2OTkwNmEwYTU1ZmVhZGU3YTlkMjk0ODM4ZDYxMTU3YWMxZWY3N2M3MjRlNjQ5ZTcxODQxYzY1ODI2ZDcyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzk5NTZjODE3Mjc1ZGQzOTNmZmUwNTk5OGFhZmFmMWM2MzMyM2IxMDJjZTM0NzA1MDk3OGY3MTBhMjAxZDk3YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTQ4NzQ1MzdmZjQ0YjA4MjFlOTFlMmE3OGEzMWMwOGQzMTc5YmIyZDY2YzBjMDZkOTAyZTg3YmZkODA5MDI0ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2275677df85e4febac43be68a45e4829",
+      "statement": "Newfield's pure-raster scans have no /Measure dict, so calibrate.py measures the printed \"SCALE IN FEET 0-200-400\" bar in pixels (bottom-right title-strip crop, horizontal morphology, border exclusion) and derives ft_per_px = 400/bar_px; across all 63 sheets the bar is 269 +/- 2 px at 300 dpi (1in=400ft, ft_per_px ~ 1.487), identical everywhere, and a median-bar fallback plus a georef/scales.json roll-up handle read failures.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_newfield/calibrate.py#L1-L46",
+          "version": "repo-lines-v1:sha256:0b901168a88a6bd78a30e6b9212c3dd9ea28ad221fd60b9ea2c76ea13cf4019f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlZWRhMjMyYmM4OGMyYTI2NGZkN2EzMTUzYTM2MWQ5MDFlZjgxNmNkYmI3Njc3ZjgwZDgyODAyMDNlOWNlNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmY2Y3NWVjZmI4MjZmMmQ2MTQ2NjhjNmUzMmRkYmFiN2RhNGQ4MzcxNjMzNGJlMWIwN2ZkYmQ4ZTNlZmNjODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5NDdkZmU4NzkyNjYyMTM1YWUxMzg5M2RjZTExYjY5NzU0MDBiODYzNmRmMWIzNmJhZWE3ZGI5MTBlYWQyNTIifQ"
+        },
+        {
+          "resource": "repo://src/me_newfield/calibrate.py#L61-L84",
+          "version": "repo-lines-v1:sha256:d7a847b0395b6192d48e3ecbeb487e05cf142b2695c471aae8eaf3999ee9c5f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxNmZiYzhkOGRhN2U5MWNhZTFhYmQwNmM3MTJhYmNmNmFjMzkyM2Q1M2M5ZmJhYThjYzMwY2QxYTYyZGQ1OWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4ZTk5MjMyY2QzYTMwOWY1MGNiZDZmNjYyMTI3ZWVhYWZjZTFmNzM2MjkyZGVmYjExM2Q5ODFhMjBjN2Q4NTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhYzlhN2Q4NmZhOGMyMjNmZTIzOTA0YzVjYjFiNjJmNDYxNTY5MWE0OTczZTc4Yzg2MmM2NTRmMzY0MTJkMzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_924d1f35728642deacfb40ac87f1720b",
+      "statement": "Farmingdale's vector detail sheets are calibrated from the drawn scale bar in points, not the label: FT_PER_PT_200 = 200/32.7 (~6.116 ft/pt, ~440 ft/in) for Map01..Map20 and FT_PER_PT_100 = FT_PER_PT_200/2 (~220 ft/in) for Map21..Map33, dispatched by ft_per_pt(); the Index's FT_PER_PT_INDEX = 1000/72 is only a placeholder because the Index scale is solved during georeferencing.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_farmingdale/config.py#L41-L66",
+          "version": "repo-lines-v1:sha256:bb28390a70c53603ed7743aa8b1f6d83762b628cf22b40b929ab0769125360bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkMTcxZjk5ZjY3NTcxYTdiZjcyOTJhMmM0NGUzMjFiNzEzNTMwMzk2MmFhZTg5OTViMWM0NWU2MmFkN2RkNmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiYjM5YmU2ZGJmYTU5ZWU5YTIzOWEyMWE1MzkyNWM5ZDg3YjZiOTY1MzllMjg0OGI1YWQ1ODA1MGRmZGIwMjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxN2UxMTc4MzI3Yjk2OTdlMzgyMzc5ZmRiZjJhY2EyM2RjYWQzNzk5OTgwNDE4Mjg2YTNhMmRmYTE3NmVjNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlYTUxYmFlZmFiZTNkYTMwNzU2MzlkNmE5NTBiNDU3NGUyYWIzODMwMGM5MDA5N2ZiNGEwMDFhODZlYzJmYTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e869b2c616243c5b11c5cde90f3bb5f",
+      "statement": "Pittston's native vector GIS sheets have a fixed 144 pt (2in) scale bar on every sheet, and OCR of the bar label gives the group scales FT_PER_PT_RURAL = 500/72 (R-sheets read \"500-0-500\") and FT_PER_PT_URBAN = 100/72 (U-sheets read \"100-0-100\"); this scale flows through extract.py into georeference.py's feet frame where the cousub ICP runs with the feet->meter factor fixed.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_pittston/config.py#L37-L45",
+          "version": "repo-lines-v1:sha256:c1809c5ca3de797563588d3050a50338ee355a77653dbf447b71cb5759e2bca9:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWI4ZjA0NDgxMWMyNDBkMDJkOWM0NGIwNTNkNGE4MzQxNmY5ZjhkMDQ0NTg2ZGRhY2M3NDdhNWNhNmZiN2Y5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWVmMWY1NzE4MjQ4ZTExNGYxZDAwOTU0YjI0ODYxYTFmNzQ0MzNlZWU0MmZiOTZkMWEwMTZkYWUyNWQ3ZWUzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODRmMWY5YzkwYzkwMWJkM2Y3ZjMxY2I4NmQ3NzAwYTc0OWViMTA0MjJiZThkMWY0MGM1ZDhkMzNiMzA5MTk3MyJ9"
+        },
+        {
+          "resource": "repo://src/me_pittston/extract.py#L186-L186",
+          "version": "repo-lines-v1:sha256:0cbaf496f33850e1ce302ab3b60d2048a499ccb0c349d6beec1652869fed298b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGNiYWY0OTZmMzM4NTBlMWNlMzAyYWIzYjYwZDIwNDhhNDk5Y2NiMGMzNDlkNmJlZWMxNjUyODY5ZmVkMjk4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGNiYWY0OTZmMzM4NTBlMWNlMzAyYWIzYjYwZDIwNDhhNDk5Y2NiMGMzNDlkNmJlZWMxNjUyODY5ZmVkMjk4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2RiMjVlZWY2OTkyMTY0YWIyNWIyNGRkYmU2MzlmNGZjYWJhMDFlNzJmMTYyZmQ5ZDNiNzEyNDAxOGIwYzdkYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzBlODUzOTdkMDg3ZTY5MDVhNWMzOTNhNTJiNmEyYWYwYjA5ZjRmYzczNWRmMWI4YTY4NzRlNmUzYTUxMjIzNiJ9"
+        },
+        {
+          "resource": "repo://src/me_pittston/georeference.py#L60-L64",
+          "version": "repo-lines-v1:sha256:b144eeb9437ceff61cfedd26911fb329adbb6a5288fbd0131cb0093bab7c096e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTIyMTRlMjY1MzBlODVkM2U1ZTIwZDNhZjIyYzBkY2M2ZTIzMGFiNjdlN2MzMDNhMGMxZTk1NTc3N2VmNDBjYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGMzNTY4YWMwMjg3YzdkN2RmMzFkYzQ3NjgwMTI0ZDQ0OGJmN2RhMTJhNTY0YmJiNGFhOGE4ZmFkOTczYjQ5ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTVmN2IwOTI4Mjg2ZjlkMTVmMGY1ZmYxYzVjY2U4NDJiYjkwYTJmNzM5YjkwMzM3ZWQ4OTJmMDFhYzQyMzNlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDBmMDE4NDkxODY1YjhjMDc3MTU3OTNjMjFkZjljN2Q1NGNkMTdlYjU4NDNiNDU5OTZmYzJhOTk3MTIzNjAxMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f2228ea2a6c4b37af057336c09cd78d",
+      "statement": "Leeds has no /Measure dict or scale bar; georeference.py recovers the parcel scale from the maps' own printed frontage dimensions via scale_from_dimensions() (median of printed-ft / nominal-digitized-ft ratios, clamped to [0.88, 1.12], geometry fallback if fewer than 40 dimensions match), and the committed fit shows scale_source=\"dimensions\" with 427 dimensions giving scale_parcel ~ 1.047 -> scale_ft_per_in ~ 523.6, confirming the printed 500 ft/in nominal.",
+      "evidence": [
+        {
+          "resource": "repo://qa/leeds/validation_report.json#L7-L15",
+          "version": "repo-lines-v1:sha256:4748d2685a4261b376f21ad36c18e7aa0450585dd6ed3fc2ba1a8d7120619332:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjZiODVmNjQxZTM2MjM4NWJmZDBjZWRhZTMzMjAxOGUzNTI4ZWFmMTc2NjY1ZmVkZDgzNDM1YjBjNWQwOTU5MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWRmZWUyY2Y3ZDA5ODI5NDNhMDc3NDQ2OGVjM2QwZmYzMWViZmNlYWZmNzE3NzUxZjMyZTU0MjQzZWE0M2ZmMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2VkOTEwZmI1ZmI2NzYxNjBiZDUyMjdmMjM1YTA0YTgzOGVkZTkwZDZlOTQ3M2MxMTYwZjg3YmUxM2U4YzMyYyJ9"
+        },
+        {
+          "resource": "repo://src/me_leeds/georeference.py#L124-L169",
+          "version": "repo-lines-v1:sha256:ce0a810f2a9dee00cf69e79116e695501a0f6e135128dc8f7f74c21526f8499f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkNGViZTUwMGEzYjhhZGFiMDIzMWVhNjUyMTg3NmZlYWRiYTY0NjQxZmNkNDBmNzFhOGY0MTMyNWZjOTYwNjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhNzkxMWJhYzk4YWI0MmE3Y2QxZjM5MmIxMDk2MTcwNGMwYzU4NzQ5ODlkZDQzMDRlMWM3YzM5MjNjMTFiZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3MzRkYzEwMWY3ZTU4NWM3NDIwNGU3MjU1ZGJmOTY4YTdjNjg2ZDAyNjFjMmE2Yzc4ZjQxZWEwYzYwNWJmNDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c0ee5dc28b84e40b6f1e31038de6f7d",
+      "statement": "Leeds carries two scales at once: s_parcel (areas, from printed dimensions) and s_layout (inter-sheet spacing, from scale_from_geometry() pinning the 6 reconstructed sheet-rows to the cousub oriented-bbox long axis, ~0.92), applied separately in townframe_xy() and stored in georef/fit.json.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_leeds/georeference.py#L108-L113",
+          "version": "repo-lines-v1:sha256:293bba461c4595aa99e796e032d48f01e41e730dcce5a6dfd5296a2301890092:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjYxOTM5Yjc3ZjBlZDA2Y2JmNTIxN2E1NmY1NzllYjE3YzhhOWUxZGFiYTY4MzUwOTJhNTE0ZDNjZWI4NzIyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGM0NDllZDBmMDA2NDQxMWJjYmZhNzgwNGQyMWIxYjI5OTllNmFlNjZlZDNhYjkzOGVjZDQwODcwODBiYWM1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDE2NDlmNjliMjcxMGJiMzkxYTkxZDcwNjM0YzY5MmFlOWFkZmVkYjcxMDcyMDZhZTYwN2JhMTNiOWI5ODc5OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzM2NWYyOGRjMDBjZDhmZjBmZmI3MjEwZTEzZjk2YmJmNWYxMDhiZjc1MjI2ZWE5NGQ3NWViNzZlMDExMmQzYyJ9"
+        },
+        {
+          "resource": "repo://src/me_leeds/georeference.py#L196-L205",
+          "version": "repo-lines-v1:sha256:f060a6328f35f19f95656a6eb086ec3d274bdd968f650d178dd21cbf211baeca:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwYWYxN2JjM2RmZGFkZTA4ZDVmMjNjNDU4MTM3NmE5YTQzZTQzZjMyMmRmYmQyMDc5OWVmNzAxNTg1NzVkYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZTI0ZWE2MzY0M2QzYWIyNmJkZTkxZTAzNjVjMzI1YTk3Yjc0YWQ5ZDdjMjlmMjZiNjE5NTc1OWNkYjFiODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0MzYxYjdkNGVjZmMyZTRiYjUzYWIwZmEyOTU3YTE5NjBhYzVlNjUyOWEzYzg1ZDY1OTMyMjZhMTQ0MGM5OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhZmJmNDg3ZWZlZWZhNzM0MDdmMjEzMjIxZDA0YTM4M2E0MjU5OGNiMWM3YjY5OTJiNTE1MjU3MmRmM2NlNmUifQ"
+        },
+        {
+          "resource": "repo://src/me_leeds/georeference.py#L76-L89",
+          "version": "repo-lines-v1:sha256:227390459dabe5b88132a320303acf53c89a8fb6a22b761e49b33cfc8a237c11:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlZmYxMTA0NWQxYTBiOGIwOGQ4ZDRmNzA1OTJiMWY4MTMzNmU2MTBhYzhmMGQ1ZmRiNjEzMTY5ZTFiYzUyZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwYzQ1YjRiM2UwZjk0OThkYjkzYjhhYmZkYWQwNjI0YmJkMTAwMWJmNDcyMjQzYTIzMDQ2YTY4MWJkNDg4OTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllYzJiMjU2MzhjZjAyMmU3ODY2YWEwMGEyMzY3NjM4NTI2ZWYyNDQwNGMzNjlhMjYyZmQ0ZDRhYTAzNDUyYWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiOWY2YzM3NjQ3M2RiYzhlYzE5MDRhYzQ0OTBmZDRjNWNjMDI1ZTMyMTIzMDJiYzU4YThlMjkwZWQwMDYzYzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d11183e50a7b46c6944cf7435c8730f6",
+      "statement": "Temple's 1-bit sheets have no /Measure dict and no scale-bar graphic, so calibrate.py takes the printed per-sheet title scale (scale_source=\"titleblock\", ft_per_px = ftin/dpi) from SHEET_SCALE_FT_PER_IN in config.py: rural R1/R3=500, R2/R6/R7/R9=600, R4/R5/R8=800 ft/in; urban blow-ups U1/U2/U4=200 and U6=100 ft/in.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_temple/calibrate.py#L19-L30",
+          "version": "repo-lines-v1:sha256:d3cd7cefcdffa65ee9e234bf2731e9bbdc20043248972100804730956599f1d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhZGY3N2NlOTQ1YTZhMWM4NzYwNDNkYWFlYTRhZDgxZDQ0MDA4ZGRjYjFlY2Y1YjM1MDA2ZDhmNTgwYzg3M2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwYzQ1OTFkZGJhNjlmYWYwODMwMmJiZjNkNTMzZWMxZDVlODJjMmYyYWMzZTRhN2EyZmJiMzc2ZmM4MWFmOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1OTFiOTRkNjMxMTNjZTcxMTZmODFiMjFhNmY5NGUxMDg0YmVmODZiNDEyNDc5M2I0YTZmNTRiNzI5NGJlZGQifQ"
+        },
+        {
+          "resource": "repo://src/me_temple/config.py#L82-L94",
+          "version": "repo-lines-v1:sha256:b00698949d849ee5f7357b561f8ff30a4f2e8887b129e559d90b3e4aa768f5f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0ODMyOGQ5NzkwOTU4MTA4MGIzYTExM2M1NGIyMWZjM2E0YTliMjZjYTY1ODA2Njc4NGNlNjBmZDMzM2E5M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzZTEzNTI0ZWY1N2NiZGI2NWFhMjdjZDA0NGQ3OTNiOWNjODc0Zjk2NTM2YmFkMTgyNTIzOTRhNjVlNTI1M2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwZGE5MjA5MWMxNDA0Y2Y3OGZjOGNlMTIyYTViM2I5OGIyOGYxNjEwOTEyNWI5YzY4Njk4ZTdlMWY4NTE5YWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e34efe57f6e49c2a3045259c8721b68",
+      "statement": "Because Temple's title scale is the only source, validate.py cross-checks it two ways — area reconciliation (digitized geodesic acres vs OCR'd acreage labels) and dimension reconciliation (each OCR'd frontage dimension matched to the nearest drawn edge) — and the mixed sheet scales force placement to be a true-scale grid assignment anchored to cousub bbox thirds rather than equal-area tiling of the drawn extents.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_temple/georeference.py#L1-L25",
+          "version": "repo-lines-v1:sha256:20b13b34a94219a1a91bc27cfd880c39ce90bbb9fcfae07dc81c0e604f70c065:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4MDZiZjhlMGFiNTE4ZDczZWViOWNiMzY3YTQwZmRmYjI0ZGZmYmM4ODNlNDA3ZWQyZjkxZjNiNjI0ZjExZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2Yzg0MGFkZWZmMTkyYTUxM2U1NjM2YzUxMGRmZmI0NTc5ZmY3YTlhMDUwMTk1Zjk4YWQ1YTVkMWIzMjlhZDAifQ"
+        },
+        {
+          "resource": "repo://src/me_temple/validate.py#L1-L17",
+          "version": "repo-lines-v1:sha256:5214cab9215b77229e1314ce5d794fe6fbe8baf37798e771bebcae896b423798:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiYTA4ZjZkY2QwYjU3OWExN2E2ODRhMjA4ZWNjMGQ0ODg1NDU0YjA2MTAyNDkyMjQwNTllZThiZDVkZGM0N2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwOGRmMjllNTA3MDI4ZTAyNGNjOTVkMTE3NmJkMTZiN2ZhM2RjMTBhZWI4NzY1OWM4OGE1ZTQ2MTMwZjE2MWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxZWZiN2VmNzQwY2JhMjE4N2UwMWM4MWZiOWZiYWZhM2ZlMTgwNWUxZjhlMjhjNGZkNDMzNTZkNzE1M2YwYzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_78768a933db44f5184a1d9e6c42a6ee1",
+      "statement": "Parsonsfield's printed scale bar is wrong (README: the \"SCALE IN FEET 0-500-1000\" bar is not 1in=400ft; area reconciliation shows the true rural scale is ~2 ft/px at 400 dpi, ~800 ft/in) and no /Measure or /GEO is recoverable, so config's FT_PER_PT values are explicitly provisional and the scale is recovered from the anisotropic mosaic->cousub bbox fit, written to georef/transform.json as m_per_px_x/y.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_parsonsfield/README.md#L31-L34",
+          "version": "repo-lines-v1:sha256:79846d5e15405ca7c53b3f5336ee7bea6e8796acea10ea8bd6b09ab39c1b10fb:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdjMDZjNTYxZDVjMzI3MzQzNjg1MjY4YTQ2YjMzOTFmMzk5OGVlZTg5MGQyYmU1MWYwZDIxY2M0YTUzYWU2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDJiOGRjYTQ4MGIzZWEwNTdhYmU1OTdiNDAzNzRmOWU4NDE2ZTgwMTk2OGI2ZTkzOGZmZWYzNGNmNzQxZWIzMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTVhMzA0OTkzMGNjNzcyODdmZWM1ZjU3MWJmMmE2MmFmZDQ0MTcwYzMxNjk1ZWUxMDk3ZDVhOWNhYzg4NDVjZSJ9"
+        },
+        {
+          "resource": "repo://src/me_parsonsfield/config.py#L38-L44",
+          "version": "repo-lines-v1:sha256:f65ec7235a39ed03feaa5f51f2d946db6b8c4f563ec834f1a72e69f2f9562f70:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcyYTc1NWQzODRmM2MyMjAxZjNiZWQzZjdmMmFmN2NlNWQ3ZDU2M2I1YjBhNDA3MDc5MGNlZDAyNTcwZGRlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmYzOGZkODViNGYwZmY2OWE1M2E1ZGZlYWFlNDVlOThmM2ZkMjRhMjE3YzMzZWIxZTYyNjZhM2U3NTk0Yzg3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTUyMmU5NGQ4YjM5ZmVmMTYyYWY1YTkzNTgyMDYyNGUwZWE1ZWQ3MmRhODU1YmU5OWU5YmY1M2Y0NzgwMmIyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDI4OWJhNTcxY2M1Yjg0NDVkZWQ1ZTc1MTI2ZDE0MDc1NDhkMGNhZGQ1NWIzZTZhOGYyOGRhYTVhMTI0YzZhZiJ9"
+        },
+        {
+          "resource": "repo://src/me_parsonsfield/georeference.py#L148-L152",
+          "version": "repo-lines-v1:sha256:cc34d3c48ace93d7b4b8b4826fff7ce6735f8b18ab2185c4b68c124654cb772b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDZmMDMwZmFkZjE0NjI5ODQ5YTFhNTVkMTQ3ZGE2ODA5MmE0N2FhYmViMjZkOWFlNGFhZDRhNGZhNGU0YTE1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdjNzY2NDJmNzIxNjE4Nzc1MmFiZmY3NWU2Y2ZlYWQ3YWI2YjJiYTM0MmY2YWM3ODIwNDk1ZDQxNDIwNjAxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzM0MTQyYzE3OGY2ZDE3MjRjNjQ4MjRlYmU1Y2JhMDQxNzNhYThjZGJhNWZlZGE4NjEyNDUyZjdjM2NlY2E4OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTJlMmRjNmI3NjgzOGFiN2FkNGJlZDNmNDRmNGQ4ZmFjMGFjYzkwODEzNjU0OGZjZDdhZTU2MmRkNGJiM2JiZSJ9"
+        },
+        {
+          "resource": "repo://src/me_parsonsfield/georeference.py#L83-L93",
+          "version": "repo-lines-v1:sha256:5f48930140a781db0969dd32d91b5af8f865b409f5d041ec562b45641237011a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNmIwYTRiNWFmMzJiNzBmYjIxNjU4MzQzNWMyZGQxYmIxODc5OWI4ZGJjMTRmMGNkOGE1YWZiNDNmOTQ0ZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwMGJlNjNkMTUyZjY4OWFjODMyNmRiMTIzM2Y5YzRhODlkY2NkYjRjZGUzNWEyYWZlMmE0YTRkM2JjOTg2YjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5MzRlYjRlOWFlZDFhYWM4YTJiZTM4OWMyNWZlZjFlY2Q2YTRmNjkxMDdlMDRjN2M5ZDU2OTE2N2UwZDczZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllZDcxMmQyODI2NTYzYzgwYWM1YWQ3NzEzZmI1YmFhOTJkOWQ3ZDhkOTM4NmQzNDg3ZGRmYmJkNzExODBmMzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a0c449683234416899accc8a1ccc4628",
+      "statement": "The calibrated scale is consumed downstream by vectorize.py (ft_per_px = scale_ft_per_in/ppi drives scale-aware area/sliver rejection thresholds and the area_acres_scale property) and by georeference.py (pixel->ground-metre conversion); render.py seeds frame.json with the config scale so calibrate.py overwrites it with the measured value and a scale_source audit field.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_otisfield/render.py#L87-L87",
+          "version": "repo-lines-v1:sha256:5780ba00e3c48309bd4933f11266ae10e65e4e17a833633e9a20f8841dbd1a8a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTc4MGJhMDBlM2M0ODMwOWJkNDkzM2YxMTI2NmFlMTBlNjVlNGUxN2E4MzM2MzNlOWEyMGY4ODQxZGJkMWE4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTc4MGJhMDBlM2M0ODMwOWJkNDkzM2YxMTI2NmFlMTBlNjVlNGUxN2E4MzM2MzNlOWEyMGY4ODQxZGJkMWE4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA4ODdlZjRjZDNlOWUxZTg3MmU0ZmZmYjQzMDViZWYxNTI0MzEwMDVkZjJkYmY2YzA2N2EyZjg4NTM3ZmVkYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjYyOTlhZDQ5ZjM0MGNhNDAzNGQzNTVjMTk0MzdiNzBlNTMxYWJmMDc2NGU3MTlhMDQxZjZjNWEwMTc5N2YxOSJ9"
+        },
+        {
+          "resource": "repo://src/me_otisfield/vectorize.py#L38-L38",
+          "version": "repo-lines-v1:sha256:f1ae177aa7c50f37b5714ee91cb1fe54380d48c21dd5b1f8c42cbc70ca507ba9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFhZTE3N2FhN2M1MGYzN2I1NzE0ZWU5MWNiMWZlNTQzODBkNDhjMjFkZDViMWY4YzQyY2JjNzBjYTUwN2JhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFhZTE3N2FhN2M1MGYzN2I1NzE0ZWU5MWNiMWZlNTQzODBkNDhjMjFkZDViMWY4YzQyY2JjNzBjYTUwN2JhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODBlNzEyYjI0NGNkMTI1NGU5MmFmNmE3MmNlODQ5Mjk0ZWRlZWNmODMxZmJhY2YzYzdmNzU0ODNkZmNlNDcwNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTM5MzU1YTMxOGE4Y2Q5ZjViNjA5MDcxODJhYjM1NzhmNjUxOTc2ZTZjZTFiOGZlOTA5OGNjZmQxZjM0YjQyNSJ9"
+        },
+        {
+          "resource": "repo://src/me_windsor/render.py#L82-L87",
+          "version": "repo-lines-v1:sha256:b4cbce7dde62a8229a9a55e3d2a46916556ff2e5a4e0f9a7605ccdb534765330:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjc4N2MwOTIxZDljNDA3YzJiYTBiOWI4NGIxMzAyMDNkMDFmOWJkNTA4YjlhYmRhOWEzOTE1ZGRjZjM3NDZiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmU0NWQ0YzY1OWNhZDRiMjVkNmEzM2Y1MzM5ZWUxY2MwNmJmNDI5YTE4ZDEwMGRiM2QwZDA3MzUwZTU0OTdhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDYzNmU3OTMxMjYyOTkxNTk5ZjRhYWZkYmE3MjNlZjI4NzQxYjljZThlZWI2YWQzZDI5MmJhZDc2NzYwMzRkYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDk5MDA0Y2EwOWVmMGY3ZTUzZTk1ODE2YWM1NWI0OTA5NjM3MjU5Nzk4ODg4MTdhZjQ1YjllNzYzMmI2YjdiYiJ9"
+        },
+        {
+          "resource": "repo://src/me_windsor/vectorize.py#L69-L74",
+          "version": "repo-lines-v1:sha256:68e5fef56ccea829416516e3815ca4cebafaec4cde8ee0a590f3dedbc2205228:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmM1YzIwY2M2ZjJmNWQ3ZTBkNTg4ZGYxYjAwZjk4ODUyODhiNmZiYzgwMDkwZDQzOWM5YmU2NTRiY2ZmZDMzNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGMzOGY1NzU5YTVjN2ZkOWEwZjQwMTI5ZjU3ODJmNzAxZGU2MWJjMDkxYjJkNTU2ZDAwNDkxNjA0MGJkYTI0YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDE0MmJiNGYzYTIyYmIyNjVmZTllZThkNTA1NmMxYzAwM2YzNTU4MThhNTcyZDBhMDY0MDAwYzFiYmVhOGY2NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDgyNGJkNzEwNDU4NzJiNDllZDdhN2M0MzgyY2I4YTQ2NjYwNzc4YjRlNzUwNWExODAzMzU0NjA1ZjQxM2ExNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9e3822eaae824ba38ab9053370d6e65a",
+      "statement": "The repo explicitly forbids fitting scale by IoU-to-land: Sewall sheets legitimately draw content into their neighbours (which an overlap penalty wrongly punishes), so scale signals are limited to fixed-scale boundary ICP, printed-dimension reconciliation, and label-based inside-counts for pose.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_leeds/georeference.py#L11-L21",
+          "version": "repo-lines-v1:sha256:b99ec822a53355be6f632148ecd5d4a7f1953abfd3cdbfef76e511f3bc6b6b57:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZTY4MGIxNzNjNGExODNjMWYyMTVmMTM4Njc0ZGQwNDU0OTYxMjUwNmQwZTIxMDhhYzAxNTVlZTcwNDM1NmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4YzliYjY2NTYwMjk0YjUwYzEzOTViNjRhNjQzOWFjMzBhMDA4ZTU2MzFkNGUzMTdhM2QyNmU4MzAyYzQyNDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxZWU4Zjg3OGFkNzU1YTQ5MDY1Y2NmZjg1YzVhMmQ2ZGU5OTM1ZmQ4ZTE2OWMwYTliZWQ1ZjA2NThkYjM1NmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiNjVhZjI4MTQwMDk2M2FkZWE2NjM4YTk1NWNjNDNmYjc5ZDM5NjQ5OWFlNzAxZWEyMzZjZTY1ZWY1NjM1ZmUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T14:35:40.650Z"
+  }
+}

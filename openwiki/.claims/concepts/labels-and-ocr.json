@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:1f938059d9433851795c5abbd01d55caeb9354d012b577b15ea580ad7d18666e",
+  "claims": [
+    {
+      "id": "claim_56811e1081f34c7fb9b7ba783301c505",
+      "statement": "The digitizers harvest labels from three sources: Tesseract OCR of raster/outline labels (psm 11 everywhere), PyMuPDF extraction of PDF vector text layers, and fusion of both for sheets with a sparse text layer (Cornish, Otisfield) where OCR tokens are added only when no vector token of the same kind lies within a proximity dedupe window (40 px Cornish, 60 px Otisfield).",
+      "evidence": [
+        {
+          "resource": "repo://src/me_cornish/labels.py#L1-L12",
+          "version": "repo-lines-v1:sha256:f74ca69f73502c300c9b5257e71bd28cd9c745e45c4fa7e0d9fd6dc74058e69a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyNTdkNGJhNDVjNzdkZWI2MGIyMTIxMWJmNDEzYjE0ZTQyODQyNDZkYzlkZmMzMjA4NjNkMjIyMGZlZWI3NGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzODRiZmRiMmRmMzgwYjY1NTdjYzdhNzFkMTY4OTE0MTViY2NhYTg3Njk5NDA2ZTIzNmY3NTJjNjQxNTM4OWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjMmRjYjRhODBlMTM2Mzg1YTg1NmE4ZmQ4MGY4ZDQ4NjAyODNlZTdkZDE5MWRhOTEyZTdhZDE3ODgyODI4N2EifQ"
+        },
+        {
+          "resource": "repo://src/me_cornish/labels.py#L141-L155",
+          "version": "repo-lines-v1:sha256:7babbdcc1cd5ee25938234b9af9e4611eff5a44936e823e6ae98f3da7e9f447f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyNTNkNzM2NDFiOGQwZTVkNTk1MmQ3MDdjNjg5NzJhZDRjZmZmMTc0ZjA3NTlmMDI5ZWVjM2RmMTgyNTI2ZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExMTg0MzM1NDY0NzEwNmMyMzE4ODc4NGE0NmFmNzhhOWRmNDZlOWNjZTRjZWQ2M2E2NTQ0MDA1MGRhYTE0NmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyZmMwODgzZTcxMDdhYWFlYTg3NWRjZjQ5N2VkOGExNzM1YWY1ODQ1ODQ4NzVjMDZhNWNjOGQyNjBhODFlYTkifQ"
+        },
+        {
+          "resource": "repo://src/me_leeds/labels.py#L47-L49",
+          "version": "repo-lines-v1:sha256:3d8ed778b07e756a33af18555093f23aea19a6c79fe95d65a9f5eda0b39abb7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGZmYmM4MzIyNWJmMDQ0OWVjNWY4Y2IyNTUxYmZjOWM0NDljY2JlNmE3ZmVlZjg5YjZlYjE3M2FjYWI4MTk3ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZmYzI5NmMwMTJjMmEzN2RiMGZjZThlYWNiNmQwMTQ2MWI3Yzk1Y2M2MzhmYzRlMzVhMzMxMDJlZjdjYzE3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWQxOWRiMGFjMzRhYWMyMGIwODIxMzQ3MmQ3MzIzNjQwM2JkOGNiN2UwYzM3ZDJhNWM1ODYzNzI3ODEwMjllMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjdjMWI2NGNiY2QxMjI5YTUwZjcxYzg0MzlmM2I3MGZhZjUzMWUyM2E4MTFlOTZhMjk4NzQwYzU5ZDJhYmY2YyJ9"
+        },
+        {
+          "resource": "repo://src/me_otisfield/labels.py#L152-L160",
+          "version": "repo-lines-v1:sha256:e9521f20d04a4d68ef7f61b4e79bb1a210b4e15109d41fdb7d938c0985ddba55:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAwOGJkZDk0ZGE3ZTA3YTQxNWMxYjQzZTc0ZmQ1ZGJlODYyNGJiNDJiZTllODE0MThkNWM2YzYwNWJlNTdjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjQ0YzRiNzYyNmQ1YWQ4OGE4MTA5NmE5ODEzZTljYmNhNjlmOGZmODI0NGMwMGRmZDFlOGFmOTcxNGNmZTgwMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDgxYjFhYzZkMGQ2NTg0MDUzZmJmY2E5NGE4MjQ4NjhhYTZiN2JjNzNhNGYxYWZiZTdlOWUyMGYwZWJjMTA0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDhiYjNjYzlkYjI0NDJlMjg3MTYwZTMzODlhMjU0MmE4ZWNkNmRmNzU1NTUzZTI3Y2ViMWRjNmNhZTU5NWZlYyJ9"
+        },
+        {
+          "resource": "repo://src/me_pittston/ocr.py#L44-L46",
+          "version": "repo-lines-v1:sha256:5aff92ad6b09fe5366d287291e790b77933a8e1b21dd76b9669c213546d287ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzNjYjFkZTM3NTA1YzQ1ZjZhYTcwZGExYjVlNWY4ODYwMmU1MDNlMWJiYTJhYmMxY2M2ZWJiYTMxYmQ0OTZmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzdjMjk2MjkzZDhjOTQ1NDllOGYzNzUyZmU4ODVjMjU2Y2FiNDQ5ODM5MmI2ZTM3YjBjZDk0MzBmM2ZjM2I4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWVkMTJiMjRhNWE5Y2I2OGQzNDI1MWE5ZDY4ZWJkZjdjOTRiOWI0NzQxN2RjOTk2NmIwNTkxNTAyMDM5YzI1MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Q4ZWQ3NzhiMDdlNzU2YTMzYWYxODU1NTA5M2YyM2FlYTE5YTZjNzlmZTk1ZDY1YTlmNWVkYTBiMzlhYmI3ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fef6eb696af44921a4361016d6d98b3f",
+      "statement": "Windsor classifies vector text spans by PDF font size using config thresholds FONT_LOT_MIN=13.5pt (lot numbers), FONT_ATTR_MAX=13.0pt (acreage/owner attributes), and FONT_ROAD_MAX=9.0pt (roads/notes); extract_labels.py and attributes.py apply the same size+regex classification.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_windsor/attributes.py#L41-L49",
+          "version": "repo-lines-v1:sha256:2b80358d9eb1ff52ee90ebe7f6ea141f073346af857b2cfa4ffca9135202320e:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTIxZmU4NjUxOTVjNTVmODJiNzVhY2Q2OGUyNTRhZTg3ODQzZDE1ODg4Y2ZmNzRkMjhkNTk5MzJjMjMxZTMwZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzRiMDUyNjdlMTlmNzIyZTM5NmQ0MDkyYTFlYmNiMjQ3M2U1Yzk5ZGU4YzRhZTA3NjEwYzM2ZWFmNTA4NjU4MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzhhY2RhNTczODE4NzYxYmY0ZTM3NmM3ODZmYmYyZGVlOGQ3NjIyNDE3NGMzZThiYWFjZjViYTRmMDY5MWQxYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGEyMmFkNDAwNzRkNzZiYmJhMmVlMmZkNDE2N2Y5YWE4YTY5MGM4MWFjZmI1NGFmOTJjNGMxNzVmZTg4Mjk1YiJ9"
+        },
+        {
+          "resource": "repo://src/me_windsor/config.py#L46-L50",
+          "version": "repo-lines-v1:sha256:c8149c41f9843a9797b9c253f60373dd1628c7cb1dabf5ad2f35d81eecb57fd0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTI2ZGY1MGU1NTAwODA1ZWM4MzExYzY0MTU0NDk0YzYxNTI0MTU3OTViNThlNjk3N2I5NmNiM2Q3ZTZlOWY0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjhmMzAyMWY2MzUwMGUzYjYzMTg3N2Q3MGU3Mzk1MTc1Njg2MzdhODIwMDFlOGUxNTE4Yjk1YWQ5ZTUwMTc1YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzA0ZGUxZWU2NGU0NjdlZTg0YTViMzhiMDY0ZjVlNWY4OWJjYzU3Y2VkODk1YzNiNGUxMjU5YzdhMDQyY2U3YyJ9"
+        },
+        {
+          "resource": "repo://src/me_windsor/extract_labels.py#L49-L58",
+          "version": "repo-lines-v1:sha256:bc8dda4e9e6b9ac6a2ed6eecf4cf3f8e086c2c8969db31e0ed125ef5c3cce972:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0ZjhlZTc2YjcwMGRiMzg3Zjg5ZjdhNjlmNTQ5NDc5MDM4NGRhYjE3NjIxMWZlZmE3MWZlOTBkODUwZWE5ZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjYWFmMDc5MDI0NzJmZGExMDIxNjM4ZDYzOWYyZTk3ZWFiODBkOGNmYTMzYTE2MDM1ZDhlZDU0N2Y3MmQ5ZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3YjU3MjZlMGQ1YjcxNTQ3YTZmYzcxOWIwZWVlMGRiYzE3NjFjOWEwMzBhYTUyZDZjMDQ2NGM5NDdlM2RjOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlMTFkNzNlOWZhY2QyMzJmZTQ3MTI4YTU4NGUzOGU4ZjU2ZjEzNGViY2YxNWZhOGFhODVhODJiNTNkNjIwOTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_27589b46b4b6461d81e079a92b9cef8e",
+      "statement": "Leeds and Temple share a _text_layer() preprocessing step that thresholds the scan at C.INK_THRESH, keeps only glyph-sized connected components (max(w,h)<=110, h>=10, 18<=area<=2500 px) to strip parcel-boundary strokes, upscales 1.6x, then runs Tesseract with --psm 11 --oem 1 and a confidence floor; token coordinates are mapped back to full-image pixels by undoing the 1.6x scale and adding the neatline origin.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_leeds/labels.py#L26-L52",
+          "version": "repo-lines-v1:sha256:b668f281cca8bd771319ac53c6a54bf9032fedad7cd7b0d48984a7c621e0c343:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4OGE2ODUwMzBiOWFlMWY2MTg4Zjk1NTRkODYwMWE3NzNlNmZhYjdmMTM2M2E4YzhmMjIyYzlmMGQ1MjJlMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkZDY5NTg1MDdjMDdiNzRkMmQwOTkzMWVmNTdiN2EyZjA4Njk4ZTEwZTMyOTE4ZDhmZjA5NjY4NTVlNjJkZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0YzlmMGM4MTBhMmYwNGJjY2M2MzAwNGE1NzVhOTZmNGI2OWRmNDZiYWNkNDdjNTVhOWZiZTkyZjBiNjFjZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmMzJlNDQ5MDRhZmU0MTAxZWE5NjY4MDEyNDQ2NTk3MDhiYzQxM2QzYjQ0MDE4NmJlOWZkMzRhZmRkYjNjMmMifQ"
+        },
+        {
+          "resource": "repo://src/me_temple/labels.py#L34-L46",
+          "version": "repo-lines-v1:sha256:b296c6f2c5f7a67ea38f6506ae06f4a98966ba3636204ed236310ee19e953c6a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4OGE2ODUwMzBiOWFlMWY2MTg4Zjk1NTRkODYwMWE3NzNlNmZhYjdmMTM2M2E4YzhmMjIyYzlmMGQ1MjJlMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzYmU4MTM4OTdmOTIzZWZiZmRmY2VjMmQ4MDI2MTk5MmU5Njg2YjAyNTYwMmI1YzdmZDRmMmJjZTRhNjdhN2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0YzlmMGM4MTBhMmYwNGJjY2M2MzAwNGE1NzVhOTZmNGI2OWRmNDZiYWNkNDdjNTVhOWZiZTkyZjBiNjFjZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyZGNkODc2OWRjMzM1OTEwYmE2MGNhMjQ4NTMzZDgwMTljZjc1ZDdkNmRiMDdlNWQ3NzY0N2RiNmI4YzQ3NzIifQ"
+        },
+        {
+          "resource": "repo://src/me_temple/labels.py#L58-L67",
+          "version": "repo-lines-v1:sha256:ca7c8b8d1e0cbf1500d4c76adf7e81a4f2c6b001d2ea01862569f40cb32ec151:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmMTJmZWViYWVjN2U5YWZiMzFmMjQ1NjU5ZTI2YzA0MWYxMDRmOTc2MDc1OTgzMGEyMmJhNDlhYWVhYzA3YmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkOGVkNzc4YjA3ZTc1NmEzM2FmMTg1NTUwOTNmMjNhZWExOWE2Yzc5ZmU5NWQ2NWE5ZjVlZGEwYjM5YWJiN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkNjVlNjFlZDc0MjY0YjhlOGFhYWI3MGViMzA5ZmNlYjFhZmQwZWY4NDg1MTJiYmNiZDdmMmY2NDZlMzFhZmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_92dee274a57548e5b29d1ed44e6c3559",
+      "statement": "Leeds maps print lot ids and boundary frontage dimensions but no acreages, so plain integers above LOT_MAX_INT=150 are classified as dimensions rather than lot ids, and area reconciliation uses the printed dimensions instead of acreages.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_leeds/labels.py#L1-L23",
+          "version": "repo-lines-v1:sha256:fd85deeca0ae22224371e91f6a3c7cde83fc62dc543eb8dfd0a1bb26a3596a46:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YzViYTcxOTM3ZDZkYjc4MzkwYzlhY2NhMmJmNDQ2MWY4M2RhODRmOTZhYTZlNDUxZDMxOGEwNDYwNDVhNTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkYTNlMjc2ZjkxOGEzMmJlNWIxNDc0M2Q4MmQ3NmRhN2NlY2VmOWQyMTg1MzE5ZWE4ZTA1ZjcwZTBjNWUyOTcifQ"
+        },
+        {
+          "resource": "repo://src/me_leeds/labels.py#L62-L74",
+          "version": "repo-lines-v1:sha256:03b83ce0a93d5805042ff8887295174108bec8dd310dc256100b27e0875c0639:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjMzU4M2Q5NzIwZTI3ZTM2ZDBkMGFiYTY5Mjg1MTNiZjQ2MTM2ZWYyNGFmNzlhMmNiYTI1Mzk4YzliYzc2MDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3YjViMmQwOGZhYmI4NGQ0OTUwOGYxMTRjOTg2NmEyYTQ3OGU3ZmMyYTViMGEyYjk4NDcyYWM4OWFhODZmYzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiZTY0OTk1YTllMjdkOTNlY2EwOTliOGJmZTdhODE4ZWQ3NWM3OTdlZTBjNDM3YmY1NjdlOTk1N2RjYTZhNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1MTNhYzA0NThjMDFhZTdhYmI2YWQzNWM5NzMyOWQ0Y2ZiZjc3MjY0NTIzN2Q2MjkzMjhkOTUzZDc3NDIzODEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c85e7cd4049f43d69bfc8441128973fc",
+      "statement": "Leeds georeference calibrates ground scale from printed frontage dimensions: each dimension token is matched to the nearest drawn parcel edge whose nominal length best fits it, the median printed/nominal ratio rescales the nominal scale, clamped to +/-12% with a geometry fallback when fewer than 40 labels match; validate.py additionally emits a dimension_reconciliation.csv (edge-length ratios, % within 15%).",
+      "evidence": [
+        {
+          "resource": "repo://src/me_leeds/georeference.py#L125-L170",
+          "version": "repo-lines-v1:sha256:69dcb8db50cc5ad3c513ae15ef2fa4872cbe1d4f1fdb27d6c3e679034df42344:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMzgwMDVmOTc5NjlkZjQ1YTYzMDU3MzljNDc2NWEzNTdkOTgzNDRjZmNmZTUxNzZiZmViYzRkMGI2M2I2MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlMjk5ZmMzZDYwN2VhNTIxYWUxMzZlNjJiYmNhODRiZDU3ZmU1MTBlMzZiYWQ1ODFjYWEyYzZjYmFjMTk1MDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4YzQ4ZjQyM2MyOGU0OTgyYTQ3ZmI0NWM4NDYyY2YxNmE5MDE3NTdlNzY5N2MzZDkxMzIzYTY2YjNhZGQyYjQifQ"
+        },
+        {
+          "resource": "repo://src/me_leeds/validate.py#L110-L160",
+          "version": "repo-lines-v1:sha256:f823e8a0924b9153c7efef015798b207062f4756167b5664db04ca1568a68f36:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjNjVlOTYzNTUwYjJmOTNmNmZmMTJkZWI3MmQ4NzdhMTNjZTQ1NjJjZjJmYmZjNDRjMTk4MDJkM2MxYTg0YTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzNzcwYjJjMjJiYTMwNDBhNWE3NWEwNDQxNDI2Zjk5MTg4ZjUzNzgyZDAwOTJkZGIyZDJhNzY2NDY3MzJmODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyMDA3OTJiNmQwNmNkYWEyYTJmOTkwMDYzYjhhZTBkNTBjNGZhNmZiNWMzMTBhNzkzOWZiZGNjMTI5MzJkNTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f6d2d8140fd74d53a6e1fcd8d306cf98",
+      "statement": "Temple maps print lot ids, acreages ('154 AC.'), and boundary dimensions; its label stage pairs numbers with standalone AC tokens (bounding values to 0.05-5000 acres) so both acreage and dimension reconciliation signals exist.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_temple/labels.py#L1-L17",
+          "version": "repo-lines-v1:sha256:76e4ed73f7865b771c8e002628f53f758fc4941ce7d291972cb51dc035549d00:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5NWNiZGY0ZWE3MDJhOGVlYjM5MTJjYTVlMzEzYmRkNzQxM2U2ZDI5NDQ5OWRkNDE3ZTllZjRjYTBmNzJlM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ5ZGRkNzQzZjc0OGExZjY5ZTRlNGEwZTBlM2IzNGE2MDM5MDQ3NTE5OTEyOTQ5NTAxZWY5MGRmN2YzNjA3NjIifQ"
+        },
+        {
+          "resource": "repo://src/me_temple/labels.py#L78-L104",
+          "version": "repo-lines-v1:sha256:9d6c9a36855e250ab7d720dc642883c646e13480fb35cab67a8f8176dcc7594c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ZDJjYWJmNGJlYmFlYzU0MzQwZGNlMjEyZjNhNDI3NjJkODQ5NTdiZGY3ZWQxMjc4NzQwMTg3NWRkOWY3MTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkNDhkMGUyZmQ4MTg5NGQwNDRmNzg5ZmU4ODliNjYzOWJhMWQ0YzY4MjM1MTg4ZmUxZjY3NWI0MGM4YWNkZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyMTAxYmJkYjczNjQ1NzhhMTBiOTYxYTU4NzIyMTg0ZDNhN2RkMzg2ZmU5ZTg0YTExNjU0YjA2YzdmMzMxOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4MTkyYmVmZTZhODVlYjVkMTY2MGQwN2NjOTAxM2YyNzg5YWVlMWFhNDA0MzMwZjM1NjM3N2M5NTNlMWJlNGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3474b7421fdd4c8592a501d412f3c766",
+      "statement": "Pittston's PDFs carry no extractable font text — all labels are vector outlines — so ocr.py rasterizes the face at 250 DPI, masks off the title-block column left of neatline_pt[2], runs Tesseract (--psm 11, conf >= 30), records tokens in PDF page-point coordinates, and prints lot ids, acreages, and dimensions with no owner names.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_pittston/ocr.py#L1-L24",
+          "version": "repo-lines-v1:sha256:0675dfc2443cf616abc8e57bab9108b94ce83e7846b64b65507fce359426fb90:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiOTNjZWFiNTk3YzRkZDMwZjI0ZDI4OWNlYWVhMWYwNzk1N2ExOWMxMmQ5ZmM5NzViNzlhZTA4MDZkMDlkZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0OTZhMzNiN2FhNjg1ZTk3NmI3ZDVhY2NiYmU1ZWI4MzY0MDAwMjBmMDRkYzljMGY0YzI5Yjk5NDZjZDY1MWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3YWE2MGFhZTk2NGUwMTRmZjE5MTkxMDUxMTgyMTI3M2FjOTBiZDRkYTNkMDk1YzA2NTQzOWJlMDE3N2VhYTYifQ"
+        },
+        {
+          "resource": "repo://src/me_pittston/ocr.py#L34-L52",
+          "version": "repo-lines-v1:sha256:128ab807fe15ac29234e22712c96912b3d7cb31ebed20daae6a4f58ec23189d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiZmJmZmMwYWRiNDczNzUwYTMwZTY2MGNhMDk3MGVjMjA2OTg0ZWM5MTJiYzBmNGU0YTM5ODljYmQwM2JhMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3NWE0ZmI5ODE5YzYzMGRkNGE1YTQwN2I4ZDljYTQ0YWY3ZDFmYjkxMGU4YzA3YmU2MGQyN2RjZGY4NjQzYmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4ZDdhOWNjYjdiNWM5NDgxNWIzOGEzM2Y4MjU4NWM4ZmEyNjcxMjNjMmJjYjU5MmFjZDA0NDhmNzRmZjhkYTYifQ"
+        },
+        {
+          "resource": "repo://src/me_pittston/ocr.py#L80-L92",
+          "version": "repo-lines-v1:sha256:beda25f8f8c3ce77325ea7d46eca36ea1e22b339537e9282da7006b66c8f3d95:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4NTJiZDI5YjRlMzNlODJhM2EwNzc0YjliYTQ4M2E3YzY1NDAwNDQ3NzZmMzg0YWFiNTg3ZDFmNmI3ZTY0M2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1YTQzZjZkZTFiMjU2N2EwNTAyZGYzNjVjZjNmYTUwZmI2NjVjMTkwY2M0MTdkZmYxMTFiNDRlYmEzZjI0MjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiNzM2YTBlMjQ1M2UwZGUzMGZlNTFmNThhZTA1M2Y1M2FmNjQzNTAxNDBjZjdiM2JkOWI3ZDA4ZjYzZjAyZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3MzAzMzI3Yzg4YjE5MGFmMTlhN2Q4YjE1YTBhM2U5Y2JhNjFjMWFhZmI4ODllYTZjNzY3NGViNWI3NWU2ZDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6484da82541a4792bb71527a3535a2ea",
+      "statement": "Labels are attached to parcels by point-in-polygon using a shapely STRtree over the sheet's polygon rings: each token queries candidate polygons and the containing one receives the value; Cornish/Otisfield labels.py writes lot_id and acreage_label directly into <sheet>.polys.json parcels, resetting them to None first, and georeference then reads those properties.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_cornish/labels.py#L104-L139",
+          "version": "repo-lines-v1:sha256:cc70a40d959a578775b526a0d707b318b5050b75d2d41a07e23d5c320d8c56b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NmI4Y2I0NWU4NThkNmMxODI5ZTlmYzE3N2JmMDkxOTk3MjcwNTEzMTVjMzllMTY2MWFlNjllNDUyMGRiMzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlZjhlODYwZjE1ZTJlZDBiMmIwOGE5Yzc5NWQ5YzUwZGJlNzRiN2RkYzY1OTU3NTM2MTJiMGNjNDljYzdjODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkODhhMDBhZmIzYzJlNTZhNWI1ODA2YTMxOWQ4YzE4N2E0MzgyM2I2NGUwNjczOWVmNTE4MzI4ZjZlYzJjYWEifQ"
+        },
+        {
+          "resource": "repo://src/me_otisfield/labels.py#L124-L150",
+          "version": "repo-lines-v1:sha256:9675869dade4f86f4ba956c68928c0e188fd9b9d6871e321e1f6bdd04db3e776:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNmFkMGE3MzliMmI0ZDJjZjliNmFjOWY2YjkyZWM5MDk4NTNhNmVlMDc1ODA0YzBjYTVmNGQwYjMzZWVmMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0ZWRiZmJlZTNjN2M3Y2Q3MzUyOWUzMzg0NGU1MjMyYWFlYmU3MWY4OTkzNGQ4NTQ1NGNkMDI4YmViZmMzZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwYTJhNDQ3MGQ5NGJjZmM0Mjc5M2U2MzE3NGUzNTRlZjcyYzYzNTcyMGQ4MzFjYmI3NTYzYzZjY2ZhOThkZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhOWZkNDkzMjcwZjE1OWVkZTZlMjhhZDI3YzgzYTM4ZjhkNmMxMWRmMDFiOGZiOWI1YTVkNjM5Zjg5YzY5MmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_caa5392ca9fc4a959cee3f4ff193ec82",
+      "statement": "Windsor attributes.py unifies vector-text and OCR label sources (each tagged with source), buckets tokens by containing parcel, and picks per parcel preferring vector over OCR then centroid proximity, writing lot_id, acreage_label, owner, and an attr_source string ('ocr', 'vector', or 'ocr+vector') plus an attr_stats roll-up into polys.json.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_windsor/attributes.py#L1-L16",
+          "version": "repo-lines-v1:sha256:72edad261cda40cd04abbf201e5da37ae4be0713e84f2b6a9c3b7785d7bc01d9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyOGJlZDIwMjcwZjZiOWNjZWEwMjQyZmY0MzUyZWZkOWM5OTYxM2ZiY2JjODM1YjAzMzUxY2Q0MGYyYjhkN2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyZjBmN2ZmZjY2MWVhYzhmOTlhMTQ5MzY5YjZhOTI0NzE1MzlkYmY4ZGJjMTk0NGEyNTBiOWI4ODY5MDMwOGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5MTI5MzI2NTMxYTQ0OGQ2M2VlMWI4NmM4NWQyYmQ1NzIxYzk1OTliYTZlODZjOTc5MjJjNjcxM2ZiNjhjZjQifQ"
+        },
+        {
+          "resource": "repo://src/me_windsor/attributes.py#L72-L131",
+          "version": "repo-lines-v1:sha256:dfa947a12e7bf90c23456b7be5ed369c81767078f4bb00867a0498f116c927af:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0YmYxNWJhZDkwYzkzY2UzZmM2MTU2ZTA2Mzk1ODZmYWUwZTRkYjg2NTcwZTk0ZTgwMmFkNWUwMDZjZDNjNDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNDQ4YjUyZjgxYWRhY2MyZTdkNWI4OWFkMjdiMGJkY2I0YzQwMDYwZTVjOTRmNzJmOWM4MWE4MmE4OGNhMTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwN2VhZmU5ZTQ1NTZmZDRkNWE1MjJhNTAyYzM2MTI2ZDE5NGUxODIyYjQ3Nzc0YzQ1NjExMDg4MzIwYzUwMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxZTEzMjRhZGJiMmZhZmFiOGQ5OTM3ODE4ODYwNzZiMWNhNGIxNDBmMDVjMjk3MmZmOTIzYmY2ZGQyODM1NTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1745e0a495d94cfbacfaecc7b3d13d5b",
+      "statement": "Each town's classifier carries noise guards tuned to its map series: Temple bounds acreages to 0.05-5000, Otisfield rejects values above MAX_ACREAGE=650 acres and caps plain-integer lot ids at 900, and Farmingdale drops scale-bar/year NOISE_TOKENS plus edge-hugging tokens from adjacent-sheet 'M' references and the legend band.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_farmingdale/extract.py#L153-L181",
+          "version": "repo-lines-v1:sha256:ac104f3eb465ea491c213280e3d16b5ae280a9a187d809ce9072c5e83071fb16:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxZmRhMDQ5NGU1MTA0ZDk5YjlhOWU2ZTA3YTdkM2I2OWJkOGRiMjZiM2M0ZTkxYzQyMDZhOWRlNTQ4Y2UxOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjZTViY2JkMDY4YTczMzFhNGRhMjU5NTkxZDIzZGI4ZDE0ZTlmYTBiZGY1MmU2MGE4YWRmYzU0M2E0ZTQ1ZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3YjU3MjZlMGQ1YjcxNTQ3YTZmYzcxOWIwZWVlMGRiYzE3NjFjOWEwMzBhYTUyZDZjMDQ2NGM5NDdlM2RjOWQifQ"
+        },
+        {
+          "resource": "repo://src/me_farmingdale/extract.py#L30-L34",
+          "version": "repo-lines-v1:sha256:56454ad0149cebf66803ab71028ee26ad2adbaf579885b91297522fb8d4ed535:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDkyYjA0YTgxODJiYTk1OTQ4M2IzMjMwZDMyYjhiNWFkMDk3MmNjZTM4Njk0M2U1Y2Q2OGMwZWI5MzMzYWIwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmIyZjliZGIyZDM0ZWQzYTFmODIyZmUzNjY2NGQ0MDkyOTYxZTk5ZmE0YTJmMzRmMmZkMDA1ZTg3N2IyNDI3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmY4MjM4MzVhMzYwZDJkYzIzMGMyYTZhOWVmNzM4MTIwZDczOWRiNDRhNTRmMWJiMzE4OGQwNTAzODZhZGRhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2MyODUzZGZlMjZkYjNhMzEwY2M4N2MzNTUxYzhkNGVmYjYzNzY0MjM5Y2ZiNzg1YmU5OTdjNTgyMGYyNDg1MCJ9"
+        },
+        {
+          "resource": "repo://src/me_otisfield/labels.py#L26-L34",
+          "version": "repo-lines-v1:sha256:ad7935135ca0ddd4476387eba4c20be9726d78626cda13c72a442cfe1c746b0c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWZmNmJkNTEwMTNlZWM1OWM1NWUwNWFiYjZmZjRiZGYyMThhNDliMjY3NmJmNDkzNmFkM2FiMTM5MmFiOWU4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2M2Nzk0ODFlMGQzYWRkMGI5MTBiZGU2YzA3OTRlODI2NDZiNTYyODRjMGNmNjkwZDJjMTE4MDk0MDUxNGZhMiJ9"
+        },
+        {
+          "resource": "repo://src/me_temple/labels.py#L88-L104",
+          "version": "repo-lines-v1:sha256:acccf23198648f25b725c21a730597a19cd27bcc432af9e82d55ab2235943211:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhYzlhMzk3Nzk0NzZjZjdmYWI3N2U5MTBiZWYxNTIzMzMwZjczMTRhMGQ1N2UyNmE2N2VmY2Y0YjdkZmUxMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkNDhkMGUyZmQ4MTg5NGQwNDRmNzg5ZmU4ODliNjYzOWJhMWQ0YzY4MjM1MTg4ZmUxZjY3NWI0MGM4YWNkZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1Mjc4MTA4NzZkNWExZWVlYzhhYTMxZTVlOTJlMjcyMTljZjNlNTRkYzNmZmE5NzUzMWJiOGQyZTljMWM5MzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4MTkyYmVmZTZhODVlYjVkMTY2MGQwN2NjOTAxM2YyNzg5YWVlMWFhNDA0MzMwZjM1NjM3N2M5NTNlMWJlNGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cce0d42859ca4354a30e914c33531e8f",
+      "statement": "Tokens are stored in the same coordinate frame as each town's polygon data: Leeds/Temple in full-image raster pixels, Cornish/Otisfield/Windsor-OCR in cropped-face pixels at RENDER_DPI, Pittston in PDF page points (matched against extract.json rings), and Windsor vector tokens in PDF points converted at attach time by pt_to_facepx().",
+      "evidence": [
+        {
+          "resource": "repo://src/me_cornish/labels.py#L60-L77",
+          "version": "repo-lines-v1:sha256:ceb50138c50d1f52e83dfa222ffa7a7f772fad482664ef9a119a746f4750a8c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1YmYyNTg1ZDRhMjQ5NjdjMjQ0MGI2NmYwZjM4ZTlhMzVkNGQyMTYwMTMyNzkxZDAwOTJmYmEzNmRlYzdmNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiMTgzNzc1N2Y5NzZjYWRjMTk0MDJlNzQwMTg3YjQ5ZjkyY2RmZjliNDMzYmY2ZmJjYmRjMjBiMmM3MzdmZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwYTI3NDM3MDRhMTE5YTdjYjJlNjhjNTkzYzNlODE1OGE0OWRkOWQ2YTdlNDE1MmZkZDBhZTViNTZkNGRmNTUifQ"
+        },
+        {
+          "resource": "repo://src/me_leeds/labels.py#L44-L49",
+          "version": "repo-lines-v1:sha256:9890b85608814cddf8814176c4ef5e13144b3defc4d2b29a76ea284f49baf655:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDI4YWQyNTVhMWE5Mjk1Y2EwNjdkNjFhMDhiMDk2YzAwZmYxYTZjMzkzODFhNjczZWVlNmUwZjUwZjU3NTA2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZmYzI5NmMwMTJjMmEzN2RiMGZjZThlYWNiNmQwMTQ2MWI3Yzk1Y2M2MzhmYzRlMzVhMzMxMDJlZjdjYzE3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjdkNzcyZTY0NGVhNTQ4NjQ2NzAzNTM2NjgwNjk0YmM4YmEwZDc2MWUxMTk0YTVhYmViNzRiNzRjMWI0Mjk5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjdjMWI2NGNiY2QxMjI5YTUwZjcxYzg0MzlmM2I3MGZhZjUzMWUyM2E4MTFlOTZhMjk4NzQwYzU5ZDJhYmY2YyJ9"
+        },
+        {
+          "resource": "repo://src/me_pittston/ocr.py#L1-L9",
+          "version": "repo-lines-v1:sha256:faa46d1020e488a5ef6d281c4d7b9d5deca6935d3a58ca4c63f729ca9c8c83ad:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmI5M2NlYWI1OTdjNGRkMzBmMjRkMjg5Y2VhZWExZjA3OTU3YTE5YzEyZDlmYzk3NWI3OWFlMDgwNmQwOWRmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjc5MmUyYTBhOTJkNjMxNzcwMGEwY2UxZWQyZTBhM2EyZjE1MGIyOTBmYzQ0NWExNWMzZWI0MjJmYTlkNTI1NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODQ2MGY3NDgzYWFlMjNlY2FhNGRlYTgyOTJlMjBhNTEzYTM1ZWM4ZDJmZGM3NDEyOTBhNGFlYWMxNDhmYzk4ZCJ9"
+        },
+        {
+          "resource": "repo://src/me_windsor/attributes.py#L21-L26",
+          "version": "repo-lines-v1:sha256:01abac3c33139e84bfe2b51062786d3bbc93e837c77e39c9b4921ed9c46fe1e1:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjY0YjRlYjAwODE4NDRhMGM1NzA5NzBlNzUzNzZiMzU5ZGM2YmQ4MzEyMTVlMWU5NDdkNDJkOTBiNDYwNGY5OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzljNzFkZWFmOWQ5MWQ5ZDYyYjY3ZWFjNjRlNjc1YjdhOGJjY2YxOGE0MWE0N2U5YWM4Y2JjYmEzMWZmZTA2NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjk3N2VhMDE2OWY2MzJlYzRjZTA3M2ExZDM4N2M0M2UyYjI4OGU1MTQwODg3MWNkNGUyOGFlYTliZjY0NGFkNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ab89ab17c2e346ddb78f1103722ef1ae",
+      "statement": "Leeds and Temple attach labels after the town-wide mosaic exists: clip.py's assign_attributes transforms each sheet's tokens into UTM via the global fit and matches them against final parcel polygons, restricted to the token's home sheet; Temple further picks the nearest candidate lot token as anchor and takes the acreage nearest that anchor to avoid grabbing cross-sheet 'Total of ... = N AC' roll-up values.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_leeds/clip.py#L243-L269",
+          "version": "repo-lines-v1:sha256:cef320f97c8b260788b738e676f4da25953939dc0fa06482fb0bcfaa629e3889:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkZTVkODlkOWRhNDBhZWRjY2M0ZmUxY2EzYzBhYjRiOTMxZDg2ZTg4OWM3NTRhOWU1NjA5ZjBiOWFjNmFhMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1NTM1OTY4MmYyNGQ0MWEyYzAyYWM4NTQzMjQzODNkMmEwNWI4YjEyYTgyMmY4NzE0NDIwZWI4ZjE0M2JkODkifQ"
+        },
+        {
+          "resource": "repo://src/me_temple/clip.py#L251-L288",
+          "version": "repo-lines-v1:sha256:b7bc7b58cdc3cb2c8b9cbb40482f6cfa42c95a2e43f7a660be1fca0858653961:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlZDkzZmExNjMxMWUwMmU0ZWQyNTcwMWM5NGJmMjA1MzI2NTkzMTAwNjZiM2E2NWZhYWExMWE2MTc2ZTUzMjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwMjRmMzEwYzQ5NzlmOGVlMGJmOGM4NjNjOTI2ZjdmYWNhODc4Yjg4ZTM4YzA2Y2MzMWJjYWY3MTcwN2U0NjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkM2QzZDA1ZTFiNjJmZTcwMzQ5YWMwN2U3MTM2YmJlMzU0Y2QzZmJkZmUzZGJhYjM5MjhkZDJkZTVlYzlhOGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_832a8eab050542ee9488b65d398b900b",
+      "statement": "Temple's georeference uses labels upstream of attribute assignment: labelled_parcels() selects parcels containing a lot or acreage token to define a sheet's in-town content centroid (falling back to all parcels when fewer than 3 labels exist), which drives sheet placement.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_temple/georeference.py#L49-L100",
+          "version": "repo-lines-v1:sha256:91e0000509a1a09e08782ca12ad01ec0c28a1c02aad840861271a84af72a8c08:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2YWQwNTJjNDRiOTUzZjBkODMyODZhMmRkZGVjMjE4NWU3ZjE4OWRiMGU0ZjUwMmM2ZjA2ZjM0NzU4NDU0YTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5OTRhMzA0OTkzMjUyOTI3ZjAzMGY0OWNhMTAwMTRlYjBhYTBiMzkzZjc3N2U3MmE4Zjk5MTY0NGQyNDhiNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyYTA0OGI5NDcwMThmN2ZjZDQ2YzdiM2JjZGE5ZWUzMTcyMTRlNWQ4Njk1YTBiZjA5YjNkYTExNWE0OWJiYzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c283d630f2644d1a9dc29062cddfe455",
+      "statement": "Windsor is the only town whose label stages harvest owner names: vector spans in the medium font band and OCR tokens matching an all-caps letters pattern are classified as owner and stored as the owner property per parcel.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_windsor/attributes.py#L63-L67",
+          "version": "repo-lines-v1:sha256:c3709e3e969d8ac24f8c46eec3ef6fbad00279b0c8558426df929df30d0abc1a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTA5MjQ0MjM1MzNmOTU3MTMxNjU5MDEwYWEyYTFhZDE1NmZjZjkzMjNiNmY2ZDFiM2YwZjQzY2NlMGExYzg2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTViMDk3MDg0MWEyMGM3MWM5ZjNjYTFiY2VmOTAxZjFhY2JmMzJjZWM4YWZkMzUzMzNmY2E1YWZiNTE2MGMyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTJkOGJlNjA0OWNkNzc1YjFkZGE1MzE1ZDNiOWFhMzM0MzFhYjRjMWRlNTRmOGU2YmEzNmY4NTc4MWEzMzhkYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDYyZDM2MGY4NDc4ZWRjNjU5ZTBjZDY0ZWI0YjQ0OTNlOGZlZWJmZjk5MjU1NWFhMDhlMGRjMjRmMDM0NTNjYiJ9"
+        },
+        {
+          "resource": "repo://src/me_windsor/extract_labels.py#L49-L58",
+          "version": "repo-lines-v1:sha256:bc8dda4e9e6b9ac6a2ed6eecf4cf3f8e086c2c8969db31e0ed125ef5c3cce972:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0ZjhlZTc2YjcwMGRiMzg3Zjg5ZjdhNjlmNTQ5NDc5MDM4NGRhYjE3NjIxMWZlZmE3MWZlOTBkODUwZWE5ZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjYWFmMDc5MDI0NzJmZGExMDIxNjM4ZDYzOWYyZTk3ZWFiODBkOGNmYTMzYTE2MDM1ZDhlZDU0N2Y3MmQ5ZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3YjU3MjZlMGQ1YjcxNTQ3YTZmYzcxOWIwZWVlMGRiYzE3NjFjOWEwMzBhYTUyZDZjMDQ2NGM5NDdlM2RjOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlMTFkNzNlOWZhY2QyMzJmZTQ3MTI4YTU4NGUzOGU4ZjU2ZjEzNGViY2YxNWZhOGFhODVhODJiNTNkNjIwOTcifQ"
+        },
+        {
+          "resource": "repo://src/me_windsor/ocr.py#L48-L52",
+          "version": "repo-lines-v1:sha256:be256543d9f21607f71e8a5e39beb64a93d8120b2f3b8245c512a881ff47b6fa:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQ2MjQ1YTU2YmYzNzhhZTM0YmNlNmVhY2FlNjA0MDVhMmIwNWYzMjEwMzI3MmUxYTcxMjJhMzFiMDYyYzdlMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdmMTUyM2FmNzViZjNkNGFmYzUxZWRlMjllMjdhYWNjM2RiMGFhMTdmOWE2MThjYjM4NjUyOTMxZDJhYWU5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWU3MjI2MzQ3MzJkZTYyZGI5YzhkYzJiZmMyZDk3MzVjZTRmOTMxNTdhN2FkNDRmMDA5ZGQ1MWIwZDkxYjJhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzExMDg2ZDAyNTQ2M2Q4MDdjNDI4ZGFkNGI0NGJlNjczMTUyZTA2Y2E4NzI2Y2ZjMTVhNDE3OTgwOTI3YzJjMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b0df33e96de647c7bae12a12263cd710",
+      "statement": "Farmingdale extracts only lot-id labels (OCR of glyph outlines, --psm 11, conf >= 30, cached in <sheet>.ocr.json unless NO_OCR=1) and uses them both to tag polygonized faces and to spare thin road-corridor faces that carry a lot label from being filtered out.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_farmingdale/extract.py#L153-L181",
+          "version": "repo-lines-v1:sha256:ac104f3eb465ea491c213280e3d16b5ae280a9a187d809ce9072c5e83071fb16:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxZmRhMDQ5NGU1MTA0ZDk5YjlhOWU2ZTA3YTdkM2I2OWJkOGRiMjZiM2M0ZTkxYzQyMDZhOWRlNTQ4Y2UxOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjZTViY2JkMDY4YTczMzFhNGRhMjU5NTkxZDIzZGI4ZDE0ZTlmYTBiZGY1MmU2MGE4YWRmYzU0M2E0ZTQ1ZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3YjU3MjZlMGQ1YjcxNTQ3YTZmYzcxOWIwZWVlMGRiYzE3NjFjOWEwMzBhYTUyZDZjMDQ2NGM5NDdlM2RjOWQifQ"
+        },
+        {
+          "resource": "repo://src/me_farmingdale/extract.py#L273-L281",
+          "version": "repo-lines-v1:sha256:914e86d0a3e6f7722f9745748415c034d629d38e8c3987bd1b40dc052c4c3543:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjU5M2RlZTA2YmI4MDc1Nzk2YWE4NTRmZGM2MGVmOGViNDA4MzZiNWY3M2Y3ZGMyMGE0NDRjMWViN2ZlNmI0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQ4YTllOWMzMjUyODIwYzY1YTgxNjUyMGI4ZGI0OTMyMjgwODQ5ZWM4YzdkMmViNjI3MmFmZGZlYmUwNTljMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjVjYTJkYzQ2YzZjYTQ0YTUwNjcyMGVmYjM5MjQ1MTFhMWZhYzZmMjA2ZTQwNDcxMWVkNDRjOTRiZTBkOTk2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGFiYmFkNWM3NzAyOTY0ZDhjYTU2NWFkYzdmZmFjNTk3OTNhNTE0NDQ0YmRhY2Q0MWM4NmI0NjNmNmZjMTZiOCJ9"
+        },
+        {
+          "resource": "repo://src/me_farmingdale/extract.py#L292-L303",
+          "version": "repo-lines-v1:sha256:284d44dbac1ae07320deda169ad5238b5bb348fd696f79549ed3cce5aacfe250:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0OTJlMmFjN2ExMzU1NjQ0MzBiMWVmMWM1YzM4ZDYxNzVjMWZkN2RlZWYxYTNiMGI3M2QzMzg0Njc0YTUxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyZTMxMjU3ZGMwYWUxZDU5MzAzN2MyODBjOWFkNTA4MTliOGE2YzhjZjcyOGJlMDcxNmQwMGEzZWVjYzA0YmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2YWY0YTE4MGIxZWE3ODFiMWI4YjE3ZGQ1NzU2YzNhOGY0NDMwZDFjZmYzNWMzZGNjNTEzODAyYTFlNDJjM2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwNGIwZmNiNzZkNjNhZTJkNmI3MDM0NmMyN2IzNmIyZDdlNmJiZjVkNjcxMjI3ZTkwNGZiZTkxMTY0NzA1MzYifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T14:35:40.650Z"
+  }
+}

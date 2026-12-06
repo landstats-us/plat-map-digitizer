@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7a8ef26944d1aae44cce8998725249830e069fcf9d494f3be519116d1ae7a808",
+  "claims": [
+    {
+      "id": "claim_b49b1365396a4152b77f8f1dee78484e",
+      "statement": "Parcels are written as newline-delimited GeoJSON (.geojsonl): one complete RFC-7946 Feature per line with coordinates rounded to 7 decimal places (~1 cm), serialized with json.dumps and separators (\", \", \": \") and ensure_ascii=False; the format is streamable and diff-friendly and is read by GDAL's GeoJSONSeq driver, QGIS, BigQuery, and each town's client-side viewer.html.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L184-L192",
+          "version": "repo-lines-v1:sha256:623831b536cac97d4adeb0af4daa7ddc32d4af927033e48446f029fc0530834b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjM2MDczMjZhMjljNjEwOTExYjM5OWU0YWI3ZGJkYmY4ODJhYTIzYTlmOGQ2YTBhZWE2NTllNTc2MzU5NTRjMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZDcxMTEwM2Q1MGE0Mzc4MzBjNmZiY2QwNGZiNGJhYjQ5YTBmODJmNmQyNmQxYzc5MWM2ZTg0ODhkZDA5MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjY2ZGVlYjk0NDZjZmM5ZWYyYTI1NmMzYjU5ZDJiYWQ1NjU5MGZjYWE0ZDQzZTU0YzI3ZTIzNjlmNjRlYmFiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWUzYmZjMmE1ZThlYWI5MTNjNmExYTM1ZTBmZWI3ODA3NGNjMGExMmU4ODRkNDZhYzk4Yzk2YmFkNzNmMGUyMiJ9"
+        },
+        {
+          "resource": "repo://src/me_cornish/geo_utils.py#L53-L77",
+          "version": "repo-lines-v1:sha256:26f1fb355b0cc6e022f1ba4894a710031a4dd596307d06153262dcf0bf90ff43:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4NDYwMDgwNGQzYTRlNWM0MTBlNWFjYTA0ZjRmMzVjMDFkNGEyMGRmNWExNWNjODFiNzExYmM0OGJmZDk1NmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxY2NjNTNhM2NhYWY2NjllZWJjMGEyNzA0ZWY0MWEzNzdhY2JmYzAwNjM4YjUzMTAwYWI3NmNhYzUxMzA0YzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmOTJmZDBmMWU2OWE0YzEzZjQ5Yjk4NjU3NjNlM2NlZDMxMWM0OGRmYTMzN2QyMzhlZTU1NzAzYjBmMWQwNzUifQ"
+        },
+        {
+          "resource": "repo://src/me_windsor/geo_utils.py#L33-L57",
+          "version": "repo-lines-v1:sha256:fae96f8bf2f50f1665f7643670a1badee048691eed35e8cebea75d79dd2daf56:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1MDA2MTlhYjdlMDVmZjRhYjMxYmQ1OWJlMjkyOTQxMTVhZmViM2I4YzFhODBhMzVlZWYyNDY5MGU3MWYwNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4NDYwMDgwNGQzYTRlNWM0MTBlNWFjYTA0ZjRmMzVjMDFkNGEyMGRmNWExNWNjODFiNzExYmM0OGJmZDk1NmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlNjU5NDk2NzNjMzNkMmFmNjEyOGQyZGY3Y2ZmMGQ5OGMwOGI0MTBhZGFiNmI5M2ViYTBlZDlmZWIxYmQ2OTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmOTJmZDBmMWU2OWE0YzEzZjQ5Yjk4NjU3NjNlM2NlZDMxMWM0OGRmYTMzN2QyMzhlZTU1NzAzYjBmMWQwNzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_485cd7fea73a46fbbac57c13f1d9ca61",
+      "statement": "Town boundary files are the exception to the .geojsonl contract: each town ships <town>_boundary.geojson as a FeatureCollection, written from the same WGS84 geometry the parcels were clipped to so parcel edges cut at the town line and the boundary share identical coordinates.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L184-L192",
+          "version": "repo-lines-v1:sha256:623831b536cac97d4adeb0af4daa7ddc32d4af927033e48446f029fc0530834b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjM2MDczMjZhMjljNjEwOTExYjM5OWU0YWI3ZGJkYmY4ODJhYTIzYTlmOGQ2YTBhZWE2NTllNTc2MzU5NTRjMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZDcxMTEwM2Q1MGE0Mzc4MzBjNmZiY2QwNGZiNGJhYjQ5YTBmODJmNmQyNmQxYzc5MWM2ZTg0ODhkZDA5MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjY2ZGVlYjk0NDZjZmM5ZWYyYTI1NmMzYjU5ZDJiYWQ1NjU5MGZjYWE0ZDQzZTU0YzI3ZTIzNjlmNjRlYmFiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWUzYmZjMmE1ZThlYWI5MTNjNmExYTM1ZTBmZWI3ODA3NGNjMGExMmU4ODRkNDZhYzk4Yzk2YmFkNzNmMGUyMiJ9"
+        },
+        {
+          "resource": "repo://src/me_cornish/clip.py#L115-L120",
+          "version": "repo-lines-v1:sha256:94d8697697214e0560354b11692491cbd810e1669bc5f0e78b1d7c677a2593d9:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzVjNzBiMGViZTE2NmZlODYyMGI2ZWMzMGEyYTVhMGI2MzlhZTcxZTFhY2YxM2Q0MTZlNDE2YTNlMGY0ODQ5YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzgwMTA5MDQ4MTEwYTNiNzc5NTdjZjYzMDAwYjk2ODIwZGQwMjRkNGNhYWE5Y2M1ZmZkNzU1NmM0OGM1MjFmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2Q1MjAxMWZmMjE0MDA2YTUwMjFmNzExYTY5NDQ5ZDE1ODJjMDQyZTJlMWRlYTUzOWY5OWEzMjhmNGMxMjdmOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzlmY2E2NGQ2MWViYjA4NmE0YzI1YWJlYjc3Y2MwOGNiOTBjOWQyODc5Njk0NzkwNGRhZWQwOWI2MWVhNDRhYSJ9"
+        },
+        {
+          "resource": "repo://src/me_parsonsfield/clip.py#L143-L147",
+          "version": "repo-lines-v1:sha256:dd3cac7d79fe499c4b33e87cb3ec7fe5a76c7b94817a9788c61240b2bc6c0759:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhiMDhmOTc2ODE0NzI5NzA2MWM5NmQ4NzY5ZGQ5YmEyZGJlOTRhZmJhZDYxMzU4M2IzOTJkYzNlNTJlOGM4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDE0MGJjMDgzYjMzNDdkZWEwYjhjMjAwYjQ1NjA2ZjFlMTY2YjU4NzBhM2ExODdlOGNiODIzNjM1Yzc0ZWIxYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmE3ZmIyZTRjNGZmYWY3OWZiNjg0YjcyMTlkYWVmYmIyNTM5ZGMwYjQ5MzgyODFlZTA4Yzc5Mjg4MjE2NmRkYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2E4NDVjNmI5ZWUwMjRkMmI0NjczZDViMjM2ODhlNWQyOTcyYTM1YjliNzZkODExNTViNmJlN2U2ZGU0ZmQyYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_afe359b0fa594b448304a0682aa34fb9",
+      "statement": "Rounding coordinates to 7 dp at write time can re-introduce self-intersections that make_valid fixed in projected space; the enforced fix is, after converting to WGS84, to re-snap with shapely.set_precision(geo, 1e-7) and re-make_valid/buffer(0) so the written geometry is valid (Parsonsfield names this grid OUT_GRID = 1e-7 and documents it as matching write_geojsonl rounding).",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L193-L197",
+          "version": "repo-lines-v1:sha256:5e8311f594f1de8efb7b48e41cecb93ef1e2bf7d951558f23eff48b86d27b012:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTgwMDE4ZTQxZTNjY2FiMTZmYWMzNzk4YWY5NWNlOTMxNDkwNzA4ODM4YWIxZGYxY2ZhMmFjZjdlYjVkMjBmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTQwODhjOGQ4Y2EzOWM0MzY1NGE1YWYyMWQwMTFhMzI0YWNlMWU3NzAwNWQ4OWJiMzIwZTllOTBjMGYxOWZhMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTM5NDE3MWFkYzFkMjI4YTczZTk0NzE0OTA2MTM3MzlmODY0NTgzMmQ5NmI5ODU2MjQ5NmQ1ZDM3OWQyMTAzOSJ9"
+        },
+        {
+          "resource": "repo://src/me_leeds/clip.py#L270-L274",
+          "version": "repo-lines-v1:sha256:667938c6b5322461a792f517fa85f8a15971af46fb27f992206f87a1e39a3492:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzI5ZmNjNjdjNDRkN2FhYjg1OGFiZDExMzc2OTQ0MzE2ZGRjMTQ0ZDMxODNlZTRhODgxNjUwODZlYjk4ODY3NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ2NWE5YzM5NTEzNTUxZDUzYWFkMGU0MjljOGQyNjE5YTdiZjcxNTcyNDQyOThlZjRhMDRhYzU0NWI5NjY4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmQzZDNkMDVlMWI2MmZlNzAzNDlhYzA3ZTcxMzZiYmUzNTRjZDNmYmRmZTNkYmFiMzkyOGRkMmRlNWVjOWE4ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTAxMzcwY2I0ZGRjN2VkNmE0ODBlODcwZWZhMzYyYzgxOTljODE0OWM1M2U2YjM0NzBhMzhlMjk1YjNhMTZjMSJ9"
+        },
+        {
+          "resource": "repo://src/me_livermore/georeference.py#L215-L224",
+          "version": "repo-lines-v1:sha256:93c496adaca5f07a8538f0d9abcb8e0dc3e7bed96ae7813d5401333235139eb3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzZjgzNDU4MjU1OTQwMzRhMWEzMGFjNDc5NGVkYTg4ODE5NTBhNzNjNDM3NDUzMGU4MGI5NDkyZGVmOWM4YjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyNmU0MzY4ZjIxZjg4OTFjZWQyNGNmYWY3Y2EzYmY5OTg1YjNmNDY5ZDRhNjgyNTZlMTYwOWQ2NTZmMWE3OWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmOGMyNDc4ZGEwZmY1YWFiMTMwOWVkMTBhMmE1NDExMGZkYjRkMzM3MjM1NzAyMDU1MjdmZWJmMzc4MjdiMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5YjAzY2E0NjcxYzNhYzY5NGZkN2RiOGM1NWYxNDgwOGE0MmFmNTk0ZGQyZWQ3YzMzNGQzMDk0NTkwZDlmMjUifQ"
+        },
+        {
+          "resource": "repo://src/me_parsonsfield/clip.py#L126-L131",
+          "version": "repo-lines-v1:sha256:2814c471779e0d195a5217fd9764c2239397fde528e05120adbcaa976992f23c:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDk5NDFkMjMxYWM1NTdkMjI0NWQxZTk1Y2I2YTVkZmU1MzdmMjQ1MzE4YzFjYmMyOTk2ZWY4ODA0YzJkNDIxNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTdkNmE4MTM3ZmE1NWFlZTVmNTc5MWRmNjFmOTJkOTRlOGIwOWQ2MzI1NWFkYzEzY2YwZmQ1YjEzY2UxMmRkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzM5Yzk2ZmFlYjIwMzczNGY1ODUwYzY5YTI0ZTI3MjkzMDI0NjIwZGU1YWUyNmUyYjY4YmJlNzk3ZjVkNmZjYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjNmMzliM2ViY2JkMDI1ZWUwMjZhNDBmYTc0NTgzZTMzMTdjODcxMjU3ODc2YzcwYWFiOTZlMThmZDgyNTFiMyJ9"
+        },
+        {
+          "resource": "repo://src/me_parsonsfield/clip.py#L32-L32",
+          "version": "repo-lines-v1:sha256:8461b2c3b096fd5e78f0ef5733daaa02b8a6983ed24e6b4b2a62f98ad12f7406:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODQ2MWIyYzNiMDk2ZmQ1ZTc4ZjBlZjU3MzNkYWFhMDJiOGE2OTgzZWQyNGU2YjRiMmE2MmY5OGFkMTJmNzQwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODQ2MWIyYzNiMDk2ZmQ1ZTc4ZjBlZjU3MzNkYWFhMDJiOGE2OTgzZWQyNGU2YjRiMmE2MmY5OGFkMTJmNzQwNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDE0Yjk4NGZkODJiMGI4MmE0YzI2YjhjNjhiZDk5YjYyNzVjMGQ5MmRkNGJmZjFlMGNmNGVmODQ2YjgxMzMxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2MwMjE5ZGEwODFiM2M2ZWQ5OGYwYjY2NWQ2MWIxZDU4OGIxMDk0MDBlZGNiZGQ1NmFhNmRhZjQyYmYwM2VhNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d88b69ed7b704b6fa696b602898bd41a",
+      "statement": "All real-world areas are measured on the GRS80 ellipsoid with pyproj.Geod(ellps='GRS80') (geodesic_area_m2 via Geod.geometry_area_perimeter; geodesic_area_acres via ACRES_PER_M2 = 1/4046.8564224), never in a projected CRS (UTM/State Plane) or as planar lon/lat; GRS80 ≡ NAD83 and WGS84 differs by less than 1e-6.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L199-L207",
+          "version": "repo-lines-v1:sha256:c6eb02d99ad1d2dc17b8f6b907918a7ceadf88b3a6af32a22363e85b1175d210:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjc3ZmQyZjBkYWQ3NWZlN2Q2N2U3OTcwOTUxOGM2MTZmYTFlYmZhMmQ2MWJjNDBlNzgyNTUwYmZjZGQ0ODA4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTlhYTI0YzNkNzAxNWE3NmRjMDNhYzYxZGVmOWEwY2M0ZWI2ZmI4MTgxZjFiMGFkMzA5YmE5NGYwODk4MmEyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGI5NTE2ODQ2ZGJjZjdkNDYwNWI3ZDViMGU3NjBlZTY1ZjBiZDM0NmJkYjMyZjRiMGE4ZTkxZWM3NzQyMGYwMCJ9"
+        },
+        {
+          "resource": "repo://src/me_cornish/geo_utils.py#L14-L28",
+          "version": "repo-lines-v1:sha256:95a840d6f3b121ab5757b6a88ed1b29c53d9c745137f62df9fec7293db999436:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkYjRjNzQ0NWFmODExNTY2YmRjNDJjNWQ5MjY5MTQ3YWMwZmI5Yzc3YTVkMTVmNTM3NDM4YTgyYzMzY2VmMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4NWQ5ZjI3OTU5MDQyM2NiODg4OTk0NjVmMTA0NTA5NGZmMjc2MDlkYzgzYmU5MDc1YzA4Mjc4NGRjM2I5ZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0NDA4NGUwMThkNTRmNDA4OGQ2NDc2NDFjZGJlMjlkOTM1ZjA1MzNiZWM3ZmJhZjhiM2JiZjQ3NzM2ZjlkNmQifQ"
+        },
+        {
+          "resource": "repo://src/me_windsor/geo_utils.py#L14-L31",
+          "version": "repo-lines-v1:sha256:7c3558012b72e3cb273b6368aad1eb59ac25b8fd1ae4140176563abb345adcd4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMDFiNDQ3ZmQ5ZjljODlkNzAxMDNhOGFhYWZjMGM2ZDM2MmI0MjQ5MGFjMzJjMjU0MzM3M2JiMjI2NWM1YjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4NWQ5ZjI3OTU5MDQyM2NiODg4OTk0NjVmMTA0NTA5NGZmMjc2MDlkYzgzYmU5MDc1YzA4Mjc4NGRjM2I5ZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlNWZjMzExNjBiOGQzNDdkOGI5NmRhMjA5ZGZlN2YwODhkY2E1MDAyODZhOTc5ZTBkNTViNzkxNTMwMmEwZjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf77248abd104739a1ef6c6e6a5bb398",
+      "statement": "Geodesic area matches authoritative Census figures while UTM planar area is systematically low: on Windsor's reference geometry, geodesic GRS80 area = 92,003,954.75 m² (matching the reference 92,003,888.0567 m² to 0.00007%) while UTM 19N planar = 91,935,189 m², understating by ~69,000 m² (~0.07%).",
+      "evidence": [
+        {
+          "resource": "repo://src/me_windsor/README.md#L26-L26",
+          "version": "repo-lines-v1:sha256:e6fad81895dd3ebecc9b5f7d42b8d5bbcd3c688159e4bdc17263ad745ec0a937:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZmYWQ4MTg5NWRkM2ViZWNjOWI1ZjdkNDJiOGQ1YmJjZDNjNjg4MTU5ZTRiZGMxNzI2M2FkNzQ1ZWMwYTkzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZmYWQ4MTg5NWRkM2ViZWNjOWI1ZjdkNDJiOGQ1YmJjZDNjNjg4MTU5ZTRiZGMxNzI2M2FkNzQ1ZWMwYTkzNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGMyYTM5MTJiZmVjNGE1ODdiZjM1Nzg4NGZlN2ZiZjZmZTNjNGY1NjBhY2E5NDJlMTZhYjI3MmI1NmU4NWY2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWU2ZWM4MTU4YjAyYTI3ZjU4ZTgxYmMxMzdkOTk0OTZiZTU2NDE0M2VjMzQ4YjFiOGRmODZkMjU5Zjg1MThlNiJ9"
+        },
+        {
+          "resource": "repo://src/me_windsor/README.md#L34-L34",
+          "version": "repo-lines-v1:sha256:18ae196f4389043e3811180148614abad263c6664ffa5137a017dfb7b04ded86:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMThhZTE5NmY0Mzg5MDQzZTM4MTExODAxNDg2MTRhYmFkMjYzYzY2NjRmZmE1MTM3YTAxN2RmYjdiMDRkZWQ4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMThhZTE5NmY0Mzg5MDQzZTM4MTExODAxNDg2MTRhYmFkMjYzYzY2NjRmZmE1MTM3YTAxN2RmYjdiMDRkZWQ4NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTA2MTNmMzU0NzY5MzVjOWY0YTdjZWI4Mjc3MmFjMWYxZWUzNmM1NmIwYTAyNmJmNmU3NmQwYmIxMTM3YzZkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTYyY2M2NWQ5MDkxYjNhNTIxYTQ3NDYzNDljNzllMzk2YWM0NWE5YmQ5MDM2Njg0M2QxYWE3ZmRjMDUxZjNhNSJ9"
+        },
+        {
+          "resource": "repo://src/me_windsor/geo_utils.py#L14-L17",
+          "version": "repo-lines-v1:sha256:c962691bd83a7f81477cd75822954ccbb8cbd9f5edc77238963f317ffa1d1d11:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmIwMWI0NDdmZDlmOWM4OWQ3MDEwM2E4YWFhZmMwYzZkMzYyYjQyNDkwYWMzMmMyNTQzMzczYmIyMjY1YzViNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM4ZjBlY2Q5OGY1MDVlZjUzMzQ4YmFhNTFmYWNkZmM0MmJjZWFlNmYwZGZhNDQ2YzQ3N2RjNjEwN2QzY2FjZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTg1ZDlmMjc5NTkwNDIzY2I4ODg5OTQ2NWYxMDQ1MDk0ZmYyNzYwOWRjODNiZTkwNzVjMDgyNzg0ZGMzYjllNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODUxNzRhZDVmNzgxN2EzY2M4NTEwNDdlZDc1OTQyODY2Y2I4ZmRmYzEwY2NlM2MwMWM4Y2E1NGJmOTVmZmE5YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d3ced1f25aed4712a003eb626594265f",
+      "statement": "Geometry operations (intersection, union, clipping, overlap checks) may run in the projected CRS for robustness and area ratios (e.g. Windsor's clip decision inter.area/gu.area) are planar because projection distortion cancels in ratios, but the resulting reported area is always re-measured geodesically after reprojection to WGS84.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L205-L207",
+          "version": "repo-lines-v1:sha256:cab313f50e236ee9e1444bc764166826f39301b3fdea34f9364e6ad88a879b7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWE2NTdjNTIwNDNiYzI4ZGE5YTQxMjY4ZTE4OWFlMjkyYjNmYzJjMWFjMzZiMmMxYWRlYzQ5NmExMGY1NGM5YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGI5NTE2ODQ2ZGJjZjdkNDYwNWI3ZDViMGU3NjBlZTY1ZjBiZDM0NmJkYjMyZjRiMGE4ZTkxZWM3NzQyMGYwMCJ9"
+        },
+        {
+          "resource": "repo://src/me_leeds/validate.py#L54-L75",
+          "version": "repo-lines-v1:sha256:98e6d5ce185218e7229d10a8a1cc9603e8c9bd22e69cf79d8c9bffd3bb006b78:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5YmVkYjk5MWFlOGFkYmM0YjdmMGQzNTgwMDRkZGFlM2I3M2VhMmE5MGM4ZjA3NmIwMGRhNmMwY2I5MDkxYTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0YTY2MDE2YTFjYzYzZDgzMDY5NGViYTYzZGVlYmIyNTc2NjMwMTA0MWIyZjE0NzUxNjdhZTZlODNjYmQwNjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1MWU5NGVhOTFlOGY0NjA1NjM4MWJmMjYzNjUyNTYyMWQwMTI4M2JmM2JlM2YyNDY5MTcyNjU4M2VmMWQxMjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1ZGEwMzY2MTc1MWEyZDM3MzU4OTA0NWJjZjZjNzg1ZmNmNWFkMGM0MjhmMmU0ZDhjYTljNGUwNDViNTM2NzEifQ"
+        },
+        {
+          "resource": "repo://src/me_windsor/clip.py#L46-L58",
+          "version": "repo-lines-v1:sha256:8bd00bfd2a844fb13a546371ed86329999c2ba47dd7d8616e5ff190ce419fccb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzZDI0MzY5ZmFkNWFjYTY2MzBjZWIxMmRmYzUzZjIyOWZmOGE4MzdmMDhlZGMyNzI4MTQxZmViNmZiZTM0ZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjYzg2MTQ5MGE2YWQ1Zjk4OTViZjQxMTI3YmYyNjlhNjNmMmFjZmFlODBkNWI0NmUwYTc1NjdlY2Y1ZTc4Y2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2Yzc3ZWVkZjc1ODM0YWFiYjE0MGQ1ZWI4ZGRhOThmNzZhYzQ1YzFiNTQ0ZWUxNGEyOTQ3MWQ4MDQ2MzRmMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1NTNkM2JlOGJlY2VhZDg0YmQ3Y2U2NDg5MzI5Njc3MzA1NDVjNDQ3ZTliZDAxYWI2OGQwN2UzZThjM2RmZWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9046af352a8742e08deb4bdb1f2f49d4",
+      "statement": "Each town's config.py declares the dual-CRS pattern: CRS_GEO = EPSG:4326 (WGS84) for output GeoJSON and CRS_WORK = EPSG:26919 (UTM 19N, meters) as the metric workspace for geometry ops/overlap/length math; Farmingdale is the exception with CRS_WORK = EPSG:26984 (NAD83 Maine State Plane West), the maps' native plotted grid, plus CRS_UTM = EPSG:26919 kept for cross-town comparison and a COUSUB_WORK State Plane boundary extract.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_cornish/config.py#L78-L82",
+          "version": "repo-lines-v1:sha256:07b0b140725ccae42d37652c70a64c8a225c52932fa564a6f10e07c3c4be7781:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQ3NmZlYzI5YjEzODZhNzNhNzIxZTA2NWYyYzUzMDJjZDU5NjIyMDBmNzFiNTU0YjBiYTI2MDUyMzg4NDQ1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTljOTc0ODI5NmMzMTdkOGZlOThkMTEwNTJmZGZiMzIxNzYzMjBmN2FmYjEyYzZhNTU5ZTk2YWI3ODlmNWQwYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWVkNWE4Y2JiZTFmNmExZmU4NjcyMmZiZjdiZjg5OWUyM2ZhYzIwZWQzM2RjZTUzYjkzNzI0ZTk2M2M1ZDdjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzA0ZGUxZWU2NGU0NjdlZTg0YTViMzhiMDY0ZjVlNWY4OWJjYzU3Y2VkODk1YzNiNGUxMjU5YzdhMDQyY2U3YyJ9"
+        },
+        {
+          "resource": "repo://src/me_farmingdale/config.py#L1-L20",
+          "version": "repo-lines-v1:sha256:bfda342eaa3a0f22a030206c34d18d33623e48bad5c89908319aa40300141b4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkNzUwZjQyZjJkNzg5MDQwOGY0MGFlMmY3MDU5ODkyNzQxNjRkYmM4MGQwNWEwODA0YjFjODFhZDhlOWEwM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5MDgzZmMzYjE1MTRjODgyYmM5OTNkNDc4ZWE2ZDdhZjE3ZjU0N2RmZmU3MDdjODA4ZWM2N2Q3NTg4YjJjMjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0OTg3OTAwOWU5OWVkMmM3ZmRiYTAxNGExOGZjZGZkM2QwN2MwYTg3MzhlZTA4MDg4NzQ3NDA0YmFmY2Q1ZmYifQ"
+        },
+        {
+          "resource": "repo://src/me_farmingdale/config.py#L135-L140",
+          "version": "repo-lines-v1:sha256:c612696e2e703391a3ff978daa0ea00f9b202b8cc3e37b18cb449f298fc34514:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTM1OTljMjY1YjY1M2FjY2RmNzI4NWE5MzI2ODliYmY1NmVmMjMzMTQxZTQ1MTcxODVlZjE4NDliOGI0NDUwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2I0MTkwMWRiMjg5YmQxNzVjNzFiNTg4NWNkZTcyOWI4ZWU3N2IzNjY2YTUyNmI0NzE0OWFhNjY2ODRkMTNjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWVkNWE4Y2JiZTFmNmExZmU4NjcyMmZiZjdiZjg5OWUyM2ZhYzIwZWQzM2RjZTUzYjkzNzI0ZTk2M2M1ZDdjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjliMDRjNmYzYzJkMWQ2MWM2ZWNhODQ4M2YzNTViYTg5MjAyNjU1NTFhMmExYzNmZjlkOGZhYzFlNmUzN2UzNiJ9"
+        },
+        {
+          "resource": "repo://src/me_leeds/config.py#L84-L88",
+          "version": "repo-lines-v1:sha256:86aff58dc823f50cb4e878f5c34b3401799282068224a8a1f892062a0b858806:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTg2NmQ5YzFmZTA1ZGFiNmFmMmNjODRhYzQ5OGFiZTRhYjg0OGUxNjE1NWU2YTA5ODlhNzcyYzA4MjkyYjc3ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGEyYzQyNWI5OGIzYTJkYjA4NDIwMmE4Nzg4NmEyYTU0NmQ2MDdiMmI4Mjc1NDIyNTliNmIzNWUxMzRjMmU5ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjVmYzFiOTNlYWZhY2VjOTUyMjY4OWEyZWQxOWVhNWQ3YjA4ODdiMGY2NDhkNTI0MzZkOTY0ZjNlNmY5ODE2YSJ9"
+        },
+        {
+          "resource": "repo://src/me_windsor/config.py#L43-L46",
+          "version": "repo-lines-v1:sha256:7a05f6b0edb0f1d68ad8862701f34ad3246ae212315fd639236c2d90bc633860:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjJlMDYzOGZkMzcyNGU2ZmIxM2FhZmJiY2FmYWVmOGUxY2QxYmMzOGE4YTdjN2IxYjM2ZDRmNTk4MGM1ZDY3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjNlOTRkMmRiNDg3YjdmOWNhNWFlMzgwYmU0YmQ5MGIyNjE3MDBiYjg4NTQ3M2MyMGQwNjQzNjNiMjEzNzBjYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b0daad1339e4787ad860495182f03d2",
+      "statement": "CRS transforms are centralized in geo_utils.py as module-level Transformer pairs (_to_utm/_to_geo built with always_xy=True from C.CRS_GEO to C.CRS_WORK) exposed as to_utm(geom)/to_geo(geom) via shapely.ops.transform; pipelines never construct their own pyproj transformers, so config.py's CRS pair is the single point of change.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_cornish/geo_utils.py#L11-L12",
+          "version": "repo-lines-v1:sha256:f5e62200a5e977efa9642da468351f4e1e5fe358bb9f82607c6b0eee0a643378:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZlMjVkMTM5YjllYjU3MjFjNjA4MWQwZmVjZTlmODFiMTYwZTkwOWI2ODYzMzk2M2JlNzk0ZGFkZWViM2U5MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDJkNGJjMjFlZWQyN2QxMWE4Y2NjZWMwMzY4ODBkNmI2ZmU0NDE3ZDFkNjM0ZTJhMjEwOTQyMjYwNzIyMjFhMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDY4MDk1NjUzMDFlMmRmNTEwN2NiYTAwMGEwNzk4ZjQxMWYxMGQ1MTFiNzQyNTZlNmVjMGEzM2M3MjMxOWRhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTY2OWVmYmE3M2M1ZjI0NGU3YzQyODM5MjcyYjdjNWYzZDU0NzNkNWI0NWJjOWVhYjk4Y2QxYjY3YmJhNDZhOSJ9"
+        },
+        {
+          "resource": "repo://src/me_cornish/geo_utils.py#L31-L35",
+          "version": "repo-lines-v1:sha256:818a68483e23ce88063468ebee5e244b596341e827ef3261ceb7fad875b08e8d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWIxMTZkNzJhYjBlM2NjODU1OWVmOWNkZWFhNzAxNTQxMDM3YmQ4YjhiNjQwODcyMDFlZmM1MjBhMmU3MmQyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDExOGViMzM3Njk4ZDU0NzBhZmYyZWIzNjVkNWE3MWNiNmUwMWJmOTRmZGE1NGRiMDQ2NjUxNmM2MzNkMWE5YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjJhYWQ3M2FhMGFlNWQzYjQ2NzIxMDI0OTczYTk4ZTA3MGRhOGUzNmVhNmViNmJjZDM4YTc2NTE2ZDMwM2ZlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2FkNmM4NzQ4Njc1YzA3NzQ4OGM5YTRmM2M5ZmNhYjJiMjljY2JkZTgxMzBmODA2YTgzYzg1YmExYjcyYzIyYiJ9"
+        },
+        {
+          "resource": "repo://src/me_windsor/geo_utils.py#L11-L12",
+          "version": "repo-lines-v1:sha256:f5e62200a5e977efa9642da468351f4e1e5fe358bb9f82607c6b0eee0a643378:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZlMjVkMTM5YjllYjU3MjFjNjA4MWQwZmVjZTlmODFiMTYwZTkwOWI2ODYzMzk2M2JlNzk0ZGFkZWViM2U5MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDJkNGJjMjFlZWQyN2QxMWE4Y2NjZWMwMzY4ODBkNmI2ZmU0NDE3ZDFkNjM0ZTJhMjEwOTQyMjYwNzIyMjFhMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWI2N2EzYmMwODgzMGExNmEwMTBmMjg0NDE1ODU3MWYwMDY0Y2VlMzMxMGJhNTYxOTIzYzI4OWQ2NzNhMmM5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWJmZWQwYWI4YjExYjk2NzcyNzFhZDQyN2I4OGVmM2ViMzk3MDgzMjhmNjY4Y2I0NmExNWUzZmU3MjAyZjhhYSJ9"
+        },
+        {
+          "resource": "repo://src/me_windsor/geo_utils.py#L62-L67",
+          "version": "repo-lines-v1:sha256:e06454c6d1cef1a3e7cc87465181b182d102518b070c2a4da1c65203d2e64aae:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTIwOWE2ZDU4ZGUyZmViZTIwNjIwZmY1OGEwMWUzNmRkOTJjNTc4Y2JiMzM3MTQwZjRjNjc3MWQ5NjkzYWFhMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWEyMjVlNTA5ZDRkNDJmMDhmNzc5ZDhjM2RjYWM2NjBiYzhjOGZhODFjN2I4OWY5NDQ3NDg0YmIwOWIyZjE5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmZjMDk2ZWNkYmFhZWIwMmE5ZmRjNWFiNjM1ZWI1ZTg5NmY3MWFmOWNkZTA5NzhlZDE3YTYzMmU2NzAzYTM0ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_07402065886d4ccf81fed4f60a956945",
+      "statement": "geo_utils.py is duplicated into each town package rather than imported from a common module (the reusable core is the technique, not a single import), so a change to the output contract (precision, separators, rounding) must be applied to every town's copy; copies are near-identical but not byte-identical (Windsor's carries the georeferencing alignment toolkit, Cornish's adds town-specific helpers).",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L146-L152",
+          "version": "repo-lines-v1:sha256:8a7f65a5d248793cb001c7e0b0ede9a2e49fe8897c56f3cdb1b6250bf28b433b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjM5MDRmNzgzMjE0MTdhOTRlMGJiYTFmMWE3YTcyYTRmZTRhNmI4MjY0Y2FjYTQ0NTc3MDc2ZjExODUzYTBiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjE5NzM0NzY4ZWYwYmIzZTJmYTU1MDYwNmFiMjY0ZDBkYzRmZmY2NmZlNDU3YTQ4N2VmZjkyMmMzMDY5ODg4OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjk5MmViYWQ3ZTVhZjllNDU3MGY4NzIwMmFkMzc0YjRhNmRhMDI5ZDZlOWUwZTJiNTcwNzQwMWUxZWI2Yzc1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjY5YWIyNWFjMTMxMTY0ZTVhZWJiM2JkZmM5NWI5MGEwMTY4MDg4NmIyYjhmOGEwOGRlMGJmZTBmZjUyZjQ4ZiJ9"
+        },
+        {
+          "resource": "repo://src/me_cornish/geo_utils.py#L38-L49",
+          "version": "repo-lines-v1:sha256:24b79de69f88c7e53187de086b7b30506a83925946750ca8f14a43dd05e42563:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwYzdiM2QxOTk3Mjk5OTIxMGQ2NzU1YzFmOTE5YmEwZWVmYzRmMDhlMDlhMmYyOWFmMWVkOTZiMmZmN2VhNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3NDUwN2YxMGE4N2MzM2Q1NmViM2I1OTYyODExZmQzZjkzNzY3NDJkM2M5NDk5NDJiNTFhZjc1M2EwMjJhMzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4ODE3NDE0NDk5ZjIwOWM5NTNmZDVmMWM1YTk0OWIxNTVjMDNjZmMwNDExZmEzOGVkZTJlM2QyMjljOGZmOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxY2NjNTNhM2NhYWY2NjllZWJjMGEyNzA0ZWY0MWEzNzdhY2JmYzAwNjM4YjUzMTAwYWI3NmNhYzUxMzA0YzMifQ"
+        },
+        {
+          "resource": "repo://src/me_windsor/geo_utils.py#L1-L2",
+          "version": "repo-lines-v1:sha256:0cd3f7600070a12d6045de2ffefa352a7473aa1b3294363a89eaec81e1d93000:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgyZGQ0ODVhYzA2MzQ4OGMyM2ZkZDhhMDhjOGI3MDcyMDFjODlmMDU3ZjRmNjQzNjg2NjBlNThmNDFjM2Q0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQwZWFmMWNhMjkxY2Y0ZWVkMDkyZTg5ZDI0OWQ0Yjg4NDU2ODM3MmQ5MzllN2U4ZjVmYjBjZGI4ODEwYzMzOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDI5YTUxMWNlNDg4OTdmOGYyOTI3YzRiNWMwNTQ5MjE3ZGQzOTk3ODA1Mzc1ZWZlZTU2MTg0YjA3YzZhYjgzNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a243f26d5aa404ba1746ae1722ec889",
+      "statement": "The standard per-town output set under output/<town>/ (Windsor's at the output/ root) is parcels.geojsonl (clipped fabric), parcels_raw.geojsonl (unclipped fabric preserved before clipping), per-sheet parcels_<sheet>.geojsonl files, viewer.html (built by build_app.py), area_reconciliation.csv (digitized vs printed acreage), and <town>_boundary.geojson; feature properties carry id, sheet, lot_id, acreage_label, area_acres_geom (geodesic), and area_acres_scale (full-parcel map-scale area used for reconciliation), with clipping adding clipped/area_acres_full in Windsor.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L133-L145",
+          "version": "repo-lines-v1:sha256:a848af9664212c9825228450628d3ce1a549db5f55b17bdc4096c3533fa1a5ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlOGE1YzRiNzI3YWM1M2FmMzdjOTEwZmZkMjI2N2EyMDY2MDY2ODBkMDljMzFkNGQ3ZGVkYmJjMzRhMTY3ZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkODc1ZDFkZGEwOTUyYzM5ZDI1Nzc2OTI2OTNjMWNkYzM3MDRhZmYxZWIxNTNiMDYyMzEyY2Q0YzBkNjk5NGYifQ"
+        },
+        {
+          "resource": "repo://src/me_leeds/clip.py#L270-L280",
+          "version": "repo-lines-v1:sha256:92fcdf8704c82244ccf797fac41a3a5409fb889f7ed1eb708efd85c2bee86f64:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyOWZjYzY3YzQ0ZDdhYWI4NThhYmQxMTM3Njk0NDMxNmRkYzE0NGQzMTgzZWU0YTg4MTY1MDg2ZWI5ODg2NzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkYTI5MTQ1YzNmOWFkY2JiOTgyMDdjYWUyNWE4MTJjMTU3NDAzMTdjODE3Njc1MDM4MGY2Y2ZjYjQ1NmI0YzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkM2QzZDA1ZTFiNjJmZTcwMzQ5YWMwN2U3MTM2YmJlMzU0Y2QzZmJkZmUzZGJhYjM5MjhkZDJkZTVlYzlhOGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5M2JkNjZlMmJiNzFmM2I4YTkyNDA2NGJiZjdiMDdjNTkwM2E3NzNmYTRmOGMzNTQ2MDYwMzg2NjcxZDNhNzMifQ"
+        },
+        {
+          "resource": "repo://src/me_newfield/validate.py#L39-L59",
+          "version": "repo-lines-v1:sha256:7f6b36a63f6a00972283bd8221a5175d5f3a9b95c3a552e21f59c23cc79fed72:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkOTM0Zjg5YmI5ZGE2MzVkNjVjMmVlNjVlZWZmZTI2ZmYwMzQzYjZhYjgzNGYxMjI2ODYxN2I3YzlmNjVmMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNjkyYWJiMjhkOTJjMjU1YWQ0ODBhYjZkYjBlZmE4ZWFmYWQ3Y2M0ZGY4NGQzNDRiMDc2NjYzNDEzYjkyZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3MTM3MDFkNGUzYzM5NTlhYzRmOTVlYzQ0N2QwNDk0Yzk3NWExNThhYTMzMmViZmYyNmM3ZDc5YjRkYWQ4ZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzMmRhMGIxZjk3ZGRhMTY1ZmRhNGU1MWExZWEyZWQzMGMzNWM3NDUwZWJlYzkzMTU1OWE1MjE4ZWU4MDlmNmQifQ"
+        },
+        {
+          "resource": "repo://src/me_windsor/build_app.py#L51-L51",
+          "version": "repo-lines-v1:sha256:68f5b63f110b076413530e3653a5fa4186417031731fed4658284dc6582c5a08:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjhmNWI2M2YxMTBiMDc2NDEzNTMwZTM2NTNhNWZhNDE4NjQxNzAzMTczMWZlZDQ2NTgyODRkYzY1ODJjNWEwOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjhmNWI2M2YxMTBiMDc2NDEzNTMwZTM2NTNhNWZhNDE4NjQxNzAzMTczMWZlZDQ2NTgyODRkYzY1ODJjNWEwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjdlNmM0MThkMTI0YWY4YWQ0YzVhMjk4NzVlYTk2MTQ1OTljOWRmYTg2MjlhYzc1ZTM3MGNkOGUzNWJmMzAxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmIzMzY5ZTAxMjVjNWQ1NDIyMjVhODk5NzU0YTM2OWEyMjA5NTE2OTZlYzUzNGI3NmM2MDA5NTE2ZGIyYTBlMyJ9"
+        },
+        {
+          "resource": "repo://src/me_windsor/clip.py#L28-L75",
+          "version": "repo-lines-v1:sha256:e6d5ffdd865e40b347187074745b0aaabb5d0b2cfcd8b6e80e8ea4f73b830d8d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMDliNGI1NTVkNDQ2MGNmNzE5ODg2NDU5ODk1NDRiZGQzNGYwOWVjNmJiNTQyYWUyOWQyY2IwYzdiYWM2MmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3OTVjMTU0NDQ3ODA3MzJhZjE4M2M0ZTgyMDA2ZDgyZjVjZmExZTRmMDYyMGQ0MjE2YTk0OTZiMzM0NDQzYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhNDczNGM4ZmRmNDkwMTYwM2Q2OTI2YzJiMjUzOWIxNWQzNTY4NzFiNmQzOGYzZTkzNjllNzZlOTE3NmQzOTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T14:35:40.650Z"
+  }
+}

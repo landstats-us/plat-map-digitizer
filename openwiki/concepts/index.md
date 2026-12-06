@@ -1,0 +1,8 @@
+# Files
+
+- [Output Format, Geodesic Area, and CRS Conventions](data-format-and-area.md) - Repo-wide data contracts for the Maine plat-map digitizer — newline-delimited GeoJSON output with 7-dp coordinate rounding (and its self-intersection gotcha), geodesic GRS80 area as the only acceptable real-world measurement, the WGS84-output / UTM-workspace CRS pattern, and the shared geo_utils.py helper surface.
+- [Georeferencing Without GCPs: Cousub Anchor and Sheet Placement](georeferencing.md)
+- [Labels, OCR, and Vector-Text Fusion](labels-and-ocr.md) - How each Maine town digitizer harvests parcel labels (lot ids, acreages, owner names, frontage dimensions) from raster/outline labels via Tesseract OCR and from PDF vector text layers with font-size classification, fuses the two sources for mixed sheets, and attaches tokens to vectorized parcels by point-in-polygon.
+- [Raster Parcel Extraction: Watershed Vectorization and Non-Parcel Filters](parcel-extraction-raster.md) - How the eight raster towns recover parcel polygons from scanned plat ink — binarize, gap-seal, distance-transform cores, cv2.watershed basins with RETR_CCOMP — plus the road-sealing/neck-cutting variants and the filters that keep roads, water, and map lettering out of the parcel fabric.
+- [Parcel extraction vector](parcel-extraction-vector.md)
+- [Scale Calibration: Trust the Measure Dict, Scale Bar, or Printed Dimensions](scale-calibration.md) - How each town digitizer derives its true ground scale — the embedded PDF /Measure dict (Windsor, Cornish, Otisfield, Livermore), the drawn scale bar (Newfield, Farmingdale, Pittston), printed frontage dimensions (Leeds), cousub-fit recovery (Parsonsfield) — and why the printed legend/title scale is never trusted.

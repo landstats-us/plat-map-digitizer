@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:fb6b2f53b46adcbf39cc86fd784c69c6a0ceb65ed71c1326f65d1913b596c591",
+  "claims": [
+    {
+      "id": "claim_c1943fa1e50c4194a598031f4f48d50f",
+      "statement": "Pittston's extract.py collects parcels from closed dark-gray (0.14,0.14,0.14) boundary strokes rather than fills, because every parcel (own=white-fill, adjacent=tan-fill) carries such a closed stroke; _closed_subpaths yields polygons from subpaths whose endpoints coincide within EPS=1.5 pt.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_pittston/config.py#L58-L60",
+          "version": "repo-lines-v1:sha256:e13a1ba77275ad15c58c0c0c32589e9780bece2632a15ff1a853e3246ba1431d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM2NGI5N2Q3NDgwZWNmN2E3OWM4MTVmMWMzMzY4YzZmYmQwZjIwYWQ0NWI3NGMxNTBiYzI2MWI0Njg5NTMwMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjhkYjc4ZTYwMmZlNzhlMDNlNjkyM2M0ODZlMWI4OWY0MjE0NTM5YWE3ZmJiNjEwODgzZTczNjViZGY0Njg3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDg3MTFjMWE4MzMwODQ2NjBmMGQwZDA3YjNlYzBkNDczZjQ5M2Y4ZDg3ZTA5ZDNlNzMwMGJlNDVjNTNhNjM0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWNjYTBkMDM1NWQzNjA4YTNiOWQ2ZDc0MTFmMDg0ODFjMmVmN2Y5OTFhM2FjYzYwY2ZjZTI4MjgzNGJkM2I0YSJ9"
+        },
+        {
+          "resource": "repo://src/me_pittston/extract.py#L170-L186",
+          "version": "repo-lines-v1:sha256:ca1937e8e64da89778ed9e1f006a23fdd5c65e7927076c1c5fa00ecd35a2325e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjNGE2M2U1MjA4ODE5M2JjMDM5NzJjZDE1NTExNDZiOTRiZjMwZWQ2YmNjOWU1MGQzMjIxMTFhOGIxNTA0ZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjYmFmNDk2ZjMzODUwZTFjZTMwMmFiM2I2MGQyMDQ4YTQ5OWNjYjBjMzQ5ZDZiZWVjMTY1Mjg2OWZlZDI5OGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlYTkyNTkxNmRkNzYxMGZlMzViZWY0YjYzNjM1Yzc1NTdiYzkwYTMyYjExZGI4ZTliNDNkNGFkZDZiN2NmNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwZTg1Mzk3ZDA4N2U2OTA1YTVjMzkzYTUyYjZhMmFmMGIwOWY0ZmM3MzVkZjFiOGE2ODc0ZTZlM2E1MTIyMzYifQ"
+        },
+        {
+          "resource": "repo://src/me_pittston/extract.py#L232-L246",
+          "version": "repo-lines-v1:sha256:c6936569c47c4743c73529abe2b56f5802f8fa632706720326a842a92fda964c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkOGE5ZTljMzI1MjgyMGM2NWE4MTY1MjBiOGRiNDkzMjI4MDg0OWVjOGM3ZDJlYjYyNzJhZmRmZWJlMDU5YzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2YWQwNTJjNDRiOTUzZjBkODMyODZhMmRkZGVjMjE4NWU3ZjE4OWRiMGU0ZjUwMmM2ZjA2ZjM0NzU4NDU0YTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5MzY0NjRmM2I2MzhkZGU5ODk2MzdlMmMxN2IzN2RkMzllMDIyMzBmYWJkNmJjOWRkZGFlMzViODQwZTE1YTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2MTBhMzhiMmIxMjZiNmNmZTQ2ZjFiODkzNjc3MTQxNTU4ZGQwMjFmOTMwNjY0ZTdmZmY4NGU2NGE2YzlmMzgifQ"
+        },
+        {
+          "resource": "repo://src/me_pittston/extract.py#L36-L40",
+          "version": "repo-lines-v1:sha256:de9b1ad7ada69fdcd7df192a7f2417ecceb417930255921bd310dba33a6957f0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGEyOWY4ODY3M2JjNDNkYjMwYjQwYThlN2RlZmRmZjE2OTExM2Y3YzdiMGEzMTc0NzNjNGIwYWIwOGNiNDVkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM5NzFhN2FhMjk0ODQ3OTFlZWMzMzczZDZkYTlhOGQ4Y2Y2YTJlMjkxYjZhNzllMjk4YjYxNzQ4NGFiYWMxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjQyNWI0ZTM4MzZmOGQyYWZkYzYxYzdiMjI0MTZkNDZmOWVkNjhkNmRiY2Y1NzZkMGY4N2MzNWRiNDk5ZGRkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODU2YTg1YTc3MThlMzY0MDFjZjk5OGU0MWUyYmZmMWVmZTI5OWIzZDJhOGY5ZmNmZjM0ZTQ0YWQxNDA3YTRiMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ca79eb8dcde445e499b535b03858973c",
+      "statement": "Pittston applies a leaf filter that drops container strokes: a kept polygon whose strictly-smaller interior candidates cover more than 55% of its area is treated as a tax-block/feature outline enclosing many parcels and is removed; equal-area (>=0.85x) nested duplicates are excluded from the coverage sum.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_pittston/extract.py#L256-L270",
+          "version": "repo-lines-v1:sha256:f68d22cb9834866b6b37ed8e7024eae680c97ff86737cb89a7942d89566b45a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzZjAzNzQwMTBiNWY1N2I4N2UwYTM3YjAwYjYxZDU3YzNlOWIxZjEyZGU4MjZjOGQzY2ZjODA4MGI3ZThiMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4YWU3NzQzMTRkNjEzMTA2NjlkMjdmN2U4MTcxOGYzNmUzYjU4ZmMzZjYxMDA3YmNlYjk2Zjc4OTk1NWJlMTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkNGU1MDhlYmE2NjRiZjIxYjE2MzBlNWIxNjRlYTIzMmNiNmM3NGMyNmU5N2NjYTFkNWIyYTBkNjIwMWUxYzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiZWE4MmQ5MjBlNTIwNWI0YTdiZWQyMjdiOTAxYjczZjI0YjA0M2VhNGFkNWVhNDNmMDJjNzhlN2EwZGZlODcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3de54b5fd10b40d88ed07bbc2a9bf2f7",
+      "statement": "Pittston's detect_neatline finds the map-face rectangle from long dark border lines (the full-height vertical divider before the title block is x1) so the legend's tan swatch, seal, north arrow, scale bar, and locator-inset mini-parcels right of the divider are excluded; candidates are kept only when their representative point lies inside the face.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_pittston/extract.py#L139-L164",
+          "version": "repo-lines-v1:sha256:5a5ffe4244618e25e048cfea8c7f79a6bd5b63cd939ba1ee195e251eeec77436:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3ZDZhMWYxMTc0MWI1NGY1NmNjMzJlYmQ2ZjAzMzFlYzFkM2Y5ODRmMDc0MGI2MGRlYzY0Y2M1M2I1MmRjZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4ODMxYWRkNGFhZmM1ZDEzNzJhMWUzZDgwZjM1YWFjYWZlOTk5YjgzZjRlNjMyMjYzOWY3OWIyZDZiZTJiNTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5Njc1NzJhZjc4ZWU3NjFiNWQ3YTk2MmE0MWIwYWY3MDdiYzEzNjhjZDcwYzY0NWJiZDg1OGRhY2YzNGY1MzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5OGUzZTRhMzU3OTVlM2IxNDY3MzlmMmE3M2EzNTM5OTYzMDFlNDg5NDliNDg1YmExZjgwODc4NzI4Zjg5MjgifQ"
+        },
+        {
+          "resource": "repo://src/me_pittston/extract.py#L200-L206",
+          "version": "repo-lines-v1:sha256:a3b8b7fde1b2655a3a0fcc67daa4181b95e43184c5ee995daa260733711bef77:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzk5MmY5M2YzOGMxNmIxZWIzNzAyNWQwZTlkOTlmMzU4ZTE1NDFiNTA1MmQ3NmNjZTg0NjQ5NjAwYjZhZWU0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTAwZjJjNzgzMTI5ZGQxN2VmMTYwNWQyMjVhNjE1YzI0NTNkOTI3MmM1ZjQ1ZmU1MGFmOGJjZjM4M2M1MTA4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTQ3MDc5MDNhNDVjZDM0OTFhNWRkYTUyMWIyNjlmNDU5NmQ5MTEzYzBhYTk1YzRlYjhkZjY5NjA3OGQwZjMyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDEzZTQ0NjkxNjA3NjZmMjM3NzNkMjg3ZjQ3OGQ3MTgwNzI0ZWJlY2JiNTdkYzk3MjA0NzMzNTc1NTljZmRlNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_822c908d15af4cd4b7c1f5f571108b60",
+      "statement": "Pittston drops candidate parcels contained by water or road-fill polygons (via an STRtree over those fills) and dedups near-identical boundaries processed largest-first (area within 2% and centroid distance <3 pt).",
+      "evidence": [
+        {
+          "resource": "repo://src/me_pittston/extract.py#L248-L254",
+          "version": "repo-lines-v1:sha256:ab23477daf458c9985e538cc8a62abea3f38e0f134e3378e8552b4424f9e2211:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGU3ZTBiY2NlNmIzODllNGI3NjFjMGU0OWFkNzE0OGM5ZTEzYTM1YWNiYjBlYmYxMzQ4NTcxMjE1YmZhOTUyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGEzMzNlY2I3MDgzMjEyZWQyZTUwYTU0ZWU4YzgzZTc3ODg4ZjFlMjZmYjFjNGQxY2M2ZGJlNGNkNTVkNTJhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2I3YWRhZTNjNDcwYjgyYTAwOGZhMDViYmIwNWEzOWRiYTI3ZWNkM2YxOWM2MjVlZTczODYyNWY1YTgxZjJhYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7e870a1036a644aeb78bef5c62d90203",
+      "statement": "Pittston tags each surviving parcel origin='adjacent' when its representative point falls inside a tan parcel-fill polygon (tan_tree) and 'own' otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_pittston/extract.py#L272-L281",
+          "version": "repo-lines-v1:sha256:f8149ae971cd2bbb6d5bbad7ea5c5204115648864f39f1f7f4d75d3c19178b13:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5ZWU0YWE0N2NjNjljNWY5ODFmYmE5NjVhZDc1N2E1YzUwMWQxNWZkMWZhZDM3MDVmZTJhMjQ2YTU4ZmU2NjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlZjVlMTBkMTdlOTMzNWIwODdhZjMwZGQxNzM0NjU2MjllZWJiZGY5ZGM4OTM4YTZkOTE2MjA2ZjhiYmNiZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxOTE2NDQxZWI3ZTYyMTFhNzk5N2UxMmU4NjMxMWRkMDhmYjQ2ZTE0NzNkYTc1MzkzMTczYWZjNmZiYzFmODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlM2U3ZTE3YjczNTNlMDRiMWUwODE0OTY1YWE2NWRmYjI0MmMwOWE4ODI3ZWZhYzlkMzk0Mjg2MDM2MWExYjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed78d58b5368407facb591a6c8b6d59e",
+      "statement": "Somerville's extract.py polygonizes a shared-edge boundary network (colors in BOUNDARY_STROKES, snapped via shapely.set_precision at SNAP_GRID_PT=0.75 pt) and keeps only faces that contain an extractable vector lot-label span (regex-matched, font size within LOT_FONT_MIN..LOT_FONT_MAX = 8..13 pt) as parcels, tagging each with its lot_id; unlabeled faces are dropped without geometric filters.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_somerville/config.py#L57-L72",
+          "version": "repo-lines-v1:sha256:cc4e771241df5d32bb696177c70b6bc73303187040876d2b5c18cfb814725b8f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0ODVkMWYxZjg0MTRlY2E0NWYzZWJkNTgxY2Q2MGJlMTlmZmY5ZjNiZDBkOGQ1ZjU5NDE0MDljYWRiZTg3ODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2YjVlYTMwN2Y5YzM4NTlmZTZiNWNjMGUxMTNjNGMyMDY3NGYzOTlkNTJmZTM4NDExYTQ2NDY3NzNmNTkzNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5NTRjZmZhM2EzZjIwOGQ5MjQ0ZDMxY2M5NWJkNDU5YWYxNGUwYTczNjVjMDdiMGMwYTk4NWM2ODBiNmQyN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5YjJiMjQyNTc3ODI3YjgwNDBhY2M2MGQ1NTk0ZWE3Y2M2NzkzMmM0NDJiZjI0NjUxNTE5ZjYzMWRiZjY3YTkifQ"
+        },
+        {
+          "resource": "repo://src/me_somerville/extract.py#L122-L147",
+          "version": "repo-lines-v1:sha256:3c6b99bf2eb33dc754e6e678b76b4b90d13b5b5e726bfbc972f42804f206672d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjZGNhZjhmN2MzZWZlOWMwMzIzNmI2YzMxYmI5OGQ5NDI5YTZhODcyNGY1ZmViNDJmZjk4NjFkNGZlYzBiYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmODA2YWE1ZTRjMzE1ODI3ZjFhNmMzMmMwZmVkYmVhMDk5NzdjZTdkYmUwNTc5MjAxM2ExNjIyMjJlZmEwZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2YTU4YTMwNjc2ZjMyYmVjY2QyNWIzMjUyYTI1MTZlZTZhNWJmYjNhYTU3NDMzYzM4OTg2MDQ0NzFlY2QwOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlZDc5NjNiOTgxZmJiMjA4YmUxY2MxM2I2ODAzZjQ4NTAzZWMxZTI2MDNhZGRiMTRjOWRlMjI1OTFjMmM0YjMifQ"
+        },
+        {
+          "resource": "repo://src/me_somerville/extract.py#L79-L90",
+          "version": "repo-lines-v1:sha256:3dda1effd4470f51060c5aea335801ce7c57286a1272076f05f79b45cc70c9d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwMTBiMTk0MTA0NDdjNDUxNDdkYzQ0MWY5NzBmOGY5NWExM2JlYjcyYzYyZGYzNjQ0ODljNTZhZDk3YzAwYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4NTVlZTc3ZDgzNDhmYjA4ZjY0OTMxNmM1ZWQ2YWVmMDBiMTA2MDY0OTg0MjQwYzc1OGQxOTFjMDIxYjBiNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiM2IwYmY2ZDIwMWZkNWM4NzE5NjRmYzMxMzUyYzg2NDdjODhjYzhjNmQ5YzE1MWI1NmE5Mjc0NGUzNTA4NmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d77606802f57444dbfbbc1c8cce24b60",
+      "statement": "Somerville adds the exterior rings of fill regions (water, wetland shading, 'Adjacent Maps' shading) to the boundary network as closing edges so lakefront lots whose lake side is a shoreline rather than a parcel stroke close into faces, and the town line is selected as stroke color COL_TOWNLINE with width greater than TOWNLINE_MIN_WIDTH (1.5 pt).",
+      "evidence": [
+        {
+          "resource": "repo://src/me_somerville/config.py#L60-L64",
+          "version": "repo-lines-v1:sha256:ea6b156506ddde421415717551884c66b881c41f3431c96ad2505d1534778179:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjhkOGM0ZmVhYWQ5ZDVhMDI4NWUyNmRhYTJiNTZiYjgyNTMwMzM1ODIzOTFjMjNlZmU1MzYxNzI1ZTA0ZTZhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBkYWMzY2RlNzFmYmI3ZGQwMDM3NGYwZWZjYjFmMjRmNTM5ZmM0OGFhNGIyOWY2ZDlhY2Y5NGFmODMxNWIyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDlmZTc5ZmNiZjgwYzc2ZDEzYTlmNjEwZjY2NzcwNjE3YzM0NTExMGVmN2JhMGM0OWJmOGJmYzEyNTA3NGE5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGM5MTA3ZDdlZjQ1OTM3MGI2ZTdlZWJiZmM1MDllZDJiN2E5NjRlZTc1YTFhMWJhZGQ2OWU4M2I3YmNlNzk2MyJ9"
+        },
+        {
+          "resource": "repo://src/me_somerville/extract.py#L100-L116",
+          "version": "repo-lines-v1:sha256:a3a2efc8e94726a0ee7d38a7143e43f85bf2adcf9b0d5655d3dccb1d4e3dae7e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllZWQ3Njg4MTNmMDk3Y2EwYWY0ZWY2MzFkZjBiODFlYWUzMjBlN2E3OGFjMWM5YWFmZmI3MjViYTk1NjMyMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzZmJiMjRjMmUyZjAwMjczMDliMzJkMzgxYjBhOTBhYmI5MTMxZDQ0YTZmNjM2NjE3NTA0YWRkZWVmYjc4MTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0YTE1YjZlNTNlZTY3MWZlZTRhMWYzZmIyMmFjMDRkZjJhYzZjOWE4OTJhZmU4YmIxZjUzZTE2N2NkNWZhYjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4d0af8231ad74c4e96fd71c05002468a",
+      "statement": "Farmingdale's PDFs are /Rotate=90, so extract.py maps every point through page.rotation_matrix into north-up display space before any geometry work, and uses a hardcoded NEATLINE=(236,19,1185,772) (a fixed GIS template identical on every sheet, per-sheet detection being unreliable) plus BAND_CUT_Y=718 to exclude the legend/title-block furniture band.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_farmingdale/extract.py#L12-L18",
+          "version": "repo-lines-v1:sha256:f3626be7e12969b42036ef7e4517b791e1b4a8c3d6c8175e5e0f8c1edb4de9f0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjRiMGM0YjI3NjM4N2I1YWFkNDM1YTcxMTRiNjk4NGM4MWQ1NWE4MWNhYjJlODkzMDQ0MmIxZDI5YTMxMzdkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGJkNGIyNGE1Njk2MzA4M2UxNWZiNmRmMTQyYzgzMzljZjEyMWRkNWQ4NjU4ZWZiMjFlNTFlOTBjMGRhMDUwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODQ2MGY3NDgzYWFlMjNlY2FhNGRlYTgyOTJlMjBhNTEzYTM1ZWM4ZDJmZGM3NDEyOTBhNGFlYWMxNDhmYzk4ZCJ9"
+        },
+        {
+          "resource": "repo://src/me_farmingdale/extract.py#L196-L198",
+          "version": "repo-lines-v1:sha256:f399ca80dc69bf21a0ec41a4bc1300f27420f2610da4e80a4182b4ddee7f4320:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmU4OTFiZDllNjMwZWRkOTcyZGM2MzM4NmViZjJkYTU5YjYzN2I1NWU4MTVjNWY3NTE0MWMyYzQ4OGZiZTJiOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTdjOGNlN2Q5NGEzMjQwOTllYzA2MDFkYTU0YjY3MTBjNWZkZjQ2M2UwMWVjZDQxYmNlZGYwNTA2NThhNGIzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjI3MWU5NmM1YjdmY2FiMjM2Yzk2MDQ5ZjZlZjM0ODY1NTE1NTAyZTIyOTU1Nzc5NDY0MWRlMDVhMDliZDlkZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGI4NzYzZThkYTdhMzNjOTZkMGVlOWNmOWIxYzEwZDQ2ZGY0NTBlZjQ3NjM4M2JjYjg4ZDhlN2YzZTljMGI2MSJ9"
+        },
+        {
+          "resource": "repo://src/me_farmingdale/extract.py#L68-L104",
+          "version": "repo-lines-v1:sha256:92dae80514d2e4ad4eca5b41aba4ea6999527784c4a3db02fd92d3ae4255f55f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyMGY0ZjQ4YzMyMmUyMmM4NDc0MWYyNDYxY2Q4ZGRkNzVlODljNDcwMDI3N2NjOTY0NDhhMGU4NzBiMGNhZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2NGI0YWEyZTI1MWYzZjU0NjU1NTMzMTQ1OTlhOGM5M2E5YWIzNGVlNzk5Mzk4ZGMzY2RjZmYzY2U4ZTMyZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlMmRhMWJhYTJkYjljZTI5MTdjMTViNmU1MjgyZjE5ODhkMmIxMDVkODAwNzg2MmE4MGU2ZmZiOGY5Y2ZkNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2NTQ4NTIyZGVmNTI2ODAwN2U3YjJhYzZhZjYyZjI0ZmEyOWM0Mzc3OWRlYTA0MGZhM2U2NDAxZTBiZDMwNTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_098988022aaa47a0a6c5a0e1ffef62be",
+      "statement": "Farmingdale selects parcel 'wall' segments as black strokes at PARCEL_WIDTH (0.72 pt) within WIDTH_TOL (0.22) or the teal secondary-boundary color; the width test excludes the dense black 0.36-pt lot-number glyph outlines from the network, and green (0,1,0) centerline/driveway marks are deliberately not collected.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_farmingdale/config.py#L72-L80",
+          "version": "repo-lines-v1:sha256:bbfaa8449e1943a279377c924005bb2e7e99156c9f930534521177c7af65bd78:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzllZWJhYzRjMmZhNTRkZWNiOWUxMTc5MTVhOGRiZmE2NzFmMWJiOWU4ZDEwNmEzNjFiYjIyMmE3NjY0NWNmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTkyNTBmYTRiZjc1MDQxNWRlZmFkMzE0OTFlNjVkOTIzNmZjNmM0MTkzNDIwMGQ5NzI5M2QxYTA4ZDZkYzg5YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjI0NDQ0OGZiNjgzYjc2OTFmMTRmYzNjNmNhOThlYzE0ODAwZTJiNjZhMjY4YmE1MTRhYjgxZjU5ZjVhMjI3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmM3Nzg4ZTFlYmEzNWYwZWUzYmVjMTM4YjQ4MzJiMzU0M2IyMjZmZTEyYWEwMmMwOTE5NWRmNTBlYjIwNGFkMCJ9"
+        },
+        {
+          "resource": "repo://src/me_farmingdale/extract.py#L76-L99",
+          "version": "repo-lines-v1:sha256:cee2fc81497c4b8ccdb02a1095a34d567db3631c96aa18f17461cb96a1d523ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwODk1OTZiYWE3ZTgxMGIyZDY0YjM0ZjM2OGQwNjVjNTVkZDc5ZTY1YmEzMzBiZTdkN2RkYWM5NWJiZDM4ODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkZDg2NDJiMWVhZGI0MGVkZWFjODBiMjhiMDFjY2U1ZTM0NGUyYzBjM2UwMjk2MTZmZTE1MTBmZWE2ZmZhMTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0NzBhMWM5NGUwNjkyYjUxZTQ5ZDU2YTc3YWUzMWZhYjNkYmQ2ZTg0NmM4MGQ0MGNkMjk1NzRmMzg5MGNkMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmNDZhNzkzOWU4NmMxMDE3ZmVlZmFhZGJhOWIzMjM5ODhlMTJmNDkwZTM1ZjM0YTdmMjUyMzQwZjZjMmFjMWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_65b203e6d20e43da99e197c66c876a09",
+      "statement": "Farmingdale's _bridge_endpoints closes hairline gaps by connecting each near segment endpoint to its single nearest endpoint on a DIFFERENT segment within BRIDGE_PT (3.5 pt) using a cKDTree query of up to 6 neighbours (mutual-nearest, deduped); nearest-neighbour-only bridging closes corner/T-junction gaps without the wholesale lot-merging a large snap grid would cause, and the union is then snapped with set_precision(SNAP_GRID_PT=0.8) and polygonized.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_farmingdale/config.py#L84-L90",
+          "version": "repo-lines-v1:sha256:a7607839b2e15bbfab2fe3a21973aa294d50a3b21fa50e7f5b79087b774fef90:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjhhNGIzOTM1ZDliMDViNjU0YjRiNzk0NmE4MDEzZjg0MTA3OTczZTkzMDQ1OTBiMWRjYWI5YTExNzk2NDM2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTdjY2ZmNWYwM2RjNWRkNTBjNTdiNDM3NjMyZTVhNGZmY2NjOTNiMGY1MGZiMTZmMmI3NDgyOTNkYjc1Yjc3NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmM3Nzg4ZTFlYmEzNWYwZWUzYmVjMTM4YjQ4MzJiMzU0M2IyMjZmZTEyYWEwMmMwOTE5NWRmNTBlYjIwNGFkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWU0ZmM1MmU2MGYxZjg4MzhjMjdlMGY3ZWJlMGZhOGU3NmI2ZDJlZWVhYzYwYzE5ODc1MzA5MWNmOTgxZTIwNSJ9"
+        },
+        {
+          "resource": "repo://src/me_farmingdale/extract.py#L118-L150",
+          "version": "repo-lines-v1:sha256:11f605bbeedc8cee36ea76201b05539a1b121cd1a235d1e13c98dff61276e5e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzMTM5NjZiMDQ3OGVmMDAwNDI4ZmM2NThlZDdhYzc0OTRhM2JhNGRlMjZjNjgwZjM3MzJiODIyZTNhMWZkY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MWMzMGE3N2Q2NmZiZTMwNjMxZGU0YzJkYTQ0ODI4MWVmMjNhM2ZkZmVkY2Y1ZmZiZDE3ZmJkZmNjMTJiZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmZjZmOGFhYzFjM2MxNWU3MGQ3ODBiZTlhMmRmZjRjZjM2OTdmNzE5OTlhNGQ2Y2Y4M2Y2NDVjZWFiODhkN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViMWZiNDMyYzk5YjY4ZjM0MWE4ZjkyMTM4YTkwZTU5YTJjMWY0YWYwNmU1NzlmODNkZjFlZDM4NDE5MTk1MTQifQ"
+        },
+        {
+          "resource": "repo://src/me_farmingdale/extract.py#L183-L190",
+          "version": "repo-lines-v1:sha256:efe4b77aa4ffa9775d839ea9cb602dc1b18ac3c6e2e637a150017accc07c1730:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmZkOTEyNGU2YjFlYTM1MDY0ZDg1YWM2OTM1Yjk2MWNlNDRhZDg3ZWZjYmE1NzExZjM0YWJjNTQ2NDkzZjRlYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGZkOWFjNGJlZTU3ZjVmYWQyYmQ0NTgzYWI0ZTAzYTdlMjJhZDBhN2I2OThhZjZkMjJmNTUwNDE1NzFmY2MzZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f2c3a24294164a62b50ba7e15d7de9fb",
+      "statement": "In Farmingdale, road ROW (gray 0.6), water (blue), and the brown town-line segments are added as closing edges alongside the parcel walls so large perimeter, road-fronting, and shore parcels close into polygonized faces.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_farmingdale/config.py#L77-L81",
+          "version": "repo-lines-v1:sha256:2223c323d4c20c7089454bc67a8df87632add1a220fc3feceacd5a91a66e73d9:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjg1OGJjMTA4NjM1MzI1ZTIxYWU2NjA4NTY5YWEyOGZjM2YzZDdiMjBmZjg4YzIxZDdhMmY2ODEyZjNhOWEwZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmIxNWZlZjBmOTgzMGUwYTE2NjUwMTU1MjBmZTIzYmFjMjIxYTg0NzdkZGQzNjgxNGUxZTk5M2EzYTVjMGVlNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzY2ZGNiYzMyZDNmZTMyMzM0NjA3NGM2MDhhODk4YjA3NzEyMjA1ZTMyMDVlMTRlODY0YmRmZTFlNjVjZjZkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmZhZTNjN2JmZmFmYWZkZWJhNzQ2OGExZjhkNjllZjc2NjAxMjg0ZWNhNGU3ZDRkNmU1Mzk3YzgzZGE4OThjYiJ9"
+        },
+        {
+          "resource": "repo://src/me_farmingdale/extract.py#L179-L183",
+          "version": "repo-lines-v1:sha256:69c768047c9b0d3d6467404421f551232a7645a79eeb99e16566f19a4cd4cbdf:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWY4YzdmN2MzMGIwMzYzZTUwNjc4NzdkMDdkYzc2ZGJlNWJmNDVhY2MxZmI2ODQ5OWI3MDI0NWU4MDZjOWUzMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTdlMzVlZDA1NzI3YzI3MjFkMGFjZjdiMjY1MzY2MGRiZTgxN2NmZjY2ZGM0ZTk1NjlmMjFkOGIyZmY2Y2ZjNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWMwMDI4ZTJjMDEzYWZiNjhjMTQ4YzllNzAwMDhjMTc5ZDY5OGRjMzY5YTYwZTU5MDc3ZmRiMjE0NGM3NGM2NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_62a202850f9c4a6eafec4730f80d3a8a",
+      "statement": "Farmingdale drops text letter-counter faces with a rotation-invariant median-edge filter: big road/place-name labels (MANCHESTER, WEST GARDINER, HALLOWELL, street names) are drawn at the same 0.72-pt black width as parcels, so letter counters polygonize into pseudo-parcels bounded by short letter strokes (~8-12 ft); faces whose median exterior edge is below MIN_MEDIAN_EDGE_FT (16 ft) are rejected while real lots have edges >= ~30 ft.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_farmingdale/config.py#L102-L107",
+          "version": "repo-lines-v1:sha256:c8a01b79c5ecd87240fe5522eb639c7f9af3cb4ea6dda37ac3dfe7e46f2eacb5:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmNlN2JiOTAzZjMzNzc5NmQ5MWRhYTczNjk1NTk1ZWQ2ZWI1NmMyYTdkY2UyY2VmMzM4M2E5OTYwMGY1MzllNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTZlMzY0YWJmNjhlNWQ2MzIxNjMyOWU0Y2M5YzAxMGE4YTZlNTk4OGZjNzI4NDkyMTUzMjQxMzJhNDFkMTk1YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWM3N2UzYWQ0MDUwZGFhMDlhYzJiYjU3Njc5NGZmYmI2NGUxZjgwMDFiMzkyOGUwMzQ5YzYwNjRkYzQ1YTY1MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDBlYzAzYzU4ZDFkNDAyYjA1YWJkMGUzNjQxZmZmZTY2NDJiNjBhYzk0ZDkzYTZkNmZiNzg3OGNhYTYyY2EwNSJ9"
+        },
+        {
+          "resource": "repo://src/me_farmingdale/extract.py#L219-L227",
+          "version": "repo-lines-v1:sha256:614f6e471cc1ea65b3de69969e32371820605a05726c54139521a0442fb4b0fe:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmJiMGJjNTJiNmRkMmRlZWY2NGIxMGJkODc4MDEwNDg0NDE4ZTE4Nzc3YmFkZTZhZmFjNGM4MWYxZGQ5MGY4NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjhmNGM5MjIyNzI0ZmJkMTdhZmQwMzNmOWE1ZTA3NjFjMDA1OWQ3NzI2NDc2ZjRjYTAwMWY0M2UyOTgwNjE5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmM3NmIxZTE1NWIzOTY2YjgxOWY1YmE4ZDlmMDQ0OGY1ZmNjMGIzYmYwZDc5ZmIxYWExMWMxNTc1ZThhYTEyMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ad4e841dcf7a4f90b94c1d3e685c66cf",
+      "statement": "Farmingdale rejects cased-road corridor faces by gray-ROW fraction: a face whose exterior lies within ROAD_FRAC_EPS (2 pt) of the buffered gray road ROW for more than MAX_ROAD_FRAC (0.50) of its perimeter is dropped as a road corridor/median/fork, while a genuine road-fronting lot (only ~one side on the road, ~0.25) survives.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_farmingdale/config.py#L96-L100",
+          "version": "repo-lines-v1:sha256:5e1e6462133d7635d085c444504093deac1622ab7ca2ce5bc575f0621f7281df:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY5MWY4NjExMTg3YjIyNmU3ZDc5NGY0MWRlZTBjZjUxZDk1NzMwN2E3YjA5MWI3YmU5NGE2YjVjOTgxYjNiYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWZkMDkyMjNmMzRmN2QyZmFkMWNmOTRmZmM2MDYyOWJhZDYwMWM1ZDMzYWMzYjY2MTRlYWZhN2QwMGMwZTE2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjQ5MGU1MmFhZTNlNTY5MGMzZjc1NzFhNjk2ZmM0ZDBmMzY0NGRmYjhmMjk1OTcyZjU4NWE3NTU0YmU4Njg5OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGUyMDI5YTg3NWZkYjY3YjE0NzVkYmFiMzQ5OTlhODkzOThjNjBlNTkwMGI2YWFhNTdhOGE5MzQyOWM4ZjAwYSJ9"
+        },
+        {
+          "resource": "repo://src/me_farmingdale/extract.py#L192-L194",
+          "version": "repo-lines-v1:sha256:d5c1c5dda78a825ba35ab3905fa396582069e044e1f9a38f6470257c57dac1cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmM4NjUxYzZjZTUyYzRjNWNlNTdhMzhlMDgxZTMzYTI5OTA5Y2MxZDVkZDI4ZTMxMTMyOTQwMTA1NzMxYjkwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQ4MjIxN2E4ZTlmZjI0Yjg3ZGRjYzg4ODEyODkyNDBhMDU1ZmYxNTk5N2ExNjRiZmQzYTYxZjk1NjdhODE4ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjZiNzU4ODViNDIwODQ3MzQwOGRmNTg0NjEzNzVlYjFmZTcwNjE2ZjQ2NTBjOTNhOGE0Mjg5ZTlkNTU4MDBlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGYxOTE5MTVhNTVhODRiMmVmOWJhNzI3NzBlODcyYTQ1MjJkNmMzMTFmYTlhMDk0Yzk5M2RjNTY0ZjhhZTE5NSJ9"
+        },
+        {
+          "resource": "repo://src/me_farmingdale/extract.py#L230-L235",
+          "version": "repo-lines-v1:sha256:b3bdf1a06b8957f615ed113853cc79c2439589938146be89cf007c44150a01dc:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDZhMWM3MTI4M2JlYjg5ZTYzYzFhYjI1MmU3MzEwYjlmMzI4NmYzNmNhZjk0NjA5N2FkZTIyMGIwYmZmNjZiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRjNmI3NTUxZmUyM2IwNGYwOWE5MjNkNDBiMjQ2YWY5MjkyNzBlYTZlZjZjYmU2OWU5NTY2NDJiMzBkZWI2ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjVlODg0ZGI3Y2JiOGI2YWM3NzI5YjRkNGMwMjIyODcxNDAxZTUzYTEzYTVmZTE4MDQwOTI5YmY4ZDJiYWRmOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjM2NGZkOWFiMWMyMTBkMGNjNDVjZTVjMjI0MmIyYmFkMTFmYmUzMWQyOTFkODU3MjA5MjE4NDAzMGEwY2M0MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_62067b41f1db414cbe84da90a4491e18",
+      "statement": "Farmingdale rejects black-stroked road and railroad ROW corridors with a geometry test — the local roads and the State-of-Maine/former Maine Central railroad ROW use the same black stroke as parcels, so only the Turnpike casing is gray — dropping faces whose OBB aspect ratio >= ROAD_AR (5.0) AND whose OBB short side < ROAD_MAX_W_FT (80 ft) AND which carry no lot label, unless a token inside the face bbox and within ROAD_LABEL_SPARE_PT (10 pt) of the polygon spares it; per-face visual QA confirmed this drops 14/14 road+ROW corridors while sparing the one genuine narrow remnant lot.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_farmingdale/config.py#L108-L122",
+          "version": "repo-lines-v1:sha256:dab1e3676893512cc2d87cba33baddc13a7454e4c9d251f77871e82729ad9b6f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxOWNiZTU1NWViYWNkNTYwYjVjYTFhNDBlN2FmMDY4OTQzODcwNDQ4OGRhOTY1YWNiMDY4NDc4ZmExZDExOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1MjliYzk5NDY0ZGQ0YTEyNTkxMDg0ODQ5OWM5MzJjMjEzMWZmZTlhOTNlYmY4YjliZTA3OWNiNjdiZjI5ODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2OTYzMWNmODY2ZWRlOGZkNGQyNmU0ZDk4MGQ5ODNiNWQ5ODk1Y2U2MzBkZThiZDYzY2MxNDAyODgzZTY5NDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0NWEwMDQxOWJmNDFjMjcyMzc5ZWFiNzkzYTM5YzJkY2RmM2U2NjUxMGUxZWU3Y2I5NmYwOTMzODg1OWM2NGYifQ"
+        },
+        {
+          "resource": "repo://src/me_farmingdale/extract.py#L241-L252",
+          "version": "repo-lines-v1:sha256:2939b65004f34589cfda2063eb2eb48edc120217cf252951c098f771f57a4a09:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0NTRiYjZkNzgwNzdkMmQyODU5NmQxM2YwZTJiNWIxNDA3OTY3OTUxOWE5NTkzYzM2MDk2NzU5OGYyODNiODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0YTFjNTdiZGEyOWNkOGQ5YWM4YzljOTNiMzg5ZWM2NzM2NzZhYzAwMTM1ZGFlMTU2NzA2OTlmYjA0ZjhmM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiMGVkNjFjYmM2NWI5MTZjZGQ1OThjYmIzNjJiMTQ4YTI5MWI4NGZiMDYzNGQ3ODBlZWY1OTY4OGZiM2MxNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjNjA0NjA0MDFjYjBkYzk2NDc4ZmQ1NzgxNjMyZGYwYjkxZDJiYzk4YWE5MjczOTBhZmU4MjU4OWE0YzMzYTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4d78c846d7b24ac48e5080dadd78f50a",
+      "statement": "Because Farmingdale PDFs carry no extractable text, lot_tokens OCRs the map face at RENDER_DPI (300) with pytesseract --psm 11, keeping LOT_RE-matching tokens with confidence >= 30 while dropping a NOISE_TOKENS set (scale-bar numbers, years, round distances), tokens hugging the face edge within 26 pt (adjacent-sheet 'M14'-style references losing their 'M' under OCR), and anything below BAND_CUT_Y; tokens are cached in <sheet>.ocr.json and preserved when running with NO_OCR=1 so geometry can be re-tuned without losing labels.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_farmingdale/extract.py#L153-L177",
+          "version": "repo-lines-v1:sha256:cac3b3a40f552cf194fe24d6e843446013eee2fca36bad15e48b4aeaad01fca0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjMzE1ODU2NmZlZjQwMmEzNzUxODU4MDUyZmFlMDQ0OTVlYzk3ZGQwZjQ0NDQxMGQ0NTE1MmExYWJjNTg2OTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjZTViY2JkMDY4YTczMzFhNGRhMjU5NTkxZDIzZGI4ZDE0ZTlmYTBiZGY1MmU2MGE4YWRmYzU0M2E0ZTQ1ZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3YzJhNjI2YTJlNDgzMWQ4ZDZkMzYxZWMxNjIzYWFiZjQ2MjdjZDUyNGRiNGMyNGEwNmYxMzAwOTI1ZmJjNjIifQ"
+        },
+        {
+          "resource": "repo://src/me_farmingdale/extract.py#L256-L268",
+          "version": "repo-lines-v1:sha256:ac4c86b4cf06053e09fadd61e0e6483cfe2785e66f369a089a4bf7b596ec4ccd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2YWQwNTJjNDRiOTUzZjBkODMyODZhMmRkZGVjMjE4NWU3ZjE4OWRiMGU0ZjUwMmM2ZjA2ZjM0NzU4NDU0YTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyNmU0MzY4ZjIxZjg4OTFjZWQyNGNmYWY3Y2EzYmY5OTg1YjNmNDY5ZDRhNjgyNTZlMTYwOWQ2NTZmMWE3OWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjNjA0NjA0MDFjYjBkYzk2NDc4ZmQ1NzgxNjMyZGYwYjkxZDJiYzk4YWE5MjczOTBhZmU4MjU4OWE0YzMzYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzOWFjZDdhMGJiNWNiZDhlYzA4NTcxMTBhOWM2Nzg1NTc1ZjMxY2E5NGQzYmU1ZjE4MTcyNGRjZGZkZDUzMzIifQ"
+        },
+        {
+          "resource": "repo://src/me_farmingdale/extract.py#L288-L293",
+          "version": "repo-lines-v1:sha256:ba2f77157ad26d577d9a978cb860cf0f2645543988a39356180bb2e97ad167c9:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDc4YjNkYjAyYjNkY2JhODVkMWVhYjQ0NDBiMjBhOTUxMGNmYmJhN2Y4NGE2YzFhZTNkNGFlZmM4Y2Y4M2M3ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDI0NTA5OGM1YmUzNTllM2Q5ZTFkMDc5NGUyN2YwYTQ5Y2MyZGFiYTg4NTIwYjNhNGFmYmUwODM4NzY4NmM1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTdlMTJlOWY1NGU3MjNjMjM4ODI3MzZlNDhlMDQ3YmI2OGVmYWM0NWQyNTk2YzdkN2Y0OGJjMjA3MmUzZjA0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWFiYWI0ZDM3OTgyMDhiODM1ODZlMDJkMjJlMDA5YWM1YTQ5YWJmYjUzMmM3MTcyZTE0ZGZhNmJlOGUyNjQ1OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c1c5715aaeff40c7ade34ccddb117b29",
+      "statement": "All three vector extractors classify drawings by matching DeviceRGB stroke/fill colors recorded in per-town config.py against per-channel tolerances (COLOR_TOL ~0.03-0.06, wider for town lines), making the palette the extension point: a new color in a source PDF is ignored until added to config, and Farmingdale/Somerville threshold tuning happens entirely in config without touching extract.py.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_farmingdale/config.py#L72-L122",
+          "version": "repo-lines-v1:sha256:5889cedc3ccc26a7d254f5cab340c599d4509ef28b1159fdc263a302fb56c581:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5ZWViYWM0YzJmYTU0ZGVjYjllMTE3OTE1YThkYmZhNjcxZjFiYjllOGQxMDZhMzYxYmIyMjJhNzY2NDVjZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1MjliYzk5NDY0ZGQ0YTEyNTkxMDg0ODQ5OWM5MzJjMjEzMWZmZTlhOTNlYmY4YjliZTA3OWNiNjdiZjI5ODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyNDQ0NDhmYjY4M2I3NjkxZjE0ZmMzYzZjYTk4ZWMxNDgwMGUyYjY2YTI2OGJhNTE0YWI4MWY1OWY1YTIyNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0NWEwMDQxOWJmNDFjMjcyMzc5ZWFiNzkzYTM5YzJkY2RmM2U2NjUxMGUxZWU3Y2I5NmYwOTMzODg1OWM2NGYifQ"
+        },
+        {
+          "resource": "repo://src/me_pittston/config.py#L57-L68",
+          "version": "repo-lines-v1:sha256:7409a0bce391955b678345fb9e58cd9f1acee74228ffef3136ee4e73dd2a9cdc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhNjdhNWFiMjhjZjA5YzM1OTE4Yjc1YWFmYmExNGYzNmI3OWM5YTZiZDNmNjBkOGYzODBhZGQzNzRjM2QyNmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1NjQzYjIwZGQ4NDFkNGZhM2I5ZTZlZWNmOWQ0MGY3MTExZTczNjliOGE4MTE2YmJkNDFjNWY3NWZmOWQwMGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3ZmJhOWI1ZmQwYzQ0ZDc3N2M3YjM4MzcyYjg0NTRmMTk0Mjg4MmQ4Y2U3ZjNkOWY4YWY3NjdkNzEwMDdjODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1M2JhYzMyNjcyMWQ4M2NhYzQ1MzAzODY0Nzk5YTNlODc1ZjM5ZGQzNjA3ZGMxZGYwMjI1YTYzMzY5ZjhkOGUifQ"
+        },
+        {
+          "resource": "repo://src/me_pittston/extract.py#L36-L40",
+          "version": "repo-lines-v1:sha256:de9b1ad7ada69fdcd7df192a7f2417ecceb417930255921bd310dba33a6957f0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGEyOWY4ODY3M2JjNDNkYjMwYjQwYThlN2RlZmRmZjE2OTExM2Y3YzdiMGEzMTc0NzNjNGIwYWIwOGNiNDVkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM5NzFhN2FhMjk0ODQ3OTFlZWMzMzczZDZkYTlhOGQ4Y2Y2YTJlMjkxYjZhNzllMjk4YjYxNzQ4NGFiYWMxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjQyNWI0ZTM4MzZmOGQyYWZkYzYxYzdiMjI0MTZkNDZmOWVkNjhkNmRiY2Y1NzZkMGY4N2MzNWRiNDk5ZGRkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODU2YTg1YTc3MThlMzY0MDFjZjk5OGU0MWUyYmZmMWVmZTI5OWIzZDJhOGY5ZmNmZjM0ZTQ0YWQxNDA3YTRiMCJ9"
+        },
+        {
+          "resource": "repo://src/me_somerville/config.py#L57-L72",
+          "version": "repo-lines-v1:sha256:cc4e771241df5d32bb696177c70b6bc73303187040876d2b5c18cfb814725b8f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0ODVkMWYxZjg0MTRlY2E0NWYzZWJkNTgxY2Q2MGJlMTlmZmY5ZjNiZDBkOGQ1ZjU5NDE0MDljYWRiZTg3ODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2YjVlYTMwN2Y5YzM4NTlmZTZiNWNjMGUxMTNjNGMyMDY3NGYzOTlkNTJmZTM4NDExYTQ2NDY3NzNmNTkzNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5NTRjZmZhM2EzZjIwOGQ5MjQ0ZDMxY2M5NWJkNDU5YWYxNGUwYTczNjVjMDdiMGMwYTk4NWM2ODBiNmQyN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5YjJiMjQyNTc3ODI3YjgwNDBhY2M2MGQ1NTk0ZWE3Y2M2NzkzMmM0NDJiZjI0NjUxNTE5ZjYzMWRiZjY3YTkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T14:35:40.650Z"
+  }
+}

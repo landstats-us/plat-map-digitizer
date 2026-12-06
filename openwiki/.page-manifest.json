@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/pipeline-stages.md": {
+      "pageVersion": "sha256:6cbcd1cf84f705aab037a44d99a3c50caa66c60902cc333b04918821c57d0bcf",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "6c85c5d3-9242-4b16-baa7-f28059565360",
+      "gitHead": "f23cdd8e798bda10133ea6570039c9b4c2d78099",
+      "sourceFingerprint": "sha256:a0b988d0bcc7519d77f8dccf1c32409b12989ad195b0df612743c69ed0528524"
+    },
+    "/openwiki/architecture/repository-layout.md": {
+      "pageVersion": "sha256:563c9a39e337fe0f47de171f4c2a4025e21d407024f2aeea8ea084fde0a8c855",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "6c85c5d3-9242-4b16-baa7-f28059565360",
+      "gitHead": "f23cdd8e798bda10133ea6570039c9b4c2d78099",
+      "sourceFingerprint": "sha256:a0b988d0bcc7519d77f8dccf1c32409b12989ad195b0df612743c69ed0528524"
+    },
+    "/openwiki/concepts/data-format-and-area.md": {
+      "pageVersion": "sha256:7a8ef26944d1aae44cce8998725249830e069fcf9d494f3be519116d1ae7a808",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "6c85c5d3-9242-4b16-baa7-f28059565360",
+      "gitHead": "f23cdd8e798bda10133ea6570039c9b4c2d78099",
+      "sourceFingerprint": "sha256:a0b988d0bcc7519d77f8dccf1c32409b12989ad195b0df612743c69ed0528524"
+    },
+    "/openwiki/concepts/georeferencing.md": {
+      "pageVersion": "sha256:4c496b739057d9e69a80ab5d561800910da2d41e161cd1df0377f81eb3f39fbf",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "6c85c5d3-9242-4b16-baa7-f28059565360",
+      "gitHead": "f23cdd8e798bda10133ea6570039c9b4c2d78099",
+      "sourceFingerprint": "sha256:a0b988d0bcc7519d77f8dccf1c32409b12989ad195b0df612743c69ed0528524"
+    },
+    "/openwiki/concepts/labels-and-ocr.md": {
+      "pageVersion": "sha256:1f938059d9433851795c5abbd01d55caeb9354d012b577b15ea580ad7d18666e",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "6c85c5d3-9242-4b16-baa7-f28059565360",
+      "gitHead": "f23cdd8e798bda10133ea6570039c9b4c2d78099",
+      "sourceFingerprint": "sha256:a0b988d0bcc7519d77f8dccf1c32409b12989ad195b0df612743c69ed0528524"
+    },
+    "/openwiki/concepts/parcel-extraction-raster.md": {
+      "pageVersion": "sha256:dfc2df7820a5d5d3ba992b15f9c62156fc96c618b1614ffaab37135abf02c035",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "6c85c5d3-9242-4b16-baa7-f28059565360",
+      "gitHead": "f23cdd8e798bda10133ea6570039c9b4c2d78099",
+      "sourceFingerprint": "sha256:a0b988d0bcc7519d77f8dccf1c32409b12989ad195b0df612743c69ed0528524"
+    },
+    "/openwiki/concepts/parcel-extraction-vector.md": {
+      "pageVersion": "sha256:fb6b2f53b46adcbf39cc86fd784c69c6a0ceb65ed71c1326f65d1913b596c591",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "6c85c5d3-9242-4b16-baa7-f28059565360",
+      "gitHead": "f23cdd8e798bda10133ea6570039c9b4c2d78099",
+      "sourceFingerprint": "sha256:a0b988d0bcc7519d77f8dccf1c32409b12989ad195b0df612743c69ed0528524"
+    },
+    "/openwiki/concepts/scale-calibration.md": {
+      "pageVersion": "sha256:6deaad14d932c0857bbf13b3eca690aa8281f69ccc391ab59eb48c2032d2c71a",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "6c85c5d3-9242-4b16-baa7-f28059565360",
+      "gitHead": "f23cdd8e798bda10133ea6570039c9b4c2d78099",
+      "sourceFingerprint": "sha256:a0b988d0bcc7519d77f8dccf1c32409b12989ad195b0df612743c69ed0528524"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:8eb9a8ec96315fd35381cf1f49257a537a0c1145f1d5c608c0e95a40d021747d",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "6c85c5d3-9242-4b16-baa7-f28059565360",
+      "gitHead": "f23cdd8e798bda10133ea6570039c9b4c2d78099",
+      "sourceFingerprint": "sha256:a0b988d0bcc7519d77f8dccf1c32409b12989ad195b0df612743c69ed0528524"
+    },
+    "/openwiki/towns/raster-digitizers.md": {
+      "pageVersion": "sha256:46c66e73147bb537c7f7a598b04e9591d938e28fa3898d52aaef536012f74401",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "6c85c5d3-9242-4b16-baa7-f28059565360",
+      "gitHead": "f23cdd8e798bda10133ea6570039c9b4c2d78099",
+      "sourceFingerprint": "sha256:a0b988d0bcc7519d77f8dccf1c32409b12989ad195b0df612743c69ed0528524"
+    },
+    "/openwiki/towns/vector-digitizers.md": {
+      "pageVersion": "sha256:6e04a31bc05e7eeebab32421595998e484f598889e6a73113ca4276d8ba63ce6",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "6c85c5d3-9242-4b16-baa7-f28059565360",
+      "gitHead": "f23cdd8e798bda10133ea6570039c9b4c2d78099",
+      "sourceFingerprint": "sha256:a0b988d0bcc7519d77f8dccf1c32409b12989ad195b0df612743c69ed0528524"
+    },
+    "/openwiki/workflows/add-a-new-town.md": {
+      "pageVersion": "sha256:51101afac16cc838fa9a0f8629dcdaf5946e2fd8d823125857cb6475e3e9f86e",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "6c85c5d3-9242-4b16-baa7-f28059565360",
+      "gitHead": "f23cdd8e798bda10133ea6570039c9b4c2d78099",
+      "sourceFingerprint": "sha256:a0b988d0bcc7519d77f8dccf1c32409b12989ad195b0df612743c69ed0528524"
+    },
+    "/openwiki/workflows/run-pipeline.md": {
+      "pageVersion": "sha256:ad2b3cf4d31c4a8ca6199a6914e5b2197c4e7398c3de3b26a05e96b4ca8cad04",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "6c85c5d3-9242-4b16-baa7-f28059565360",
+      "gitHead": "f23cdd8e798bda10133ea6570039c9b4c2d78099",
+      "sourceFingerprint": "sha256:a0b988d0bcc7519d77f8dccf1c32409b12989ad195b0df612743c69ed0528524"
+    },
+    "/openwiki/workflows/validation-and-qa.md": {
+      "pageVersion": "sha256:9d38214ea1f296f8bb756747fc4d1dabe3d2b3959460d38bf2de834af303d0f6",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "6c85c5d3-9242-4b16-baa7-f28059565360",
+      "gitHead": "f23cdd8e798bda10133ea6570039c9b4c2d78099",
+      "sourceFingerprint": "sha256:a0b988d0bcc7519d77f8dccf1c32409b12989ad195b0df612743c69ed0528524"
+    }
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:dfc2df7820a5d5d3ba992b15f9c62156fc96c618b1614ffaab37135abf02c035",
+  "claims": [
+    {
+      "id": "claim_4ec30d044e33421282056a14d4077568",
+      "statement": "The watershed raster vectorizer binarizes ink at a per-town INK_THRESH that is the key tuning knob for faint scans: Leeds/Otisfield 140, Temple 150, Newfield 160, and Parsonsfield 195 — the high Parsonsfield threshold exists because the 1976 linework is faint/anti-aliased and a strict <128 threshold leaves boundaries broken and lets large parcels leak into the road/exterior network. Cornish and Livermore instead pick the threshold from the raster class (flattened RGB sheets ~160–165, crisp 1-bit ~128–135).",
+      "evidence": [
+        {
+          "resource": "repo://src/me_cornish/vectorize.py#L54-L56",
+          "version": "repo-lines-v1:sha256:627d37365dd879bc8ab7eca2fa075899e9086c85539973f3113a7af09f518eb9:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM0MGIyY2VlNjFjOTEyODU4YzE0N2U3M2Q2YjU4MzJkOGU2ZmYzZmExNzYwM2ZjNWEzMWFiNTdjM2RlZGU0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2NlMmQ2OWNkOGYzZjgxY2U3MTdkOWU5MzZlNTkwZGQ0ZGJiZTkxNWExZWY3NjExZTA2ZjU3OTg5ZTE0YWJmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGE3MmYxNWI0ZjE2ZDM4Yjk0OTU1ZjU2ZDcwZDg0MTQzMDlhYzEyZWRkMjhlY2U2OTFkN2Q0OTI2NDQ1ZmIzZSJ9"
+        },
+        {
+          "resource": "repo://src/me_leeds/config.py#L92-L92",
+          "version": "repo-lines-v1:sha256:312c5b4b79658affe20766c4eb3bb548ef35c8a724f17cf762d5f5773b5b9969:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzEyYzViNGI3OTY1OGFmZmUyMDc2NmM0ZWIzYmI1NDhlZjM1YzhhNzI0ZjE3Y2Y3NjJkNWY1NzczYjViOTk2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzEyYzViNGI3OTY1OGFmZmUyMDc2NmM0ZWIzYmI1NDhlZjM1YzhhNzI0ZjE3Y2Y3NjJkNWY1NzczYjViOTk2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjVmYzFiOTNlYWZhY2VjOTUyMjY4OWEyZWQxOWVhNWQ3YjA4ODdiMGY2NDhkNTI0MzZkOTY0ZjNlNmY5ODE2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2YzNzZiZWZlY2E1MDM1NzhmYjVmMjRjZWQzMGI4YjdmYzQyOGJjNDMxN2VkYzA2YTRhODk1ZjA1ZTBjNmI5NiJ9"
+        },
+        {
+          "resource": "repo://src/me_livermore/vectorize.py#L48-L50",
+          "version": "repo-lines-v1:sha256:627d37365dd879bc8ab7eca2fa075899e9086c85539973f3113a7af09f518eb9:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM0MGIyY2VlNjFjOTEyODU4YzE0N2U3M2Q2YjU4MzJkOGU2ZmYzZmExNzYwM2ZjNWEzMWFiNTdjM2RlZGU0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2NlMmQ2OWNkOGYzZjgxY2U3MTdkOWU5MzZlNTkwZGQ0ZGJiZTkxNWExZWY3NjExZTA2ZjU3OTg5ZTE0YWJmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjc5NDcwNTMyMDdhMmZiYWM2OWRhZDA2ZWYxODI2YTVmOTk3NjZiNjQ0OGZhMDI4YTQyM2VkOWRkMGI4YzhmNCJ9"
+        },
+        {
+          "resource": "repo://src/me_newfield/config.py#L60-L60",
+          "version": "repo-lines-v1:sha256:a5564becc48c97d7bd8ce605ab4aca6b27328fd1f7063d8c3759d165f8e8e521:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTU1NjRiZWNjNDhjOTdkN2JkOGNlNjA1YWI0YWNhNmIyNzMyOGZkMWY3MDYzZDhjMzc1OWQxNjVmOGU4ZTUyMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTU1NjRiZWNjNDhjOTdkN2JkOGNlNjA1YWI0YWNhNmIyNzMyOGZkMWY3MDYzZDhjMzc1OWQxNjVmOGU4ZTUyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmJmMTAwNjMxNDY1ZWQwM2QyN2ZkNzExOGIwODlmYmEwOGIwMjBiODQ2OTcxYWM2ODQ3NjJhNTRiOWU5NjQzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWUzMzZkMDk4ZDE2NjAzNmQ5ZTBkZjEzMzMyMTg2OTgzMTI2NDQ5Njg0MzNkNmQ4M2Q5YjNmMWVmM2E0ZDVmYyJ9"
+        },
+        {
+          "resource": "repo://src/me_otisfield/config.py#L111-L111",
+          "version": "repo-lines-v1:sha256:312c5b4b79658affe20766c4eb3bb548ef35c8a724f17cf762d5f5773b5b9969:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzEyYzViNGI3OTY1OGFmZmUyMDc2NmM0ZWIzYmI1NDhlZjM1YzhhNzI0ZjE3Y2Y3NjJkNWY1NzczYjViOTk2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzEyYzViNGI3OTY1OGFmZmUyMDc2NmM0ZWIzYmI1NDhlZjM1YzhhNzI0ZjE3Y2Y3NjJkNWY1NzczYjViOTk2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGE2MzgwMGUzMzgyYjU0ZGYwMmQ4NmY0YjcxN2IxNjhhY2E2YzE1NjYyMjdiZDg2YWI0NzlhNzRkYjQwM2I0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2EzM2YzMmM5MmFlODhkMmY2YjFmMzlhZmUxY2RiNDljMTkyMTEyZGUxNGQ3NGM1N2NkMjg0M2Q2ODViNmM3MiJ9"
+        },
+        {
+          "resource": "repo://src/me_parsonsfield/config.py#L68-L70",
+          "version": "repo-lines-v1:sha256:629ebd055a95dfa4fd4de80e56f98c332d597d7cc277b68e11127854def91ef4:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTVhZWU1Zjc1ZDNiNDk0NTEyMWFkZTI3NDljODY5Y2FmNzU2YTE3OWVkZjRmNGVjNzE4ZDc2Y2Q4ZTZjYmZhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjUyODNkMDMxYmJmMDI2YWJmOTEyMWVhYTFmYWJhOGRmYzY4NjY1Y2YxYjM5YmQ3YTlmZDU3M2U2YzY3ZDBjZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQ1MzljZmNkMzZjNjUzNDc1YTAwYWZkMThlMDM5ZjA3YWI1NmRmYzk2MDJhZGVkYmYwYmIyYjJmNTJjZTQ3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjliMDRjNmYzYzJkMWQ2MWM2ZWNhODQ4M2YzNTViYTg5MjAyNjU1NTFhMmExYzNmZjlkOGZhYzFlNmUzN2UzNiJ9"
+        },
+        {
+          "resource": "repo://src/me_parsonsfield/vectorize.py#L31-L36",
+          "version": "repo-lines-v1:sha256:2a730bfa4e581437843af6751f924fb600e37c8a484bd00cc546e5f1663374eb:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJjMDhhYjg2ODI4YTI1NjEzMjcyMjAxOTliMmU4ODQ3ZjU3NDc1OTI3NGI1MjU4ZmU1NTU5ODBhZDBmZWZiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTFmZjdjM2I0N2M0OGQyMDE0MjRhNTgwNGEyZTU3YzIzNzY3Njc2ODliN2FmYzc5ZmVlMDFjMTIwYmIzYTBlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmNiN2UzZmVkZDkwY2Y2YTlmYzE4MDlhMzk4NGVkZjNlZWJlYTYzODA0ODY1ZjZlOTY2YzllY2RhYzBlZmYzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTE0ODJiMTZlMDQyYjBkYTEwNmJiYWVjNjU0Y2ExMDlmZjFiOGQ0ZDdlNDAxN2E5YTNlOWY0NTRkMzczMTBmMiJ9"
+        },
+        {
+          "resource": "repo://src/me_temple/config.py#L122-L122",
+          "version": "repo-lines-v1:sha256:9426f641b36277bed2c80b8273bc6b4df8a5936473eb19a948cdd3d8e69f324c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQyNmY2NDFiMzYyNzdiZWQyYzgwYjgyNzNiYzZiNGRmOGE1OTM2NDczZWIxOWE5NDhjZGQzZDhlNjlmMzI0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQyNmY2NDFiMzYyNzdiZWQyYzgwYjgyNzNiYzZiNGRmOGE1OTM2NDczZWIxOWE5NDhjZGQzZDhlNjlmMzI0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzA3ZjgxNDczMjI1MWZkYjJjZDE3NTRiYjE3NmM4ODJhNjljYmRhZTU4MmUwNGU1NTRhYTdkMDYzZDRlNGY4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzRiZmMxZWE2NjgxODRlYTdkOTQ4ZjhjOWZmMDg2NDViOGJjZWZkZThmMzkxYjhjNDhkNjVkMzcwMDI1OGQyNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f8152dfa558c4789a4d70436f8f529e4",
+      "statement": "All watershed-region vectorizers seal boundary gaps before core-seeding: an isotropic morphological close bridges hairline breaks, then short horizontal and vertical directional closes bridge dashed lot lines, so parcel walls are continuous enough for the watershed partition not to leak. Parsonsfield uses deliberately wider kernels (dpi/40 isotropic, dpi/13 directional) than Newfield/Leeds/Temple/Otisfield (dpi/90 isotropic, dpi/26 dash), relying on the watershed to re-separate parcels that the aggressive sealing merges.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_leeds/vectorize.py#L80-L90",
+          "version": "repo-lines-v1:sha256:480fb23e3c00a5957acaa3aee31f5f7984130ccdca592d396c2bd40a85434d1d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMjI2ZGU4NDYyZWQ4NGFjYTQ0NjExOTExNWYyNTk1NmZiOGYyM2IxYjVmZGZlYzI4OWFiYTliOTZlYmM1NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmOTY2MWE5MjQ1N2YzZGRlZTU0MDE3MDFmNTJlNTk5OWQxYzk3YzFmYzM1Yjk2ZGQzZjdhODE2ZTc1YWJmNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViN2NjNTUwYTQ0YTUyYWRjYmRhMTA4YTYwMzgzODlhMDBjOGVhMjIyNDZhZDEwNWFiYzgwNDhjNmJlNjFmMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyNjE3YzkwMTkwZmY4ZjIyYTBlMTQyYjU1NjU4NTYyOTdiNWE1MmVjZjM4NWM2ZWFhMjlhYzdhZDhjYWZmZDYifQ"
+        },
+        {
+          "resource": "repo://src/me_newfield/vectorize.py#L60-L70",
+          "version": "repo-lines-v1:sha256:93f08b3ca0f2cd573a398b27e3af2d05b7a691f265316682391f9b761634896b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3YWI0ZjJmOWM2ZDE1ODViY2MxYjI4MTVkZDU2MTVjNmI2NzNiNTdkNDI1NjM3ZDkwNDc5NDBiNDRkYzIzM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3NGNhMTNjY2I3Njk5ZmQyMWIzYWNkODhiYzFhYmU2NjJkMGEzNDA2MDQ4NGJlMjM4YjZjZDdhNmJiZjYxZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyMmVhNzJmY2MwN2U2NmExZDRmYjZlYTJhYmNhOGJjYTNiNDFmZjVjNmZlYWMyMTFhN2UzZDYzZDVmY2YxZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5YTMzMTlmM2ZlZjE2ZmVjMWNiYTk2MDllZWQyZmQyMWMzODNkMzllMWVkOTJkODhmYzE0Mzk1OTY3ZTJhZTEifQ"
+        },
+        {
+          "resource": "repo://src/me_parsonsfield/vectorize.py#L48-L57",
+          "version": "repo-lines-v1:sha256:de7649bd652bd8f822911473c5feb42b4322d87ec4ceece1ba087ef61dca6a7f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3YWI0ZjJmOWM2ZDE1ODViY2MxYjI4MTVkZDU2MTVjNmI2NzNiNTdkNDI1NjM3ZDkwNDc5NDBiNDRkYzIzM2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiZmE2MzEyYTBjNTcxNDA5ODNlYmE1YTZiMTEzMjhiNTZlNWNkNDNiYWUxYWUzZjk3N2FlOTliNTVmMmIwYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlOWZmZTY3M2Y3ZmQ0YzY3OTYzNDlmY2Y4NTljMDhlYmM3YWJkODZhMmE4NDc1MGU3OTFmYWZkNjA4OTNhY2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f4a5e2d24e904da8b027db7cfb76a90f",
+      "statement": "The core watershed method seeds parcels by distance transform: cv2.distanceTransform over the whole free (non-wall) space, connected components of DT > neck become watershed markers, and cv2.watershed floods them back to the ink ridges so the sheet is partitioned into disjoint basins — zero within-sheet overlaps by construction. Thin road corridors fall below the core threshold and are absorbed to their centreline rather than seeding a basin; Livermore frames the core radius physically as CORE_RADIUS_FT = 16.0, just above a drawn road half-width.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_livermore/vectorize.py#L104-L113",
+          "version": "repo-lines-v1:sha256:f5cc0b4d7125b2c5e6a3a708c67658a35426c9f3d43faf0838948e22443b0da7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhOGNlMDVlNzYwYTliMTliZjI3OGM1Nzg0ODcwZmE2OWJkYzhhZmY5ZTk4ODEwN2UwYWI3YTdjNDczMzVhMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjZjUyNDdlY2U4OTM5OTE5MDQ4ZWFmZWE4ZDY4Y2I1M2Y0NmVjYWQ3MmU4OGNkM2M1MDkzM2MwM2VmYjY2MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2ZjAyYTZkOTRiOTA2OTdiMWFlYTc1Y2QyMGY0N2RkMzViNzY0NjFkYWZkZTM3MzA3M2ViYzU0YzU4NTU3NTcifQ"
+        },
+        {
+          "resource": "repo://src/me_livermore/vectorize.py#L11-L14",
+          "version": "repo-lines-v1:sha256:5682af97612509bed2d97e632091b3a2b787657f46efa82726511cb79aa2a470:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODc0MjYxYzg1NWRiNmZhN2Q0ZmYxZjllYTZjMDU4YjhjYmRjOTRkMGE2YTRiMmMyMDg5OGM1MjQyNzQyOTE2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDQwNzM1NWM0NmYzZjg4NDVmOWRiM2E5MjcyMmJlMjA3MmU5OGRkNWVlN2UzOGVmNDgwOTQyYmNmMzY2ZDFjMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWM5YzRiZWQxZGMwM2EwODM0OWZkZDZlMDAwYWMzNWI0OWQ0NjQ3NTAzNGM4NWNmNTlmYTIxODNlMDc4MDQ4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjMzZmJmZmU0MjdkMDIxODBhM2M3ZmEyZWEyODdhN2I1ZGJkNWRiMGJlNDM3ZjAzYjYzOGU2YjdmNGUyMGI1MSJ9"
+        },
+        {
+          "resource": "repo://src/me_newfield/vectorize.py#L16-L19",
+          "version": "repo-lines-v1:sha256:0829af83b0ab44b944665d84b5aa644b8d0d0e0b0a6ef65532d197d0b2fe9f2e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmI5ODg1MzYwYzdjN2YxZjQ5YjkwZTg5NGRkNDQ5ZTY5MzkwMzhkOWJiOTEyN2I4NTFjNGFmOGQ5MmM3ZTcwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzczMzg1MTYzODg1OWM3MGQzOTNiMjgzMTZhZjQ3NzM0YzdjNGQ1OTZmNzU3ZjlmMTE2YzY3NzliMGM3NzNlYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODc1ZjlkODA2YWEyYWEwMDUyYTkxYmQyYmFiZmRhZDEyMmJkMGZiOTI5YmMxODc3OTdlNTQxYTZkMGVhODU0OCJ9"
+        },
+        {
+          "resource": "repo://src/me_newfield/vectorize.py#L72-L80",
+          "version": "repo-lines-v1:sha256:9054ca52dd32f8d828d0899cbde57e9e4364a856ffa15fee07ecbb56a0faba00:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTc5NDJmMGRkYjI3NjljYTE0ZGUwMzJmNjdiMTk3ZTc1MTRhZmYyYjM3YWZiMzA2YTM5OGMwNDcwNTMxYjBmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzA5OWYyNzJmZTYxZDg4NDRhMzdkN2Y1YjIzZGQxNjBkNWI1MDg0MzdiZGMyYTkwZWVmZDM1MTY3MjMxNTIzZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWRiNzQ5YjJlNzdlNGZlYTliZTVjNTYzNDM0YjAzNDFjODcwMjRjOGJiOTc0ZDk1NTdkZTFmZjBlMjllZGRiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmFiYWQ1YTcwMmMwNjMxYWUyMzQ4ZGNhMTNiMDdmMzU3MjljMTc3OGEyODBkN2E5ZDE3MmM2ZjY0MGJhMzQ1YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_425da8761f524d669906f8afff297fcc",
+      "statement": "Basins are traced with cv2.RETR_CCOMP so an enclosing parcel becomes a polygon with a hole where an inner parcel sits instead of overlapping it, and a hole is kept only when another basin's marker occupies it (hole centroid sampled in the marker image); holes that are road/exterior/noise leftovers are filled, buying coverage without reintroducing overlap.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_newfield/vectorize.py#L96-L125",
+          "version": "repo-lines-v1:sha256:54b08bbb7c0f370c5f149fdf771cbceabe493e6979bfaedeb85e2973756e6651:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4OWU0NzVhNjRhMmY0ZjczNzg1YzAxNzA1NmExZDIyM2VmNGM1YWE2YjUxMzNjNzg4MDFhNmM3MTVmNjJhMGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyZjA2ZGFlNjVmOTdkMDIyZGJlMWJkZTAxNTI0YTZlOTZiYjU3NzNlY2FmZmE1MDUyM2NmYjJkY2JlMTZhNDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3YzJmMWYyMjQxMjg3ZTg2OTVhOWUxZTNkZmE1YzY2ZjQ4ODhiNWFiNGI3ZTBkNDdlNzFjNmY1NTg5YzQxMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0NTA3YmE5MThkNjNjZDIyMjlkZTMwY2I0ODRjNzAwYjUwMmYwZGY4MmE4NzMxODgxMTgwNjEzYjU0YmNkMGUifQ"
+        },
+        {
+          "resource": "repo://src/me_parsonsfield/vectorize.py#L107-L142",
+          "version": "repo-lines-v1:sha256:d4f598def3c964d581f7349a74873c93ef795c79e80e829bdbf8074b0d6bf096:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2YWQwNTJjNDRiOTUzZjBkODMyODZhMmRkZGVjMjE4NWU3ZjE4OWRiMGU0ZjUwMmM2ZjA2ZjM0NzU4NDU0YTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwZGFmMTk5Nzg1ZjgzNWJiZTczZDQ4NDMyYzg0Nzg4OWUwYzUxN2U4ZjZmYmU3MmY2MGIzOWNmZjFkYzA0NjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkMWNjZDViM2E1Y2Q1ODBiNWExYTYyNzY1NDEwZDFhZGFkNjA1MzBiZTZkZTA1NWZkNzI2ZjNkNjEyMjljNzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5NGZjNzI0ODNiNzFmYjZjODU0Y2RkZDcxZjQ0NTExYzdmMjM4ZDQwMWM1MTBiNzExYmMyYTUzMjc1MzZkMWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_077e4e2b029f415e886a1794506194b3",
+      "statement": "Windsor uses the pre-watershed region-polygonization baseline — connected components of the background with the largest component dropped as the road/exterior network — and its ~67% coverage ceiling is caused by large road-fronting rural lots leaking into the largest background blob through a single boundary gap; Cornish's docstring identifies this same road-leakage mode (e.g. lot 10A, 361 acres) as the dominant raster coverage-loss mode.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_cornish/README.md#L103-L106",
+          "version": "repo-lines-v1:sha256:4450f9dd01c67ad79443a9e0bae2a6b4eb433a8fc22471af95503919cc34aa67:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTVjZWNkMjNmZjE0NzY1ZGM5MTQwYjdjOGRhZjI3NDQxNDhlOGNlOTcxODY0YTRhNmM3MzhlZGYxN2ZiMGEzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDFhNzE2ZTAzYTM5ZDhhMjdjZWJlMzk0MWU1YTNiYWQwMTFlNjJmMGZlNDcwZTk0ZWQzMzM3Yzc3NTk0MjU0ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTdlY2QyMjc2YjU1NzM1MThmNTQ5ZTY3ZWM1Yzc1ZTlhZDA3NDE3ZmM5MzgzMTM5NGY0ZmRmZTIxYmE0NjRiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDgyNDNiZjdiZWY5MjNhOTliYmVjYjlmZDBmY2VjN2M5MmIxYzM3NzkwNGQ2NTc3N2JmMWY2MTRjN2I4NGE1OSJ9"
+        },
+        {
+          "resource": "repo://src/me_cornish/vectorize.py#L1-L10",
+          "version": "repo-lines-v1:sha256:9ebac3d89501f6681897e56569c57accd31248eb440168b2e2675daaa26863ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMTFlM2JjMTU0MzU1Nzc5NDUzZmRhMzQ3ZjEzOTE4NmVkMTcwYzZmYTBiNzU0YmE5MmM3MzQwZDgzOGIxMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2ZWZmMDI3MGViOGYwZDdhMGNkOTA1YmM1N2ZlMTdiYTA2NWY0MDhmZTA5ODZmY2NiODQ3YWZkOWNhZDg2ZTQifQ"
+        },
+        {
+          "resource": "repo://src/me_windsor/vectorize.py#L1-L10",
+          "version": "repo-lines-v1:sha256:83a912c07e46160b2b6ac6e645ea9455ca3c9d833bc8c435dfd0eaae7b75587a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2NTBhZTYyZWZlZTliM2M1MTI0MzgwY2ViNTdmNjU2ZTI5NzMzY2NmZGZmNGY0NWEzMzE3YTg3OTIwNWY5NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmZmYzNThhMjliYjI5YjMwNTFkMTFlMjNlOWI3ZTI4OWRjYTc4ZGFhNzg0ZjA0MjkyMGJhMWFmZDYxYmFjMjIifQ"
+        },
+        {
+          "resource": "repo://src/me_windsor/vectorize.py#L63-L70",
+          "version": "repo-lines-v1:sha256:b577c09dfdd0b1312e02244498a45a07a3730cfd737ef313488ba455a440ffa5:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE3OGIyNDVkYTUxY2FmZWNhYzk3OGNhYmUwMTMyODY1N2ExODE3MGU1NzZkYTJjYjM4MDFmYjRmNTcxMDg0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk5ZDJiZTVjNWVjMTYwZGI1MzIzNjYzODQ2OTM2ZTJjNWQ3MTBkYzM4YjMwNWJmZmRjYjMxNTMwMTg3M2Y0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTc5YWQ2YzA2YmJiOTU0ODE3OTk2NTMwZjViOGQ1NGYzODI5ZDFkMGNiMTk2Mjc4YjdhNTk4ODAyZTc4NTVlNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmU2YWRhN2IwMTQxMTA0NzU5NjcyZjc3YjA4MTg2MTEyZTNjZmQyNjBmZTg0OGUxNzgzNDkxZGY4YzIzNjY3NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_205bc5c6e6224a1989febe909a2a6436",
+      "statement": "Cornish runs a road-sealing watershed: white pixels within ROAD_SEAL_FT = 20 of a wall become wall (filling thin road corridors and intersections), the exterior is identified by flood-fill from the frame border rather than by largest-component, and cv2.watershed regrows parcels to the original ink ridges so parcels meet neighbours at road midlines.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_cornish/vectorize.py#L11-L20",
+          "version": "repo-lines-v1:sha256:8d75425cb398ac4b1a050159a4e6c1551c9890c198373ee7ceec95ad3f6df582:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0NGYzMzExYmZmNmZhODRiOThmODkwN2M1MjQyZmZlN2U0ZmVlY2NmZDllMTJjMTVjMTBiODcwMTA4MTA2YzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlNmU2N2FkYjZhZTliOTUyNWMzYjI0NmRmMTBkNDNiNjQzMGM1NWZhNzI1NDI0NzZiODExNzg2MGFiNzc3ZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1YTkzZTBlYzBiZjI3Mzc5ZTQwNjJjNTVlMTIxZWU0ZTFiMTgzMDM4MWMzNDUzOGNmN2MxODM3MjA2ZTFlODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkMzdhYzVjNzNiZDgyNjRjY2ZmNDUwYzRkZmU1ZmQ2NDRhMGJhYjcxMWYzOWM0MGJlOTY4YTRiYjFmZjI0ZDgifQ"
+        },
+        {
+          "resource": "repo://src/me_cornish/vectorize.py#L38-L40",
+          "version": "repo-lines-v1:sha256:858f4cc5d59e6786c9c4e1651ec41f970f6fb099bea58d9682e43f09a1d82d84:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWMzYjFiMmRkOTAxYWFlMDkyMjNjY2VhNTY4MWE2MmY0MmY1YTNjODhmMzU3N2ZiNzljYjQ3MmNlZmJkNjQyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY2N2Y5NzMzZWVlODBlZmEwNWJjZTA2MTk3MTA2NWIxYjYzZGI2YWUxMWNjMDgxMmM0OTljM2M1NzIxMzUwNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTdmMWIxZDExZTI0MDliMzFmNGU1Zjk0OTQ3Yzk5NzNiZGUxYThjMGFhODI2ZmRkZGQ2YWY2M2U4NGVlM2VmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjliYzdmMWViOWRiNmRmNjM0MzM4NGI4YmRhMDY3MTQ4ZjljM2RlM2VmNDQ4NWRhZmFkZGUzMjIyZjFlZGM3MyJ9"
+        },
+        {
+          "resource": "repo://src/me_cornish/vectorize.py#L94-L106",
+          "version": "repo-lines-v1:sha256:001f104e48eea372cb08fa9e11d8106bc2ecc7f5363681c7f272130a9ee97006:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5MWM3NDY4OTkxNGRjMTkyZGYyN2JkMmYxYWY3YzhkMDFhNTc1YTRiMTA3YzBjOTI1OWQ4MzM5OTExMjFiYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2OTlkZDk1NjE2MGY2YzcyZWY2NDA0NGZkODQ2MTU0ZWUwOTJiZTNmMDYzMWE1ZDg0YTJjODdjZjgyYWI2YTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZGM0MjI1YzVlYThjMjljYTMwODgwMTZhYmRhMDNmZGIwMzc1MTcyMGRmNzM2ZDMyMDNlNmY1OTM2N2E1NjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkYWQ1MjhhOTJmMjAxMDcxZDFkM2U2NGI2ZmY2MGYwOTlhNTk4ZWQ2YTEyNTI2NGY3M2E0ODIyYzAyZjFjYWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c04436e701e46ccaec03c3a86d15068",
+      "statement": "Cornish recovers interior parcels swallowed by the exterior flood via distance-transform neck cutting: it DTs the exterior mask, keeps DT > RECOVER_NECK_FT (55 ft) as the true exterior core, and re-seeds every non-border-touching component above a ~0.05-acre core floor as a fresh watershed marker with the necks blanked to unknown; this lifted coverage from ~64% (naive region method) to ~82% (measured 81.3% of 14,317.5 geodesic acres).",
+      "evidence": [
+        {
+          "resource": "repo://src/me_cornish/README.md#L103-L106",
+          "version": "repo-lines-v1:sha256:4450f9dd01c67ad79443a9e0bae2a6b4eb433a8fc22471af95503919cc34aa67:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTVjZWNkMjNmZjE0NzY1ZGM5MTQwYjdjOGRhZjI3NDQxNDhlOGNlOTcxODY0YTRhNmM3MzhlZGYxN2ZiMGEzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDFhNzE2ZTAzYTM5ZDhhMjdjZWJlMzk0MWU1YTNiYWQwMTFlNjJmMGZlNDcwZTk0ZWQzMzM3Yzc3NTk0MjU0ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTdlY2QyMjc2YjU1NzM1MThmNTQ5ZTY3ZWM1Yzc1ZTlhZDA3NDE3ZmM5MzgzMTM5NGY0ZmRmZTIxYmE0NjRiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDgyNDNiZjdiZWY5MjNhOTliYmVjYjlmZDBmY2VjN2M5MmIxYzM3NzkwNGQ2NTc3N2JmMWY2MTRjN2I4NGE1OSJ9"
+        },
+        {
+          "resource": "repo://src/me_cornish/vectorize.py#L108-L131",
+          "version": "repo-lines-v1:sha256:19e28f33980b3f8468ac2ce25d048395716d228be0ad236129899793a82de622:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxNGVhYmQwNjEwOWQxNWY3YTM5OGI0MjM4YzI1OGI5MDkxNTU4MzdiZGEyNjVkMTQzOTZhY2YxZWE1NDUyYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzMGFkZWRiNTliNTJiZTMwNzUxMjg4ZmY4N2ZjYzk3NGIwZTE3M2MwMmJlZjdjOGNhMTRmZWZiNGYzMGY3MmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhY2NiM2EzYzk2YmU1YzgyNWNlNjMxNDg0Y2I4MGRjNWRkOWE1Y2JmZWI3ZmEzNTY0ZjNmMjEwZWE3YmNkNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkOWEwNjU1NWYxYWE2YmMyNzIyY2RmMWE1ZDYwZDRmNjJjNzI1NTgyZmEwZjgzMjJjNzY3NmYxNTI2MjIwMjMifQ"
+        },
+        {
+          "resource": "repo://src/me_cornish/vectorize.py#L40-L42",
+          "version": "repo-lines-v1:sha256:baf45f10b3c01c7403180a0100b80f68fd8e7576ed98874646b125a33aa40cb1:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY2N2Y5NzMzZWVlODBlZmEwNWJjZTA2MTk3MTA2NWIxYjYzZGI2YWUxMWNjMDgxMmM0OTljM2M1NzIxMzUwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGFmM2RhNmUyMGNlYmIyNTNhMjNlMTVlODBlMjQ3YzlhYzczZWJjNTk3NDQyNjIwYTJlMGRlNDUwNjA5MWIyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTM3OTllMjQ0OGY5YWM3ZGY3NzRlNzVjMGE1MTA1YzhkZGJkNzBlN2I1MTc2ZTUyMzQ1NmNkYTQ0ZGZiZTRmMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTNhZGExNDg4MDY3NzgzNGNhMTQzZDVjMWZjZThkNzI5ZDE4M2ZjNGIwZDJjMGI4OTlmYmZhMjZhYTM1NjQwZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_327bf04b6b14453e8f82361a0ae7f5dd",
+      "statement": "Leeds, Temple, and Otisfield seal dense-ink printed furniture (title blocks, legends, Leeds' stippled water) with a textblock_walls mask: local ink density is box-blurred over a ~0.7-inch window in a bottom band of the face (Leeds bottom 24%, Temple bottom 26%, Otisfield bottom 20%), pixels above 20% local density are marked (dense text inks ~20–40% vs parcel linework < ~8%), only components ≥ ~0.81 in² are kept, and the mask is ORed into the walls; basins more than 50% inside the mask are additionally rejected post-watershed.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_leeds/vectorize.py#L121-L124",
+          "version": "repo-lines-v1:sha256:8ab7ad33940f1ac6e94561ba9b7a4dbbd7178d7049e21ab23cf6bf247378b1f9:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjU5MDVjMzE5YjdmNTdmYWE0ZDI5MmRiYjQ0MzVhMzU3OGViNWQ3ODM5NTRjNTI2MzcwNjc2YjNjNTk1YWVhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjA1MjgyNWZlODdiODg2Zjc2Yzk5MTkwNjgyNzNiZTUyZTM5ZTc3MzUwM2RkNDY0NTRkNWJlYzhmNmJjYjJkNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjMwNjMyYzkyNWI4ZDU4YWZjNjE0YTRkMmJiMDlmMTE1YjkzMDAyOTcyZTZiZTU1NzIyNzZkZTBlOWNjOTZhNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjEzMmU5NGNiMDk5YjRiMGIxN2E3MTVjZjU2OWE4NDg5MTk5YWU4N2NlMzI1YzAxZDJhNTMxOWNhMjAwMTBiZSJ9"
+        },
+        {
+          "resource": "repo://src/me_leeds/vectorize.py#L39-L61",
+          "version": "repo-lines-v1:sha256:0baf68dc47ccfd6d416b952114656dd1b041b3ae11ad08d387a06fca4e7b8a19:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4NDU3ODMwOTY5OWM2N2M2NDY2OTNjOWZkMzVjZTU0NGU1ZWUzNWMyNGUzYmU3NWE0MmNhYTgzYmQ2ODM3NjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhOWRmYmVkY2Q2Nzg4Y2U1ODNmYTkwMzM4YjY2ZDFhNDlhZGVmMzMyYzNlYmE4NGNlM2VkMTJiMmE5ZmM0YzEifQ"
+        },
+        {
+          "resource": "repo://src/me_leeds/vectorize.py#L92-L96",
+          "version": "repo-lines-v1:sha256:96e8e39bd7f12f07f9613c0dc57145267ae04ff20004f5d1a21b8967316c9a4f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQ0MzMwODk0MzRhMzAwNDEzNDA2YmQ1YzcxMTI5OTM5NDkxNTlhM2FjZTNiZTA1YjIzNzFhZjBlM2Y4ZjM5YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmNhMGMzZDc0YjljZGVmMzc3NzM3MjAyZDQ0ODMxNzBjMzlmNTljYmJmMGYwOGYxNTJmOGM2NzFhYTU4MjAwMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2M5ODYwNDZlM2Q1MDQ2Y2RiOTQyODZiYmY4OGI1NDdjNDFlZWM5MjE4ZWVhNDQ1ODllZGNiZGFiMGU0YjJmOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzM2ZjFlYTVjNjRmMTQzOTg2YWNmY2RkNWFkZTZiNGY2N2U5ZDRiZDMyNThhZDM5NzFlOTkxYmRiYWZhMzczNiJ9"
+        },
+        {
+          "resource": "repo://src/me_otisfield/vectorize.py#L40-L60",
+          "version": "repo-lines-v1:sha256:9d71d7bcff70bac187681acb8a4cefb52324494b5cecbad6afc79387229e4ffe:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwZGVkYzY0ZDAwYmRiMzI5ZGRkZTZiNTM0NjEzNmEyM2E2NjEyYjg1ZWFjMzI5MWI4MmRhOTVmNWVjMTU5N2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0OTMzMjdjNTViODIxZTBkMTlkMDRmNjM5YWI1YTRhZmIxYTAyOWY3ZjcyODMxZWYxZWNlMWVlYjYwYjFkMWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmZjYxZTY0MjA5YWE0YjRkOTNmYTdiNWQ0OWJkN2ZjYTFhMGI1ZTA1ZTYzNmEwODM2MTRmMDg0ZmUzOGE4NjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2NTAxYWU1MzJjYzRjMTA1ODZlNmEwYjA4MGM2YTkyNDkyNDQ5NmE2Njk0MGUzODkyZmM4NzRkNjVjNDM5ZWEifQ"
+        },
+        {
+          "resource": "repo://src/me_temple/vectorize.py#L41-L62",
+          "version": "repo-lines-v1:sha256:f7e1b0bc1c44e377535b3fbb5ea6ddbc9ad2814b92533841ad1b41a111297423:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4NDU3ODMwOTY5OWM2N2M2NDY2OTNjOWZkMzVjZTU0NGU1ZWUzNWMyNGUzYmU3NWE0MmNhYTgzYmQ2ODM3NjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhOWRmYmVkY2Q2Nzg4Y2U1ODNmYTkwMzM4YjY2ZDFhNDlhZGVmMzMyYzNlYmE4NGNlM2VkMTJiMmE5ZmM0YzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6667444cb59a434b93a06c6d53c5397f",
+      "statement": "The standing non-parcel requirement is enforced by a rejection rule set in vectorize.py: a minimum-parcel area floor (MIN_PARCEL_FT2 — 4000 ft² Newfield, 0.12 ac Temple, 0.18 ac Leeds/Otisfield, 0.02–0.04 ac Cornish/Livermore), a max-inscribed-radius sliver test (12 ft floor Newfield/Leeds/Temple, 16 ft Livermore) that drops thin road casings and stream traces, and a road-ribbon test in two dialects — min-area-rect aspect > 5–6 combined with short side < 70–80 ft (Cornish, Livermore) or inscribed half-width below a sliver/narrow threshold with low Polsby-Popper compactness (Newfield, Leeds, Otisfield, Temple). The aspect rule is deliberately tied to small width so large irregular but wide lots survive.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_cornish/vectorize.py#L158-L172",
+          "version": "repo-lines-v1:sha256:0410546560c9258d7a354ccfc89fd13e878a9af0da3b7838bb4e8c5bdd524e79:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4OGY1Nzg2ZGYyNzI0YmE5Zjg0ZTljYWRiNWI3NDM0YjNlNmY3MzAxZjM5ZjI5ZmUwZWU1NmE1ZDgyNDczZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwNTQ4MzA0ZmIzNWFlMjgzYzJjOTMyNGNhNjMxZmYzOGIxZGZjOTBjNzAzMGU2NDJiZjY3NjQxYzQ3M2ZkYjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4NTliNzIyMTU0NDBhZDE3NzQ4MjRkYTVmM2MwZWJjYTQ1Y2RkN2M5NTkxZDk5Yzc4MDZhOTA0MTg0NWUyNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5YTNiNjc1NzVjMTE5NjkzMjM1NWY4YTI3ZmViZDdiYzk3MzJmZDk0NTQ5OGFiMjI3YTI0Mzk0MzQyNjNjNmUifQ"
+        },
+        {
+          "resource": "repo://src/me_cornish/vectorize.py#L44-L49",
+          "version": "repo-lines-v1:sha256:59690e3677b625414f4a2c2d4626541a223c199631c486755deb682e741975a7:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTVmNmYwMzEzY2EyZjczMGNjNzExMjU3NmIzZWNjYTEzODc5NmZkMjNiZjI1ZjcxOWFmNGM0ZTZjNjlmNDNiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjliYzdmMWViOWRiNmRmNjM0MzM4NGI4YmRhMDY3MTQ4ZjljM2RlM2VmNDQ4NWRhZmFkZGUzMjIyZjFlZGM3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGNjNzc5MzEwNTk1ZjFmZWJlNDI2MWNhZTMwZWZlYTM4OGZkMGQzMWI1YWVmYjBkMmMwODAyZjFiNTNkMzUyYyJ9"
+        },
+        {
+          "resource": "repo://src/me_leeds/config.py#L93-L101",
+          "version": "repo-lines-v1:sha256:41c55bf089d6b6c0dd4466c8272098c3f528d1c6633d6ba5ad5ac4645e58d680:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTM5MmQwOGNhOTAxOGNkOGViNzBmZDFkNDY2MWI5OTM3NjcxNmU1MTc0MzBlNzM1ZmU0YzI3OTc1NWRmMzQ0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWYzNDc2MjE1ZThmNDMyYzU3ZGFmOWM1Nzg4ZjkwNmU0OTdlMzQyNDcwNTFmMWQ1MmZhNzI0MzM0MTFkNTk0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTExZGM4NWI5MzU0ZWIxZTIzMWU5NmY4ZTcxODViMjRmMjZhMjFlYmYzZmUzZmMyNDJiNjMzNmQwYjZmYmE0MiJ9"
+        },
+        {
+          "resource": "repo://src/me_leeds/vectorize.py#L155-L162",
+          "version": "repo-lines-v1:sha256:a0c778577346c19db938250f9732288183b67ac33113cae31cb219d817822ad5:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjBkYWYxOTk3ODVmODM1YmJlNzNkNDg0MzJjODQ3ODg5ZTBjNTE3ZThmNmZiZTcyZjYwYjM5Y2ZmMWRjMDQ2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2UwZDA1ZjA0ODQ4NzA5NzgyY2EwZWU1OWMxMGU1ZDQwMDkwZmRiNmViYmI1NWJiMDMxYzAwYTI0YTZjZjJiZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWYzY2E5Y2VhNDJjNjgxNWJmZjI3N2M2MTM1ZDc5MmI3ZDVhYTQ2YzI2OGYyZmM3MDQzMGEyNzY1MzdkNTVmMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODIxMGFhODg1Y2QyM2RjOTA5NTFhZmVmODFjMDNhOGQxN2EyNmE2OTAwODgwYWY3OGVhZDUxOGVkY2E0NjM2YSJ9"
+        },
+        {
+          "resource": "repo://src/me_livermore/vectorize.py#L33-L40",
+          "version": "repo-lines-v1:sha256:19c5bac6f004acf3c336874f57125e6a6e88a03eecd63678f05f1470266deaed:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjRiODA1M2RlYWQzM2JhZmM0MjU2N2ZmODc3MzU0NzUzMzM1NjMyOTI4MTU3MTY5YjUzNzE0ODg0YWY1ZmQ5MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWJjZDU5YWU1Y2RjY2ZlMmQ0NTFmYzJkMjZjZjE5MmIzYmViZWU2MjdkYzlmOTg3MTNjMmZlMjViOWJkZTRmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjBkYjk1MDZmMDllZWYzMGNmNDliNThjZGZiZjNkNjkzMzliMjg0MmViN2I2YjQyOWY5OWIyYzgwYTkwMTcxYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTg2ZjgzNWUwZDBjNTAxYjk1ZjljODM5MmZlYTgyNDA1NTc0MmZjYjY3ZjdmNmVkMjhlOTNiNWMzY2U4MTZiZSJ9"
+        },
+        {
+          "resource": "repo://src/me_newfield/config.py#L59-L68",
+          "version": "repo-lines-v1:sha256:03a9a46f4598283959cef88c7616a258516d8835b3fa1242bf30471a5bd8a51d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4OTNmZTViNGEyOTkxNjZjODg0MjYyNzFjZTBlYzc4ZDZjYjE5YTc4NjU2MTY3MjU0MzM3MWEyNTc5OGY1MWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDJmNzNiODIyY2M0MGE2ZWNhZWZhZjc0MjE1YTEwMmVjOGZkOThhODI2ZTRkODQwMzllOGM0OTNjOTE4MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5NjIxYzYxYmNmOWM0MzQ0NWJkOTQ4YzIxYzI0MzIwNzRhOWVhZmIyMzhhODVmMzE2MzA5ZmIxZDg3ZmVkYTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkNWViNjQ1MDU5ZGRmNDc3NGY3ZTY2MTI4ZDJjMDQyMGU5YTQ2N2FiYzY1ODY1NmFlMGQwZTUyNDEyNGQyMWUifQ"
+        },
+        {
+          "resource": "repo://src/me_temple/config.py#L123-L130",
+          "version": "repo-lines-v1:sha256:686244789b99b42033f30d014da2fdfbec504e6723ba657849c315829ff2ebfe:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTMzMGY0YzhjMGM2NDhhNWJhZjQ4YjI5OGNkM2UxMzJlYzFjZDhhYTRmZmEwODIwNzI1ZTRlMWY1MWJiODk0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmU0YWQxOTIwZTljZWYwYjliNTcxYTFjYWYwNzNmMjljNjkwNzgzMTI0OGJkYTVlYzI3MWFjMGVkYTM3OTNkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2RkMDlmZWFkMTg1MzcxMWEzZGM1NDFjOWNkMzFkN2ZiZjZjZWUxNjM4MmMyNDA1ZGRmMjU0ODlhMjRjMWRjYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ccf7105062d248ebaa380208f88e0d42",
+      "statement": "Map lettering is rejected by a compactness+size test: a basin whose Polsby-Popper compactness 4πA/P² is below TEXT_MAX_COMPACT (0.11–0.12) AND whose area is below TEXT_MAX_ACRES (0.8–1.0 ac) is treated as a traced digit/word rather than a parcel; the size cap protects large irregular real lots (river-following woodlots, long panhandles) which can also have low compactness. Cornish additionally drops large very concave basins (solidity < 0.10, area > 80× the minimum) as river/stream water traces.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_cornish/vectorize.py#L151-L176",
+          "version": "repo-lines-v1:sha256:6bfa4615565c9f167ac1a7c3769fd5df7b9bbef7a4507652d5346dbce49e962f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1OWU1M2QyNWFiNjBlZTJlMWI3MDM0ZGUxZGNhZGRlZTg3YzBhMWNlYWRlOTEyOGQyMDAwMjUzOWY1MGFmMzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2ZWVlYWYwYjM4OWRkYzRmM2VjOGQ0MjEyY2JjZmIzNzVkNzEzYmRjNjgxMDI2ZjNiMTYyNGZkNWI0ZjkyMGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzMjViNDlhMWZkZWNhYzIzMTUzYTgyYjkyZTU1MGY5MzVhZTNmODk2MTYyMzk4ZmFiM2UyYTA3MjkzMjZhOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiZWVjOTY4MzAxYmU0NmJlNDUzM2U5NTNkODVlMzMxYTRmODUwMmVjMTIzNDY1ZjRlMzc2MTdhMTVkNmY5YjAifQ"
+        },
+        {
+          "resource": "repo://src/me_cornish/vectorize.py#L47-L49",
+          "version": "repo-lines-v1:sha256:6594035f43744cd1df5efd59a622ffe2965c7d8cdfd7f61fdc7bfcee319cad30:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmJlNDEzMDA4OWI5NWE1MzFhYzc2YWU5OTYzZDhlNjk5YTMzYzViMzg4ZTMzMGFkZGNlNmI2OTJjOTRlZWMwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjFjYjBmOGRiM2ZkODhlZjRhYjdjNDZkZmE1MTE3MjBiN2Q4ZDExY2JlM2JiNGNjMTZjY2VlMWI2NjI2ZWVjMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGNjNzc5MzEwNTk1ZjFmZWJlNDI2MWNhZTMwZWZlYTM4OGZkMGQzMWI1YWVmYjBkMmMwODAyZjFiNTNkMzUyYyJ9"
+        },
+        {
+          "resource": "repo://src/me_livermore/vectorize.py#L168-L178",
+          "version": "repo-lines-v1:sha256:f4c9a11bab015b7b3f56534bd8b1794739849cb4f36a76fbf2ef4e821599d2c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExMjI0ZTcyYzY1Zjg0MDQ4YmMyNzRhMjEwMzlkZWNiYjE5Y2I0YzcxMWI5MGQ5OTdiMjU3YWUxYTA0NDA2YjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjZGJjNzRlMzA2YTkyMzRiZGFhMTdjZmY5ODY4ZjY1YTQ1NmM0NWJhODc0ZjdlYzk3YWE4NDM3YzJiNDgzZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0ZGFiOWJhNDM1OGU0YTQ2N2Y3NzAxYTBkZTZkMWQ5MzU5ZDkxNTEzMDJiMzY3N2MxY2IyMGIzNzc4M2RmMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyMjU0OTJmODY5YWRiMDQxZTdiMDY2ODY5YTE4NzFmYzkxYmVkMmRmOWNlMzQxNGQyNjYyYjYzMGMyMzI5ZWMifQ"
+        },
+        {
+          "resource": "repo://src/me_livermore/vectorize.py#L38-L40",
+          "version": "repo-lines-v1:sha256:8da8371a1dbf7465168aec69f0b2ea29fb06333f6dc16b07acd93dffcb34d1fc:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTVmNmYwMzEzY2EyZjczMGNjNzExMjU3NmIzZWNjYTEzODc5NmZkMjNiZjI1ZjcxOWFmNGM0ZTZjNjlmNDNiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWJjZDU5YWU1Y2RjY2ZlMmQ0NTFmYzJkMjZjZjE5MmIzYmViZWU2MjdkYzlmOTg3MTNjMmZlMjViOWJkZTRmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzFmMjNkZDE5ZmE3OTc0YTAzMTcwOTNkYjVhNjFmZjljODRhYzg0YTAwZTA1Y2QwZjcxZTQxOTczYzFiYjhiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTg2ZjgzNWUwZDBjNTAxYjk1ZjljODM5MmZlYTgyNDA1NTc0MmZjYjY3ZjdmNmVkMjhlOTNiNWMzY2U4MTZiZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_93b388adee334af884555b856fbbb0fb",
+      "statement": "Leeds, Temple, and Otisfield apply a container filter after tracing: any basin whose polygon contains the centroids of at least CONTAINER_MIN_ENCLOSED other basins (4 in Leeds/Otisfield, 5 in Temple) is dropped via a Shapely STRtree centroid query, because a boundary curve or block outline enclosing many real lots is not a lot — in Leeds this removes the overprinted zoning-district boundary curves (rounded blobs around LR/RR/PA letters).",
+      "evidence": [
+        {
+          "resource": "repo://src/me_leeds/README.md#L51-L56",
+          "version": "repo-lines-v1:sha256:b51477cb94c801966665bc7c8b66d313063d7e90084205d0f536cdee9e565969:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjgzMGFlMWEzNjdhYzZiYWE1ODc3N2MyYTEzMGE2MGQ2ZDhlMDYzOGU4YzU3MjFjZTc0NTA0NjUxY2VmZGNiNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjAzOWFhMDA4YzlhNzI3ZTE4ZDUyMjBmZjU2NzdhYWNhZTc2M2ZjOTIxZDUxMDU0NmRhNTY5OTE0ZjVkNTkxNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWExYzljMWUxZDAxYzExNGVhZTk3OGM3NzA2NDU2M2RlOTQxY2Q0MmRjOGYwY2NlMmZiOGY2OWNkNTcxNjhmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTA5MDEzYTYzMDI1MWE2MDg5NTZmOTVkNTkxZGExODJmMWJmZGQxODcxZWQ0MTc3NDdmYzRiYmIwNTVjNjIxNyJ9"
+        },
+        {
+          "resource": "repo://src/me_leeds/config.py#L101-L102",
+          "version": "repo-lines-v1:sha256:991744538047b30817edf02743b860e05656bea1cfccbf33c44dd78a8eba84ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTM5MmQwOGNhOTAxOGNkOGViNzBmZDFkNDY2MWI5OTM3NjcxNmU1MTc0MzBlNzM1ZmU0YzI3OTc1NWRmMzQ0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTExZGM4NWI5MzU0ZWIxZTIzMWU5NmY4ZTcxODViMjRmMjZhMjFlYmYzZmUzZmMyNDJiNjMzNmQwYjZmYmE0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmRiZjdiMjM2NGJkMGQ4YTdlNDMyNjEzYzQ0ZTM5YjA5ZmJkYzUwMDQxNTBlM2ZhZGJlODU5MDQ4NGRmNDQ2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://src/me_leeds/vectorize.py#L196-L222",
+          "version": "repo-lines-v1:sha256:3d3ca6ea8b2defde7f24751402cc4cd192cfd9870bdb069f675931ab6dbd63dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhNDQ4YjI4ZThjNTY0MTRiNzdhNThjNmE0NTk1ZTZkMTZiMzM1ZTJjNDQ0NTUyM2Y0OTdiNDg5MjE1ZTM0OTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkOTM5NWY0YjU2NTNiMGU3ODE4YjE2M2ViYWQyNWU3NDMwMTNjZjliMWI5YTA2NzdhYTE3NGFkOWE5ZDA4NTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2M2ZlODk1YjgzNjRmNWE4MmQwYmQzNTc1M2RlYTZkN2IxZmJkNmJhODY5M2NiZmFiOTdmNzgyYzE0OWFlZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ5ODNhZDY4YTdjODIwYzg0ZDZlMmIwNTc2ODgwZmNjY2Y4NzNjYTUyN2QxYWY1MzVhY2QzMDM2YjE5MjA5NTAifQ"
+        },
+        {
+          "resource": "repo://src/me_otisfield/config.py#L118-L118",
+          "version": "repo-lines-v1:sha256:e9197f15295cb4fd7e217fad07dbabb9c2e553ede30a892611c96077b6d188a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTkxOTdmMTUyOTVjYjRmZDdlMjE3ZmFkMDdkYmFiYjljMmU1NTNlZGUzMGE4OTI2MTFjOTYwNzdiNmQxODhhMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTkxOTdmMTUyOTVjYjRmZDdlMjE3ZmFkMDdkYmFiYjljMmU1NTNlZGUzMGE4OTI2MTFjOTYwNzdiNmQxODhhMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmRiZjdiMjM2NGJkMGQ4YTdlNDMyNjEzYzQ0ZTM5YjA5ZmJkYzUwMDQxNTBlM2ZhZGJlODU5MDQ4NGRmNDQ2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjliMDRjNmYzYzJkMWQ2MWM2ZWNhODQ4M2YzNTViYTg5MjAyNjU1NTFhMmExYzNmZjlkOGZhYzFlNmUzN2UzNiJ9"
+        },
+        {
+          "resource": "repo://src/me_temple/config.py#L131-L131",
+          "version": "repo-lines-v1:sha256:3dd09fead1853711a3dc541c9cd31d7fbf6cee16382c2405ddf25489a24c1dcc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2RkMDlmZWFkMTg1MzcxMWEzZGM1NDFjOWNkMzFkN2ZiZjZjZWUxNjM4MmMyNDA1ZGRmMjU0ODlhMjRjMWRjYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2RkMDlmZWFkMTg1MzcxMWEzZGM1NDFjOWNkMzFkN2ZiZjZjZWUxNjM4MmMyNDA1ZGRmMjU0ODlhMjRjMWRjYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjcxMTgyMGE3Mzg0N2Y4MzYzZmY0Nzg1YmI3OWU2MzY2N2UyNjViNWIyNmRiM2RjZDlkNWExMzQ5ZTgxZjFlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_04740791fd324fe9959f52a8882641b8",
+      "statement": "Rejection in vectorize.py never deletes coverage: every rejected basin's land is reclaimed downstream by a gap-fill that grows each still-empty land pixel to its nearest parcel label, so roads and removed containers become flanking-lot territory (lots run to the road centreline) instead of standalone parcels — implemented in Leeds' clip.py fill_gaps and Livermore's georeference stage. This is why Parsonsfield reports an honest split of ~35% exclude-roads coverage versus the lots-to-centreline share.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_leeds/clip.py#L161-L190",
+          "version": "repo-lines-v1:sha256:65cab7a46ab76117bc77866bafc89651bf2d2245cb3fd5f19395de159fd6b7b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4YmRhZTNlMjQ2NDRlNTViNjM4ZDIwOTUwOThiZDc2MmExMzUzNDU3NzJlYTc5NGRlNTIxOWQzM2UwNjY5NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2OTJlYzAxMDQwZmYxY2YzMzg4YzA3MjBkYjZjMmIwMjUyMzE3YmFhYTU3YzJmNjI3M2M2M2ZkNzNlY2E0ZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExMmZkNTNkOTM2ZDEyODhhN2MxOWE0Yjg2NTFiN2QzZTU0YmM4NzU5MWNhZTEwNzRmNWQyMzBmNTM1YTc0NGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkMGU4YzYyMWI3ZGZhYjc5Njg0YTRjNjdkNmVkZDZlYjMzNTk1OTcxNjU5ZDcyN2VlZjY3YzQxNjRmYWIxNjUifQ"
+        },
+        {
+          "resource": "repo://src/me_leeds/clip.py#L296-L299",
+          "version": "repo-lines-v1:sha256:91ac0f64181f298d227165caf06353b423902359f13251deb3893bcd13464e4e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWFkYjVmNjkxN2RiMmY2OTNmYzViNzNmYTM1NzQ2Nzc3ZjY1OWUzNzkxZGM2YzgyNTM0M2YwMGNjZjU0NTMyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGMxNTM4MWVhNjlkODBmZWQ2ZWE3NzljZTJhNWFmZDcyODkyNzY5ODFmYTllNTNkYjMwYWEwNDk1ZmNkM2VkYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTIwM2I5YTMyODdiNjExZjkwZmIwYjZlYjhjMzljZWVjYTY1MGFiODUyOGEwOWUwN2NhMTM3YmFjZGJkNjhiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDc0Yjk5NmRiN2NkZDNiMjQ5ZmRkYmJjZTRhMmE4NDlhMThlYzJkZDAzMjRmM2I0Y2NiZDA5YmYxMDRlNWFlZCJ9"
+        },
+        {
+          "resource": "repo://src/me_livermore/georeference.py#L9-L11",
+          "version": "repo-lines-v1:sha256:9fdbe32494e9ad576dc8d2e14b93d1cb633e632998e2f9e5d0477a01e820c61a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjgzMTdiOThmNzhkY2EyN2QxN2JiZTY2ZjY4MDgyMmM3MzcwMmQ0ZTZlMWFlYTAwYmYwYmJiZDE1YmUzMTU0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQzYmI0NmUwMDY1N2I1N2E3NjNjNjQyYmVhM2MyYWI3YTI4N2YyYWQ4ZmNiNTIyYWVjZTIzMWU3MTIzNTQzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjc4NzY3NTYzODM2MWIzYjQ1OTZmYTNkOWMzMmI5OTA1ZDExODdlZWQ1NmVhMTBlODBhMjE2ZTc4ODQ1OGNlNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTgzYjI2NjU4MDRkMGE2NDk3NjlkZGM3NTIwNTc2ZWJlZjhmMjg1YjQ4MWFmNWJiOTViMjhjZjZmNjYwOGE0OCJ9"
+        },
+        {
+          "resource": "repo://src/me_newfield/config.py#L61-L64",
+          "version": "repo-lines-v1:sha256:16c55ede0c28e32b36f11dd7c082019dbcd3b7c1348094965670b10289523905:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ZjNTNhNGM2NjczYTEwNDlmYzUyNmZjOWI4MjM1ZmUzNDgzYmE0ZDc0ZDA1ZjNjNWMzYzFhOGZjNGJlZmU2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODc5M2NjODQzN2RkZThlNWU3YTM1ZTZiMGMxMzc1ZGNlZTNiOGRhZjI4N2M3NmNiOGI1MTdlMjJkYjc2YjllNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGNlMGExZGZmMDYzYWYxYTIwYjMzM2E5NjMwNjg2MDhkOTQwNWZjNDRhMDA2YmI1MjJkOGM3MWM1MGVjMDc1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2U0Yjk0Y2IyZjAxMTI2MzM3YzExNjg0OGMxNzc4NWExYTI5MWI0MTczOGZlODgwMWQxN2JiYjEwZmVmYjcyMCJ9"
+        },
+        {
+          "resource": "repo://src/me_parsonsfield/README.md#L87-L91",
+          "version": "repo-lines-v1:sha256:4531ce36c528951ac36323d1214a05b8a0006e8ea4853069c2cadb4552f091cc:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzk4MDQzOTg1OWVhYjY1MzIxMmE1NTk0NzY0N2Y0MWRiYzhjNmQwODE2ODdjZjFlNGI2MGQ2ZTQ1ZDBiZTYxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDkzZjAxMWM3ZmI4MmQwOWFlYTA5MTlhODhmZmU0NjkyY2FlOTU1OWY4MzVlYzZkYjUxMzZkYmI2ZGNjMDIxYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDQ4ZDJjNTgzNzAxYjczZDMxYmZlZjhkNjZkZmNiOTBiZTcyYTkzOTRmNTJmZjE1NjY2NjhkYmNlNzk0MWYwYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjEwZGI4MjRiYjdjOWUxNmYyN2E3Nzk1NDNhMjZmNjhhYTc1MGZkNGFhYzI0MDY1OGNhMzllZTU3MGI5M2Q2YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5504f39b5f114471a47aa924955c0290",
+      "statement": "vectorize.py emits per-sheet rings in cropped-frame/full-image pixel coordinates (real-world scale applied later from calibration) together with bookkeeping — n_parcels, map-scale total_acres, and a rejected dict counting each filter's kills (area, sliver, road, text, textblock, container, water, degenerate) — written to data/<town>/work/<sheet>.polys.json; with --dbg it renders a QA overlay under qa/<town>/vectorize/ marking edge-touching parcels in red. Overlap-freedom is re-established fabric-wide later: Leeds re-rasterizes the land domain, re-traces labels with RETR_CCOMP and carves 1-px seams between differently-labelled neighbours so adjacent parcels share boundaries exactly.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_cornish/vectorize.py#L200-L217",
+          "version": "repo-lines-v1:sha256:eefcbbe105342771341c1410ead0c8359d8ec3607ca566a4fa314a2d5540351a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiNDAyZTQ3MjFjZmZlZWEzMjNlMzMyNjFkM2U0NDY1ZGE0ZTY4M2Q5OWMwNjBkZjcwOTBmNmY5NTIyZjk1ZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2Nzk3NjA1YjZlNzI4ZTkxNTY2NDY0NmFkYmFkYTY5YTliY2EwZDRiZTJmNzVlYTAzYzEwOWY1ZjFkNDVjYWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxYmE4YmRkNTI0NGMzMjVmNTI1YWUyNzAyYjZkZjNlYjBhZTg0MmJlYzhlNTRkNjBmZGVjOWIzN2Y1NzFlMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhMGI4NDkxY2E0NTYxZWYxYjFkODZlOTJkMzBmMzE5ZGQ5MWE4ODg2Yjg2YmQyMjEyZGUxNTU1MmIxZjk4ODQifQ"
+        },
+        {
+          "resource": "repo://src/me_leeds/clip.py#L186-L192",
+          "version": "repo-lines-v1:sha256:79c68356d0df60349095befde75ea07397172d236ea933da97d56a5ed8a691bb:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQ4NGM0MGUzODczNjZlNDZiYjc0MjcyM2VkYWRmOTI0ZDA1NmZlMzA0Yzk0YjBjOTJkNTg5NDM4MmRkZjI3NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODY4ZDFhODQyNjNiZjJkYjk5NTcwODMyYjUyMDliNmE4YTQ4OTIxYmE4MjgyZDViNDc4MTdlNTE0NTc4NTc1OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmFkMTdkZGFhNDM3MWVmMjdmNGVhZmVhM2EzZDViMDI1MTE4MmQ1ODJmNDIzZGJkZDEwNzFlMjY0M2QyNWQ1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2IwNmQ5ZDU2YjA2MTcxYjI2OTI4NWFiNzQzM2M3YzU3MWFhMzA0YTMzODdlODBhYmMwZDhkYWU3ZDI2ZDM1MCJ9"
+        },
+        {
+          "resource": "repo://src/me_leeds/vectorize.py#L224-L240",
+          "version": "repo-lines-v1:sha256:721efbcca64ca0bfbc95a0109d6f71e41b1cc778fa22ffdd1ba287885bea0657:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MWE0YzliNTFmZTMyYmVjYjEzMjQ5NDkwZDNiNTc5OTE4ZmFkNTkyZTVlYjM0ZWIxODdmOWEzNjlhYTM4MDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4MjhlMWMzNTAxYzFmYjkxODgwODIxNjgxMDFmMGM1NmNlMjU0ODQxODUxYjA4MmJlMzY5MWI5MGNmYmM4YTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkZmFhMjVlMTU5YTM3YzM3YWFkNWQxNGVmZTY5NjA5Y2EyODliYTA2M2RkMTQ3MTI0ZGNiZDVlZWRjNmZhY2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4N2ZhZmJkOTVjYTE3ZGUyYjA1MDYyNzBhYjBkOGMwNmZmNjI0MjhmYmNhMDE4OGU4ODY5MmMzNmNiNmJlOTkifQ"
+        },
+        {
+          "resource": "repo://src/me_livermore/georeference.py#L14-L17",
+          "version": "repo-lines-v1:sha256:534b50190c066a77b6a9a4330067e655be1902ee0645ae9c30ee0fb9a7fe2c95:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjAxMmEwNGY0YzM5YjQ3OWYyZDI2ZjcyMWJiMTE4MzIzMjZhYmZjYmY3ZTU5YWFhZTdkYjhmZTJiZjE1MGM2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGYzYWE5MjI2Yjg1NzQyNjcwMWVjZTRhNzZjYmQzYTg2ZmNiN2FkYmFmZDI2ZjIxOTk1ZDJmZjk5YTQzNWI4ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjAyMmJmZGU3NGE3YzlkOWIwMTE2NjQ1OTdhOGJmZWVlNTFlZGE1ODkyMGI1NzJjNGZlNmQ1YmQ0NWUwMzQyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzc4MTVmNjlmZjBlMzk0NjA2M2NhODI0ZTIzOTQzOGUyNTY3YzA5ZDAyODNmOGMxNDdjMjljM2Y3OTEwNjNiOSJ9"
+        },
+        {
+          "resource": "repo://src/me_newfield/vectorize.py#L146-L162",
+          "version": "repo-lines-v1:sha256:90bc1dea6fe26c932db9d2f0b4897072c9f38645a92a7b7ca2de2f86265d6dd4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExYzFlODNiYTRjYTc1MWQ2MTcwMzU0MzkxNmI4YWE4YTFkMGI4ZjhlN2MzOTYwNGI2YjAzMTM0Y2FhMTIzNTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2NTg3MTFhNmQxYzk1MzA2ZTQzZWI5Yjk4MTZmNGQ5NWI2ZGY5NzJlMjdmYTFlNjkxNjkzZTBhNWMxNTQ3MDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5Njk5Nzk0ODBhZGEwNGVmMjU0MTk5ODNkYjgyNTZiYjI0NDAwZWY2NWY5YzZjMzBiMWIwY2E3NGYzZTEyMDMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T14:35:40.650Z"
+  }
+}

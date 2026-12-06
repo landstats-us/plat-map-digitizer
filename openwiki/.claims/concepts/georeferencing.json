@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:4c496b739057d9e69a80ab5d561800910da2d41e161cd1df0377f81eb3f39fbf",
+  "claims": [
+    {
+      "id": "claim_e010d9646abe46d5b557230bcd239137",
+      "statement": "Across all eleven town packages the town boundary is the only georeferencing control: every package fits the drawn town silhouette or town line to the Census cousub boundary with a trimmed ICP in which the feet→meter scale is fixed at M_PER_FT (0.3048), solving only rotation and translation.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_cornish/georeference.py#L1-L22",
+          "version": "repo-lines-v1:sha256:1b9a0748d75c7b4a95b180e5b1f2be1746fba1d94a3e16ef25ec2fe2f5a4f587:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmOWJiMTE1MDFkZGNkMjZjOWEzNGU4ZTM4N2M5OGYzYWY4YTU0MjgxMDBhY2FjYmE1ZDhhYjJmMTc3OTNiYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzODRiZmRiMmRmMzgwYjY1NTdjYzdhNzFkMTY4OTE0MTViY2NhYTg3Njk5NDA2ZTIzNmY3NTJjNjQxNTM4OWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyYzYzZTA1MzQzNTQxN2QyMThkZGUzNDEzNjQ1MGY0MmM2ZTUwMmVhYzQ5ZjcyMTA1ZGJlZTI2ODg2NzFmNTUifQ"
+        },
+        {
+          "resource": "repo://src/me_farmingdale/georeference.py#L1-L18",
+          "version": "repo-lines-v1:sha256:fb8fccefa5fdc0a0d794a59384f20dd954f56e058e01c3f32b64c860254686f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkYTM4ODZhY2JjNGI2YjE0MmE1OTQ2ZjQ2MDYyZWUzZDc2MzcxYmVmNmIwYWQ3ZGIzZDc1ZWY1N2M5ZDA1NTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzODRiZmRiMmRmMzgwYjY1NTdjYzdhNzFkMTY4OTE0MTViY2NhYTg3Njk5NDA2ZTIzNmY3NTJjNjQxNTM4OWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlODRiYTdjOTE2N2FmYTdiMjdiNjBlZWI3OWU5YmFhMzJmNzI5ODVlMjFmODU5ZWI2NzU3Mjk3MDE4ZTY1YTMifQ"
+        },
+        {
+          "resource": "repo://src/me_pittston/georeference.py#L1-L27",
+          "version": "repo-lines-v1:sha256:b1730c52b73b857c0bfa797d6eb3b748daaeedc8b647f49ff306ec4b9b74f747:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0YTcwYTE1MjhkODQ2MzY1NTcwYTNmZWY4MjllZjFmNjdkY2VhOTU2NGFiZGU1ZjI2YjdiMjE5NGFlOWExMmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4YmQ2OWJiMmY2NjY4M2I1NWRjNzk3YzA5YmJlMzg2MDQ3ZmQxNjUwZTUxMzIxMzg4MjgxYmU4YWYzZTYwNzcifQ"
+        },
+        {
+          "resource": "repo://src/me_somerville/georeference.py#L1-L15",
+          "version": "repo-lines-v1:sha256:85da732bcb8fc7cd83c9b1e2b95fd8313488ee97791f5fd0e7fa4cb19961fb47:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0YTcwYTE1MjhkODQ2MzY1NTcwYTNmZWY4MjllZjFmNjdkY2VhOTU2NGFiZGU1ZjI2YjdiMjE5NGFlOWExMmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyOWE1MTFjZTQ4ODk3ZjhmMjkyN2M0YjVjMDU0OTIxN2RkMzk5NzgwNTM3NWVmZWU1NjE4NGIwN2M2YWI4MzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1286e7dddb1f4c72a8d653faa417c2c5",
+      "statement": "Pittston, Somerville, and Farmingdale anchor by trimmed rigid ICP of the assembled town line to the cousub with scale_m_per_ft fixed at M_PER_FT, a coarse ±25° rotation search, and a trimming quantile (keep=0.75, tricp) that rejects stray segments and seam mis-stitches.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_farmingdale/georeference.py#L1-L18",
+          "version": "repo-lines-v1:sha256:fb8fccefa5fdc0a0d794a59384f20dd954f56e058e01c3f32b64c860254686f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkYTM4ODZhY2JjNGI2YjE0MmE1OTQ2ZjQ2MDYyZWUzZDc2MzcxYmVmNmIwYWQ3ZGIzZDc1ZWY1N2M5ZDA1NTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzODRiZmRiMmRmMzgwYjY1NTdjYzdhNzFkMTY4OTE0MTViY2NhYTg3Njk5NDA2ZTIzNmY3NTJjNjQxNTM4OWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlODRiYTdjOTE2N2FmYTdiMjdiNjBlZWI3OWU5YmFhMzJmNzI5ODVlMjFmODU5ZWI2NzU3Mjk3MDE4ZTY1YTMifQ"
+        },
+        {
+          "resource": "repo://src/me_pittston/georeference.py#L60-L104",
+          "version": "repo-lines-v1:sha256:6bf2d6281733c6561deb93130a881078142b34cd619c4aaeb31c393eb10a1a38:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyMjE0ZTI2NTMwZTg1ZDNlNWUyMGQzYWYyMmMwZGNjNmUyMzBhYjY3ZTdjMzAzYTBjMWU5NTU3NzdlZjQwY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlZjdiZDBjNTMyZmU0YjY4NDQ3YzE0NzEyZDhkYWI4NGYxOGRjZmQwNWE5MzQ1ODAwNWU5Mjg5MDEyNDBjODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1ZjdiMDkyODI4NmY5ZDE1ZjBmNWZmMWM1Y2NlODQyYmI5MGEyZjczOWI5MDMzN2VkODkyZjAxYWM0MjMzZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4MTIzNzkyZjE0NzAwZjk3NDExZTlhNTVjMDM1ZGRkMGIwNjkyNTE4ODBhNDM0MDBkNWIyNDk0YWI0ZDVlOTcifQ"
+        },
+        {
+          "resource": "repo://src/me_somerville/georeference.py#L1-L15",
+          "version": "repo-lines-v1:sha256:85da732bcb8fc7cd83c9b1e2b95fd8313488ee97791f5fd0e7fa4cb19961fb47:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0YTcwYTE1MjhkODQ2MzY1NTcwYTNmZWY4MjllZjFmNjdkY2VhOTU2NGFiZGU1ZjI2YjdiMjE5NGFlOWExMmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyOWE1MTFjZTQ4ODk3ZjhmMjkyN2M0YjVjMDU0OTIxN2RkMzk5NzgwNTM3NWVmZWU1NjE4NGIwN2M2YWI4MzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ba5b2a602d5849afbdbad52c46ef3537",
+      "statement": "Pittston's town-line→cousub fit lands the median town-line vertex 17 m from the Census boundary (inlier RMS 87 m over an ~8×13 km town), with the wiggly Kennebec River edge locking the fit; this is the repo's best absolute placement accuracy.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_pittston/README.md#L128-L136",
+          "version": "repo-lines-v1:sha256:b680ca348a4551e3838f6eb41597996d54e2df862ec1c1f4af0525f7c784d984:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTYxZTBkMzVlNTk0ZjU0MjVkNjRmMjEzYTdjZmM1MjIwMzJkNWI1ODAxNTgwNzllM2U5ZGY5ZmI0MzU1NGRhMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTdmMzJjM2Y5MmVkMTNlOTM1ZTQ0MmJhNTZhN2U4YWYzMmEyNmQ1MDJkNjhkMzJhZTBjZmE3ZjhmYTUwYTMzNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://src/me_pittston/README.md#L46-L50",
+          "version": "repo-lines-v1:sha256:ba66f50969c702d96ec387a2e976447bdd6167957ae2ca8f640b38f4e2099d2b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzJlNGExOWY0MGQ0ODFmOGM5MTBlMDU1MjcyOTcwYWE0NjNjODU2ZTJmOTM0NDZmNTllYTc4MGU1Mjg5NjI2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmMxZGMxMjNlZGJmOTM5M2FkNjE4ZGRiNmEyMWNiZjFlYmYzZDFjNzE2YWIzMjg0ZmI1ZDk1NGJlZGZkMzA2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTYyMDA2Y2JkYzEzMmE1NTM3NTRiZTc5MWUxYWMzYmI1ODQ1NTIyZjZkYzZkMGQwZGQzM2RlYTM4NjlhOWYwYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDU1ODU3NGMzMDYwZDFlZjljNTFmNTI3ZjExZmEwYTYyMzEyNGYzMjU1OTg1MGQ5OTc1Y2RmYzI0MThjZmI1ZCJ9"
+        },
+        {
+          "resource": "repo://src/me_pittston/README.md#L97-L101",
+          "version": "repo-lines-v1:sha256:6165c1b3bdcc59bdfe7573b9efebba78ad2538e565727b337da6b71ad4f986ea:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGYyNmVmOTg5NjRkMmM2NDc4Njg5NGYzMWZjOWU4ODdmNTgyNzgwNGI5N2U3MGYzZGU3MmFkZjE3NjhlMWYzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWEzMWE1ODY2ZWU3MTVlZDYyNDAxNmVkMWZmN2JhY2QzNDU1YWU4ODMyYmE4NmZhNDYzOWFmNDU0NTJiNmMxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjQ3OGRhNmI2MjQyNTcwMDg5YTgwNzJiZTYxNGRlMDI2MzhmYmYxMzRiNmU5NzFmNGVkNTQ3ZWNjYWZhZWUwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2I5N2E5MDVkMjQ1NzllZTMzMDkyYTljMDEwYTE5MjVhMTNkNThmYjNmOTlhMjZhMjk1MDhkMjVkMWJjNWQzOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a2efcec05eb54684a87f0012ab042a79",
+      "statement": "Pittston's assemble.py recovers per-sheet translations between GIS-tiled sheets by RANSAC over area+perimeter-matched shared-parcel centroid deltas (area tol 2%, perimeter tol 4%, mode on a 25 ft grid), then places sheets per scale group via a max-support Prim spanning tree; the resulting translations are loop-consistent (R-1→R-2→R-7 == R-1→R-7).",
+      "evidence": [
+        {
+          "resource": "repo://src/me_pittston/README.md#L33-L43",
+          "version": "repo-lines-v1:sha256:d786db639d7407078bdf3c3ec5cd33d1ee6fdfab83c26f0311328093f4a1be1e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiZWEyZjZhNmUzYWFmODdlMDk5ZDY2YzEwYzM0MTI4MmRjMzJiOTI3NzliODNhZjk4MTYxYzc2OWUzOWY5ZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4M2U0ZGExOGUyODVjNGJkMzRiYzc5NGM0NGE2N2RmYjIwMmI0ODEwYWY4OTg1OTc5YmJlZTU3NTFkNzUwYWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1OTcyYzA0MmQ1NTI2ODVjZWFlZTgxZWI2NzM0ZjcxNjRlZjM0ZTMwOWVkMmQzYmQzMDIzOGMwN2JjMzU2ZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlNmEwNzQ2NzkxZGYzNGExZDcxYTg0ZmE5M2I2NDliOWEwYTE3YTRlYmJkMGU4ZDcyZjg5MDk2N2UxODk5YjEifQ"
+        },
+        {
+          "resource": "repo://src/me_pittston/assemble.py#L1-L16",
+          "version": "repo-lines-v1:sha256:951411aa8d82ce813f76154fb66dd80c3d6c5c6bf697884133836160e20aa334:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4YjQzMjIwMTczZmY2ZWUyMWVmYzE4OGViZTMxY2U3ZDA1ZDNiMjIwODg1MTlhNWZmZmRlNDlmNjQ2MTdiNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4NjBlYWU3NzhkYjJkMTdhNDJkOTJjNmYwMzI1NmJjMGI1MzFlYzVlNDFlZmZmYmZjMjQ1Njc4ODljZDNmM2QifQ"
+        },
+        {
+          "resource": "repo://src/me_pittston/assemble.py#L48-L120",
+          "version": "repo-lines-v1:sha256:989afe0babc80eeff5c9c5906105080d8c414f1730dba9503449d064f90a489a:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1MWQ5MWZiNzAxZTU4ZDllYzg3MzIwOGY2ZGI3ZDZjYjgxMDg4OTdiYzY1MGVlMTZlNGY2YmNiMDNkYTE4ZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzOGFhZDg3MDUzNWY2Y2NkMDEzODFhMjg1Y2RmODkxMDFlMzk0NmFjY2RlZjRmMjcyYWFiZDA0OGRjNzYyMmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiNGE2MTRiOGIzMjc5N2Y5NzI2NTVmMGU1OWUxMmEyNDU5ZWE1ODdiYzBjNzI5YzVhMzU5MzEyMGY0ZjAyMGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9dd36bcaf474368bdaac8238e9e17cd",
+      "statement": "Pittston removes cross-sheet duplicate parcel copies by greedy coverage de-duplication: processing the most authoritative copies first (own before adjacent, largest first), a candidate is dropped if kept parcels already cover >35% of it (COVER_FRAC) or it matches a kept parcel's area+perimeter+centroid fingerprint.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_pittston/README.md#L112-L120",
+          "version": "repo-lines-v1:sha256:8ccbe8bc152f82df97e5c7e2c57d2aa57c679248151515923a1ecda0cd873df8:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzlkYTBhNTEzYTkyZTIyNzIzYzI0YjBiZTQ2MDNlNzhkYjk5OWNmNTNkZTFjYmZjZTczMWZkNjJmZDllNmI4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRlZDNhZmNhNzdjODE1NjM0N2U0N2M4Y2RlZDQ3ZTc4MjViYzVjMmM4ZjE4YTk5NjFjZjA2YjQ2MTk1NDA0NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTRiYzY5ZDIwMmM1ODE0Njk2OGQ3NzljNmNiNTRjZTJhZDUzMTFjNDhiNTc1ODFiYjkwZWY0ODRkNzZkMTExZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjI2ZDc2NWRiNjM1NGUxODc4MjM4Njc2MmNhMDU4NThhZjU0YjUyNjg3OTQ1MzE4ZWY5ZGYxNGY2NmFkY2FkMCJ9"
+        },
+        {
+          "resource": "repo://src/me_pittston/georeference.py#L108-L152",
+          "version": "repo-lines-v1:sha256:a93ac01563225cc5858e3f6efdd79805ff204610bd7c51fcfd4cb91339ae9872:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0MGNiZWRiZjA2NTJiZmIzZmZkZjkxZTcwZjJkMjlmMzIxM2ZhNGM4ODc1ZGUxNTM0NDY4ZmE4OTFkMGVhYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyZWE5ZWY4MDcyZjFhY2YzOTE1NmViMWU0MTEzMDcwMjk1MjRiZjIzZjZmYjU0ODQxNGMwNDE5ZTQ4ZWE4ZjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4MTIzNzkyZjE0NzAwZjk3NDExZTlhNTVjMDM1ZGRkMGIwNjkyNTE4ODBhNDM0MDBkNWIyNDk0YWI0ZDVlOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2YjE1YzFjODA0NDc5MDJkYzYzOTFlOTIxMWZhYjY4NWNmM2VmZGFkZjFjNGJjYTA2Mzk2NjhhYzM1NDg1NjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8d0e63243bbc44eda4266f0d5b5ffc50",
+      "statement": "Cornish anchors globally by fitting the Overall sheet's ink-density town silhouette to the cousub with a bbox-initialised trimmed similarity ICP under a full 0–360° rotation sweep in 5° steps, yielding a world frame at trimmed-RMS ≈ 80 m over an 11 km town.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_cornish/README.md#L107-L110",
+          "version": "repo-lines-v1:sha256:6b0109e9b61bdc1299f5baec6681420b1b27cb1484856ad1f6b0959ff0eb5601:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDFmYzA1NTZjOTAxNzk0MDQ5ODNkMGU2ZTQ3ZjhhM2FjZTllNDhjYTY4MjY3YzJjZWYwM2UwYzllOWVjZDViYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzc1YjlmMDc1MzZmN2YxZTc2MmJlMDkxMDZmMzVkM2QzYzk0ZjI3ODE5YmJlNGIwMWQ3ODIyMzViYWE1ZDQwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTVlYzM2MTg4MjU1NDdiNGJiMDE2ODc0NjI0YjUzYzM4YWNjMTVmNDgxYjYzMTU5MjM5MjhmODNkNjNhNDVkYiJ9"
+        },
+        {
+          "resource": "repo://src/me_cornish/assemble.py#L1-L22",
+          "version": "repo-lines-v1:sha256:ebc7419e8f9327cd359b2a1c5486bd8e5bb2f1251a05279a642ed86390e10b48:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMWMxNjMzMTVjMTM4MTBhMzUyYWIwN2I3MWI4YjAyMTYxYzRmNTViOGQ1MTUzMzgxN2I5ZGM5ZDlmNWFiMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmZDRmZDQzZWNhZjU1NzUyNWI4ZTgyM2Y4NTMzZmIwZTI0NjJiZDAwOWE4NjgzMTA4ODYxZjFiNDdhODliZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlMGY2MWEzNThiNDEyMTZmODI4OTU2NzA0Y2U3ZTM5NmFjNGY4MTA0OTY0NGNiMDE0ZThmNmYzNDkxZTVhMDAifQ"
+        },
+        {
+          "resource": "repo://src/me_cornish/assemble.py#L96-L135",
+          "version": "repo-lines-v1:sha256:78d77def9e1a0026da93691846820e13e0cdb062c00820a61263afb949183b63:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhNGU2ODQ2MjMwMWVkYzFiZjNhMmFjZTczODM3MzRjOThhYTczMDE2ZjEyMzg1MmExYTY3NDJkNDEyZjhkMjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmNGNhY2I3ZGRmZGUxMmNiZGEzMGFmM2UzMTY3ZDk0ZWJiODY2ZWY0OGNmNDFmOGMxOGQ1MDVhMjY5YjgyOGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2YzA2MmJhOGNiYWM3YWU3YzFiZWI3ZWI4YjhjZWMxMTNhY2Y0MzRlMzczNTFkN2JiMDBkMjRhZmM0NDM1N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmOGVhODAxMDAxMWRhMWIyZDkwMDNlOTliYWE4NzA2ODYwNzQzNmViYTk0MjlkMWNhZjM1M2Q3ZWEwNDQxYWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a91da1f0a864b3d9fadbc722aa3590d",
+      "statement": "Cornish places each hard-cut detail sheet by chamfer-matching its long-line road network to a UTM distance-transform grid rendered from the georeferenced Overall sheet, using a trimmed cost (mean of the best-aligning 60% of road points) that ignores neighbour-town content; the local (dx, dy, theta) search is seeded by each sheet's Index-label prior (INDEX_LABEL_FRAC).",
+      "evidence": [
+        {
+          "resource": "repo://src/me_cornish/assemble.py#L136-L200",
+          "version": "repo-lines-v1:sha256:c7170d2ee54ecdb3eec96c871b8d36862687438fadced811870b20a4fd3c25ee:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5NTI5MzQ2ZTNkYzlmYmM2NWZjZGNkMTQ1ZmIyZmQ3ZjI4OTg2ZTVhZTU2ZWZiZmJjZWMxN2U3MDEwYmU1YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlOTBkNmIzZDdmZmVmYzBjN2Q0ZDgwZmE5MWQzY2NkNGY5ODUzYmY2YjNhZjY4MTExNTUyYTdlNDZhMTBmN2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4YzliNWFkMTkzNzg1Y2M5Mzk2YTZlM2Y5Y2ZjNzU1OGViNjEwMjE0ZDg2ZDJlNWU0ZDgxZDgxNzYxZWQ2MmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzYjUzZWJmZjQ4YzI3MDIwYjIxZDY2ZGIzN2ZjMjVmNzU4MWZhMzFjMWRlZWRjM2NlOTVhZGNmZGEzNmYwMDYifQ"
+        },
+        {
+          "resource": "repo://src/me_cornish/assemble.py#L224-L240",
+          "version": "repo-lines-v1:sha256:61e11f304f76660a68171744b0c650a7dbbd1983651d11cd04b99d880cb46b73:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlOTMwOTdmMDRlZTlhZmJmMzA2YmFmN2M4ZjFlNzZmM2Y5NDE0NmU1NjY0NDM0ZWNmNTA1ZTc0NzA5NGJkYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5MTkzYjliNGYxOTJiMzVjYTQ4NjAxZjY3ZTdkNTFkMjllY2IxMDVhOWQzZTJjMWRkZDI2NWNjMjliZmYzMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiNjlhNGFmMWVhOGM1MjllMzVkMjdlYmUzY2E0ODY1ZmY1ZWQyYzFkMDE1NTY0NWJkNWU5Mjk4MzczZjI1NzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2MGZmMzBjNWQwZWJlODBkNWZiMTYyNTljY2JiMTA3YzI0MTg5MzNmZmE2MjI2YTNhY2FiZGU1NmMyYzExMWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d810c499e54947ce8373d2aee898caa9",
+      "statement": "Cornish's georeference.py documents that a Parsonsfield-style anisotropic grid fit was rejected as the default: it scores higher coverage but stretches each sheet to fill a uniform cell and fabricates a giant parcel to seal the uncaptured centre, so faithfulness was preferred over the coverage number.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_cornish/georeference.py#L1-L22",
+          "version": "repo-lines-v1:sha256:1b9a0748d75c7b4a95b180e5b1f2be1746fba1d94a3e16ef25ec2fe2f5a4f587:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmOWJiMTE1MDFkZGNkMjZjOWEzNGU4ZTM4N2M5OGYzYWY4YTU0MjgxMDBhY2FjYmE1ZDhhYjJmMTc3OTNiYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzODRiZmRiMmRmMzgwYjY1NTdjYzdhNzFkMTY4OTE0MTViY2NhYTg3Njk5NDA2ZTIzNmY3NTJjNjQxNTM4OWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyYzYzZTA1MzQzNTQxN2QyMThkZGUzNDEzNjQ1MGY0MmM2ZTUwMmVhYzQ5ZjcyMTA1ZGJlZTI2ODg2NzFmNTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_428afd3b72dd427984d699cb8ff3256b",
+      "statement": "Windsor places its verified 3×4 rural grid (sheet_layout.RURAL_GRID) inside a de-rotated drawing frame: the cousub polygon is rotated by −theta about its centroid, sheets are placed at grid-cell centres at their exact /Measure plot scale, and the frame is rotated back by +theta, avoiding the gap/overstretch of dividing the tilt-inflated UTM bbox directly.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_windsor/georeference.py#L128-L172",
+          "version": "repo-lines-v1:sha256:c4f4ffccfdae55ab61fc160e746f78e660bcd5c3abdb0fac5593b03ce0623626:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3MDc5ZWNlMzcwZmE0YmYzNGM3NWY5NGRiZmEyOWFjMmY5MzU4ZmMzYWJjN2MyY2M4MTc1OTg5YjI2NTFlYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NWNmZjRhMjM0NzUwNjg1OWQzNDdjYTgxMDk5MzgxYTQ4Y2YyZjEzYjYxZDNlZWM0YjkxYTY3ZWQyZDRjYzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwZTQyYjJhMmQ4OTEwYmYzZTA1ZTFlYWU4OTI5YzAwMzhhOTY2Y2RiYmVkM2IzOWFmNTQ4ZWYyZGNlZGRkZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjNWViMjE5MDE2N2Y3ZDNmOWI3OTcyZWE5ZTQ3MWVkZGNhYjZmYzk4OWFhMGMwMmU5MWRmNzJjOTc3MGQ2MGIifQ"
+        },
+        {
+          "resource": "repo://src/me_windsor/sheet_layout.py#L1-L28",
+          "version": "repo-lines-v1:sha256:8a51009f529b0888d02b77891dcc09728e44fa5e94337dfdec2fb37ec0acb6d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyZGIwNDBhZTc0N2U2MTkyMWI3M2JhYTdlNmNhYjRkMmUyYmYzYzgwOGYzYTczODc4NTk4MzFjZmE1ZTI4MjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5ODI3NzZmNTU0YWY1N2Y1NjI3YTMzYWYzY2Y1ZTdiZGFjNGQzZWFhNDdiOGRjZWJhYmI3MjdmNGFjZDI2YjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxZTY2ODZiNWVhZTU3N2FmNThhNWMyMmU2NWVjMTgyZDQ1MTAyODc0NTFmODMxODdiYjkwOGQwYjYwNWY4OGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b02ffda80935419399ccdab25d12666e",
+      "statement": "Windsor's global anchor is a trimmed ICP of the Overall sheet silhouette to the cousub, recovering a −12.9° rotation from UTM grid north with global fit RMS ≈ 25 m; detail-sheet placement inherits that rotation but is reported as approximate (seams can be off by hundreds of feet) since parcel shape and area remain exact-scale.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_windsor/README.md#L96-L101",
+          "version": "repo-lines-v1:sha256:ba659a236ffba0949eb0ae78c6a0898fa607be955356946fb2e2c0adaabec206:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTg5NzkxYzU5Y2M1MTQxZWQ3ODBiYWI0MDA1MDIxYTIwMTYzNmJmMDc4NDNiNmE0OTA4ZTg5MzA3MTI4MmY3ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJmMWNlYjBlODQ3MWE1OTljMzNmNTc0ZDZkODFhZWUwMjY4NmM3OGE1OGI1YTk0OWNiNmQyOWI4ZDBjOWI1NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTdlNzU2Y2Y5NWQ5N2VhYzBlZTE3YmI2ODEwZDJkMmZiOTM0MTEyMTkyMjQ1OWFiNzliYzFhZGQzNDhkOTI5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWRjYjgxOThmNDEzZDM4ZmU5OWY0ZGEyNjU0ZmQ3OTQ2NjY5NzcwZjY4ZTc0MDM1YTI5NWJhNzdlZmU1ODYyOCJ9"
+        },
+        {
+          "resource": "repo://src/me_windsor/georeference.py#L1-L19",
+          "version": "repo-lines-v1:sha256:b70ac5b37797a81194dbd50489fc0552b22681f3dbb6130fcb6b399c9a6218c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiMDY2M2VhYzQ1NTQ5Y2RmZjk1MGU5ZGM0ZWJlNTE5YjNiZGYxY2JhYWMzOTM0YmZjNGZhODlmN2VmZmQ5NmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNWI4MWJlNjkwODc3NWE1YmIxNjNlMjBhNTY1M2ExNWI0MWI5NTE0ZGUzZjcxMDI5Y2M0NDY3YTBjYjkxODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlMGY2MWEzNThiNDEyMTZmODI4OTU2NzA0Y2U3ZTM5NmFjNGY4MTA0OTY0NGNiMDE0ZThmNmYzNDkxZTVhMDAifQ"
+        },
+        {
+          "resource": "repo://src/me_windsor/georeference.py#L76-L126",
+          "version": "repo-lines-v1:sha256:570b4fd2bb955da8ebca08c40840bee75c204b1062b34f8799454091010f8a6a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwYzYwOTZmODRmODNmNTQ0ZDQyYTJlNDMwMzI2ZTM3Y2NjMmVhNGZjZDlhYTIwZGY2NGY2Y2ExYWIxNjJiMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwODVlZjFhNzhhNDlmNzc5ZGI0NWNhMjg4ZmRkZDk1YzMwNTMwZWVkYTEwOGVmMzY5YTc5NjFhZTk5ODY4ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1N2QyOTFjNDU4YmQ0YTI3YzM2ZDMzNmNmOWNmMjNjZDYyMjY3ZGViYjk4YzA1YjhkOTE1YzI3MDUzODEwZGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a871d282f8eb4d158aa3352be5193c15",
+      "statement": "Newfield places its 63 detail sheets using the Index sheet: index.py fits the Index's town silhouette to the cousub (trimmed similarity ICP) for the shared ~7° compilation rotation and provides per-sheet ground centres as a reviewed lookup table (SHEET_CENTERS_FRAC), then georeference.py maps each sheet's neatline centre onto its Index centre and clips the overlapping face tiles to Voronoi cells of those centres so the fabric is disjoint by construction.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_newfield/georeference.py#L1-L35",
+          "version": "repo-lines-v1:sha256:a14931ffc6ae233e0ff11c3ba053a0bc613749df3b20f52ec8f78c00ef98b09f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2Yzg2NjcwNDYxM2Y5OTAyNWVlMzk2MDI1NzE2OTAzMTk2YzlhZDc5YmNkN2M4NmI0YWVhYWJiNzUxZDY5N2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViOTQ3NmZlZDI3ZWUxNzU2NzYzYzMwZGZkMmFmYTI5OGUyNDJiODMwNzk2YjJiNTFmMWFkNDNjY2FkMDI0MDYifQ"
+        },
+        {
+          "resource": "repo://src/me_newfield/georeference.py#L70-L90",
+          "version": "repo-lines-v1:sha256:77467dc3b4f7fdee19e26bf45f5a28c6965c3e3401ba0b0f575fa15ea3ef1827:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkNzg2MTQ0NTg2MmU0M2E0ZjhmODMxYjM1MzNjNDJlZjNmZWJiODBmYzU1YzFlYjQ5YWY2ZDkyN2Q4YTNjYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNzYwMGExZWYxNDU4MmFmZTFmZTRlZTIzY2FjN2Q2MTZlMzI2YTNmNjg1OTQyYTY3OThhOGM0ODFkNTMyYmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhYTI5M2M0ZTRkYWQ0ZTJmMWJjYWVmMjgwMDczYWZiM2I1NDZiNDQ0NzIwMmNhYzRjZjUxOGE4Yjc2Mjg4OWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjNmY1NzExYjlmMmQ1NTZjOWUwNDRlN2IxZThkNjRjNDM4N2ZmNDFmMjEyZjY4NWQ0NTJlYjUxZDllZGQ5NWMifQ"
+        },
+        {
+          "resource": "repo://src/me_newfield/index.py#L1-L35",
+          "version": "repo-lines-v1:sha256:4ee5f292b5c9429fb2c28eb4567da03d9e04e92a82949616e9e8154a11869d18:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MmRhNWIzMmVjMWJiYmFiYzI3MWJjYTk3NWM4NTNkNTU4ZTMwNjZhODk2MTgyY2UzMmU5NjlhMThhYzQxYjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1OTc4NzllZDI5ZDBjODE0OWIxZTY3ZGUxMWU5YmY1NGM5NTY1M2ZkMGQxOGQ2ZjIxOWI0YmNiMjNiNzczNmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiNjljYjI5Yzc2NDU2NmE1ZTYxMTFhYTA5OTBiNzdlZWIzYzA1OTg5NmI5MWY2YjExZmQyNzJjZGQ5ZTA5MjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_beaeaafd70224706b31a1a765cb43d07",
+      "statement": "Parsonsfield has no index map, so its 3×7 rural grid is reconstructed from matchline edge-label OCR plus town geography (sheet_layout.py, described in-code as the project's biggest source of absolute-placement uncertainty), the mosaic's bbox is similarity-fitted to the cousub bbox, and portrait scan R7 is rotated 90° CW first.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_parsonsfield/georeference.py#L1-L30",
+          "version": "repo-lines-v1:sha256:c02664233b559441a9d98a2076a1e6e7fb9578b319ac4418f6210aa4701892cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwYjc5Y2JjN2UyYTc1ZTIzMWMxMWNlZWM5NTBkMmY4NjZiM2I4NmQyZTUyZmQ5OTkxNzM5NzkyOTliNWFiMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0N2Y0NTc4MGE4YjAyMzVlYTIxMzU3NzgzYmYyZDJjZTg0N2Y3ZTM5YWRmZmNhZTdkYmEzOWE1OWQ5ZjgxNGMifQ"
+        },
+        {
+          "resource": "repo://src/me_parsonsfield/sheet_layout.py#L1-L35",
+          "version": "repo-lines-v1:sha256:b423325931eec841dd9f972e95f8968a11a90ab29c20158119932fa075dc9273:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmNWJkN2U0NmFlYjkyZjI5MTQwMzE3MGVmNzE0NWJiMzg2N2I0NjZlYTU0NTIyNjc4NDkzMWFmNjIyMWNiNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmOGZiYmZmYzAyM2VkZjBlZjQ5MTAyMDhhOWZkNDE3YWM2OTg0NzdlM2U3YzdkNjgyYTcwZWExMGU1MDVkYWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dbf6150a97d84e44aec58dbeb2a7af5e",
+      "statement": "Somerville's sheets share no parcels (neighbours are blank 'Adjacent Maps' shading), so assemble.py reads vector 'Map N' label centres off the Index sheet, searches the single global index→feet scale so the assembled town lines match the cousub, and hands offsets.json to georeference.py's fixed-scale trimmed rigid ICP; the resulting fit (~143 m median boundary fit, ~70% coverage) is explicitly attributed to the weaker source data versus Pittston.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_somerville/README.md#L108-L115",
+          "version": "repo-lines-v1:sha256:64de7094102f49f844dde08ce1f735eeac28c184738f337a6490d139aee3f157:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzYzM2VkNzUzODcxNjhlY2VhNjc0MmExMWE2OWIwOTRjN2I5YTgzM2JmNjNjZDgwNGI2ZGE0NmNkYjAyMjEwZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjllNWQ5OGY4ZjgxYTJmMmQ5NjA0Nzc5NDc3NDQwNjc5OTU2MWM4NWU4NDJjYTdmMDNjODdiNWZlMDJjMjFkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTc2NWY4N2E0YmEyMjc1MGJkN2VmMjNmNDIwNTM0YmY0OGIzNmY5ZjAxYzE4ZjVhMzJiNWU5ZmFjY2RmMTQxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://src/me_somerville/README.md#L86-L92",
+          "version": "repo-lines-v1:sha256:2c88c0a7bf348def2391c3be19b727afcd7e033fd45fa896060aa676b9be4778:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODhiMTEzMDU3ZGNjZmQ3ZjdjOWNlYzU3MjE2NGM3NWRmNmY0YjdlMzVjMTBmMzM4YjYwNjMwN2UxYzFiZjUwZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDRlYTE2ZTZhZmI5NmViNDMwMzI0Njg1YTdkZDJlODU1NWEyZjdjODU3NThjMGU3ZGJkOWFlMWY0ZTJmZGIxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFmN2U3YzRkOWQyNzZmZjExMDJiNzk5ZTY5NjVlZDYyMzQzZjBlN2VmYWJhYTlkZTllMmRiOGY5MTJkMjVhYSJ9"
+        },
+        {
+          "resource": "repo://src/me_somerville/assemble.py#L1-L50",
+          "version": "repo-lines-v1:sha256:6831b3e51c7d67294157c1a122c2cae5205dfa6a9a2132c932c455c2541aef5c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyZjM0MjczMWY0YmFlNWJmYTVmZjE0NWY3ZTdjODBlMTk1NThiODJhMWVkNTk5ZjNjYjMxZDAzYjU4NzBkNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZjBmN2FkMmUyMGZlMWI2ZTU5ODgxMmY3ZmYzMDVhYTQyMzhjMzY5M2Y1NDVlZGRlYTdiNjA1MzU0M2Q1OTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2NWFhMTU3YjFkNDM0ZmE1ZWY0ZjU5YjMzZmM2YzExYzI4MmQ2ZDRlYmMwMWE4MGY4Y2ExNTU1NzExZDBhMzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d60e0baa31144c9c97570caf8badfceb",
+      "statement": "Farmingdale positions its 33 Index cells by a reviewed cell-centre lookup (index.py SHEET_CENTERS_FRAC) because OCR of the bold cell numbers read only ~13/33, verified by rendering the numbers at the lookup positions (python3 index.py verify); georeference.py then locks the frame to the cousub with a fixed-scale rigid ICP in Maine SP West and resolves overlaps with a painter's algorithm.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_farmingdale/georeference.py#L1-L40",
+          "version": "repo-lines-v1:sha256:c650719c644fcb308e3a822e68654ccccc9fa078971f213e73baadcb0df95f02:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkYTM4ODZhY2JjNGI2YjE0MmE1OTQ2ZjQ2MDYyZWUzZDc2MzcxYmVmNmIwYWQ3ZGIzZDc1ZWY1N2M5ZDA1NTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwZDU2MDEzNDI3ZWYyYzA0YjRmNzkzN2ZiMGY0ZmM4YTMzNGFiZmFmNmY2MTM4MDc0ZGUyOThlN2Y0ZGNlMmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3YTNkN2UzMGQ5NGE4MWRmZDBmZmRmYWZkMzQ5NmZkODhmNjQwMGM4OTJlZWU0NzVhMjY2NWY4ZWM4NzFiZGMifQ"
+        },
+        {
+          "resource": "repo://src/me_farmingdale/index.py#L1-L40",
+          "version": "repo-lines-v1:sha256:5490f965094d81e9d6996ec8676df665f1460f8fe3c3089662ff50f8fbe2021f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiNzgwMGEwOGI2ODBjNDdlNGQ5YWFiNzgwOWQwNThmNDAyNjhjZDhjZTUxMzg3NjA1YjE2Y2NjMmY2MTg4NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MzM3YzZjMzcxMzY4OTZkMzhmYWMxZDQxMTRmYjhjMjUzNzI5MDM2YWU3ODJkNDVkN2ZiYmEwMTRjNWNiMDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyM2FlZTdkNjA3MmEzZWNlYWFhMjdkYTZlZjRiN2YxMjQyYWFkYjAyNWM5YzAwMjVlM2YyNjUxMzBkMTA2YmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e01351d646f0426ba13cdbe224e069c8",
+      "statement": "Only Farmingdale's ~13 perimeter sheets that touch the boundary can be GCP-locked by their drawn town line (residual ~107 m); the ~20 interior sheets keep Index-layout placement (~130 m class) because re-fitting the whole layout from the few perimeter locks scattered the interior sheets and cost coverage.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_farmingdale/README.md#L123-L145",
+          "version": "repo-lines-v1:sha256:08d8a26a93f86c275feda37e71f5ebf87ee0e96604ae4f23dac1a09792340029:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkMWUwODZkM2JjODBmZTcyZDA2OGMxMDk0ODk1YjdmNGUzM2ZiZTlmOGY3NzM5Yzc4YmJmNjZhYWNlYTIyY2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmNGNjMGVkOTM1ZGQ2ODIxNDgxOTZhNjMwOTE1YzUxYjI2MDYwOTQ0N2VmNTgxZThhZTRmZDhiNTdkZGFlMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2ZmM3NWFiOGZhODU4ZDhhOTQ1NWM1YWRkZjJkYTdmZDU0NjJlZDBhOWNjZWU5YjBmOTdkNjg2ZmY5MGYxZjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e14afdb5927e436b9bb7ac213496dfeb",
+      "statement": "Livermore places each rural sheet at its Index-label fraction centre (index_layout.INDEX_LABEL_FRAC, hand-read because OCR of the tiny 'R-x' labels is unreliable) with sheets N-up at true plot scale, then solves one global rotation+translation by maximising the count of settled lots (≤150 ac) whose centroids land inside the cousub land mask.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_livermore/assemble.py#L1-L25",
+          "version": "repo-lines-v1:sha256:0e493231cb66e98050b64fac7ae5503813fd8d77e6b211ab93cfb58be2f93f90:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3YTdiZmM2OGUzOTAxM2UzNGU5YjNlMjc2NzgyMTU0YTk4YWVkNTdiNjk4OWVmZTcyOTNiOTcxNmM2YWYxMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MTAzOTg5ZmVkOWU2YjI5ZjM4MjE1YzY1N2RlYTQ5NjU2MzFmMTU2M2EzMWU4NGM3YTAyMDM4ZDRmZDMzZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiZDAxYmJkMjNmMDQxYjQxY2VlNDY1MjQ0MDRmYTcwODJmOTYxMWE3ZTMzZjFjNTEzMTg1ZDE0ZWUwY2M2MGQifQ"
+        },
+        {
+          "resource": "repo://src/me_livermore/assemble.py#L88-L140",
+          "version": "repo-lines-v1:sha256:bad2aa911b482da3a0d7213dc35095c864fe7e46cde5ecfd8996638a10308b0b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzZDZlOTRiNDE5Yzk3MDkyMzUzYzY1OWUwNzVmZjdjZDlhNTU0YTQzMmVhZWNjYjg0MGE3NDViZjYyNGIzOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3N2YxMWQ4NWU3ZDczZDNjN2IyOTkxNWE0OWQ0MzkxYjg4MjAwYzU0ZGIyYmM0ZDg5M2JiNjg4ZDY2MjA5OWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkYWQ1NDQyZDc4OTlhNWUzMmYxNTM1MGNjNmU2NWFiZDA0N2JmODQxOWIzZWYwNjQ2NDdiMmMwNmJjM2U4MzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1OTI4Mzg0MjA3ZDgzY2RlODY1ZTQxYjZiMWM1MjdkZjY3MGI2OTIzN2I3N2M5OGNkNTcxMDNiOWQwOTEzMDUifQ"
+        },
+        {
+          "resource": "repo://src/me_livermore/index_layout.py#L1-L20",
+          "version": "repo-lines-v1:sha256:f12254caa1efe3819df83fff405811a5ebce444da055ff2120577b313b3481c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1YmE2YTBhNGI5YTBkZmUxNDZiMDU4OTJmN2VmZGQ3NmVkZDllMzIxOTJkZDM0YjM3NGQ2ZmFlMzMzMDkyOTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4YjUyYmY1YWI5ZGUxYWQxZGNjNzVhM2M1OTE3ZDE4MDU5ODFmMTI2ZDY1NTcwNTgxZWE2YTg3MjAwNzhkMmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlMDU5ZTk1YTA1ZTc1MzYyMmFlN2M0Nzk3YzA4MWFhNzQ5NmQ1NWIxYmU0YmUzZTNiMzFmMzY4MTFhYTk5YTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7abb3bc713564b109ee342c29338ecb3",
+      "statement": "Livermore's 28 urban blow-up sheets are placed by place_urban.py chamfer-matching each U sheet's long-line network to a UTM reference grid built from all the already-placed rural sheets' long-line networks, with only a small (dx, dy, dtheta) search around each sheet's village-cluster prior (west = Brettuns Pond on R07, central = Round/Long Pond on R09); the poses are appended to placement.json as kind='urban' and georeference.py composites U parcels over the rural fabric inside each village footprint.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_livermore/georeference.py#L1-L25",
+          "version": "repo-lines-v1:sha256:507483369c427523aa57257d06bd0776e962c8047549a3396a2a095d18e8b4e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzNjI1M2FlYzA0MDIzMTA5OWZhOWExYjIzM2FmYzM0NTE5OGZhNDA1MDdiYzRkZmVmM2IyZGYzZDg4MDI2YTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyOWE1MTFjZTQ4ODk3ZjhmMjkyN2M0YjVjMDU0OTIxN2RkMzk5NzgwNTM3NWVmZWU1NjE4NGIwN2M2YWI4MzcifQ"
+        },
+        {
+          "resource": "repo://src/me_livermore/index_layout.py#L36-L50",
+          "version": "repo-lines-v1:sha256:73bcf31a4286595522000b8626846296f0ca6b7169f5f67cceaacfb3ce415b86:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjYjExNDFjNzVmYjA1NzMzMGQzZWQ0YzMyMTIzYThkNzg5YzY1ZGNhMzk4ZmYyMGZkZTAzMTZhNTExMWY3NzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhMmMwYzkzZGZkZTNlNTVlZGNjYzU4MjU5NGMwZDdlYTI4M2JjMWYyMjNmYWU0YTQ5NzBjMWJiMzY5OWM5NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/me_livermore/place_urban.py#L1-L20",
+          "version": "repo-lines-v1:sha256:b74d41276d936e16d7dcb16059bbeed1288c5269d3c54ffc1f0293ab581fe51e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliYTQ4MjgzZGEzMDRiOWIwN2RjYTgwMjBiMWNkMDYxOWE0MGExYzhkMTZkYjQ5NThkNjE3YjUxM2MyYmRjMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzYzlmMzI0ZjgxMTYzZjJmZDAwYTM2MTgxMmNlZjc1YTVmZTE4ZWU4ZmNhOWFkNzdjZGRmZDk2MDQ3ODBkOGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0YzNmYTI5NzEwYzc4ODg3OGVjNjQ3NDEwYjM4OGJjODdlY2E5MDgyYTAxZmQxZmY0ZDhkYTYwYWQ4ZmNiZjkifQ"
+        },
+        {
+          "resource": "repo://src/me_livermore/place_urban.py#L62-L120",
+          "version": "repo-lines-v1:sha256:5e26455e44bddf4f809f0741e7eaf086ed0b1939d7e888f36c08229cfe01c88c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliOGM1Y2FjOGIwYTg5YzFjMmUzNjIyZjdkMjlhOTY4ZDIyM2I4MjQ5NWJiM2RiMWNhZTk1MDUzOWM4MmE4MGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkM2FlODBjNWU0NjljZDQ3M2MwYjQ1MGMzNzcyODQwMTI4ZjY1NDcyNDc2NWNkMzRiOTZiNDFmZmRhYzUzODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2NGMzM2U4NjI3NjA2Y2QwNWFhMzQzNTY5NDk4YzNiMzM3OTc3YThjNWI1ZWYzN2Q2ODhhNzYzNWIzYWZiMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1N2I2NzNhOTMxNGU4YjRjMTNhZTBhZjY2ZDE0ZGM4NGM2YWJmNmM0YjQ1NjhhNDczYTQyYjM1MTQwZWNlZTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a065f0e3567e44ad91344211246652cf",
+      "statement": "Leeds uses two decoupled scales: a parcel scale s_parcel calibrated from the maps' own printed frontage dimensions (median printed-ft/drawn-ft, clamped to ±12% of the printed 500 ft/in, falling back to geometry) so parcel areas are correct, and a smaller layout scale s_layout pinning inter-sheet spacing so the 6 reconstructed sheet-rows span the cousub's oriented-bbox long axis; because s_layout < s_parcel, adjacent sheet faces overlap in the match-line strip, which clip.py then cuts at each sheet's match-line cell so the 15 cells tile the town with no gaps or overlaps.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_leeds/README.md#L66-L95",
+          "version": "repo-lines-v1:sha256:a2e115fc86f3fb60694b81cf2264eb0790c17b0d97a9a1d8c534b2cd32495102:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZmYzN2FkNmYzNTc4NjFhMTIzNjk2YzBkYzU5NWVlYmY5ZjRiNGFmNmZkMDA5M2NmZDA2MzdhYmU0YjcwZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzMDNjNjFhMTU4ODNhYmI4OThkNTAzMzZlZDdkYjdiMDJmODEzNzg5MzI2N2I4NzUwZjllZTI3MjJiZjcwMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4OTgwYTUxM2VjMDMxYTQ3ZGJmYTAwY2Y0NTA1MGJiNzAyMzNlYjMzODFjMjA0ZWFjYzZjYzY4MGI5ODAzNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczZTQxNzQ5MDU1YmY0MWZjNjY1OGZkZjRiYWY1MWRmN2Q5NTE1OTQxMTYwNGIzYjZiZmU2YWRiMTllN2UyOTMifQ"
+        },
+        {
+          "resource": "repo://src/me_leeds/georeference.py#L1-L30",
+          "version": "repo-lines-v1:sha256:34ac1a8ba22b04cdbdaa0e07cf3857c013946ab5077f918414e1a2e24f3e8222:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2NjYzNzJjZWFhYTE3Y2JkNjE1NDAzYTdiMjFhYmI5MTdiZDhkMmM2MTgwYzMzZGMyZWYyZTE1OTVmYWJkZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzYzlmMzI0ZjgxMTYzZjJmZDAwYTM2MTgxMmNlZjc1YTVmZTE4ZWU4ZmNhOWFkNzdjZGRmZDk2MDQ3ODBkOGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjYTc1NjQ3NDBiYzk3YzMzNzMyZTI2NTA0M2JkZDlkOGIyZTUyMWM1ZjlmZDViMzNkMDdkZTcwYTg2MGM0NDQifQ"
+        },
+        {
+          "resource": "repo://src/me_leeds/georeference.py#L118-L160",
+          "version": "repo-lines-v1:sha256:356deeeacecf64945e706bb71ed7b17bed8d5ad806801195b15f761d775491c5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhNmI3Y2VlY2YyNjE5MTk5OGRhNjg4MzBmZGIwZWM0OWY3Y2I0NGNlZDFmZDBmZjE0MjJmMmMyZDc1YTkzYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0ZTA1MmVhMDUyNDBmNzc2YTlhMTk1M2NjMjEzNjNmYTJjZjdkNzMzNDE0OWMzNGIyMTFkZjYwODA1ZjZiMTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxZTg3NmMzZWRmZmYwNmM0N2QzNzljNWZhY2M1NTljNTU5ZTJmNDg4NDg4YmI5Yjk4MjU2OWI0MWQ3MzVlNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmMDk2ZTI5NDM0NmNhZGM5NzkzZjJlOWE5NmEwMTBlNGI5NDhiYTAzNTkxNmM1ODA3OTdlODk3NmFhNmI3ZjIifQ"
+        },
+        {
+          "resource": "repo://src/me_leeds/georeference.py#L62-L80",
+          "version": "repo-lines-v1:sha256:0145467b36aafeed7df2d59ce01516bb8b4d3ee2957113924614420733ced906:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiYjA3NmEzMWZhZDNlNDFiYzQ1ZGM4MDQwOWYzODI5OWUzODk5YWNhMzdkZDYxZjMwNTcyN2JkZjU3M2VjYjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyNTZmNmI3NzY2NTk2M2MwMzY4ZGViMDBiZGYzNmIxOTk0ODJlNDJjMGE5MGZiMjQxOGU5YTlkZWJhNWI4NGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjOTlkMmNiODUzOGVlNDUyZjMxMzUwMjFkZjA0ZDNjNTMzZWMwNGM4NGFjY2E0NDhiZTZlNGZkNGNhYWI2MDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_694c6c192e454d10903f8f3e2b09c2f0",
+      "statement": "Leeds sets its global pose by translating the reconstructed grid's geometric centre to the cousub centroid (unbiased by lopsided exterior content) and then refining with a bounded rotation (TH_RANGE −13°…−8°, the compilation's ~−10° skew) plus translation search that maximises the count of settled lots (≤120 ac) inside the cousub.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_leeds/georeference.py#L152-L172",
+          "version": "repo-lines-v1:sha256:f8673a8b4825ce57346b964a7ea9f58127acc62cbd00734201c6c1318baa7edc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkOGE5ZTljMzI1MjgyMGM2NWE4MTY1MjBiOGRiNDkzMjI4MDg0OWVjOGM3ZDJlYjYyNzJhZmRmZWJlMDU5YzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1MTdmNTE1MWJlYzkwZDJjNWVlMTQyZGQ1ZWI1YmIwODkxYWJjOTBjMzdhODJmYmM0NDkyM2NhYzhiZTQ3MDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyMjU1NzVmYjMyODUyYjVkZjkwZThmN2QxOTNjMTA3ZmZjZWQ2OGU5OTgwNTc3NDY1ZDc0Mjg2ZGMwNTI1YzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmMTliMjAyYTM3YzgxZmJlOTQ0NzJjMzRhNWNjN2U4OTdhNGI4OGJhNjAwOTIyNTk5YTliNjY0MWJmMWUwYWMifQ"
+        },
+        {
+          "resource": "repo://src/me_leeds/georeference.py#L195-L215",
+          "version": "repo-lines-v1:sha256:d2548ac72f02822e4e3137820f1d12ad65b318692424a9a686d96b93f39ef1e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZDYzYmMwYjNmNTE1ZGIyM2RjNzExNzg2MjBiMWQ4MWJhOWE5NjEyMGYxZjYwYTcxOWZlYzg0YWQ5YjU2ZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhODlhNGIxOTk5MzFjMzM3MDk3ZDAwMjZmMTdlZjI1YWZkMWVlMjQwOGUwYzk5ODk1ZTU2N2VmNDkwMGJhYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxMGJmNWI1MDI0OWM0YzlmMzA5NzUzYzhmNzU5ZTNiZWVmZTExZWMzN2EwYWVhNmUwNTc4OTJiNDAyOTNiMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkMzY0NDMwY2RhZDVlNDk0MjIzYjNkNTIwNTQzMTg5NWQ1OWYxMzQzMWI0NmFlZjQzZGVmNzUzYzg4MDQwYzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ab05374e873a4f33af5bebf6e5b13fff",
+      "statement": "Leeds has no index sheet; its 15-sheet grid is reconstructed from per-sheet match-line adjacency labels read off every edge of all 15 sheets and cross-validated for symmetry (sheet_layout.py), giving a 6-row-tall grid used only as a relative-placement prior with the absolute pose coming from the cousub fit.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_leeds/README.md#L57-L70",
+          "version": "repo-lines-v1:sha256:4bb41c119b624fa561b5a20958c46cb4a44a9e746a568aeb78b4aca5acfa047c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmNmFlNTI0ZjgwOWQ1MDM5NTMzZjJkZWQ2OWZiNjI0OWJjMmY5OWVmZjQyZTAwMDM4ZjQ5ZGY5MGQxNzAxOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjOGY3ZTdlYjRlZGY1Y2RiYmY3ZTIyMGJhN2NkOWU2YWQ2MTBjZTNhZjQzNTMyNWJkZDc2ZTgwMDQxOThlMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhNzgxOThlZWRhYTY5MTc4YWI2MmJhOGRmNmRkMTc2ZjZhNzVkMjE4NGQwYmNkZmRhYWM1NDBjYjk0ZjQ5NGEifQ"
+        },
+        {
+          "resource": "repo://src/me_leeds/sheet_layout.py#L1-L30",
+          "version": "repo-lines-v1:sha256:b32db46a4e669d5aacd5f3cb7cd66b50dfa3d666ed0a7a02e505e5b0c8b297f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1OGFkYzc5NjNlYzZiZWNjYjM0MmJmMDQ0MDMxNDdkNzUzOTAxZTdiY2E0OTUxODk1ZTFlNTdhNmUzZjE3ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0MWQyOWZkMmQ5N2UxZDc5ZDdlOGMzODRmMTNiY2ZhOTQxNTU0ODI2MWEyYjYxNGZkNmUzMDc1NTM2YzQ3MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExYjllOGNkMGFmYTYxNzM3ODc2NDg1MGI1ZTA0YmM2NThlMzUwM2I3MDYxMzI1OTU3ZWI2MGEzZjE2YmZmMTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_71e635ddf6c643169799cbb06ecf11e3",
+      "statement": "Temple's nine rural sheets are drawn at different scales (500/600/800 ft/in) with the 800' sheets each drawing ~11,000 ac of in-town content, so the sheets overlap heavily and are not equal tiles; sizing 3×3 cells from drawn extents blows the grid up to ~20 km wide and fails, which is why Temple uses a true-scale grid assignment (each sheet keeps its own scale for correct areas and is clipped at straight third-lines).",
+      "evidence": [
+        {
+          "resource": "repo://src/me_temple/README.md#L31-L43",
+          "version": "repo-lines-v1:sha256:5a1de7b2422b20848b00b06e3ca4d1fb1043adb5913b3a21432349a3718d23e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0NDI2ZDliMGMzNWE3ZGI4NzkyYzUyOWFlMjNhOGU2NzM5OGViYzE3OTQ2MDQ5MTVjZDlmNzhlNzcxNjk5MWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwYWJhNTUyODVjYWNjZTgwMTIyYWRlYWE1Zjk5N2U0ODIyMmI1M2FhNjQ3YjExMWRhNTY1MDJhN2RkYjBlMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjY2U3YmYxZWNmMzdmODgyZDVjZjdlNDU3OTc5MzI1NDViZGY4Njk2MTIyMjhmNjA3NmNiMWFkZjA3YzBhZGUifQ"
+        },
+        {
+          "resource": "repo://src/me_temple/georeference.py#L1-L25",
+          "version": "repo-lines-v1:sha256:20b13b34a94219a1a91bc27cfd880c39ce90bbb9fcfae07dc81c0e604f70c065:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4MDZiZjhlMGFiNTE4ZDczZWViOWNiMzY3YTQwZmRmYjI0ZGZmYmM4ODNlNDA3ZWQyZjkxZjNiNjI0ZjExZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2Yzg0MGFkZWZmMTkyYTUxM2U1NjM2YzUxMGRmZmI0NTc5ZmY3YTlhMDUwMTk1Zjk4YWQ1YTVkMWIzMjlhZDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_26276beb61df4225af909ae4a2b7bea4",
+      "statement": "Temple's town and match-line grid run ~21° off UTM north (the maps are north-up to the town's survey frame), so georeference.py searches the orientation phi (coarse −88°…+88° at 4° steps, then ±5° at 1° steps) plus a global shift to maximise the count of OCR-labelled parcel centroids inside the cousub, anchors each sheet's labelled-content centroid to the centre of its third of the cousub's oriented bounding box (oriented_anchors), and clips each sheet at the straight third-lines (cell ∩ land) so the mosaic is disjoint; getting phi wrong leaves the grid rotated off the town and coverage collapses.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_temple/README.md#L44-L52",
+          "version": "repo-lines-v1:sha256:5c1d020f2488b3b78bf484fcb74eb4e034c494c29f5308b8155e335f66607fb8:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2QxMzdkMjJhMTcyZTdkZTIwMTBhNzZlODgwOGJlM2I2NjJjODM1MTFlZDA4NzMxOWY2ZDMxYjQ2YTZiN2IxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWI4NGNjZDU1YTIzYzRjY2E0YWQ1ODhjMTZjMTZkMTU4MmI5OWQwMmUxNzlhOGE5MGFiYmM5ZTU1YmMyNjRlMyJ9"
+        },
+        {
+          "resource": "repo://src/me_temple/georeference.py#L130-L235",
+          "version": "repo-lines-v1:sha256:022082a2e5b35ff89e9510916b069cab8f635907d0d6c7164e01eca4a05112c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlMzg1YTA3MjM3NGY3NWE3YWNiMzFkYmI3ZTUwOTE0Y2UzMmUxNmUyNzhjMzQyMWQ1YmY4Njc2NmQ0MGI3ZWM5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJjN2FlZGFlNTAzYmQzYTM5NDdjN2QzZmFhYmNlYTlhNDVmOTZlYTY4NGQxYTA1ZTdhYTVmZTczMTU0YzYxZjJlIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmZmVlZDI1ZDFiMWZjYTk5Nzc1OGMwNzJkMjA2MTc4MDFkMWQzYjQ4ZGMwY2NiMWU5ZDBmMzA3YmJhYWM3MTMzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI4MjlhN2EwZmI1NGFlZjIzMGI3YzJlOWE4MGZmNmUwNzAxZWQyMDkwNDUxNjc1ZTdjYTc0N2NhYTNlOWRiN2QwIn0"
+        },
+        {
+          "resource": "repo://src/me_temple/georeference.py#L36-L42",
+          "version": "repo-lines-v1:sha256:1348d415e82ec3a1498df927cf2b04e4e02987d58ed3197c1fea5fde5a434886:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWM2Y2FhMTAwOWMzNzUxYjVkOWUxNTAzZGM2NzRiOTczMGFmMWZjYTAwM2IyMTkwMTkyOTUyZDhlNWJmNWMxYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZlZTI5ZGVjOTk5MzA4NzljNzJkNjJiMDY4OGYwODQ1NmU3YjhmMGFjYWQ3MjE0Y2QwZTg0ZjgxMDg0N2VjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGIyZmFhM2UxMjc4NzE0NTk5NmIyN2IyZDc2M2M5NTU1ZjVjNmE2MWEwNzhlYjY4ZmM4MGIyMmNmOWUzZThmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDQ5OTMyYWQ5OWIxMGQwMjQyZDhiZGM0NTA1NWU2ZTNiYWU5YjU1YTQ4NWMwMTA1OWQ4MzI1NWY3NzZlNDQ4OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c7e2c7fa274947509a9074678ce01367",
+      "statement": "Both the Leeds and Livermore pipelines document that fitting scale by IoU/overlap-to-land collapses, because every Sewall/O'Donnell sheet legitimately draws neighbour-town content that an overlap penalty wrongly punishes; the working objectives are fixed-scale boundary ICP and settled/labelled-lot inside-count against a land mask.",
+      "evidence": [
+        {
+          "resource": "repo://src/me_leeds/README.md#L82-L88",
+          "version": "repo-lines-v1:sha256:049e53ca01c7cb50e5181483b9e8861fed546f909a2af7fcfd6444db05c8d74b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmE1YTI4YjAxYzc4ZGMzYjNkMDhmNmYzNzFiY2JlNzNlYWE4MWMxYmIzY2ZiNWY5NGJlOGRmNDY3MTJhZDliOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdhYjRiMDlkNzhmZjRjNzc2NDk4N2FlOWFkMWRiZTI2YTFiZGJjNjBiNjQwZTY4ZGRjOWMyMzBhZDY4MWU5NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjFkZTQ5MGI4N2U2NjM1MTNhMDJhOTlhMzZlYTk5NTdkZDNiNTQ3MmY1OGExYjQ5ZWFmZWM4N2YyZTlmN2IxOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzFhNjhiNmRiNzM5MTkwMzdlMmEyOTBlZjJiMTc4YTU2YTQ5YzgzOTI3OGUzNjEyNWIzMGUxMjNlZDg3ZDU4MSJ9"
+        },
+        {
+          "resource": "repo://src/me_leeds/georeference.py#L13-L17",
+          "version": "repo-lines-v1:sha256:833ac7870d4e0b24cc34e67f9f531159baa0324d634b50f0feb66ec7a31d9809:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTUyODg0MDc1ZmI3YTQ5NWYzNjU3ZTBmYzcxYzA2NTZiNzUxZDQwYzNiZWM0ODc0YTU3ZGY5MjI0NWZiYTU0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmI2YmY1NWFiM2UxY2YwNDM0N2ZjZDMwMGUxZTQ2ODljMzM5ZmIxZGRjZmVlZTY4NjAyYWI3MjI0MDQ3OWIzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzE3NzQ5OGI3MjY3Y2VjOGQ0NzkzODM1ODY0MzlmZDU1MThhNTYwODUzYjM4ZDg0NTg0ZGUxNmFmZmY1ZTRjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTllNzZkNTY1YmQzZWZmZDY4OGFlOTZkZjA1M2MzODZkYTNlOWIyMWZmOTRkNTMwNTYwOWIyODdiZjNmYmExMiJ9"
+        },
+        {
+          "resource": "repo://src/me_livermore/assemble.py#L8-L14",
+          "version": "repo-lines-v1:sha256:bc801f49a915adce1d53a2cbc262a67ef0fc33caa0ce009ce764fd4de4017c72:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQ1YzcwOGY3OTJjZmMzMGQyMGYyNjVmMzI1OGQzMTYyZWNmNmFkOWIwZTE5ZDA1NWEwODhmM2IyNmQ0ZjYwZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQ3NzMxZDkxYjM5ZGI5MTc0MjlkNmI5NDMyZGJmZGE4MzMxYzEwNjU2NDA4MjkwOTE1ZjY5YmU1YjQyZWZjOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDJlZTYyYTcxMDljMjJlMzU3OWY4N2IwYzUxNmMxZGNmZTljYTg0ODUzNjM2NzgxNmQwNzE2Mzc2ZDFiZjNmYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGZkNjg2NjViYjRkYTFlNjdhOWUyOTZiNjM0YjQ1OThmN2FlNmZhOGE0NTRkNGVhMDczYjRmYmUxODg1ZjUxYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b49c673a8a5446f6b70f2034b3af0725",
+      "statement": "OCR of index/grid cell numbers is unreliable on these compressed scans (Farmingdale reads ~13/33 cells; Newfield's bold sheet numbers compete with street-index text; Livermore's tiny 'R-x' labels are unreadable), so all such layouts use reviewed hand-made lookup tables of label fractions verified by overlay renders (index.py verify/overlay, sheet_layout constants, QA overlays).",
+      "evidence": [
+        {
+          "resource": "repo://src/me_farmingdale/index.py#L1-L16",
+          "version": "repo-lines-v1:sha256:847efe1152acf9401ec6400a4503490fa52ca27d77f6f41ba2dff7c4a9ff26ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiNzgwMGEwOGI2ODBjNDdlNGQ5YWFiNzgwOWQwNThmNDAyNjhjZDhjZTUxMzg3NjA1YjE2Y2NjMmY2MTg4NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxOWI1NmVmZWU1YTdhNGY2NmRiN2M0Y2Y1YTVlOTBhMWQxZTc2NmQzOGU5ZWFiMmZjNzExZDg4YjFlYzQwMWIifQ"
+        },
+        {
+          "resource": "repo://src/me_livermore/index_layout.py#L8-L16",
+          "version": "repo-lines-v1:sha256:8b02b86e7bee8be3b6396d30de1bc528c7322b738130db8219adcae5126967c0:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTRkODczNWM1M2QzODcxMzA2ZDA0NWIwM2Y0MDFmZGU5ZDc4MzJlNDQ5NTRlZjAwYjg1MWIyMjVmNmNkODhmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTM4NGJmZGIyZGYzODBiNjU1N2NjN2E3MWQxNjg5MTQxNWJjY2FhODc2OTk0MDZlMjM2Zjc1MmM2NDE1Mzg5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWExZjRlNmQ4ZWMwOGRiM2U3ZTk4YTk2MWVlMTQzY2VhOTc2OTcyZjQzZTczZGE5ZTJjMTJjYzZjMGRkOWEzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjQwZTY5ZGZlYTc1NTkzYWRlY2UyZDMzMzJhZDdiOTY5NjRiZDQyNDhiYTIzMzUyYzQ0MDEzYjRmMzdhMjM2NyJ9"
+        },
+        {
+          "resource": "repo://src/me_newfield/index.py#L10-L15",
+          "version": "repo-lines-v1:sha256:c75518fdf02ae5e84cc57be59d7424ec3059e5e0883e81a8870f7203a58e69f0:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjlmNGFhZWZiOWZjZDliY2QzYmY2Yzg4ZjkzYmQzYjUyZjFlY2M0NmRhNmE5YzMxZWJkZjA2NTA1Y2IyNGJiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTMxYTkyODc5ZjE2ZjFiOTBlMTNhZTdiY2YyNTgwNTdjZTIwNTMxZGI0MzAxZWZmMDg1NjMzYmQxZDczYmE4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmIwYTBjMTIyY2IyZjAyNDM1MmVmNGM3NmQ3ODQ1ZDliZTc0MThkODY1ZDk4ZDU4Njg2NzE5ODVjYWI4NjIyMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3e9a9d5348a6480aad19c2cf452cb429",
+      "statement": "The repo's per-sheet absolute placement accuracy spans roughly ~17 m (Pittston shared-parcel stitch) to ~130 m (Farmingdale interior Index-cell placement), with intermediate classes at ~107–143 m for perimeter-locked and index-label placements (Somerville ~143 m, Farmingdale perimeter lock ~107 m).",
+      "evidence": [
+        {
+          "resource": "repo://src/me_farmingdale/README.md#L123-L145",
+          "version": "repo-lines-v1:sha256:08d8a26a93f86c275feda37e71f5ebf87ee0e96604ae4f23dac1a09792340029:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkMWUwODZkM2JjODBmZTcyZDA2OGMxMDk0ODk1YjdmNGUzM2ZiZTlmOGY3NzM5Yzc4YmJmNjZhYWNlYTIyY2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmNGNjMGVkOTM1ZGQ2ODIxNDgxOTZhNjMwOTE1YzUxYjI2MDYwOTQ0N2VmNTgxZThhZTRmZDhiNTdkZGFlMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2ZmM3NWFiOGZhODU4ZDhhOTQ1NWM1YWRkZjJkYTdmZDU0NjJlZDBhOWNjZWU5YjBmOTdkNjg2ZmY5MGYxZjcifQ"
+        },
+        {
+          "resource": "repo://src/me_pittston/README.md#L97-L101",
+          "version": "repo-lines-v1:sha256:6165c1b3bdcc59bdfe7573b9efebba78ad2538e565727b337da6b71ad4f986ea:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGYyNmVmOTg5NjRkMmM2NDc4Njg5NGYzMWZjOWU4ODdmNTgyNzgwNGI5N2U3MGYzZGU3MmFkZjE3NjhlMWYzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWEzMWE1ODY2ZWU3MTVlZDYyNDAxNmVkMWZmN2JhY2QzNDU1YWU4ODMyYmE4NmZhNDYzOWFmNDU0NTJiNmMxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjQ3OGRhNmI2MjQyNTcwMDg5YTgwNzJiZTYxNGRlMDI2MzhmYmYxMzRiNmU5NzFmNGVkNTQ3ZWNjYWZhZWUwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2I5N2E5MDVkMjQ1NzllZTMzMDkyYTljMDEwYTE5MjVhMTNkNThmYjNmOTlhMjZhMjk1MDhkMjVkMWJjNWQzOCJ9"
+        },
+        {
+          "resource": "repo://src/me_somerville/README.md#L86-L92",
+          "version": "repo-lines-v1:sha256:2c88c0a7bf348def2391c3be19b727afcd7e033fd45fa896060aa676b9be4778:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODhiMTEzMDU3ZGNjZmQ3ZjdjOWNlYzU3MjE2NGM3NWRmNmY0YjdlMzVjMTBmMzM4YjYwNjMwN2UxYzFiZjUwZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDRlYTE2ZTZhZmI5NmViNDMwMzI0Njg1YTdkZDJlODU1NWEyZjdjODU3NThjMGU3ZGJkOWFlMWY0ZTJmZGIxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFmN2U3YzRkOWQyNzZmZjExMDJiNzk5ZTY5NjVlZDYyMzQzZjBlN2VmYWJhYTlkZTllMmRiOGY5MTJkMjVhYSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T14:35:40.650Z"
+  }
+}
