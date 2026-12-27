@@ -1,0 +1,118 @@
+{
+  "town": "Charleston",
+  "county_geoid": "23019",
+  "cosbidfp": "2301912105",
+  "n_parcels": 939,
+  "invalid": 0,
+  "empty": 0,
+  "total_vertices": 28561,
+  "interior_holes": 14,
+  "overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.0,
+  "total_acres": 25239.99,
+  "town_acres": 25961.96,
+  "coverage_pct": 97.22,
+  "containment_pct": 100.0,
+  "with_lot": 834,
+  "with_taxacres": 784,
+  "linked_parcels": 791,
+  "linked_accounts": 833,
+  "total_real_accounts": 926,
+  "pct_accounts_linked": 89.96,
+  "linked_value": 161365535,
+  "total_roll_value": 174451093,
+  "pct_value_linked": 92.5,
+  "area_ratio_stats": {
+    "n": 784,
+    "median": 1.0161,
+    "p10": 0.7841,
+    "p90": 1.3014,
+    "within_25pct": 79.72
+  },
+  "by_sheet": {
+    "1": {
+      "parcels": 75,
+      "acres": 1697.87,
+      "labeled": 64,
+      "linked": 62
+    },
+    "2": {
+      "parcels": 99,
+      "acres": 1528.84,
+      "labeled": 89,
+      "linked": 87
+    },
+    "3": {
+      "parcels": 78,
+      "acres": 2048.73,
+      "labeled": 68,
+      "linked": 66
+    },
+    "4": {
+      "parcels": 98,
+      "acres": 2572.7,
+      "labeled": 91,
+      "linked": 87
+    },
+    "5": {
+      "parcels": 117,
+      "acres": 2644.79,
+      "labeled": 104,
+      "linked": 91
+    },
+    "6": {
+      "parcels": 68,
+      "acres": 2156.45,
+      "labeled": 61,
+      "linked": 58
+    },
+    "7": {
+      "parcels": 113,
+      "acres": 2420.29,
+      "labeled": 103,
+      "linked": 101
+    },
+    "8": {
+      "parcels": 108,
+      "acres": 2241.15,
+      "labeled": 94,
+      "linked": 86
+    },
+    "9": {
+      "parcels": 50,
+      "acres": 1902.7,
+      "labeled": 46,
+      "linked": 43
+    },
+    "10": {
+      "parcels": 24,
+      "acres": 1849.67,
+      "labeled": 21,
+      "linked": 19
+    },
+    "11": {
+      "parcels": 46,
+      "acres": 2120.58,
+      "labeled": 40,
+      "linked": 39
+    },
+    "12": {
+      "parcels": 31,
+      "acres": 2012.24,
+      "labeled": 21,
+      "linked": 20
+    },
+    "13": {
+      "parcels": 20,
+      "acres": 22.05,
+      "labeled": 20,
+      "linked": 20
+    },
+    "14": {
+      "parcels": 12,
+      "acres": 21.96,
+      "labeled": 12,
+      "linked": 12
+    }
+  }
+}
