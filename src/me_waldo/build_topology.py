@@ -536,12 +536,17 @@ def run(res: float = RES_M, d_max_m: float = D_MAX_M, simplify_tol: float = 2.2)
         })
 
     features.sort(key=lambda f: (int(f["properties"]["map"]), f["properties"]["parcelid"]))
-    G.write_geojsonl(features, C.PARCELS_GEOJSONL)
-    tot_ac = sum(f["properties"]["calcacres"] for f in features)
-    n_linked = sum(1 for f in features if f["properties"]["tax_account"] is not None)
+    import reconcile
+    G.write_geojsonl(features, reconcile.RAW_TOPO_PATH)
+    reconciled = reconcile.apply(features, tax_roll, cousub_geo)
+    G.write_geojsonl(reconciled, C.PARCELS_GEOJSONL)
+    tot_ac = sum(f["properties"]["calcacres"] for f in reconciled)
+    n_linked = sum(1 for f in reconciled if f["properties"]["tax_account"] is not None)
     print(
-        f"[{time.time()-t0:5.1f}s] Wrote {len(features)} features ({tot_ac:.1f} ac) -> {C.PARCELS_GEOJSONL} | "
-        f"tax-roll linked: {n_linked} parcels, {len(matched_accounts)}/{tax_roll['n_accounts']} accounts",
+        f"[{time.time()-t0:5.1f}s] Wrote {len(reconciled)} reconciled features (from {len(features)} raw, "
+        f"{tot_ac:.1f} ac) -> {C.PARCELS_GEOJSONL} | "
+        f"tax-roll linked: {n_linked}/{len(reconciled)} parcels "
+        f"({100*n_linked/len(reconciled):.2f}%)",
         flush=True,
     )
 

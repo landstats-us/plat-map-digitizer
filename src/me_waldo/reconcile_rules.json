@@ -1,0 +1,126 @@
+{
+  "drop_pids": [
+    "1-U26",
+    "1-U24",
+    "1-U22",
+    "1-U19",
+    "1-U14",
+    "1-U16",
+    "1-U9",
+    "1-U7",
+    "2-U4",
+    "2-U5",
+    "6-U10"
+  ],
+  "merge_into": {
+    "1-87.2": ["4-U3"],
+    "6-15": ["5-U15", "5-U10", "5-U14", "5-U7"],
+    "6-12": ["5-U9"],
+    "6-14": ["5-U2"],
+    "5-7.42": ["5-7.1", "5-7.3"],
+    "6-5": ["6-U33", "6-U25"],
+    "6-2": ["6-U32"],
+    "6-47.1": ["6-U14"],
+    "1-84.3": ["1-U18", "1-U5", "1-U1"],
+    "1-86": ["1-U25"],
+    "1-85": ["1-U21", "1-U12"],
+    "1-18.1": ["1-U23"],
+    "1-5.1": ["1-U15"],
+    "1-12.1": ["1-U4"],
+    "1-71": ["1-U3"],
+    "1-61.3": ["1-U2"],
+    "1-50": ["1-U10"],
+    "1-63": ["1-U17"],
+    "6-52.3": ["6-U4"]
+  },
+  "utility_groups": [
+    {
+      "parcelid": "UTIL-MEC",
+      "map": "3",
+      "lot": "MEC",
+      "tax_account": 296,
+      "tax_roll_match": "utility",
+      "source_page": 1,
+      "source_url": "https://townofwaldomaine.com/wp-content/uploads/2026/10/3.pdf",
+      "label_raw": "Maine Electric Company corridor (Maps 2, 3, 6; incl. 38.9 ac Map 2 gap)",
+      "pids": [
+        "3-U2", "3-U3", "3-U4", "3-U5", "3-U6", "3-U7", "3-U8", "3-U9",
+        "6-U30", "6-U29", "6-U28", "6-U23", "6-U18", "6-U13", "6-U6", "6-U2"
+      ],
+      "absorb_gap_near": {
+        "lon": -69.13230,
+        "lat": 44.46585,
+        "min_ac": 25.0,
+        "max_ac": 55.0
+      }
+    },
+    {
+      "parcelid": "UTIL-CMP",
+      "map": "6",
+      "lot": "CMP",
+      "tax_account": 68,
+      "tax_roll_match": "utility",
+      "source_page": 1,
+      "source_url": "https://townofwaldomaine.com/wp-content/uploads/2026/10/6.pdf",
+      "label_raw": "Central Maine Power Co. corridor (Maps 5, 6; incl. 18 AC C.M.P.)",
+      "pids": [
+        "6-U34", "6-U31", "6-U27", "6-U26", "6-U20", "6-U16",
+        "5-U13", "5-U6"
+      ]
+    }
+  ],
+  "railroad_group": {
+    "parcelid": "RR-ROW",
+    "map": "6",
+    "lot": null,
+    "tax_roll_match": "unmatched",
+    "source_page": 1,
+    "source_url": "https://townofwaldomaine.com/wp-content/uploads/2026/10/6.pdf",
+    "label_raw": "Belfast & Moosehead Lake Railroad / CMP Easement (ROW)",
+    "pids": [
+      "6-U24", "6-U3", "6-U21", "6-U1", "6-U12", "6-U17",
+      "6-U9", "6-U5", "6-U7", "6-U19", "6-U8", "6-U22", "6-U11",
+      "5-U8", "5-U3", "5-U4", "5-U11", "5-U5"
+    ]
+  },
+  "absorb_gaps_into": [
+    {
+      "target_pid": "6-19",
+      "lon": -69.04789,
+      "lat": 44.49805,
+      "min_ac": 15.0,
+      "max_ac": 35.0,
+      "note": "Map 5/6 rotation seam wedge south of 6-19 (109.6 -> 134.4 vs 155.0 ac)"
+    }
+  ],
+  "relabel": {
+    "1-U13": "SHOREY CEMETERY (exempt cemetery)",
+    "1-U20": "CEMETERY (Morrill town line, exempt)",
+    "2-U7": "PAUL CEMETERY (exempt cemetery)",
+    "3-U1": "church/cemetery (+, exempt)",
+    "4-U2": "HADLEY CEMETERY (exempt cemetery)",
+    "5-U1": "PIPER CEMETERY (exempt cemetery)",
+    "6-U15": "CEMETERY (+, between 6-51.2 and 6-51.3, exempt)"
+  },
+  "merge_notes": {
+    "1-87.2": "merged 4-U3 (45.9 ac, labeled 1-87.1 M.L. on Map 4)",
+    "6-15": "merged 5-U15/5-U10/5-U14/5-U7 (87.3 ac, labeled 6-15 M.L. on Map 5)",
+    "6-12": "merged 5-U9 (6.2 ac, labeled 6-12 M.L. on Map 5)",
+    "6-14": "merged 5-U2 (0.4 ac, labeled 6-14 M.L. on Map 5)",
+    "5-7.42": "merged 5-7.1 (68.2 ac) & 5-7.3 (115.0 ac); 2026 roll acct 429 = 193.62 ac (2025: 78.62 + 115.00)",
+    "6-5": "merged blank SW tract 6-U33 (33.1 ac) & swamp 6-U25 (5.0 ac); 46.7+33.1+5.0=84.8 vs 80.0 ac",
+    "6-2": "merged blank tract 6-U32 (30.6 ac) west of RR; 3.4+30.6=34.0 vs 31.0 ac",
+    "6-47.1": "merged swamp edge 6-U14 (1.2 ac)",
+    "1-84.3": "merged north swamp & 50' R/W edges 1-U18/1-U5/1-U1 (3.3 ac)",
+    "1-86": "merged west swamp edge 1-U25 (7.8 ac)",
+    "1-85": "merged east swamp edge 1-U21/1-U12 (4.2 ac)",
+    "1-18.1": "merged west strip 1-U23 (6.1 ac); 112.0+6.1=118.1 vs 119.0 ac",
+    "1-5.1": "merged corner sliver 1-U15 (0.7 ac)",
+    "1-12.1": "merged stream sliver 1-U4 (0.3 ac)",
+    "1-71": "merged corner sliver 1-U3 (0.3 ac)",
+    "1-61.3": "merged corner sliver 1-U2 (0.3 ac)",
+    "1-50": "merged west river hook 1-U10 (0.7 ac)",
+    "1-63": "merged west edge meander 1-U17 (1.5 ac)",
+    "6-52.3": "merged dashed-line sliver 6-U4 (0.3 ac)"
+  }
+}
