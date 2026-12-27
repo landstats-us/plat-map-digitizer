@@ -28,7 +28,7 @@ import cv2
 import numpy as np
 from scipy import ndimage
 from shapely.geometry import Polygon, LineString, mapping
-from shapely.ops import polygonize, unary_union
+from shapely.ops import polygonize, unary_union, split as shapely_split
 from shapely import STRtree, make_valid, union_all, difference
 import config as C
 import geo_utils as G
@@ -57,17 +57,47 @@ def _build_tax_roll_index(tax_roll: dict):
     return exact_idx, loose_idx
 
 
+# Verified non-exact 2014 map -> 2026 commitment-book aliases:
+#  - 51-4 -> 51-1: E911 '35 LAKINS RD' lies strictly inside 51-4 (1.98 ac map vs 2.0 ac roll;
+#    no 51-4 in roll, no 51-1 polygon on map 51).
+#  - 2-6 -> 2-6-1, 2-6-2: post-2014 split (34.04 + 33.93 = 67.97 ac vs 61 ac map / 62.88 ac calc;
+#    no 002-006 parent in roll).
+#  - 9-P/O 10-13A -> 10-13-A: cross-sheet part of 10-13-A (12.10 + 61.13 = 73.23 vs 91.0 ac roll).
+#  - 9-P/O 10-7 -> 10-7: cross-sheet part of 10-7 (11.39 + 51.26 = 62.65 vs 59.0 ac roll).
+PARCEL_ALIASES = {
+    ("51", "4"): ["51-1"],
+    ("2", "6"): ["2-6-1", "2-6-2"],
+    ("9", "P/O 10-13A"): ["10-13-A"],
+    ("9", "P/O 10-7"): ["10-7"],
+}
+
+
 def _lookup_tax_roll(sheet: str, lot: str | None, exact_idx: dict, loose_idx: dict):
     if not lot:
         return "unmatched", []
+    # Undivided 1/4-interest share lot 53-25 binds all four 053-025-10..40 accounts as loose
     ck = canonical_map_lot(sheet, lot)
     if ck and ck in exact_idx:
         recs = sorted(exact_idx[ck], key=lambda r: (1 if r.get("is_unit_only") else 0, -(r["land_value"] or 0), r["account"]))
-        return "exact", recs
+        match_kind = "exact" if any(not r.get("_unit") for r in recs) else "loose"
+        return match_kind, recs
     lk = loose_lot_key(sheet, lot)
     if lk and lk in loose_idx:
         recs = sorted(loose_idx[lk], key=lambda r: (1 if r.get("is_unit_only") else 0, -(r["land_value"] or 0), r["account"]))
         return "loose", recs
+    # Verified alias bindings (renumbered parcel, 2-way un-drawn split, cross-sheet P/O)
+    alias_keys = PARCEL_ALIASES.get((str(sheet), str(lot)))
+    if alias_keys:
+        seen = set()
+        recs = []
+        for ak in alias_keys:
+            for r in exact_idx.get(ak, []) + loose_idx.get(ak, []):
+                if r["account"] not in seen:
+                    seen.add(r["account"])
+                    recs.append(r)
+        if recs:
+            recs.sort(key=lambda r: (1 if r.get("is_unit_only") else 0, -(r["land_value"] or 0), r["account"]))
+            return "loose", recs
     # Try hyphen/dot letter normalization fallback (e.g. '15A-1' vs '15-A-1', '1A' vs '1-A')
     m_al = re.fullmatch(r"(\d+)([A-Z])", lot.upper())
     if m_al:
@@ -75,6 +105,118 @@ def _lookup_tax_roll(sheet: str, lot: str | None, exact_idx: dict, loose_idx: di
         if alt in exact_idx:
             return "loose", exact_idx[alt]
     return "unmatched", []
+
+
+def _apply_seed_patches(raw_items: list[dict], georef: dict, water_utm):
+    """Apply reproducible geometry fixes for features broken by text gaps or contour rings:
+      1. Split map_5 parcel 151 (5-27-2) along the fitted 481' diagonal wall
+         y = 0.87351*x - 2821.24 into 5-27-2 (5.28 ac, 28 Lapoint Rd) and
+         5-27-3 (2.84 ac, 22 Lapoint Rd, $160,000).
+      2. Add Birch Island (7-43, $15,300) using the exact NHD/TIGER interior hole
+         of Pleasant Lake in stetson_water.geojson.
+      3. Add Bus Rd lots 7-45 ($64,300), 7-46 ($36,700), 7-48 ($54,800) traced
+         from crisp black lot walls on map_7.png.
+      4. Add Cobbs Rd wedge 8-27 ($43,100) traced from crisp black lot walls on map_8.png.
+    """
+    patched = []
+    for item in raw_items:
+        if item["sheet"] == "5" and str(item["src_id"]) == "151" and item["lot"] == "27-2":
+            tr5 = georef["5"]
+            cut_utm = LineString(_tx_ring_px_to_utm([(6070, 0.87351 * 6070 - 2821.24),
+                                                     (6430, 0.87351 * 6430 - 2821.24)], tr5))
+            parts = list(shapely_split(item["geom_utm"], cut_utm).geoms)
+            polys = [p for p in parts if p.geom_type in ("Polygon", "MultiPolygon") and p.area > 2000.0]
+            if len(polys) == 2:
+                # Northern polygon = 5-27-2 (5.16 ac), southern polygon = 5-27-3 (2.83 ac)
+                polys.sort(key=lambda g: -g.centroid.y)
+                g_27_2 = G.to_multipolygon(make_valid(polys[0]))
+                g_27_3 = G.to_multipolygon(make_valid(polys[1]))
+                if g_27_2 is not None and g_27_3 is not None:
+                    patched.append({
+                        **item,
+                        "geom_utm": g_27_2,
+                        "orig_area": g_27_2.area,
+                        "map_acres": 5.16,
+                    })
+                    patched.append({
+                        **item,
+                        "src_id": "151b",
+                        "geom_utm": g_27_3,
+                        "orig_area": g_27_3.area,
+                        "lot": "27-3",
+                        "map_acres": 2.83,
+                        "label_raw": "27.03\\n2.83 AC (split from map_5 id=151 along 481' wall)",
+                        "label_verified": True,
+                    })
+                    continue
+        patched.append(item)
+
+    # 2. Birch Island (7-43) from Pleasant Lake interior ring in stetson_water.geojson
+    if water_utm is not None:
+        wparts = water_utm.geoms if hasattr(water_utm, "geoms") else [water_utm]
+        for wp in wparts:
+            for hr in wp.interiors:
+                hp = Polygon(hr)
+                if 493250 <= hp.centroid.x <= 493360 and 4970000 <= hp.centroid.y <= 4970100:
+                    mp = G.to_multipolygon(make_valid(hp))
+                    if mp is not None:
+                        patched.append({
+                            "sheet": "7",
+                            "src_id": "patch_7_43",
+                            "is_urban": False,
+                            "geom_utm": mp,
+                            "orig_area": mp.area,
+                            "lot": "43",
+                            "map_acres": None,
+                            "label_raw": "43 (Birch Island from NHD/TIGER water interior ring)",
+                            "label_verified": True,
+                            "source_page": C.SHEETS["7"]["page"],
+                            "source_url": C.SHEETS["7"]["url"],
+                        })
+
+    # 3. Bus Rd waterfront lots 7-45, 7-46, 7-48 on map_7.png
+    tr7 = georef["7"]
+    for lot_num, ring_px in [
+        ("45", [(2992, 4952), (3023, 4952), (3026, 5013), (2994, 5014)]),
+        ("46", [(3024, 4952), (3055, 4952), (3058, 5012), (3027, 5013)]),
+        ("48", [(3129, 4950), (3204, 4956), (3221, 5013), (3131, 5013)]),
+    ]:
+        mp = G.to_multipolygon(make_valid(Polygon(_tx_ring_px_to_utm(ring_px, tr7))))
+        if mp is not None:
+            patched.append({
+                "sheet": "7",
+                "src_id": f"patch_7_{lot_num}",
+                "is_urban": False,
+                "geom_utm": mp,
+                "orig_area": mp.area,
+                "lot": lot_num,
+                "map_acres": None,
+                "label_raw": f"{lot_num} (traced from map_7.png black lot walls)",
+                "label_verified": True,
+                "source_page": C.SHEETS["7"]["page"],
+                "source_url": C.SHEETS["7"]["url"],
+            })
+
+    # 4. Cobbs Rd wedge lot 8-27 on map_8.png
+    tr8 = georef["8"]
+    mp_8_27 = G.to_multipolygon(make_valid(Polygon(_tx_ring_px_to_utm(
+        [(2664, 4421), (2752, 4449), (2745, 4476), (2715, 4496)], tr8
+    ))))
+    if mp_8_27 is not None:
+        patched.append({
+            "sheet": "8",
+            "src_id": "patch_8_27",
+            "is_urban": False,
+            "geom_utm": mp_8_27,
+            "orig_area": mp_8_27.area,
+            "lot": "27",
+            "map_acres": None,
+            "label_raw": "27 (traced from map_8.png black lot walls)",
+            "label_verified": True,
+            "source_page": C.SHEETS["8"]["page"],
+            "source_url": C.SHEETS["8"]["url"],
+        })
+    return patched
 
 
 def _tx_ring_px_to_utm(ring_px, tr):
@@ -199,6 +341,9 @@ def _load_seed_parcels(georef: dict, priors: dict, cousub_utm, water_utm):
 
         if is_urban and sheet_geoms_for_hull:
             urban_hulls.append(unary_union(sheet_geoms_for_hull).buffer(8.0))
+
+    # Apply verified deterministic seed patches (5-27-3 split, Birch Island 7-43, 7-45/46/48, 8-27)
+    raw_items = _apply_seed_patches(raw_items, georef, water_utm)
 
     # Disjoint partition: urban ALWAYS beats rural; labeled beats unlabeled; smallest beats largest (islands survive!)
     raw_items.sort(key=lambda r: (0 if r["is_urban"] else 1, 0 if r["lot"] else 1, r["orig_area"]))

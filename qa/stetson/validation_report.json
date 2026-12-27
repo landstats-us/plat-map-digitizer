@@ -1,0 +1,500 @@
+{
+  "town": "Stetson, ME",
+  "geoid": "2301974055",
+  "maps_source": "http://www.stetsonmaine.net/taxmaps.html",
+  "maps_vintage": "2014 (Last-Modified 2020-11-13 on stetsonmaine.net)",
+  "tax_roll_source": "https://www.maineassessment.com/_files/ugd/85f57f_e5683559dcc84783b258e2ddfdb042da.pdf",
+  "tax_roll_vintage": "2026/2027 TAXES (as of 4/1/2026, PDF created 2026-10-16)",
+  "tax_year": 2026,
+  "tax_roll_reconciled": true,
+  "parcels": 1030,
+  "invalid_geoms": 0,
+  "overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.0,
+  "total_acres": 21895.36,
+  "aland_acres": 22407.71,
+  "acres_vs_aland_pct": 97.71,
+  "cousub_total_acres": 23453.48,
+  "tiger_containment_pct": 100.0,
+  "water_overlap_acres": 32.27,
+  "vertices": 22821,
+  "short_segs_lt_3m": 2052,
+  "sharp_spikes_gt_135deg": 48,
+  "e911_inside": 555,
+  "e911_le_25m": 567,
+  "e911_total": 569,
+  "e911_inside_pct": 97.5,
+  "with_lot_label": 1018,
+  "with_taxacres": 1004,
+  "linked_parcels": 975,
+  "linked_parcels_exact": 969,
+  "linked_parcels_loose": 6,
+  "linked_accounts": 992,
+  "total_parcel_accounts": 1041,
+  "total_roll_accounts": 1042,
+  "linked_accounts_pct_parcel": 95.29,
+  "linked_value": 101786350,
+  "non_util_value": 105271950,
+  "total_book_value": 107719250,
+  "linked_value_pct_total": 94.49,
+  "linked_value_pct_non_util": 96.69,
+  "unlinked_non_util_count": 49,
+  "unlinked_non_util_value": 3485600,
+  "area_ratio_1lot": {
+    "n": 986,
+    "median": 1.041,
+    "p10": 0.583,
+    "p90": 1.293,
+    "within_25pct": 769,
+    "within_25pct_pct": 78.0
+  },
+  "by_sheet": {
+    "1": {
+      "parcels": 56,
+      "calc_acres": 1836.64,
+      "with_lot": 56,
+      "tax_linked": 55
+    },
+    "2": {
+      "parcels": 71,
+      "calc_acres": 2214.37,
+      "with_lot": 71,
+      "tax_linked": 71
+    },
+    "3": {
+      "parcels": 24,
+      "calc_acres": 1865.54,
+      "with_lot": 21,
+      "tax_linked": 10
+    },
+    "4": {
+      "parcels": 67,
+      "calc_acres": 1449.12,
+      "with_lot": 67,
+      "tax_linked": 65
+    },
+    "5": {
+      "parcels": 77,
+      "calc_acres": 1637.83,
+      "with_lot": 77,
+      "tax_linked": 77
+    },
+    "6": {
+      "parcels": 34,
+      "calc_acres": 1767.23,
+      "with_lot": 34,
+      "tax_linked": 33
+    },
+    "7": {
+      "parcels": 148,
+      "calc_acres": 1957.93,
+      "with_lot": 148,
+      "tax_linked": 146
+    },
+    "8": {
+      "parcels": 76,
+      "calc_acres": 1246.86,
+      "with_lot": 75,
+      "tax_linked": 74
+    },
+    "9": {
+      "parcels": 55,
+      "calc_acres": 1420.13,
+      "with_lot": 55,
+      "tax_linked": 51
+    },
+    "10": {
+      "parcels": 84,
+      "calc_acres": 1996.91,
+      "with_lot": 84,
+      "tax_linked": 81
+    },
+    "11": {
+      "parcels": 87,
+      "calc_acres": 1917.72,
+      "with_lot": 87,
+      "tax_linked": 81
+    },
+    "12": {
+      "parcels": 89,
+      "calc_acres": 2246.79,
+      "with_lot": 86,
+      "tax_linked": 84
+    },
+    "51": {
+      "parcels": 21,
+      "calc_acres": 80.73,
+      "with_lot": 21,
+      "tax_linked": 18
+    },
+    "52": {
+      "parcels": 20,
+      "calc_acres": 65.27,
+      "with_lot": 20,
+      "tax_linked": 19
+    },
+    "53": {
+      "parcels": 47,
+      "calc_acres": 75.26,
+      "with_lot": 45,
+      "tax_linked": 43
+    },
+    "54": {
+      "parcels": 40,
+      "calc_acres": 36.93,
+      "with_lot": 39,
+      "tax_linked": 39
+    },
+    "55": {
+      "parcels": 34,
+      "calc_acres": 80.11,
+      "with_lot": 32,
+      "tax_linked": 28
+    }
+  },
+  "unlinked_non_util_accounts": [
+    {
+      "account": 1056,
+      "map_lot_raw": "001-015-08-1",
+      "taxacres": 22.0,
+      "total_value": 27400,
+      "owner": "BRAMUCCI, PAUL"
+    },
+    {
+      "account": 1111,
+      "map_lot_raw": "001-015-08-2",
+      "taxacres": 1.72,
+      "total_value": 104850,
+      "owner": "WOOLEY, CASEY D"
+    },
+    {
+      "account": 1133,
+      "map_lot_raw": "001-018-07 B",
+      "taxacres": 11.25,
+      "total_value": 18800,
+      "owner": "SMITH, ALICIA L; SMITH, RICHARD E"
+    },
+    {
+      "account": 1113,
+      "map_lot_raw": "001-022-01",
+      "taxacres": 50.3,
+      "total_value": 5700,
+      "owner": "ADAMS, ROGER L; ADAMS, KATHY"
+    },
+    {
+      "account": 758,
+      "map_lot_raw": "002-008-01-B",
+      "taxacres": 5.5,
+      "total_value": 18300,
+      "owner": "HAWES, MAYNARD O JR; HAWES, LEE ANN (JT)"
+    },
+    {
+      "account": 1084,
+      "map_lot_raw": "002-008-04",
+      "taxacres": 49.65,
+      "total_value": 40300,
+      "owner": "BULLARD, LISA M; BULLARD, STUART K (JT)"
+    },
+    {
+      "account": 1005,
+      "map_lot_raw": "002-017-01",
+      "taxacres": 2.0,
+      "total_value": 95900,
+      "owner": "SHAW MELISSA"
+    },
+    {
+      "account": 1131,
+      "map_lot_raw": "002-023-02",
+      "taxacres": 3.3,
+      "total_value": 22900,
+      "owner": "HAWES, MAYNARD O JR; HAWES, JORDAN J"
+    },
+    {
+      "account": 1094,
+      "map_lot_raw": "002-027-C",
+      "taxacres": 20.38,
+      "total_value": 158000,
+      "owner": "LUVANEE, JESSE VAN"
+    },
+    {
+      "account": 1095,
+      "map_lot_raw": "002-027D",
+      "taxacres": 67.0,
+      "total_value": 49000,
+      "owner": "DICKEY, COLLEN M; SMITH, ALVIN B"
+    },
+    {
+      "account": 1073,
+      "map_lot_raw": "003-009-F",
+      "taxacres": 24.0,
+      "total_value": 25200,
+      "owner": "DARREN SEAMANS LIVING; TRUST"
+    },
+    {
+      "account": 716,
+      "map_lot_raw": "004-010-01",
+      "taxacres": 2.02,
+      "total_value": 183350,
+      "owner": "DUNAKIN, BARBARA; DUNAKIN, WALTER SR"
+    },
+    {
+      "account": 1072,
+      "map_lot_raw": "004-012-2",
+      "taxacres": 10.75,
+      "total_value": 163100,
+      "owner": "ATON, SCOTTY J"
+    },
+    {
+      "account": 1074,
+      "map_lot_raw": "004-028-8",
+      "taxacres": 18.75,
+      "total_value": 27300,
+      "owner": "HORNING, DANIEL"
+    },
+    {
+      "account": 871,
+      "map_lot_raw": "005-012-4",
+      "taxacres": 4.0,
+      "total_value": 110400,
+      "owner": "URQUHART, MARK S; URQUHART, DEBORAH A"
+    },
+    {
+      "account": 1093,
+      "map_lot_raw": "005-025-01",
+      "taxacres": 18.0,
+      "total_value": 24500,
+      "owner": "PERRY, LORI A"
+    },
+    {
+      "account": 1048,
+      "map_lot_raw": "005-031-001",
+      "taxacres": 1.9,
+      "total_value": 13400,
+      "owner": "SPENCER, RICHARD JR"
+    },
+    {
+      "account": 1107,
+      "map_lot_raw": "007-015-05",
+      "taxacres": 2.29,
+      "total_value": 21300,
+      "owner": "BREWER, GAGE QC"
+    },
+    {
+      "account": 1101,
+      "map_lot_raw": "007-024-B",
+      "taxacres": 18.86,
+      "total_value": 91900,
+      "owner": "LOCKWOOD, MARK A; LOCKWOOD, SUSAN J (JT)"
+    },
+    {
+      "account": 1103,
+      "map_lot_raw": "007-024-C",
+      "taxacres": 70.0,
+      "total_value": 211950,
+      "owner": "KAMORSKI, PAULA J; KAMORSKI, MICHAEL W"
+    },
+    {
+      "account": 1051,
+      "map_lot_raw": "007-055-C",
+      "taxacres": 6.0,
+      "total_value": 18500,
+      "owner": "THE PHILIP AND JANA; WEAVER LIVING TRUST"
+    },
+    {
+      "account": 1141,
+      "map_lot_raw": "008-006-D4",
+      "taxacres": 1.25,
+      "total_value": 12400,
+      "owner": "Brown, Emily"
+    },
+    {
+      "account": 1090,
+      "map_lot_raw": "008-006-E3",
+      "taxacres": 35.5,
+      "total_value": 33300,
+      "owner": "AVERY, WAYNE; AVERY, CHRISTINE"
+    },
+    {
+      "account": 1130,
+      "map_lot_raw": "008-009-01",
+      "taxacres": 2.01,
+      "total_value": 61400,
+      "owner": "MERRILL, JAMES"
+    },
+    {
+      "account": 1109,
+      "map_lot_raw": "008-017-01",
+      "taxacres": 2.5,
+      "total_value": 215300,
+      "owner": "PIPER, SHARON; PIPER, DONALD A JR"
+    },
+    {
+      "account": 1104,
+      "map_lot_raw": "008-019-1",
+      "taxacres": 10.0,
+      "total_value": 60100,
+      "owner": "THIBODEAU, JACOB"
+    },
+    {
+      "account": 1135,
+      "map_lot_raw": "008-019-2",
+      "taxacres": 29.0,
+      "total_value": 37400,
+      "owner": "THIBODEAU, ALAN; (DEVISEES)"
+    },
+    {
+      "account": 1040,
+      "map_lot_raw": "008-025-D",
+      "taxacres": 1.4,
+      "total_value": 8900,
+      "owner": "FLEWELLING ROY B. JR.; FLEWELLING TRACEY E."
+    },
+    {
+      "account": 674,
+      "map_lot_raw": "008-031-05",
+      "taxacres": 20.9,
+      "total_value": 171000,
+      "owner": "RICHARDSON, MISTY R"
+    },
+    {
+      "account": 1067,
+      "map_lot_raw": "008-032-11",
+      "taxacres": 134.1,
+      "total_value": 79100,
+      "owner": "HEWITT, KENT J"
+    },
+    {
+      "account": 391,
+      "map_lot_raw": "009-017-A",
+      "taxacres": 2.0,
+      "total_value": 100650,
+      "owner": "HORNING, DANIEL D"
+    },
+    {
+      "account": 970,
+      "map_lot_raw": "009-017-C",
+      "taxacres": 2.4,
+      "total_value": 37450,
+      "owner": "JUDE, DIANE; JUDE, HJORDIS"
+    },
+    {
+      "account": 1013,
+      "map_lot_raw": "009-019-A3",
+      "taxacres": 47.38,
+      "total_value": 55350,
+      "owner": "CASTONGUAY, STACEY M; CASTONGUAY, KEVIN H"
+    },
+    {
+      "account": 1088,
+      "map_lot_raw": "010-005-03",
+      "taxacres": 6.0,
+      "total_value": 18500,
+      "owner": "AUGUSTO, ANN; AUGUSTO, FERNANDO"
+    },
+    {
+      "account": 350,
+      "map_lot_raw": "011-004-B",
+      "taxacres": 1.15,
+      "total_value": 47600,
+      "owner": "TURCOTTE, ANNETTE D"
+    },
+    {
+      "account": 1097,
+      "map_lot_raw": "011-004-G",
+      "taxacres": 2.65,
+      "total_value": 115700,
+      "owner": "GRAY, WALLACE C JR; GRAY, HEIDI J"
+    },
+    {
+      "account": 1106,
+      "map_lot_raw": "011-018-01",
+      "taxacres": 21.01,
+      "total_value": 111400,
+      "owner": "YOUNG, WEBSTER; MCKEW, MICHAELA"
+    },
+    {
+      "account": 1108,
+      "map_lot_raw": "011-018-02",
+      "taxacres": 2.58,
+      "total_value": 39950,
+      "owner": "SPRINGER, LAURALEA"
+    },
+    {
+      "account": 1134,
+      "map_lot_raw": "011-023-01",
+      "taxacres": 2.0,
+      "total_value": 38700,
+      "owner": "Ferrie, Scott Bruce JR"
+    },
+    {
+      "account": 1091,
+      "map_lot_raw": "011-026-A",
+      "taxacres": 8.05,
+      "total_value": 329700,
+      "owner": "CHEN, HUI ZHEN"
+    },
+    {
+      "account": 1110,
+      "map_lot_raw": "011-031-1",
+      "taxacres": 5.04,
+      "total_value": 18000,
+      "owner": "LEIGHTON, COREY A; BABCOCK-LEIGHTON,; BETHANY A"
+    },
+    {
+      "account": 1096,
+      "map_lot_raw": "011-032-H",
+      "taxacres": 1.3,
+      "total_value": 100500,
+      "owner": "PERKINS, ABIGAIL L; HATCH, DARREN"
+    },
+    {
+      "account": 1137,
+      "map_lot_raw": "011-032-I",
+      "taxacres": 1.72,
+      "total_value": 111800,
+      "owner": "WASILEWSKI, DEBORAH M"
+    },
+    {
+      "account": 1138,
+      "map_lot_raw": "011-032-J",
+      "taxacres": 4.3,
+      "total_value": 14000,
+      "owner": "HEAD, BERT J. & LAURA; J.; PFEFFER, MELISSA"
+    },
+    {
+      "account": 1081,
+      "map_lot_raw": "012-013-05",
+      "taxacres": 2.07,
+      "total_value": 175650,
+      "owner": "LYFORD, JORDAN R"
+    },
+    {
+      "account": 1102,
+      "map_lot_raw": "012-027-02",
+      "taxacres": 18.81,
+      "total_value": 21800,
+      "owner": "HEPLER, KIRSTEN M"
+    },
+    {
+      "account": 1140,
+      "map_lot_raw": "012-027-02-01",
+      "taxacres": 11.18,
+      "total_value": 16700,
+      "owner": "HEPLER, ADA M."
+    },
+    {
+      "account": 512,
+      "map_lot_raw": "012-029",
+      "taxacres": 2.0,
+      "total_value": 9500,
+      "owner": "MERRILL, LESLIE W; MERRILL, AMY BETH"
+    },
+    {
+      "account": 1105,
+      "map_lot_raw": "07-24-C",
+      "taxacres": 2.14,
+      "total_value": 11700,
+      "owner": "UNDERHILL, ROD W; UNDERHILL, LUCINDA; MOORE"
+    }
+  ]
+}

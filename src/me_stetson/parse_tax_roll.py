@@ -31,6 +31,31 @@ _HEADER_RE = re.compile(
 _INSTALLMENT_RE = re.compile(r"^\s*[\d,]+\.\d{2}(?:\s*\([12]\))?\s*$")
 _RIGHT_INSTALLMENT_RE = re.compile(r"\s{3,}([\d,]+\.\d{2}\s*\([12]\))\s*$")
 _MAPLOT_UNIT_RE = re.compile(r"^(0*\d{1,2})-([0-9A-Za-z.\-]+)\s+(MH\d*|NL\d*|Z\d*|[A-F])$", re.I)
+# Undivided 1/4-interest share accounts for Map 53 Lot 25 (053-025-10/20/30/40)
+_SHARE_53_25_RE = re.compile(r"^0*53-0*25-(10|20|30|40)$")
+# Leased-land / mobile-home / building-on-land-of unit suffixes attached to a host parcel
+_UNIT_HOST_OVERRIDES = {
+    "001-001-1Z2": ("1", "1", "1Z2"),
+    "002-033-A2Z": ("2", "33-A", "2Z"),
+    "002-033-AZ": ("2", "33-A", "Z"),
+    "002-033-AZ3": ("2", "33-A", "Z3"),
+    "004-003-Z": ("4", "3", "Z"),
+    "004-005-01Z": ("4", "5-1", "Z"),
+    "004-007-01-ON": ("4", "7-1", "ON"),
+    "006-010-02Z": ("6", "10-2", "Z"),
+    "007-020-05Z": ("7", "20-5", "Z"),
+    "007-042-15Z": ("7", "42-15", "Z"),
+    "008-006-D1Z": ("8", "6-D1", "Z"),
+    "008-021-Z": ("8", "21", "Z"),
+    "008-021-Z1": ("8", "21", "Z1"),
+    "010-013-AZ": ("10", "13-A", "Z"),
+    "010-019-Z": ("10", "19", "Z"),
+    "010-043-Z4": ("10", "43", "Z4"),
+    "011-003-AZ": ("11", "3-A", "Z"),
+    "011-014-Z": ("11", "14", "Z"),
+    "012-003-10Z": ("12", "3-10", "Z"),
+    "052-008-Z": ("52", "8", "Z"),
+}
 _ACRES_RE = re.compile(r"Acres\s+([\d,]+\.\d+|[\d,]+)")
 _STATE_ZIP_RE = re.compile(r",\s*[A-Z]{2}\s+\d{5}|\b[A-Z]{2}\s+\d{5}(?:-\d{4})?\b")
 _TOTALS_RE = re.compile(
@@ -83,11 +108,22 @@ def loose_lot_key(map_num: str, lot_str: str) -> str | None:
 
 def expand_map_lots(raw: str) -> tuple[list[dict], bool]:
     """Expand single or multi-lot expressions like '001-001', '002-026-05',
-    '055-032-A', '07-24-C', '001-001-1Z2', '052-008-Z', '005-014, 015', etc."""
+    '055-032-A', '07-24-C', '001-001-1Z2', '052-008-Z', '011-003-2&3',
+    '004-028-6& A3', '053-025-10' (1/4 interest share), etc."""
     s = raw.strip()
     # Skip utility / personal property placeholder
     if s in ("000-000", "00-00", "0-0"):
         return [], False
+    # Exact verified host-parcel bindings for leased-land / mobile-home / building-only accounts
+    if s in _UNIT_HOST_OVERRIDES:
+        mn, ln, unit = _UNIT_HOST_OVERRIDES[s]
+        return [{"map": mn, "lot": ln, "canonical_key": canonical_map_lot(mn, ln),
+                 "loose_key": loose_lot_key(mn, ln), "unit": unit}], True
+    # Undivided 1/4-interest share accounts for Lot 53-25 (152 Everetts Ln)
+    m_sh = _SHARE_53_25_RE.fullmatch(s)
+    if m_sh:
+        return [{"map": "53", "lot": "25", "canonical_key": canonical_map_lot("53", "25"),
+                 "loose_key": loose_lot_key("53", "25"), "unit": f"1/4-{m_sh.group(1)}"}], True
     m_u = _MAPLOT_UNIT_RE.fullmatch(s)
     if m_u:
         mn = str(int(m_u.group(1)))
@@ -116,6 +152,17 @@ def expand_map_lots(raw: str) -> tuple[list[dict], bool]:
     # Reject bare dates like 11-29-2018 or deed refs or phone numbers
     if re.match(r"^\d{2}-\d{4}$", rest) and len(rest) == 7:
         return [], False
+    # Inherit hyphenated sublot prefix across '&' (e.g. '011-003-2&3' -> '003-2','003-3';
+    # '004-028-6& A3' -> '028-6','028-A3') without altering '005-012& 12-02' or '006-006 & 007'.
+    if "&" in rest and len(tokens) >= 2 and "-" in tokens[0]:
+        pfx, _ = tokens[0].rsplit("-", 1)
+        expanded_toks = [tokens[0]]
+        for t in tokens[1:]:
+            if "-" not in t and re.fullmatch(r"(?:\d|[A-Z]\d+)", t, re.I):
+                expanded_toks.append(f"{pfx}-{t}")
+            else:
+                expanded_toks.append(t)
+        tokens = expanded_toks
     out = []
     for t in tokens:
         ln = normalize_lot(t)
@@ -213,9 +260,11 @@ def parse_pdf(pdf_path: str = COMMITMENT_PDF) -> dict:
         mailing_addr = ", ".join(mail_parts) if mail_parts else None
         deed_ref = " ".join(deed_parts) if deed_parts else None
 
-        is_unit_only = bool(map_lots) and all(x.get("unit") for x in map_lots)
-        # Also mark pure building-only leased-land accounts (land_value==0 and -Z suffix)
-        if cur["land"] == 0 and map_lot_raw and re.search(r"Z\d*$", map_lot_raw, re.I):
+        is_unit_only = bool(map_lots) and all(
+            x.get("unit") and not str(x.get("unit")).startswith("1/4-") for x in map_lots
+        )
+        # Also mark pure building-only leased-land accounts (land_value==0 and -Z/-ON suffix)
+        if cur["land"] == 0 and map_lot_raw and re.search(r"(?:Z\d*|-ON)$", map_lot_raw, re.I):
             is_unit_only = True
 
         rec = {

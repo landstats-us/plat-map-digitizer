@@ -1,12 +1,15 @@
 """Stage 6: independently validate output/stetson/parcels.geojsonl and 2026/2027 tax-roll linkage."""
 from __future__ import annotations
 import json
+import os
 import numpy as np
 from shapely import STRtree
 from shapely.geometry import shape
 import config as C
 import geo_utils as G
 from parse_tax_roll import TAX_ROLL_JSON
+
+REPORT_JSON = os.path.join(C.QA_DIR, "validation_report.json")
 
 
 def main():
@@ -157,6 +160,82 @@ def main():
         print(f"\nUnlinked non-utility commitment-book accounts ({len(unlinked_non_util)}):")
         for r in unlinked_non_util[:30]:
             print(f"  acct={r['account']:4d} ml={r['map_lot_raw']} ac={r['taxacres']} owner={r['owner']}")
+
+    unlinked_val = sum(r["total_value"] for r in unlinked_non_util)
+    non_util_val = sum(r["total_value"] for r in non_util_accts)
+    by_sheet = {}
+    for s in C.ALL_SHEETS:
+        sub = [f for f in feats if f["properties"]["map"] == s]
+        by_sheet[s] = {
+            "parcels": len(sub),
+            "calc_acres": round(sum(f["properties"]["calcacres"] for f in sub), 2),
+            "with_lot": sum(1 for f in sub if f["properties"]["lot"]),
+            "tax_linked": sum(1 for f in sub if f["properties"]["tax_account"] is not None),
+        }
+    report = {
+        "town": f"{C.TOWN_NAME}, {C.STATE_ABBR}",
+        "geoid": C.COSUBFP,
+        "maps_source": C.SOURCE_URL,
+        "maps_vintage": "2014 (Last-Modified 2020-11-13 on stetsonmaine.net)",
+        "tax_roll_source": tax_roll["source_url"],
+        "tax_roll_vintage": "2026/2027 TAXES (as of 4/1/2026, PDF created 2026-10-16)",
+        "tax_year": tax_roll["year"],
+        "tax_roll_reconciled": tax_roll["reconciled"],
+        "parcels": len(feats),
+        "invalid_geoms": invalid,
+        "overlaps_gt_1m2": overlaps,
+        "max_overlap_m2": round(max_ov_m2, 4),
+        "total_acres": round(tot_ac, 2),
+        "aland_acres": round(aland_ac, 2),
+        "acres_vs_aland_pct": round(100.0 * tot_ac / aland_ac, 2),
+        "cousub_total_acres": round(cousub_ac, 2),
+        "tiger_containment_pct": round(containment_pct, 4),
+        "water_overlap_acres": round(water_ov_ac, 2),
+        "vertices": tot_verts,
+        "short_segs_lt_3m": short_segs,
+        "sharp_spikes_gt_135deg": sharp_spikes,
+        "e911_inside": addr_in,
+        "e911_le_25m": addr_near,
+        "e911_total": len(addrs),
+        "e911_inside_pct": round(100.0 * addr_in / max(1, len(addrs)), 1),
+        "with_lot_label": with_lot,
+        "with_taxacres": with_ac,
+        "linked_parcels": len(linked_feats),
+        "linked_parcels_exact": exact_n,
+        "linked_parcels_loose": loose_n,
+        "linked_accounts": len(linked_accts),
+        "total_parcel_accounts": len(non_util_accts),
+        "total_roll_accounts": tax_roll["n_accounts"],
+        "linked_accounts_pct_parcel": round(100.0 * len(linked_accts) / max(1, len(non_util_accts)), 2),
+        "linked_value": linked_val,
+        "non_util_value": non_util_val,
+        "total_book_value": total_book_val,
+        "linked_value_pct_total": round(100.0 * linked_val / total_book_val, 2),
+        "linked_value_pct_non_util": round(100.0 * linked_val / max(1, non_util_val), 2),
+        "unlinked_non_util_count": len(unlinked_non_util),
+        "unlinked_non_util_value": unlinked_val,
+        "area_ratio_1lot": (
+            {
+                "n": len(all_ratios),
+                "median": round(float(np.median(all_ratios)), 3),
+                "p10": round(float(np.percentile(all_ratios, 10)), 3),
+                "p90": round(float(np.percentile(all_ratios, 90)), 3),
+                "within_25pct": sum(1 for r in all_ratios if 0.75 <= r <= 1.33),
+                "within_25pct_pct": round(100.0 * sum(1 for r in all_ratios if 0.75 <= r <= 1.33) / len(all_ratios), 1),
+            }
+            if all_ratios else None
+        ),
+        "by_sheet": by_sheet,
+        "unlinked_non_util_accounts": [
+            {"account": r["account"], "map_lot_raw": r["map_lot_raw"], "taxacres": r["taxacres"],
+             "total_value": r["total_value"], "owner": r["owner"]}
+            for r in unlinked_non_util
+        ],
+    }
+    os.makedirs(C.QA_DIR, exist_ok=True)
+    with open(REPORT_JSON, "w") as f:
+        json.dump(report, f, indent=2)
+    print(f"\nWrote {REPORT_JSON}")
 
 
 if __name__ == "__main__":
