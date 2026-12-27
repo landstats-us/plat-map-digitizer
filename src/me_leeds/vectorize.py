@@ -26,6 +26,7 @@ from __future__ import annotations
 import json, os, sys
 import numpy as np
 import cv2
+cv2.setNumThreads(1)
 from scipy import ndimage
 from shapely.geometry import Polygon, Point
 from shapely.prepared import prep
@@ -38,52 +39,75 @@ def _meta(sheet):
 
 
 def textblock_walls(ink, H, W, dpi):
-    """Mask dense-text blocks (title block / legend) in the bottom band so they are
-    treated as walls, not parcels. Title/legend text inks ~20-40% of its local area;
-    open parcel linework is <~8%. Restrict to the bottom 24% where these blocks live."""
-    band_top = int(0.76 * H)
-    bottom = np.zeros_like(ink)
-    bottom[band_top:, :] = ink[band_top:, :]
-    K = max(15, int(dpi * 0.7) | 1)                      # ~0.7in local window (a few text lines)
-    dens = cv2.blur(bottom.astype(np.float32), (K, K))
-    mask = (dens > 0.20).astype(np.uint8)
+    """Mask the title block (bottom-right) and legend / disclaimer strip (bottom-left)
+    so dense text there is treated as a wall and never vectorizes into fake parcels.
+    Restricting to the actual Sewall corner bands avoids masking real village lots
+    such as Map 1 lots 40-1..40-5."""
+    roi = np.zeros_like(ink)
+    y_leg = int(0.89 * H)
+    x_leg = int(0.46 * W)
+    y_tb = int(0.86 * H)
+    x_tb = int(0.72 * W)
+    roi[y_leg:, :x_leg] = ink[y_leg:, :x_leg]
+    roi[y_tb:, x_tb:] = ink[y_tb:, x_tb:]
+    K = max(15, int(dpi * 0.55) | 1)
+    dens = cv2.blur(roi.astype(np.float32), (K, K))
+    mask = (dens > 0.14).astype(np.uint8)
     mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE,
                             cv2.getStructuringElement(cv2.MORPH_RECT, (K, K // 2 | 1)))
-    # keep only sizable blocks (a title block is big); drop incidental dense lot clusters
     n, lbl, st, _ = cv2.connectedComponentsWithStats(mask, 8)
     keep = np.zeros_like(mask)
-    min_block = int((0.9 * dpi) ** 2)                    # >~0.8 sq in of dense text
+    min_block = int((0.55 * dpi) ** 2)
     for i in range(1, n):
         if st[i, cv2.CC_STAT_AREA] >= min_block:
             keep[lbl == i] = 1
-    keep = cv2.dilate(keep, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (K // 2 | 1, K // 2 | 1)))
+    keep = cv2.dilate(keep, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (K // 3 | 1, K // 3 | 1)))
     return keep
 
 
 def vectorize(sheet, dbg=False):
     meta = _meta(sheet)
-    dpi = meta["dpi"]
+    dpi_full = meta["dpi"]
     x0, y0, x1, y1 = [int(v) for v in meta["neatline_px"]]
-    ft_per_px = meta["ft_per_px"]
-    gray = cv2.imread(C.raster_path(sheet), cv2.IMREAD_GRAYSCALE)
-    pad = max(4, int(dpi / 90))
+    ft_per_px_full = meta["ft_per_px"]
+    gray_full = cv2.imread(C.raster_path(sheet), cv2.IMREAD_GRAYSCALE)
+    pad = max(4, int(dpi_full / 90))
     ox, oy = x0 + pad, y0 + pad
-    face = gray[oy:y1 - pad, ox:x1 - pad]
-    H, W = face.shape
+    face_full = gray_full[oy:y1 - pad, ox:x1 - pad]
+    Hf, Wf = face_full.shape
 
-    ink = (face < C.INK_THRESH).astype(np.uint8)
+    # Run watershed at 150 dpi effective (0.5x on 300dpi render = ~1.0 m/px on 500ft maps,
+    # ~0.4 m/px on 200ft Map 15). 4x faster and preserves full parcel topology; rings are
+    # scaled right back to full-image 300dpi pixel coords.
+    work_scale = min(1.0, 150.0 / dpi_full)
+    if work_scale < 0.99:
+        W = int(round(Wf * work_scale))
+        H = int(round(Hf * work_scale))
+        # INTER_AREA preserves thin 1-bit lines as dark gray so threshold < 210 catches every wall!
+        face = cv2.resize(face_full, (W, H), interpolation=cv2.INTER_AREA)
+        ink_thresh = 215
+        dpi = dpi_full * work_scale
+        ft_per_px = ft_per_px_full / work_scale
+    else:
+        face, H, W = face_full, Hf, Wf
+        ink_thresh = C.INK_THRESH
+        dpi = dpi_full
+        ft_per_px = ft_per_px_full
+    inv_sc = 1.0 / work_scale
+
+    ink = (face < ink_thresh).astype(np.uint8)
     # clear tiny specks (text dots / noise) that fragment linework
     n, lbl, stats, _ = cv2.connectedComponentsWithStats(ink, 8)
-    speck = max(4, int((dpi / 300) ** 2 * 6))
+    speck = max(3, int((dpi / 300) ** 2 * 6))
     small = np.where(stats[1:, cv2.CC_STAT_AREA] < speck)[0] + 1
     if len(small):
         ink[np.isin(lbl, small)] = 0
 
     # seal boundary gaps so watershed walls are continuous
-    k = max(5, int(dpi / 90))
+    k = max(3, int(dpi / 90) | 1)
     closed = cv2.morphologyEx(ink, cv2.MORPH_CLOSE,
                               cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
-    dash = max(11, int(dpi / 26))
+    dash = max(7, int(dpi / 24) | 1)
     hk = cv2.getStructuringElement(cv2.MORPH_RECT, (dash, 1))
     vk = cv2.getStructuringElement(cv2.MORPH_RECT, (1, dash))
     walls = closed | cv2.morphologyEx(closed, cv2.MORPH_CLOSE, hk) \
@@ -95,13 +119,13 @@ def vectorize(sheet, dbg=False):
 
     # watershed: cores over the whole background -> markers -> tile the sheet
     D = cv2.distanceTransform(bg, cv2.DIST_L2, 5)
-    neck = max(4, int(dpi / 55))
+    neck = max(3, int(dpi / 55))
     cores = (D > neck).astype(np.uint8)
     ncores, cmark = cv2.connectedComponents(cores)
     markers = cmark.astype(np.int32)
     cv2.watershed(cv2.cvtColor(face, cv2.COLOR_GRAY2BGR), markers)
 
-    min_area = max(120, int(C.MIN_PARCEL_FT2 / (ft_per_px ** 2)))
+    min_area = max(40, int(C.MIN_PARCEL_FT2 / (ft_per_px ** 2)))
     max_area = int(0.93 * H * W)
     min_inradius_px = (12.0 / 2.0) / ft_per_px
 
@@ -129,15 +153,17 @@ def vectorize(sheet, dbg=False):
         hier = hier[0]
 
         def simp(c):
-            return cv2.approxPolyDP(c, max(1.4, 0.0014 * cv2.arcLength(c, True)),
-                                    True).reshape(-1, 2) + [ox2 + ox, oy2 + oy]
+            pts = cv2.approxPolyDP(c, max(0.8, 0.0014 * cv2.arcLength(c, True)),
+                                   True).reshape(-1, 2).astype(np.float64)
+            pts[:, 0] = (pts[:, 0] + ox2) * inv_sc + ox
+            pts[:, 1] = (pts[:, 1] + oy2) * inv_sc + oy
+            return np.round(pts, 1)
         outers = [m for m in range(len(cnts)) if hier[m][3] == -1]
         oi = max(outers, key=lambda m: cv2.contourArea(cnts[m]))
         ext = simp(cnts[oi])
         if len(ext) < 3:
             rej["degenerate"] += 1; continue
-        # keep a hole only where ANOTHER parcel basin occupies it (avoid nesting overlap);
-        # fill road/exterior/noise holes (coverage without overlap)
+        # keep a hole only where ANOTHER parcel basin occupies it (avoid nesting overlap)
         min_hole = 0.5 * min_area
         holes = []
         m = hier[oi][2]
@@ -155,24 +181,34 @@ def vectorize(sheet, dbg=False):
                             holes.append(h.tolist())
             m = hier[m][0]
         rings = [ext.tolist()] + holes
-        px_area = float(cv2.contourArea(ext)) - sum(cv2.contourArea(np.array(h)) for h in holes)
-        if px_area < min_area:
+        px_area_work = float(cv2.contourArea(cnts[oi])) - sum(
+            cv2.contourArea(np.array(ck, np.float32)) for ck in [
+                cnts[mm] for mm in range(len(cnts)) if hier[mm][3] == oi and cv2.contourArea(cnts[mm]) > min_hole
+            ]
+        )
+        px_area = float(cv2.contourArea(ext.astype(np.float32))) - sum(
+            cv2.contourArea(np.array(h, np.float32)) for h in holes
+        )
+        if px_area_work < min_area or px_area <= 0:
             rej["area"] += 1; continue
-        bx, by, bw, bh = cv2.boundingRect(cnts[oi]); bx += ox2 + ox; by += oy2 + oy
-        touches = (bx <= ox + 1 or by <= oy + 1 or bx + bw >= ox + W - 1 or by + bh >= oy + H - 1)
-        perim = sum(cv2.arcLength(np.array(r, np.int32), True) for r in rings)
+        bx, by, bw, bh = cv2.boundingRect(cnts[oi])
+        bx_f = (bx + ox2) * inv_sc + ox
+        by_f = (by + oy2) * inv_sc + oy
+        bw_f = bw * inv_sc
+        bh_f = bh * inv_sc
+        touches = (bx + ox2 <= 1 or by + oy2 <= 1 or bx + ox2 + bw >= W - 1 or by + oy2 + bh >= H - 1)
+        perim = sum(cv2.arcLength(np.array(r, np.float32), True) for r in rings)
         compact = float(4 * np.pi * px_area / (perim ** 2)) if perim > 0 else 0.0
-        thinness = float(dmax * np.sqrt(np.pi / px_area)) if px_area > 0 else 0.0
-        # reject road corridors / casing strips: a real lot is not a thin ribbon.
+        thinness = float(dmax * inv_sc * np.sqrt(np.pi / px_area)) if px_area > 0 else 0.0
         dmax_ft = dmax * ft_per_px
         if dmax_ft < C.ROAD_SLIVER_HALFWIDTH_FT or \
            (dmax_ft < C.ROAD_NARROW_HALFWIDTH_FT and compact < C.ROAD_NARROW_COMPACT):
             rej["road"] += 1; continue
         polys.append({"id": int(i), "rings": rings, "px_area": px_area,
-                      "area_acres_scale": round(px_area * (ft_per_px ** 2) / 43560.0, 3),
-                      "centroid_px": [float(bx + bw / 2), float(by + bh / 2)],
+                      "area_acres_scale": round(px_area * (ft_per_px_full ** 2) / 43560.0, 3),
+                      "centroid_px": [round(float(bx_f + bw_f / 2), 1), round(float(by_f + bh_f / 2), 1)],
                       "n_vertices": int(len(ext)), "n_holes": len(holes),
-                      "dmax_px": round(dmax, 1), "compact": round(compact, 3),
+                      "dmax_px": round(dmax * inv_sc, 1), "compact": round(compact, 3),
                       "thinness": round(thinness, 3), "edge_touch": bool(touches)})
 
     # CONTAINER filter: zoning-district boundary curves and block outlines close
@@ -206,8 +242,8 @@ def vectorize(sheet, dbg=False):
                 keep.append(polys[gi])
         polys = keep
 
-    out = {"sheet": sheet, "dpi": dpi, "neatline_px": meta["neatline_px"],
-           "face_origin_px": [ox, oy], "face_wh": [W, H], "ft_per_px": ft_per_px,
+    out = {"sheet": sheet, "dpi": dpi_full, "work_dpi": dpi, "neatline_px": meta["neatline_px"],
+           "face_origin_px": [ox, oy], "face_wh": [Wf, Hf], "ft_per_px": ft_per_px_full,
            "n_parcels": len(polys),
            "total_acres": round(sum(p["area_acres_scale"] for p in polys), 1),
            "rejected": rej, "parcels": polys}
@@ -219,7 +255,7 @@ def vectorize(sheet, dbg=False):
         prev[tb > 0] = (255, 220, 180)
         for p in polys:
             for ri, ring in enumerate(p["rings"]):
-                pts = (np.array(ring, np.int32) - np.array([ox, oy]))
+                pts = ((np.array(ring, np.float64) - np.array([ox, oy])) * work_scale).astype(np.int32)
                 cv2.polylines(prev, [pts], True, (0, 0, 255) if ri else (0, 160, 0), 2)
         sc = 1700 / max(H, W)
         prev = cv2.resize(prev, (int(W * sc), int(H * sc)))
@@ -237,8 +273,8 @@ def main():
         o = vectorize(s, dbg=dbg)
         tot += o["n_parcels"]
         print(f"{s:>3} {o['n_parcels']:4d} parcels  ~{o['total_acres']:8.1f} ac  "
-              f"ft/px={o['ft_per_px']:.4f}  rej={o['rejected']}")
-    print(f"TOTAL parcels (pre-assembly): {tot}")
+              f"ft/px={o['ft_per_px']:.4f}  rej={o['rejected']}", flush=True)
+    print(f"TOTAL parcels (pre-assembly): {tot}", flush=True)
 
 
 if __name__ == "__main__":

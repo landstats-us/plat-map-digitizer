@@ -1,130 +1,108 @@
 # Leeds, ME — Plat-Map Digitizer
 
-Turns the **Town of Leeds** property tax maps into georeferenced parcel geometries
-(newline-delimited GeoJSON), anchored to the U.S. Census county-subdivision
-(`cousubfp=38565`, Androscoggin County) and validated against the cousub boundary
-and the dimensions printed on the plats. A sibling of the Windsor / Newfield /
-Cornish raster digitizers in this repo.
+Digitizes the **Town of Leeds** property tax maps (2026-08-17 WordPress uploads,
+15 Sewall sheets), anchors them to Census TIGER roads, railroad, boundaries, and
+AREAWATER (`cousubfp=38565`, Androscoggin County, GEOID `2300138565`), joins them
+with the **2027 Real Estate Tax Commitment Book** (dated `08/20/2026`, mil rate
+`12.700`), and loads `acquire.leeds_me`.
 
-```bash
-python3 src/me_leeds/download.py    # 15 PDFs + cousub + TIGER water
-python3 src/me_leeds/run_all.py     # full pipeline → output/leeds/
-cd output/leeds && python3 -m http.server 8000   # → http://localhost:8000/viewer.html
-```
+## Sources
 
-## The source maps
+- **Source page**: <https://townofleeds.com/tax-information/>
+- **Tax maps (2026-08-17, uploaded 2026-09-29)**:
+  `https://townofleeds.com/wp-content/uploads/2026/09/MAP-{1..15}.pdf`
+  - Prepared by **James W. Sewall Company (Old Town, ME)**.
+  - Each PDF embeds a single crisp `12200×10000` 1-bit **CCITTFaxDecode** raster
+    on a `30.50 × 23.88 in` page (no vector paths, no text layer, no GeoPDF `/VP`
+    or `/Measure`). Supersedes the legacy `2025-11-10` GoDaddy scans in
+    `data/leeds/pdfs/`, which lacked 2026 lot splits (e.g., Map 1 `13A`, `13B`,
+    `14A`, `14B`, `20B`, `36-3`, `36-3A`, `53-1`; Map 9 `1A-2..1A-6`).
+  - **Maps 1–14**: `SCALE 1 INCH = 500 ± FEET` (6-row base grid).
+  - **Map 15**: `SCALE 1 INCH = 200 ± FEET` — an **inset** detail sheet (2.5×
+    zoom) of Map 12's Androscoggin Lake north shore (Lakeshore Drive).
+- **2027 Real Estate Tax Commitment Book**:
+  `https://townofleeds.com/wp-content/uploads/2026/09/2027-Commitment-book.pdf`
+  - 286 pages, native text (TRIO format), dated `08/20/2026`, mil rate `12.700`.
+  - **Reconciles to the penny** across all 286 page subtotals and final totals:
+    - `1,703` total accounts (`1,700` mappable across `1,660` unique base
+      parcelids, `39` `-ON`/`-SOLAR` secondary accounts, `3` utility accounts:
+      `0000-FPL`, `0000-CMP`, `000-NECEC`).
+    - Land: `$175,643,100` | Building: `$219,083,200` | Exempt: `$29,035,700` |
+      Total Assessment: `$365,690,600` | Tax: `$4,644,270.62`.
 
-- Source page: <https://townofleeds.com/tax-information> — **15 sheets**, "Map 1"…"Map 15"
-  (GoDaddy/wsimg blobby storage; per-file UUIDs pinned in `download.py`).
-- Vendor **James W. Sewall Company (Old Town, ME)** — "PROPERTY MAP / TOWN OF LEEDS /
-  ANDROSCOGGIN COUNTY, MAINE / SCALE 1 INCH = 500 ± FEET". Each PDF is a **single
-  baked-in grayscale raster** (~12200×10000 px on a 30.5×24.25 in page); NO vector
-  paths, NO text layer, NO `/Measure` dict. So this is the **image-vectorization +
-  OCR** pipeline (like Windsor/Newfield/Cornish), not the Pittston vector path.
-- **No index sheet and no overall sheet** — all 15 are detail sheets. Each prints a
-  **lot id** per parcel (`18`, `20A`, `59-1`, `22B`) and **frontage dimensions** in
-  feet (`314.60'`, `1770'`); there are **no acreages**. Maps also carry **zoning
-  overlay** letters/curves (LR, RR, GR, C, SP, PA) — explicitly "OUTDATED" per the
-  legend, and **not parcels**.
+## Pipeline (`src/me_leeds/`)
 
-## Town facts (TIGER `tl_2024_23_cousub`, GEOID 2300138565)
+1. `download.py` — Fetches `MAP-1..15.pdf`, `2027-Commitment-book.pdf`, TIGER
+   cousub (`38565`), and Androscoggin County `AREAWATER`.
+2. `parse_roll.py` — Coordinate-based TRIO PDF parser → `data/leeds/tax_roll/roll_2027.json`
+   with exact page and grand-total reconciliation, exemptions, deeds, situs,
+   mailing addresses, and `-ON`/`-SOLAR`/fractional ownership grouping.
+3. `render.py` / `calibrate.py` — Renders all 15 sheets at 300 DPI (`9150×7163`),
+   detects neatlines, and records per-sheet nominal scale (`500 ft/in` for 1–14,
+   `200 ft/in` for Map 15).
+4. `vectorize.py` — Single-threaded 150-DPI effective watershed vectorization
+   (rings scaled back to full 300-DPI coordinates) with corner-restricted
+   title-block/legend masking (`textblock_walls`). Outputs `4,145` pre-assembly
+   polygons (`data/leeds/work/<sheet>.polys.json`).
+5. `georeference.py` + `fix_georef_sheets.py` — TIGER-anchored per-sheet
+   similarity fit against `tiger_data.me_edges` (`S1200`/`S1400` roads, `R1011`
+   Maine Central Railroad, `P0001`/`P0002` boundaries) and `AREAWATER`
+   shorelines (restricted to `cousub + 150 m` for edge sheets). Map 15 is
+   registered directly onto Map 12 via blurred-ink template matching (`corr=0.541`)
+   and refined against TIGER Lakeshore Dr / Androscoggin Lake shoreline.
+   - Median chamfer error: **30.7 m** (mean **33.7 m**, **70.7%** ≤ 30 m; best
+     sheets: Map 6 `14.8 m / 89.0%`, Map 5 `16.3 m / 85.8%`, Map 1 `18.7 m / 80.9%`,
+     Map 12 `20.0 m / 81.1%`). Median `theta = 0.0°` (previous legacy fit was
+     `-8.5°` with Map 15 misplaced in Wayne).
+6. `clip.py` — Voronoi-clips base sheets 1–14, gives **Map 15 strict priority**
+   over Map 12 along the Androscoggin Lake north shore, gap-fills within `LAND`
+   (`cousub − TIGER AREAWATER`, `max_grow = 260 m`) so water is excluded, and
+   enforces `0` overlaps > 1 m². Outputs `output/leeds/parcels.geojsonl` (`3,224`
+   polygons across all 15 sheets, including `99` on Map 15).
+7. `labels_and_join.py` — Runs local `glm-ocr` (`<= 3` concurrent workers, cached
+   in `data/leeds/work/glm_ocr_cache_v2.json`) on untouched crisp 1-bit masked
+   polygon crops (preserving hyphens, apostrophes, and decimals), with Pass 2
+   1:1 text-box montages for large parcels and Pass 3 high-res (`1408 px`) +
+   rotated (`-35°` for Map 15) retries. Matches canonically against `roll_2027.json`
+   without stripping digit-digit hyphens, nests secondary/`-ON`/`-SOLAR` accounts
+   in `secondary_accounts`, and marks zoning-split fragments `is_partial=true` so
+   assessed value is never double-counted.
+8. `validate.py`, `qa_final.py`, `qa_overlay.py`, `build_app.py` — Writes
+   `qa/leeds/validation_report.json`, `qa/leeds/final_parcels_vs_tiger.png`,
+   `qa/leeds/placed_by_sheet.png`, `qa/leeds/coverage.png`, and `output/leeds/viewer.html`.
+9. `load_db.py` — Loads `acquire.leeds_me` (`id integer PRIMARY KEY`, valid
+   EPSG:4326 `MultiPolygon`, `geom` GiST and `parcelid` btree indexes, schema
+   aligned with `acquire.etna_me`).
 
-- Leeds is a **tall, narrow** town: UTM-19N bbox ≈ **9.9 km E-W × 18.4 km N-S**,
-  long axis tilted **~10° off grid north** (the map compilation skew).
-- Geodesic area **112,437,175 m² (27,784 ac)** — matches TIGER ALAND+AWATER to 9 m².
-  **Water is 7.7%**: Androscoggin Lake (1374 ac), Androscoggin River (488 ac), Dead
-  River, Allen Stream, ponds. `cousub − TIGER AREAWATER == ALAND` exactly, so the
-  AREAWATER mask is authoritative.
-- Neighbours (drawn on the edge sheets): **WALES/GREENE** (SW), **MONMOUTH** (E/SE),
-  **WAYNE** (E), **TURNER** (W, along the Androscoggin River), **LIVERMORE /
-  LIVERMORE FALLS** (N).
+## Final Results (`acquire.leeds_me`, `qa/leeds/validation_report.json`)
 
-## How it works (`run_all.py` stages)
+| Metric | Value |
+|---|---|
+| Parcels loaded (`acquire.leeds_me`) | **3,224** (all 15 sheets; M15 = 99) |
+| Invalid geometries / multipart | **0 / 0** |
+| Overlaps > 1 m² (Python & PostGIS) | **0 pairs / 0.0 m²** |
+| Containment inside TIGER cousub | **100.0 %** |
+| Geodesic sum vs TIGER ALAND (`25,634.2 ac`) | **23,492.9 ac (91.65 %)** |
+| Unique base roll parcelids linked | **994 / 1,660 (59.9 %)** |
+| Mappable roll accounts linked (incl. secondary) | **1,019 / 1,700 (59.94 %)** |
+| Total linked assessed value (FY27) | **$180,995,600 / $365,690,600 (49.49 %)** |
+| Tax year / mil rate / commitment date | **2027 / 12.700 / 08/20/2026** |
+| Duplicate `parcelid`s (zoning/split fragments) | 139 (value on primary only; `is_partial=true` on splits) |
 
-`download → render → calibrate → vectorize → labels → georeference → clip → validate → build_app`
+*Note:* Primary rows in `acquire.leeds_me` sum to `$180,716,900`; the remaining
+`$278,700` of linked assessed value lives in `secondary_accounts` JSONB.
 
-- **render** rasterizes each sheet to grayscale and detects the **outer neatline**.
-- **vectorize** = road-sealing **watershed** (the Newfield/Cornish method): binarize
-  ink → seal gaps → distance-transform cores → `cv2.watershed` → trace basins
-  (`RETR_CCOMP`). Three Leeds-specific rejections so roads / text / zoning are **not**
-  parcels (requirement): (1) a **dense-ink mask** seals the bottom-corner *title
-  block* + *legend* and the *stippled water* so they don't vectorize; (2) a
-  **container filter** drops any basin that encloses ≥4 other basins — this kills the
-  **zoning-district boundary curves** (big rounded blobs around the LR/RR/PA letters)
-  and block-outline strokes; (3) road corridors / slivers / letter-loops are dropped
-  by inscribed-radius + compactness, their land reclaimed by the gap-fill.
-- **labels** OCRs lot ids + frontage dimensions (line-stripped glyph layer → Tesseract
-  psm 11). No acreages exist on these maps.
-- **georeference** reconstructs the **15-sheet grid** with no index sheet, from the
-  per-sheet match-line adjacency (read off every edge of all 15 sheets and
-  cross-validated — see `sheet_layout.py`):
+## Known Limitations
 
-  ```
-  row5 (N):        13  14
-  row4:      11    12  15
-  row3:       8     9  10
-  row2:       5     6   7
-  row1:       2     3   4
-  row0 (S):         1
-  ```
-
-  Placement uses **two decoupled scales**, which is the key Leeds decision:
-  - **parcel scale** (`scale_parcel ≈ 1.05`, ~**524 ft/in**) is calibrated from the
-    maps' **own printed frontage dimensions** (median printed-ft / drawn-ft), so
-    parcel **areas** are right. The printed "1 in = 500 ft" is essentially correct
-    (the dimension-reconciliation median ratio is **0.98**).
-  - **layout scale** (`scale_layout ≈ 0.92`) is the inter-sheet **spacing**, pinned so
-    the 6 sheet-rows span the cousub's oriented-bbox long axis. Because
-    `layout < parcel`, adjacent sheet faces **overlap in the match-line strip**
-    (Sewall draws past the match line onto both sheets) — exactly what lets the strip
-    be cut cleanly later.
-
-  The global pose (rotation θ ≈ −8.5°, translation) is solved by centring the grid's
-  **geometric** centre on the cousub centroid (unbiased by lopsided exterior content)
-  + a small bounded refine maximising settled-lot inside-count. The scale is **not**
-  fit by footprint IoU — that collapses, because every Sewall sheet legitimately draws
-  neighbour-town content that an overlap penalty wrongly punishes.
-- **clip** applies the transform; makes each sheet internally disjoint
-  (smallest-first painter → nested lots kept, enclosing lot gets a clean hole); clips
-  each sheet to its **match-line cell** (a grid-spacing rectangle centred on the
-  sheet, so cells tile exactly → adjacent maps **touch perfectly, no gaps/overlap**,
-  and a lot drawn on two sheets is cut at the seam with the halves abutting); **gap-
-  fills within LAND** (nearest-parcel grow to close roads/seams/removed-zoning gaps,
-  never crossing water); clips to the cousub; attaches lot ids; writes WGS84 GeoJSONL.
-  **Water is excluded throughout** (TIGER AREAWATER) so the lake/rivers are never
-  parcelled and coverage is measured against land.
-
-## Results (`output/leeds/`, `qa/leeds/`)
-
-`parcels.geojsonl` = **2,183 town-bounded parcels** (WGS84, one Feature per line),
-plus per-sheet files, `parcels_view.geojsonl`, `leeds_boundary.geojson`,
-`leeds_water.geojson`, `viewer.html`, `dimension_reconciliation.csv`.
-
-| metric | value | target |
-|---|---|---|
-| Overlapping pairs / area | **0 / 0 ac** | ~0 |
-| Containment (area inside cousub) | **100.0 %** | ≥ 99 % |
-| Coverage of **land** (cousub − water) | **92.7 %** | ≥ 90 % |
-| Coverage of full cousub (incl. water) | 85.5 % | — |
-| Dimension reconciliation (drawn / printed) | **median 0.98** (n=455) | ≈ 1.0 |
-| Parcels with OCR lot id | 644 / 2,183 | — |
-| Areas | **geodesic (GRS80)** | always |
-
-All real-world areas are **geodesic on the GRS80 ellipsoid** (`pyproj.Geod`), never
-planar/UTM. QA renders: `qa/leeds/placed_by_sheet.png` (the 15 cells tiling the town),
-`qa/leeds/coverage.png` (covered land vs water vs gaps), `qa/leeds/georef_fit.png`,
-`qa/leeds/vectorize/*.poly.png`.
-
-## Honest limitations
-
-- **No GCPs / no index sheet**, so placement is best-effort from the boundary + the
-  reconstructed match-line grid; per-sheet error is in the ~100 m range (this is a
-  digitized *approximation* for visualization, not survey-grade).
-- The watershed **tiles parcels to road centrelines** and the gap-fill absorbs road
-  corridors / removed-zoning gaps into the flanking lots — standard assessor-map
-  behaviour, but it means boundary parcels run a little large and there are no
-  standalone road polygons (by design — roads must not be parcels).
-- The **NE corner is mostly Androscoggin Lake** (sheets 10, 14, 15 are largely water /
-  Wayne), so they contribute few land parcels — correct, not a gap.
-- Lot-id OCR on these heavy-linework scans is ~30 % recall and noisy; it is an
-  attribute aid, not authoritative.
+- Thick Sewall zoning-overlay curves (`LR`, `RR`, `PA`, `RP`, `GR`, `C`, `SP`)
+  remain in the watershed mask, splitting some large rural lots into multiple
+  polygons (`3,224` polygons vs `1,660` unique roll lots). Split fragments
+  matching the same lot are flagged `is_partial=true` with null financial
+  fields to avoid double-counting.
+- Unmatched parcels are primarily unlabeled zoning-split fragments, town/exempt
+  strips, tiny slivers, or large rural parcels with rotated/faint/crowded text
+  (plus `14-23-SOLAR`, `$7.84M`, nested under unlinked lot `14-23`, and utility
+  accounts `0000-FPL`, `0000-CMP`, `000-NECEC` which have no tax-map polygons).
+- Map 15 has `99` polygons inside Leeds land (vs `110` roll accounts); small
+  shorefront lots along Lakeshore Drive remain challenging for automated OCR
+  where angled lot IDs touch adjacent dimensions (`60 / 110` linked).

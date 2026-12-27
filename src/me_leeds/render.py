@@ -19,7 +19,7 @@ from __future__ import annotations
 import json, os, sys
 import numpy as np
 import cv2
-import fitz
+import pymupdf as fitz
 import config as C
 
 
