@@ -10,14 +10,6 @@ common goal, output format, and a library of reusable techniques, but differ in
 the *kind* of PDF they start from (scanned raster vs. born-digital vector) and in
 how sheets are positioned without ground control.
 
-> **Accuracy caveat (applies to every town).** These maps carry **no embedded
-> georeferencing** — no GCPs, no coordinate grid ticks, no `/GEO`. Georeferencing
-> is best-effort from the **town boundary + map scale**, so the output is a
-> digitized *approximation* for visualization and relative analysis, **not
-> survey-grade**. Per-sheet placement error ranges from ~17 m (vector maps that
-> share parcels) to ~130 m (maps placed only by an index sheet). Results are
-> reported honestly per town.
-
 ---
 
 ## The towns
