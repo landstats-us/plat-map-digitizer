@@ -32,11 +32,17 @@ linked to the **2026 Real Estate Tax Commitment Book**.
    neighbor-town face visually against the source PDFs, splitting leader-line
    lots, extracting tiny cemeteries (`3-12B` = 0.042 ac), resolving Z-hooks, and
    tagging all 54 cross-sheet `P/O` continuations.
-4. **Cross-sheet dissolve & exact WGS84 zero-overlap pass.** `clip_merge.py`
-   unifies all `P/O` continuations into their owning parcel `MultiPolygon`
-   (55 multi-part / cross-sheet lots dissolved), applies verified aliases
-   (`7-1-1` → `7-2-1`, `5-64` → `5-64CEM`, `11-7` → `11-7CEM`), and runs a final
-   WGS84 7-dp precision difference guard yielding **0 overlaps** (`max = 0.00 m²`).
+4. **Cross-sheet dissolve, seam healing & exact WGS84 zero-overlap pass.**
+   `clip_merge.py` unifies all `P/O` continuations into their owning parcel
+   `MultiPolygon` (55 multi-part / cross-sheet lots dissolved), removes 12
+   cross-sheet match-line seam-sliver interior holes first (preserving every
+   real nested parcel and pond, and preventing fake `IndexMask` cutout holes
+   such as `1-22B`), heals 22 hairline `IndexMask` match-line seam gaps
+   (0.00–0.65 m, `+2,274.6 m²` / `+0.562 ac`, eliminating the `7-10` 511 m spike
+   and reducing close `<3 m` same-lot part pairs from 15 to 1 point-kiss on
+   `7-1`), applies verified aliases (`7-1-1` → `7-2-1`, `5-64` → `5-64CEM`,
+   `11-7` → `11-7CEM`), and runs a final WGS84 7-dp precision difference guard
+   yielding **0 overlaps** (`max = 0.00 m²`).
 5. **Secondary / unsplit parent accounts (`secondary_accounts` JSONB).**
    Verified building-only accounts (`5-1A`, `7-59B`, `11-48-ON1` → `11-48B`),
    the cell tower lease plotted inside `5-33A` (`5-33TOW`), unsplit lines
@@ -66,8 +72,8 @@ Exact dollar-for-dollar, penny-for-penny match against the PDF `Final Totals`:
 | Final parcel features | **591** (`0` duplicate `parcelid`s) |
 | Invalid / empty geometries | **0 / 0** |
 | Pairwise overlaps (> 1 m²) | **0** (`max = 0.00 m²`) |
-| Total area | **10,239.21 ac** (`93.80%` of 10,916.24 ac TIGER town) |
-| TIGER 2024 containment | **99.2235%** (authoritative CAI GeoPDF `Town Boundary` used) |
+| Total area | **10,240.60 ac** (`93.81%` of 10,916.24 ac TIGER town) |
+| TIGER 2024 containment | **99.2236%** (authoritative CAI GeoPDF `Town Boundary` used) |
 | Tax-roll linked parcels | **578 / 591** (all exact matches; 0 loose) |
 | Distinct lots linked | **578 / 601 (96.17%)** primary / **596 / 601 (99.17%)** incl. secondary |
 | Non-utility accounts linked | **601 / 606 (99.17%)** (`601 / 610` total incl. 4 unmapped utility/pipeline accts) |

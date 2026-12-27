@@ -212,6 +212,8 @@ def run():
     # Remove cross-sheet match-line seam slivers (either < 200 m2 or long/thin compact < 0.25,
     # when not containing another parcel) while keeping every real nested parcel hole
     # (e.g. 3-12B cemetery = 171 m2, compact=0.77) and every pond (compact >= 0.54).
+    # Run BEFORE seam-gap healing so narrow match-line tails attached to IndexMask cutouts
+    # (e.g. 1-22B) keep low compactness and are cleanly removed first.
     m_geoms = [it["geom_utm"] for it in merged]
     m_tree = STRtree(m_geoms)
     slivers_removed = 0
@@ -239,8 +241,59 @@ def run():
             new_parts.append(Polygon(p.exterior, keep_h))
         if changed:
             it["geom_utm"] = _clean_utm_poly(MultiPolygon(new_parts)) or g
+            it["orig_area"] = it["geom_utm"].area
     if slivers_removed:
         print(f"Removed {slivers_removed} cross-sheet seam-sliver interior holes", flush=True)
+
+    # Heal hairline IndexMask match-line seam gaps (0.00-0.65 m from 0.03-0.28 m affine
+    # residuals between adjacent GeoPDF sheets) inside dissolved cross-sheet lots only.
+    # Strictly constrained to: multi-sheet lots, thin strips (compactness < 0.20),
+    # within 1.0 m of an IndexMask edge, and disjoint from every other parcel.
+    sheet_masks_path = os.path.join(C.WORK_DIR, "sheet_masks.json")
+    if os.path.exists(sheet_masks_path):
+        masks_data = json.load(open(sheet_masks_path))
+        mask_edges = unary_union([shape(v["geometry_utm"]).boundary for v in masks_data.values()])
+        pre_geoms = [it["geom_utm"] for it in merged]
+        pre_tree = STRtree(pre_geoms)
+        seams_healed = 0
+        healed_m2 = 0.0
+        for idx, it in enumerate(merged):
+            if len(it["source_sheets"]) < 2:
+                continue
+            g = it["geom_utm"]
+            closed = g.buffer(0.50, join_style=2, mitre_limit=2.0).buffer(-0.50, join_style=2, mitre_limit=2.0)
+            delta = closed.difference(g).buffer(0)
+            if delta.is_empty:
+                continue
+            other_hits = [
+                pre_geoms[j]
+                for j in pre_tree.query(delta)
+                if j != idx and pre_geoms[j].intersects(delta)
+            ]
+            if other_hits:
+                delta = delta.difference(unary_union(other_hits)).buffer(0)
+            if delta.is_empty:
+                continue
+            cand = delta.geoms if hasattr(delta, "geoms") else [delta]
+            fills = []
+            for p in cand:
+                if p.geom_type != "Polygon" or p.area <= 0.5:
+                    continue
+                comp = (4.0 * 3.141592653589793 * p.area) / max(1e-6, p.length ** 2)
+                if comp < 0.20 and p.distance(mask_edges) < 1.0:
+                    fills.append(p)
+            if fills:
+                healed = _clean_utm_poly(g.union(unary_union(fills)))
+                if healed is not None:
+                    healed_m2 += max(0.0, healed.area - g.area)
+                    seams_healed += len(fills)
+                    it["geom_utm"] = healed
+                    it["orig_area"] = healed.area
+        if seams_healed:
+            print(
+                f"Healed {seams_healed} cross-sheet IndexMask seam gaps (+{healed_m2:.1f} m2 / {healed_m2/4046.8564224:.3f} ac)",
+                flush=True,
+            )
 
     # Disjoint planar partition (labeled-first, smallest-first) removes any tiny cross-sheet seam slivers
     merged.sort(key=lambda r: (0 if r["canonical_key"] else 1, r["orig_area"]))

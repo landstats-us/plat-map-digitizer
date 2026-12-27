@@ -4,9 +4,9 @@
   "invalid": 0,
   "overlaps_gt_1m2": 0,
   "max_overlap_m2": 0.0,
-  "total_acres": 10240.04,
+  "total_acres": 10240.6,
   "cousub_acres": 10916.24,
-  "containment_tiger_pct": 99.2235,
+  "containment_tiger_pct": 99.2236,
   "with_lot": 589,
   "with_taxacres": 576,
   "tax_roll_linked_parcels": 578,
@@ -49,14 +49,14 @@
     },
     "3": {
       "parcels": 20,
-      "calc_acres": 905.0,
+      "calc_acres": 905.2,
       "primary_lots_linked": 20,
       "all_lots_linked": 20,
       "lots_total": 20
     },
     "4": {
       "parcels": 78,
-      "calc_acres": 1815.9,
+      "calc_acres": 1816.1,
       "primary_lots_linked": 76,
       "all_lots_linked": 77,
       "lots_total": 77
@@ -77,7 +77,7 @@
     },
     "7": {
       "parcels": 108,
-      "calc_acres": 2100.1,
+      "calc_acres": 2100.2,
       "primary_lots_linked": 104,
       "all_lots_linked": 109,
       "lots_total": 110
@@ -91,7 +91,7 @@
     },
     "9": {
       "parcels": 1,
-      "calc_acres": 233.0,
+      "calc_acres": 233.1,
       "primary_lots_linked": 1,
       "all_lots_linked": 1,
       "lots_total": 1
