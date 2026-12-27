@@ -1,0 +1,142 @@
+{
+  "town": "Abbot",
+  "county_geoid": "23021",
+  "cosbidfp": "2302100100",
+  "n_parcels": 988,
+  "invalid": 0,
+  "empty": 0,
+  "total_vertices": 43966,
+  "interior_holes": 57,
+  "overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.0,
+  "total_acres": 20663.24,
+  "town_acres": 22847.21,
+  "coverage_pct": 90.44,
+  "containment_pct": 100.0,
+  "with_lot": 885,
+  "with_taxacres": 859,
+  "linked_parcels": 863,
+  "linked_accounts": 868,
+  "total_real_accounts": 948,
+  "pct_accounts_linked": 91.56,
+  "linked_value": 122290483,
+  "total_roll_value": 132325773,
+  "pct_value_linked": 92.42,
+  "area_ratio_stats": {
+    "n": 859,
+    "median": 1.0178,
+    "p10": 0.7046,
+    "p90": 1.4607,
+    "within_25pct": 72.88
+  },
+  "by_sheet": {
+    "1": {
+      "parcels": 39,
+      "acres": 2092.26,
+      "labeled": 37,
+      "linked": 35
+    },
+    "2": {
+      "parcels": 76,
+      "acres": 2293.04,
+      "labeled": 68,
+      "linked": 66
+    },
+    "3": {
+      "parcels": 140,
+      "acres": 2348.41,
+      "labeled": 129,
+      "linked": 128
+    },
+    "4": {
+      "parcels": 51,
+      "acres": 2215.46,
+      "labeled": 43,
+      "linked": 40
+    },
+    "5": {
+      "parcels": 96,
+      "acres": 2420.6,
+      "labeled": 80,
+      "linked": 77
+    },
+    "6": {
+      "parcels": 101,
+      "acres": 2366.92,
+      "labeled": 82,
+      "linked": 82
+    },
+    "7": {
+      "parcels": 81,
+      "acres": 1795.08,
+      "labeled": 68,
+      "linked": 67
+    },
+    "8": {
+      "parcels": 149,
+      "acres": 2453.62,
+      "labeled": 141,
+      "linked": 135
+    },
+    "9": {
+      "parcels": 70,
+      "acres": 2454.78,
+      "labeled": 62,
+      "linked": 60
+    },
+    "10": {
+      "parcels": 19,
+      "acres": 43.81,
+      "labeled": 18,
+      "linked": 18
+    },
+    "11": {
+      "parcels": 27,
+      "acres": 46.71,
+      "labeled": 24,
+      "linked": 24
+    },
+    "12": {
+      "parcels": 20,
+      "acres": 18.4,
+      "labeled": 19,
+      "linked": 19
+    },
+    "13": {
+      "parcels": 14,
+      "acres": 14.48,
+      "labeled": 14,
+      "linked": 14
+    },
+    "14": {
+      "parcels": 18,
+      "acres": 16.3,
+      "labeled": 15,
+      "linked": 14
+    },
+    "15": {
+      "parcels": 22,
+      "acres": 11.39,
+      "labeled": 22,
+      "linked": 22
+    },
+    "16": {
+      "parcels": 29,
+      "acres": 39.5,
+      "labeled": 27,
+      "linked": 26
+    },
+    "17": {
+      "parcels": 21,
+      "acres": 20.76,
+      "labeled": 21,
+      "linked": 21
+    },
+    "18": {
+      "parcels": 15,
+      "acres": 11.75,
+      "labeled": 15,
+      "linked": 15
+    }
+  }
+}
