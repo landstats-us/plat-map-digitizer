@@ -1,0 +1,234 @@
+{
+  "town": "Grand Isle town",
+  "cosbidfp": "2300328590",
+  "county_geoid": "23003",
+  "db_table": "acquire.grandisle_me",
+  "official_website": "https://grandislemaine.com/",
+  "maps_url": "https://grandislemaine.com/tax-maps",
+  "commitment_url": null,
+  "map_year": 2018,
+  "total_parcels": 616,
+  "by_tier": {
+    "inset": 280,
+    "rural": 336
+  },
+  "by_sheet": {
+    "1": 62,
+    "2": 89,
+    "3": 51,
+    "4": 103,
+    "5": 15,
+    "6": 12,
+    "7": 4,
+    "8": 53,
+    "9": 102,
+    "10": 41,
+    "11": 25,
+    "12": 59
+  },
+  "town_acres_tiger": 22638.91,
+  "sum_parcel_acres": 21984.97,
+  "coverage_pct": 97.11,
+  "invalid_geoms": 1,
+  "empty_geoms": 0,
+  "total_interior_holes": 8,
+  "interior_hole_slivers_lt_200m2": 0,
+  "overlap_pairs_gt_0_01m2": 0,
+  "total_overlap_m2": 0.0,
+  "max_overlap_m2": 0.0,
+  "labeled_parcelid": 519,
+  "labeled_parcelid_pct": 84.3,
+  "unlabeled_count": 97,
+  "with_owner": 523,
+  "with_owner_pct": 84.9,
+  "with_deed_ref": 437,
+  "with_deed_ref_pct": 70.9,
+  "duplicate_parcelids_count": 53,
+  "duplicate_parcelids_sample": {
+    "34/1": 4,
+    "50/11": 3,
+    "50/3": 3,
+    "44/7": 3,
+    "59/25": 3,
+    "58/4": 3,
+    "51/11": 3,
+    "39/3": 3,
+    "23/8": 3,
+    "53/1": 3,
+    "23/3C": 3,
+    "52/1": 2,
+    "45/4": 2,
+    "50/14": 2,
+    "52/9": 2,
+    "45/10": 2,
+    "52/6": 2,
+    "51/4": 2,
+    "52/11": 2,
+    "52/8": 2
+  },
+  "largest_parcels": [
+    {
+      "parcelid": "28/1",
+      "owner": "Allagash Timberlands LP",
+      "deed_ref": "1150/158",
+      "calcacres": 9538.6,
+      "sheet": "7"
+    },
+    {
+      "parcelid": "UNK_2_282",
+      "owner": null,
+      "deed_ref": null,
+      "calcacres": 1293.3,
+      "sheet": "2"
+    },
+    {
+      "parcelid": "40/5-A",
+      "owner": "Dustin Butler",
+      "deed_ref": "1840/99",
+      "calcacres": 353.1,
+      "sheet": "3"
+    },
+    {
+      "parcelid": "44/15",
+      "owner": "G. R. Timberholdings, LLC",
+      "deed_ref": "1065/164",
+      "calcacres": 239.2,
+      "sheet": "2"
+    },
+    {
+      "parcelid": "48/19",
+      "owner": "Dionne Enterprises, Inc",
+      "deed_ref": "1556/36",
+      "calcacres": 232.4,
+      "sheet": "2"
+    },
+    {
+      "parcelid": "34/1",
+      "owner": "Vernon & SMvia Pelletier, Gerard J. & Benita S. Ouellette, Debra A. & Gerard J. Guerrette, Elvira Moocz, Sharon M. & James Dionne, Leon (Ark) Schenkler, (Road), Michael J. Marrow, Joseph V. St. Amant, Makin, Roy, Denise U.A, Adam A, Leyna, ",
+      "deed_ref": "1533/135, 1038/38, 684/88, 1701/246, 1113/113, 1563/28, 1513/106, 1412/136, 1977/72, 1450/57, 1469/241, 1496/208, 1410/197, 1613/151",
+      "calcacres": 228.0,
+      "sheet": "4"
+    },
+    {
+      "parcelid": "6/1",
+      "owner": "Michele & Jacqueline, DeAngelis",
+      "deed_ref": "405/430",
+      "calcacres": 220.2,
+      "sheet": "7"
+    },
+    {
+      "parcelid": "39/5",
+      "owner": "Christopher Lee Thompson, Deanna Doyle, Association Culturelle et Historique Du Mont\u2013Carmel, Ricky Theriault, D. Joseph & Elvira Moocz, William D. Parent",
+      "deed_ref": "1653/320, 1908/277, 1385/54, 1466/7, 819/99",
+      "calcacres": 204.1,
+      "sheet": "3"
+    }
+  ],
+  "georef": {
+    "1": {
+      "scale_m_per_pt": 4.66046,
+      "angle_deg": 0.678,
+      "metrics": {}
+    },
+    "2": {
+      "scale_m_per_pt": 4.66046,
+      "angle_deg": 0.678,
+      "metrics": {}
+    },
+    "3": {
+      "scale_m_per_pt": 4.66046,
+      "angle_deg": 0.678,
+      "metrics": {}
+    },
+    "4": {
+      "scale_m_per_pt": 4.66046,
+      "angle_deg": 0.678,
+      "metrics": {}
+    },
+    "5": {
+      "scale_m_per_pt": 4.66046,
+      "angle_deg": 0.678,
+      "metrics": {}
+    },
+    "6": {
+      "scale_m_per_pt": 4.66046,
+      "angle_deg": 0.678,
+      "metrics": {}
+    },
+    "7": {
+      "scale_m_per_pt": 9.32093,
+      "angle_deg": 0.678,
+      "metrics": {}
+    },
+    "8": {
+      "scale_m_per_pt": 0.93282,
+      "angle_deg": -29.324,
+      "metrics": {
+        "rail_med_m": 2.066,
+        "rail_p90_m": 3.849,
+        "road_med_m": 1.941,
+        "road_p90_m": 3.854,
+        "river_med_m": 126.823,
+        "river_p90_m": 298.94,
+        "parcel_med_m": 2.359,
+        "parcel_p90_m": 18.319
+      }
+    },
+    "9": {
+      "scale_m_per_pt": 0.93248,
+      "angle_deg": -29.322,
+      "metrics": {
+        "rail_med_m": 1.937,
+        "rail_p90_m": 3.853,
+        "road_med_m": 1.786,
+        "road_p90_m": 3.688,
+        "river_med_m": 1.746,
+        "river_p90_m": 2.898,
+        "parcel_med_m": 1.945,
+        "parcel_p90_m": 3.863
+      }
+    },
+    "10": {
+      "scale_m_per_pt": 0.93164,
+      "angle_deg": -29.321,
+      "metrics": {
+        "rail_med_m": 2.158,
+        "rail_p90_m": 4.051,
+        "road_med_m": 2.045,
+        "road_p90_m": 4.171,
+        "river_med_m": 1.646,
+        "river_p90_m": 3.495,
+        "parcel_med_m": 2.166,
+        "parcel_p90_m": 4.075
+      }
+    },
+    "11": {
+      "scale_m_per_pt": 0.93288,
+      "angle_deg": -29.303,
+      "metrics": {
+        "rail_med_m": 1.965,
+        "rail_p90_m": 3.958,
+        "road_med_m": 1.917,
+        "road_p90_m": 3.893,
+        "river_med_m": 2.298,
+        "river_p90_m": 77.683,
+        "parcel_med_m": 2.052,
+        "parcel_p90_m": 3.924
+      }
+    },
+    "12": {
+      "scale_m_per_pt": 0.9323,
+      "angle_deg": -29.328,
+      "metrics": {
+        "rail_med_m": 1.938,
+        "rail_p90_m": 3.816,
+        "road_med_m": 2.076,
+        "road_p90_m": 4.608,
+        "river_med_m": 0.351,
+        "river_p90_m": 2.875,
+        "parcel_med_m": 1.966,
+        "parcel_p90_m": 3.746
+      }
+    }
+  }
+}
