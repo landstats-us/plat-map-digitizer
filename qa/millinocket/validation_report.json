@@ -1,0 +1,22 @@
+{
+  "town": "Millinocket, ME",
+  "cosbidfp": "2301945810",
+  "county_geoid": "23019",
+  "parcel_count": 2363,
+  "labeled_count": 1986,
+  "linked_parcels": 1841,
+  "unlinked_parcels": 522,
+  "linked_roll_accounts": 1748,
+  "total_roll_accounts": 2501,
+  "invalid_or_empty_geoms": 0,
+  "overlap_pairs_gt_0.01sqm": 0,
+  "sum_overlap_sqm": 0.0,
+  "max_overlap_sqm": 0.0,
+  "sum_calcacres": 5321.41,
+  "tiger_town_acres": 11647.96,
+  "tiger_containment_pct": 100.0,
+  "tiger_coverage_pct": 45.69,
+  "area_ratio_median": 0.932,
+  "area_ratio_within_25pct": "1545/1836 (84.2%)",
+  "area_ratio_within_50pct": "1640/1836 (89.3%)"
+}
