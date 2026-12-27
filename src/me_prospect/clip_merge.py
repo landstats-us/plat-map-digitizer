@@ -138,9 +138,8 @@ def main():
             poly = G.clean_polygonal(Polygon(ext, holes))
             if poly is None or poly.area < 20.0:
                 continue
-            clipped = G.clean_polygonal(poly.intersection(town_bdy))
-            if clipped is None or clipped.area < 20.0:
-                continue
+            # Keep verified survey-grade GeoPDF parcels intact (do not clip off real
+            # town-line lots like M02 4 & 4-1 across TIGER's generalized boundary).
             raw_items.append({
                 "sheet": s,
                 "map_num": sd["map_num"],
@@ -150,7 +149,7 @@ def main():
                 "map_acres": p.get("map_acres"),
                 "is_partial": bool(p.get("is_partial", False)),
                 "note": p.get("note", ""),
-                "geom": clipped,
+                "geom": poly,
             })
 
     # Dissolve same-(map_num, lot_canon) partials into one MultiPolygon
