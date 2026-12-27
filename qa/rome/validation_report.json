@@ -1,0 +1,320 @@
+{
+  "n_parcels": 1739,
+  "duplicate_parcelids": 0,
+  "invalid": 0,
+  "overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.0,
+  "tiny_holes_lt_1m2": 0,
+  "total_acres": 15741.73,
+  "cousub_acres": 20300.97,
+  "containment_tiger_pct": 99.9652,
+  "with_lot": 1739,
+  "with_taxacres": 1440,
+  "tax_roll_linked_parcels": 1674,
+  "exact_matches": 1630,
+  "loose_matches": 44,
+  "primary_lots_linked": 1670,
+  "all_lots_linked": 1670,
+  "distinct_lots_total": 1677,
+  "accounts_linked": 1690,
+  "parcel_accounts": 1697,
+  "total_accounts": 1698,
+  "primary_value": 646205600,
+  "assessment_linked": 646849000,
+  "parcel_book_value": 647578900,
+  "total_book_value": 651218700,
+  "parcel_value_linked_pct": 99.89,
+  "total_book_value_linked_pct": 99.33,
+  "tax_linked": 4288609.42,
+  "parcel_book_tax": 4293448.66,
+  "total_book_tax": 4317580.53,
+  "area_ratio_median": 1.006,
+  "area_ratio_p10": 0.752,
+  "area_ratio_p90": 1.25,
+  "within_25_pct": 83.5,
+  "unlinked_count": 7,
+  "unlinked_accounts": [
+    {
+      "account": 1996,
+      "map_lot_raw": "06-008-A",
+      "taxacres": 51.3,
+      "total_value": 19600,
+      "owner": "7 LAKES ALLIANCE, INC"
+    },
+    {
+      "account": 1994,
+      "map_lot_raw": "07-025-A",
+      "taxacres": 1.74,
+      "total_value": 85800,
+      "owner": "HUTCHINS, MARTHA; WILLEY, TITUS"
+    },
+    {
+      "account": 1987,
+      "map_lot_raw": "07-027-A",
+      "taxacres": 77.15,
+      "total_value": 170200,
+      "owner": "LABBE, RICHARD L"
+    },
+    {
+      "account": 1991,
+      "map_lot_raw": "08-023-C",
+      "taxacres": 4.03,
+      "total_value": 31600,
+      "owner": "LANDRY, GAGE C; GEROW, KYLIE I"
+    },
+    {
+      "account": 1997,
+      "map_lot_raw": "12-008-A",
+      "taxacres": 1.06,
+      "total_value": 360800,
+      "owner": "SPRAGUE, NATHAN C; FAMILY TRUST DATED"
+    },
+    {
+      "account": 1993,
+      "map_lot_raw": "26-003-D",
+      "taxacres": 6.81,
+      "total_value": 61000,
+      "owner": "WARD, JOHN S"
+    },
+    {
+      "account": 1995,
+      "map_lot_raw": "29-033",
+      "taxacres": null,
+      "total_value": 900,
+      "owner": "TAYLOR, JEFF A"
+    }
+  ],
+  "by_sheet": {
+    "01": {
+      "parcels": 19,
+      "calc_acres": 979.7,
+      "primary_lots_linked": 13,
+      "all_lots_linked": 13,
+      "lots_total": 13
+    },
+    "02": {
+      "parcels": 21,
+      "calc_acres": 1791.7,
+      "primary_lots_linked": 17,
+      "all_lots_linked": 17,
+      "lots_total": 17
+    },
+    "03": {
+      "parcels": 41,
+      "calc_acres": 669.7,
+      "primary_lots_linked": 37,
+      "all_lots_linked": 37,
+      "lots_total": 37
+    },
+    "04": {
+      "parcels": 54,
+      "calc_acres": 929.2,
+      "primary_lots_linked": 50,
+      "all_lots_linked": 50,
+      "lots_total": 50
+    },
+    "05": {
+      "parcels": 33,
+      "calc_acres": 663.0,
+      "primary_lots_linked": 33,
+      "all_lots_linked": 33,
+      "lots_total": 33
+    },
+    "06": {
+      "parcels": 40,
+      "calc_acres": 1265.6,
+      "primary_lots_linked": 37,
+      "all_lots_linked": 37,
+      "lots_total": 38
+    },
+    "07": {
+      "parcels": 66,
+      "calc_acres": 1374.1,
+      "primary_lots_linked": 63,
+      "all_lots_linked": 63,
+      "lots_total": 65
+    },
+    "08": {
+      "parcels": 74,
+      "calc_acres": 1343.7,
+      "primary_lots_linked": 73,
+      "all_lots_linked": 73,
+      "lots_total": 74
+    },
+    "09": {
+      "parcels": 44,
+      "calc_acres": 1092.5,
+      "primary_lots_linked": 43,
+      "all_lots_linked": 43,
+      "lots_total": 43
+    },
+    "10": {
+      "parcels": 25,
+      "calc_acres": 608.6,
+      "primary_lots_linked": 23,
+      "all_lots_linked": 23,
+      "lots_total": 23
+    },
+    "11": {
+      "parcels": 39,
+      "calc_acres": 613.5,
+      "primary_lots_linked": 35,
+      "all_lots_linked": 35,
+      "lots_total": 35
+    },
+    "12": {
+      "parcels": 19,
+      "calc_acres": 282.8,
+      "primary_lots_linked": 14,
+      "all_lots_linked": 14,
+      "lots_total": 15
+    },
+    "13": {
+      "parcels": 33,
+      "calc_acres": 159.7,
+      "primary_lots_linked": 29,
+      "all_lots_linked": 29,
+      "lots_total": 29
+    },
+    "14": {
+      "parcels": 70,
+      "calc_acres": 46.1,
+      "primary_lots_linked": 69,
+      "all_lots_linked": 69,
+      "lots_total": 69
+    },
+    "14A": {
+      "parcels": 99,
+      "calc_acres": 58.7,
+      "primary_lots_linked": 98,
+      "all_lots_linked": 98,
+      "lots_total": 98
+    },
+    "15": {
+      "parcels": 189,
+      "calc_acres": 125.7,
+      "primary_lots_linked": 187,
+      "all_lots_linked": 187,
+      "lots_total": 187
+    },
+    "15II": {
+      "parcels": 20,
+      "calc_acres": 12.0,
+      "primary_lots_linked": 20,
+      "all_lots_linked": 20,
+      "lots_total": 20
+    },
+    "16": {
+      "parcels": 67,
+      "calc_acres": 152.0,
+      "primary_lots_linked": 67,
+      "all_lots_linked": 67,
+      "lots_total": 67
+    },
+    "17": {
+      "parcels": 57,
+      "calc_acres": 308.0,
+      "primary_lots_linked": 56,
+      "all_lots_linked": 56,
+      "lots_total": 56
+    },
+    "18": {
+      "parcels": 61,
+      "calc_acres": 206.6,
+      "primary_lots_linked": 61,
+      "all_lots_linked": 61,
+      "lots_total": 61
+    },
+    "19": {
+      "parcels": 90,
+      "calc_acres": 192.2,
+      "primary_lots_linked": 90,
+      "all_lots_linked": 90,
+      "lots_total": 90
+    },
+    "20": {
+      "parcels": 44,
+      "calc_acres": 435.9,
+      "primary_lots_linked": 44,
+      "all_lots_linked": 44,
+      "lots_total": 44
+    },
+    "21": {
+      "parcels": 27,
+      "calc_acres": 338.1,
+      "primary_lots_linked": 27,
+      "all_lots_linked": 27,
+      "lots_total": 27
+    },
+    "22": {
+      "parcels": 86,
+      "calc_acres": 101.6,
+      "primary_lots_linked": 84,
+      "all_lots_linked": 84,
+      "lots_total": 84
+    },
+    "23": {
+      "parcels": 48,
+      "calc_acres": 152.1,
+      "primary_lots_linked": 47,
+      "all_lots_linked": 47,
+      "lots_total": 47
+    },
+    "24": {
+      "parcels": 88,
+      "calc_acres": 215.5,
+      "primary_lots_linked": 87,
+      "all_lots_linked": 87,
+      "lots_total": 87
+    },
+    "25": {
+      "parcels": 48,
+      "calc_acres": 273.3,
+      "primary_lots_linked": 47,
+      "all_lots_linked": 47,
+      "lots_total": 47
+    },
+    "26": {
+      "parcels": 19,
+      "calc_acres": 179.3,
+      "primary_lots_linked": 19,
+      "all_lots_linked": 19,
+      "lots_total": 20
+    },
+    "27": {
+      "parcels": 94,
+      "calc_acres": 333.5,
+      "primary_lots_linked": 87,
+      "all_lots_linked": 87,
+      "lots_total": 87
+    },
+    "28": {
+      "parcels": 18,
+      "calc_acres": 315.8,
+      "primary_lots_linked": 18,
+      "all_lots_linked": 18,
+      "lots_total": 18
+    },
+    "29": {
+      "parcels": 48,
+      "calc_acres": 149.5,
+      "primary_lots_linked": 41,
+      "all_lots_linked": 41,
+      "lots_total": 42
+    },
+    "30": {
+      "parcels": 34,
+      "calc_acres": 305.3,
+      "primary_lots_linked": 30,
+      "all_lots_linked": 30,
+      "lots_total": 30
+    },
+    "31": {
+      "parcels": 24,
+      "calc_acres": 66.6,
+      "primary_lots_linked": 24,
+      "all_lots_linked": 24,
+      "lots_total": 24
+    }
+  }
+}
