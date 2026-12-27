@@ -1,35 +1,104 @@
 {
+  "town": "Cornish, ME",
+  "geoid": "2303114485",
+  "maps_source": "https://www.cornishme.com/wp-content/uploads/2024/09/Cornish-2024-*.pdf",
+  "maps_vintage": "2024 (latest public PDF maps; 2026-11 town AxisGIS viewer is reCAPTCHA-gated/private)",
+  "roll_source": "https://www.cornishme.com/wp-content/uploads/2026/07/2026-Real-Estate-Commitment-Book.pdf",
+  "roll_vintage": "2026 Real Estate Tax Commitment Book (committed 2026-08-01, rate $10.25/$1,000)",
+  "roll_reconciliation": {
+    "accounts": 1043,
+    "land_value": 85454700,
+    "building_value": 209528300,
+    "exempt_value": 21915000,
+    "total_value": 273068000,
+    "tax_amount": 2798949.5,
+    "deed_acres": 13865.98
+  },
   "validity": {
-    "invalid_repaired": 28,
-    "multipart": 0
-  },
-  "global_fit": {
-    "scale_m_per_px": 3.9139709450662723,
-    "theta_deg": -90.6619573024542,
-    "rms_m": 192.57679492594505
-  },
-  "area_reconciliation": {
-    "n": 244,
-    "median_ratio": 0.931,
-    "mean_ratio": 1.001,
-    "median_abs_pct_err": 13.3,
-    "within_10pct": 109,
-    "within_25pct": 148,
-    "pct_within_25": 60.7
+    "invalid_geoms": 0,
+    "duplicate_primary_parcelids": 0,
+    "duplicate_parcelid_list": {}
   },
   "overlaps": {
-    "overlapping_pairs": 0,
-    "overlap_acres": 0.0
+    "overlaps_gt_1m2": 0,
+    "overlap_m2_gt_1m2": 0.0
   },
-  "georeferenced": {
-    "n_features": 2484,
+  "coverage_and_containment": {
+    "n_features": 2069,
     "area_method": "geodesic (GRS80 ellipsoid)",
-    "containment_pct_inside_cousub": 100.0,
-    "parcels_mostly_outside": 0,
-    "town_coverage_pct": 81.3,
-    "cousub_geodesic_m2": 57941014.29,
+    "digitized_acres": 12957.9,
+    "tiger_aland_m2": 57434675,
+    "tiger_aland_acres": 14192.4,
+    "acres_vs_aland_pct": 91.3,
     "cousub_geodesic_acres": 14317.5,
-    "cousub_ALAND_m2": 57434675,
-    "digitized_in_town_acres": 11642.1
+    "town_coverage_pct_of_cousub": 90.5,
+    "containment_pct_inside_cousub": 100.0,
+    "parcels_mostly_outside": 0
+  },
+  "tax_roll_join": {
+    "match_breakdown": {
+      "exact": 701,
+      "unlabeled": 820,
+      "split_part": 108,
+      "unmatched": 408,
+      "norm_match": 8,
+      "ocr_fuzzy": 3,
+      "acreage_unique": 21
+    },
+    "dropped_nonparcel": {
+      "boilerplate: title/margin": 4,
+      "water: river corridor": 2,
+      "water: Haley Pond": 2
+    },
+    "dropped_unlabeled_noise": 128,
+    "linked_accounts": 733,
+    "total_book_accounts": 1043,
+    "linked_accounts_pct": 70.3,
+    "linked_value": 203919400,
+    "total_book_value": 273068000,
+    "linked_value_pct": 74.7
+  },
+  "area_reconciliation": {
+    "n": 775,
+    "median_ratio": 0.932,
+    "mean_ratio": 1.112,
+    "median_abs_pct_err": 12.4,
+    "within_10pct": 352,
+    "within_25pct": 526,
+    "pct_within_25": 67.9
+  },
+  "by_sheet": {
+    "R01": 302,
+    "R02": 257,
+    "R03": 103,
+    "R04": 104,
+    "R05": 129,
+    "R06": 63,
+    "R07": 68,
+    "R08": 472,
+    "U01": 93,
+    "U02": 134,
+    "U03": 122,
+    "U04": 80,
+    "U05": 56,
+    "U06": 35,
+    "U07": 51
+  },
+  "linked_by_sheet": {
+    "R01": 91,
+    "R02": 76,
+    "R03": 42,
+    "R04": 45,
+    "R05": 65,
+    "R06": 36,
+    "R07": 39,
+    "R08": 88,
+    "U01": 29,
+    "U02": 66,
+    "U03": 56,
+    "U04": 34,
+    "U05": 18,
+    "U06": 17,
+    "U07": 31
   }
 }
