@@ -37,8 +37,12 @@ def measure_ft_per_in(sheet):
 def calibrate(sheet):
     ftin, src = measure_ft_per_in(sheet)
     if ftin is None:
-        ftin = C.scale_ft_per_in(sheet)
-        src = "fallback"
+        if sheet in C.SCALE_OVERRIDES_FT_PER_IN:
+            ftin = C.SCALE_OVERRIDES_FT_PER_IN[sheet]
+            src = "scale_bar_verified"
+        else:
+            ftin = C.scale_ft_per_in(sheet)
+            src = "fallback"
     fp = os.path.join(C.RASTER_DIR, f"{sheet}.frame.json")
     meta = json.load(open(fp))
     meta["scale_ft_per_in"] = ftin

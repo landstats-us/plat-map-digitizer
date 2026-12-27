@@ -1,134 +1,140 @@
 # Otisfield, ME — Plat Map Digitizer
 
 Turns the **Town of Otisfield, Maine** tax maps (John E. O'Donnell & Associates,
-1969 property maps, raster) into **georeferenced parcel geometries**
-(newline-delimited GeoJSON), anchored to the U.S. Census county subdivision and
-validated against the information printed on the plats. A sibling of the
-[`me_windsor`](../me_windsor/README.md), [`me_newfield`](../me_newfield/README.md),
-[`me_cornish`](../me_cornish/README.md) and [`me_leeds`](../me_leeds/README.md)
-raster layers in this repo.
+1969 property map lineage, 2026 revision PDFs) into **georeferenced parcel
+geometries** joined to the **FY2027 Real Estate Tax Commitment Book** (2026
+assessment year, committed `08/05/2026`), anchored to the U.S. Census TIGER 2024
+county subdivision (`cousubfp=55960`, GEOID `2301755960`, Oxford County),
+AREAWATER mask, and road network, and loaded into PostGIS table
+**`acquire.otisfield_me`**.
 
-> **Accuracy caveat.** These maps carry **no embedded georeferencing** — no GCPs,
-> no coordinate grid ticks, no `/GEO`. Georeferencing is best-effort from the
-> **town boundary + map scale + index sheet**, so the output is a digitized
-> *approximation* for visualization and relative analysis, **not survey-grade**.
-> Per-sheet placement error is ~100–300 m. Results are reported honestly below.
+> **Accuracy caveat.** These tax maps carry **no embedded georeferencing** (no
+> GCPs, no coordinate grid ticks, no `/GEO`). Placement is anchored via
+> `tax_roll_2027.json` `situs_addr` streets joined to TIGER 2024 roads,
+> AREAWATER shorelines, and per-sheet verified north-arrow rotations, with
+> minimal land-snapping shifts on lakeshore urban sheets. Output is a digitized
+> approximation suitable for visualization and aggregate analysis, **not
+> survey-grade**.
 
 ---
 
 ## Source data
 
-- **Tax maps:** <https://jeodonnell.com/cama/otisfield/> → **37 PDFs** on
-  `jeo-cama-files.s3.amazonaws.com/otisfield/` named `Otisfield 2026 <sheet>.PDF`
-  (mixed-case extension; `R02` is `.pdf`). `download.py` fetches all and saves them
-  as `<sheet>.pdf`.
-  - **Cover, Index** (the Index shows the whole town + where each detail sheet sits)
-  - **13 rural sheets** `R01`–`R13` (1 in = 500 ft)
-  - **22 urban sheets** `U01`–`U21` + `U09A` (1 in = 100 ft, **except `U21` = 200 ft**)
-- **Two raster classes** (same as Cornish): crisp **1-bit CCITT linework**
-  (~17 600 × 14 050 px ≈ 587 dpi, with a sparse extractable vector-text layer and an
-  embedded `/Measure` scale dict) vs **flattened RGB** (6000 × 4800, 200 dpi native,
-  OCR-only). `render.py` rasterizes the whole page to grayscale at 300 dpi so both
-  classes vectorize uniformly. Flattened sheets: `R12` + 15 urban sheets.
-- **Boundary:** Census 2024 TIGER cousub **`COUSUBFP=55960`** (GEOID `2301755960`,
-  **Oxford County 017**). Geodesic area **114,590,947 m² (28,316 ac)** =
-  ALAND 103,412,686 + AWATER 11,178,247 (**9.75 % water**). Tall & narrow:
-  UTM 19N ~10.8 km E–W × 18.1 km N–S, long axis tilted ~29° (NNW–SSE).
-- **Water mask:** Oxford-County TIGER `AREAWATER` (`tl_2024_23017_areawater`) clipped
-  to the cousub == AWATER (Thompson Lake on the E edge, Pleasant/Saturday/Moose/Little
-  Ponds). Water is excluded from the fabric, so **coverage is measured against LAND**.
+- **Tax maps:** <https://jeodonnell.com/cama/otisfield/> — **37 PDFs** on
+  `jeo-cama-files.s3.amazonaws.com/otisfield/` (`Otisfield 2026 <sheet>.PDF`;
+  `R02` is `.pdf`), all uploaded `2026-06-17` (verified zero size diffs on S3
+  `2026-12-27`), plus `Otisfield 2026 Overall_Zoning` saved for reference:
+  - `Cover`, `Index`
+  - **13 rural sheets** `R01`–`R13` (`1 in = 500 ft`)
+  - **22 urban sheets** `U01`–`U21` + `U09A` (`1 in = 100 ft`, **except `U20`
+    and `U21` = `200 ft`** — `U20` was flattened RGB without `/Measure` and
+    was corrected from 100 to 200 ft/in via its printed scale bar and a
+    `4.08×` acreage-ratio verification)
+- **Two raster classes:** crisp 1-bit CCITT linework (sparse vector text +
+  `/Measure` scale dict) vs **16 flattened RGB scans** (`R12`, `U02`–`U05`,
+  `U07`, `U09A`, `U11`–`U16`, `U18`–`U20`; 200 dpi native, OCR-only).
+- **Real Estate Tax Commitment Book:**
+  `data/otisfield/reference/2027_RE_Commitment.pdf`
+  (<https://otisfieldparcelreview.org/docs/2027_RE_Commitment.pdf>, 344 pages,
+  TRIO print date `09/23/2026`, tax rate `9.600` mills, FY2027 / 2026 assessment
+  year, committed `08/05/2026`). Cross-checked dollar-for-dollar against the
+  signed 2026 Municipal Tax Rate Calculation Standard Form
+  (`Otisfield_2027_SIGNED_Commitment_papers.pdf`, Line 1 = `$696,016,355`, rate
+  `0.009600`).
+  - **Reconciliation (344/344 pages, 0 mismatches, exact grand total):**
+    - Accounts: **1,956 unique** (1,953 with map/lot + 3 town-wide utility
+      accounts totaling `$18,269,130`: CMP `213`, CMP `214`, Portland Natural
+      Gas Transmission `1599`)
+    - Land: `$401,671,395` | Building: `$319,986,987` | Exempt: `$25,642,027`
+    - Taxable Assessment: **`$696,016,355`** (`$677,747,225` mapped)
+    - Tax: **`$6,681,756.90`** | Deeded Acres: `24,434.9 ac`
+- **Census reference:** TIGER 2024 `tl_2024_23_cousub` (`COUSUBFP=55960`,
+  GEOID `2301755960`), `ALAND = 103,412,686 m²` (`25,553.8 ac`),
+  `AWATER = 11,178,247 m²` (`2,762.2 ac`, `9.75%` water), Oxford County
+  `tl_2024_23017_areawater`, and `tl_2024_23017_roads` (clipped to Otisfield).
 
-## Scale & orientation (calibrated, not assumed)
+---
 
-- **Scale** comes from each 1-bit sheet's embedded `/Measure` dict (rural `C` → 1 in =
-  500 ft; urban → 100 ft; `U21` → 200 ft); flattened sheets fall back to the group
-  scale. The Index legend confirms rural 1″=500′, urban 1″=100′.
-- **Orientation.** The **Index is drawn north-up** (its silhouette fits the cousub at
-  ~0° rotation), but the **detail sheets are windows of the tilted 1969 compilation**:
-  their content is rotated ~**46°** from true north (measured from the sheets' north
-  arrow; lot/road lines run lower-left→upper-right). `config.CONTENT_ROT_DEG` applies
-  this when placing each sheet's parcels. (The exact tilt is uncertain in the
-  35–46° range from independent measures — north arrow ≈46°, Index grid-lines ≈35°,
-  cousub OBB ≈29°; rotation affects parcel-shape fidelity but not the coverage /
-  containment / overlap metrics.)
-
-## Pipeline (`run_all.py`)
+## Pipeline (`src/me_otisfield/`)
 
 ```
-download → render → calibrate → index → vectorize → labels → georeference → validate → build_app → qa_overlay
+download → render → calibrate → parse_tax_roll → index → vectorize → labels → labels_glm → georeference → validate → render_qa → build_app → load_db
 ```
 
-- **index.py** — sheet **centres** are a reviewed fractional lookup
-  (`SHEET_CENTERS_FRAC`) read off the north-up Index and mapped through the **cousub's
-  own UTM bounding box** (robust to the hand-drawn index outline not matching the
-  Census shoreline). Verify with `python3 index.py overlay`.
-- **vectorize.py** — **road-sealing watershed** (Newfield/Cornish/Leeds lineage):
-  binarize ink → seal frontage/dash gaps + title-block/legend walls → distance-transform
-  cores → `cv2.watershed` → `RETR_CCOMP` (nested lots become holes, never overlaps).
-  Basins partition each sheet ⇒ disjoint by construction. Rejects **roads** (thin
-  ribbons), **lettering**, slivers, and **container** basins (a curve enclosing ≥4 other
-  basins) so roads/text never become parcels.
-- **labels.py** — lot id + **acreage** (the maps print "51  92 AC") from the sparse
-  vector-text layer fused with Tesseract OCR; attached to each basin by point-in-polygon.
-  Implausible acreages (> 650 ac, OCR noise) are rejected.
-- **georeference.py** — places each sheet's parcels (rotate by `CONTENT_ROT_DEG`,
-  scale by per-sheet ft/px, translate to its Index centre); partitions the town into
-  **exclusive territories** — **urban sheets own their neatline footprint** (split among
-  overlapping urban sheets by Voronoi) and **rural sheets own the Voronoi cell of their
-  centre minus the urban footprints** → urban village/lakeshore detail wins where it
-  exists, rural fills the rest, adjacent sheets meet exactly along shared edges (no gaps,
-  no overlaps). **Gap-fill** grows the disjoint parcels to close roads/seams **within
-  LAND only** (never across water). Clips to the cousub; areas are **geodesic**.
+Key upgrades over the June 2026 baseline:
+1. **`parse_tax_roll.py`** — parses all 344 pages of `2027_RE_Commitment.pdf`
+   with exact page-total and final-total reconciliation (`0` mismatches, `0`
+   duplicate accounts, `0` duplicate parcelids, `taxyear=2026`).
+2. **`calibrate.py` / `config.py`** — verified `U20 = 200 ft/in` (scale bar +
+   `4.08×` acreage check; baseline had `U20` at `100 ft/in`, off by `4×` area).
+3. **`vectorize.py`** — fixed neatline detection (baseline fell back to
+   `y1=6192` on 15 sheets, clipping the bottom ~9% of parcels), raised
+   `INK_THRESH=200` on flattened RGB scans so anti-aliased linework stays
+   watertight, switched to wall-enhanced distance-surface watershed at 150 dpi
+   with adaptive core necks (fixing `U11` from `21` → `115` parcels and `U02`
+   from `22` → `48` waterfront lots; pre-assembly total `2,235` → **`3,711`**),
+   added urban-aware lot floors (`0.04 ac`, `9 ft` sliver halfwidth), and
+   guarded interior holes against slivers.
+4. **`labels_glm.py`** — reuses PDF vector text + cached Tesseract tokens
+   (`labels.py`), canonicalizes lot IDs against the commitment-book catalog,
+   guards dropped-decimal acreages (e.g., U09 `.52 AC` vs `52 AC`), and runs
+   targeted local `glm-ocr` (`http://localhost:8000/v1/chat/completions`, `<= 3`
+   concurrent workers, cached in `work/<sheet>.glm_cache.json`) on unlabeled
+   parcel crops. Roll matches jumped from `549` → **`1,412 / 1,945` (`72.6%`)**
+   pre-assembly.
+5. **`index.py` / `georeference.py`** — replaced broken Index bbox fractions
+   (which placed `U02`–`U10` 1–2 km off in Oxford/Thompson Lake) with
+   TIGER-road/AREAWATER centers joined via commitment-book `situs_addr`,
+   individually verified per-sheet north-arrow rotations (`U02 = 110°`,
+   `U12 = -68°`, `U13 = -78°`, `U16 = 4°`, `U18 = 4°`, etc., rural `45°`),
+   minimal land-snapping shifts on lakeshore urban sheets (`data/otisfield/georef/centers_refined.json`),
+   urban-over-rural assembly with roll-matched priority on seams (no blind
+   rural Voronoi walls dropping matched seam parcels), land-only gap-fill
+   excluding Thompson Lake and all ponds, strict planar 0-overlap cleanup, and
+   `set_precision` + `make_valid` EPSG:4326 export.
+6. **`validate.py` / `render_qa.py` / `load_db.py`** — strict `> 1 m²` overlap
+   check, hole-sliver audit, `PathPatch` compound-ring QA render
+   (`qa/otisfield/final_parcels_vs_tiger.png`), and PostGIS load to
+   `acquire.otisfield_me` (`id integer PRIMARY KEY`, `geom geometry(MultiPolygon, 4326) NOT NULL`).
 
-## Results (2026-06-26)
+---
 
-`output/otisfield/parcels.geojsonl` — **1,263 parcels**, WGS84 GeoJSONL (one Feature
-per line; the Index reports 1,427 contiguous-ownership parcels for reference).
+## Results (`2026-12-27`)
 
-| metric | value | target |
-|---|---|---|
-| Overlapping pairs | **0** (0.0 ac) | ~0 |
-| Containment (area inside cousub) | **99.96 %** | ≥ 99 % |
-| Coverage of **land** (cousub − water) | **94.8 %** | ≥ 90 % |
-| Coverage of full cousub (incl. water) | 85.6 % | — |
-| With OCR lot id / acreage | 431 / 362 | — |
-| Invalid / multipart geometries | 0 / 0 | 0 |
-| Acreage reconciliation (geodesic ÷ printed) | median **0.81**, 45 % within ±25 % | ~1.0 |
+See `qa/otisfield/validation_report.json` and
+`qa/otisfield/final_parcels_vs_tiger.png`.
 
-- **Total digitized land = 24,226 ac = 94.8 % of ALAND (25,554 ac)** — the aggregate
-  area is captured correctly. The per-lot acreage median of 0.81 is dragged down by two
-  effects, both rooted in the no-GCP ~100–300 m inter-sheet placement offset:
-  (1) large rural lots that straddle a Voronoi territory boundary are split (the
-  label-bearing piece is partial); (2) the watershed traces to the road *casing*, not the
-  road centreline. Interior small/mid lots reconcile at ~0.83–0.87.
-- **Roads, water, and lettering are not parcels** (user requirement): road ribbons,
-  letter-loops and slivers are rejected in `vectorize.py`; Thompson Lake and the ponds
-  are excluded by the TIGER water mask.
-- **Adjacent sheets meet seamlessly** (territories partition the land → 0 overlaps, no
-  gaps); lots that continue off a sheet edge are cut at the territory boundary and the
-  pieces abut exactly (requirement 7/8).
+| Metric | Value |
+|---|---|
+| DB table | `acquire.otisfield_me` |
+| Parcels loaded | **3,029** (`id` 1..3029, unique integer PK) |
+| Invalid / empty / multipart / hole slivers | **0 / 0 / 0 / 0** |
+| Overlaps `> 1 m²` | **0** (`0.0 m²`) |
+| Duplicate `parcelid`s / boilerplate owners | **0 / 0** |
+| Containment inside TIGER cousub | **99.953%** |
+| Land coverage (excl. water) | **92.21%** (`23,574.8 ac` sum geodesic = **92.26%** of `ALAND`) |
+| Linked tax-roll accounts | **1,358 / 1,953** mapped (**69.53%**; **69.43%** of 1,956 total; 1,351 primary + 7 secondary) |
+| Linked assessed value | **`$485,940,425`** (**71.70%** of `$677,747,225` mapped; **69.82%** of `$696,016,355` total) |
+| Tax year | **2026** (FY2027 commitment, committed `08/05/2026`) |
+| Area reconciliation vs `taxacres` (n=1,260) | median ratio **0.755**, mean **1.113**, 39.8% within ±25% |
+| Area reconciliation vs printed map label (n=952) | median ratio **0.812**, mean **0.844**, 46.5% within ±25% |
+| With lot id / map acreage / taxacres | 1,481 / 952 / 1,260 |
+| Viewer | `output/otisfield/viewer.html` |
 
-QA in `qa/otisfield/`: `index_centers.png` / `index_fit.png` (placement),
-`placed_by_sheet.png`, `placed_by_kind.png` (rural vs urban insets), `coverage.png`,
-`vectorize/<sheet>.poly.png`. Viewer: `output/otisfield/viewer.html`.
-
-### Honest limitations / next steps
-
-- **Placement is ~100–300 m** (no ground control). This is the dominant error: it
-  splits large boundary-straddling lots (hurting per-lot area reconciliation) and, for
-  the **lakeshore urban sheets** (`U02`–`U10`), pushes some shore lots into the masked
-  water so they're dropped — the **inland village insets** (Bolsters Mills, Saturday
-  Pond, Pleasant Lake) integrate well, the lakeshore ones less so.
-- To reach survey-grade area reconciliation would need either per-sheet ground control
-  points or tight inter-sheet registration (chamfer-matching road networks, à la
-  Cornish) so adjacent sheets' duplicated content coincides and lots are cut only at the
-  true match lines.
+---
 
 ## Run
 
 ```bash
-python3 src/me_otisfield/download.py     # 37 PDFs + cousub 55960 + Oxford water mask
-python3 src/me_otisfield/run_all.py      # full pipeline → output/otisfield/
-# serve the viewer:
-cd output/otisfield && python3 -m http.server 8000   # → http://localhost:8000/viewer.html
+cd src/me_otisfield
+python3 parse_tax_roll.py       # 344-page FY27 RE commitment -> work/tax_roll_2027.json
+python3 calibrate.py            # /Measure + verified U20=200 ft/in override
+python3 index.py                # TIGER road/water anchored centers + per-sheet rotations
+python3 vectorize.py            # 150-dpi distance-surface watershed -> 3,711 polys
+python3 labels_glm.py           # cached OCR + roll-aware matching + local glm-ocr (<=3 workers)
+python3 georeference.py         # place, seam priority, land gap-fill, 0-overlap, roll join
+python3 validate.py             # qa/otisfield/validation_report.json
+python3 render_qa.py            # qa/otisfield/final_parcels_vs_tiger.png
+python3 build_app.py            # output/otisfield/viewer.html
+PGHOST=graybase PGDATABASE=landstats PGUSER=claude python3 load_db.py
 ```

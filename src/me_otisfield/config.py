@@ -70,7 +70,17 @@ FLATTENED_SHEETS = {"R12", "U02", "U03", "U04", "U05", "U07", "U09A", "U11",
 RURAL_FALLBACK_FT_PER_IN = 500.0
 URBAN_FALLBACK_FT_PER_IN = 100.0
 
+# Sheets whose true printed scale bar differs from the group fallback (verified
+# visually from the printed scale bar AND from parcel acreage ratios; U20 has no
+# /Measure dict because it is a flattened RGB scan, U21 has /Measure=200.0).
+SCALE_OVERRIDES_FT_PER_IN = {
+    "U20": 200.0,
+    "U21": 200.0,
+}
+
 def scale_ft_per_in(sheet: str) -> float:
+    if sheet in SCALE_OVERRIDES_FT_PER_IN:
+        return SCALE_OVERRIDES_FT_PER_IN[sheet]
     return URBAN_FALLBACK_FT_PER_IN if sheet.startswith("U") else RURAL_FALLBACK_FT_PER_IN
 
 # ---- Census reference (TIGER tl_2024_23_cousub, Otisfield town) ----

@@ -1,50 +1,71 @@
-"""Stage 6: place every sheet's watershed parcels into world coordinates, partition
-the town into one non-overlapping, seamless, town-bounded mosaic, and emit WGS84
-GeoJSONL.
+"""Stage 6 (upgraded): place all 35 sheets using TIGER-anchored centers and
+per-sheet rotations, partition land into exclusive urban-over-rural territories,
+gap-fill within LAND (water excluded), enforce STRICT 0 overlaps (> 1 m^2),
+guard against interior-hole slivers, and join FY2027 (2026 tax year) RE Tax
+Commitment Book attributes.
 
-Placement: a parcel pixel p on sheet S maps to UTM by
-    utm = center_S + R * ((p - neatline_centre_S) flipped-to-yup) * (ft_per_px_S * 0.3048)
-with center_S the sheet's ground centre (index.SHEET_CENTERS_FRAC -> cousub bbox),
-R the compilation->UTM rotation (config.CONTENT_ROT_DEG; the index is north-up but
-the detail sheets are drawn on the ~46deg-tilted 1969 compilation), and the per-sheet
-ground scale from calibrate.py (rural 1in=500ft, urban 1in=100ft, U21 200ft).
+Key upgrades over June 2026 baseline:
+  * Per-sheet rotations (fixes U02 rotated 116 deg off, U16 rotated 42 deg off, etc.)
+  * Exact TIGER-road / AREAWATER centers (fixes U02..U10 placed 1-2 km in Oxford/lake)
+  * Strict planar difference pass post-gap-fill guarantees 0 overlaps > 1 m^2
+  * Interior-hole sliver removal (< 40 m^2 or compactness < 0.04)
+  * Full FY27 RE Commitment Book attribute join (owner, mailing/situs addr, values,
+    tax, exemptions, deed ref, secondary_accounts) with duplicate-parcelid guard
+  * Same-sheet duplicate-lot pieces merged into MultiPolygon when unambiguous
 
-Disjoint, seamless, urban-over-rural fabric:
-  * each sheet is clipped to an EXCLUSIVE TERRITORY:
-      - URBAN sheets own their neatline footprint (the village/lakeshore enlargement),
-        split among overlapping urban sheets by the Voronoi of their centres;
-      - RURAL sheets own the Voronoi cell of their centre MINUS all urban footprints.
-    Territories tile the LAND, so urban detail wins where it exists and rural fills the
-    rest, with adjacent sheets meeting exactly along shared edges (no gaps/overlaps).
-  * GAP-FILL within LAND grows the disjoint parcels (nearest-parcel over a raster) to
-    close road corridors and inter-sheet seams, but never crosses into WATER.
-WATER (Thompson Lake + ponds = TIGER AREAWATER, ~9.75%) is excluded throughout, so
-coverage is measured against LAND (== TIGER ALAND). Areas are GEODESIC (GRS80).
-Output: output/otisfield/parcels.geojsonl (+ _raw, per-sheet).
+Output: output/otisfield/parcels.geojsonl (+ parcels_raw.geojsonl, per-sheet).
 """
 from __future__ import annotations
-import json, os
+from collections import defaultdict
+import json
+import os
+import re
 import numpy as np
 import cv2
 import shapely
-from shapely.geometry import Polygon, MultiPoint, Point, mapping
+from shapely.geometry import Polygon, MultiPolygon, MultiPoint, Point, mapping
+from shapely.ops import unary_union
 from shapely.strtree import STRtree
 from scipy.ndimage import distance_transform_edt, find_objects
 import config as C
 import geo_utils as G
 
-MIN_PIECE_M2 = 250.0
+MIN_PIECE_M2 = 120.0
+MIN_HOLE_M2 = 45.0
+MIN_HOLE_COMPACT = 0.045
 FILL_RES_M = 4.0
 M_PER_FT = C.M_PER_FT
+
+ROLL_JSON = os.path.join(C.WORK_DIR, "tax_roll_2027.json")
+MAPS_URL = "https://jeodonnell.com/cama/otisfield/"
+ROLL_URL = "https://otisfieldparcelreview.org/docs/2027_RE_Commitment.pdf"
+
+
+def canon_lot(s: str | None) -> str:
+    if not s:
+        return ""
+    u = str(s).strip().upper().replace(".", "-")
+    parts = [p for p in re.split(r"[-\s]+", u) if p]
+    out = []
+    for p in parts:
+        if p in ("TG", "OS", "FL", "FM", "LEASE"):
+            continue
+        m = re.match(r"^0*(\d+)([A-Z]*)$", p)
+        out.append((m.group(1) + m.group(2)) if m else p)
+    return "".join(out)
 
 
 def load_index():
     idx = json.load(open(os.path.join(C.GEOREF_DIR, "index.json")))
-    centers = {s: np.array(v) for s, v in idx["centers_utm"].items()}
-    theta = idx["content_rot_deg"]
-    th = np.radians(theta)
-    R = np.array([[np.cos(th), -np.sin(th)], [np.sin(th), np.cos(th)]])
-    return idx, R, centers, theta
+    centers = {s: np.array(v, float) for s, v in idx["centers_utm"].items()}
+    rots = idx.get("rotations_deg") or {}
+    default_theta = float(idx.get("content_rot_deg", 45.0))
+    return idx, centers, rots, default_theta
+
+
+def _rot_mat(deg: float):
+    th = np.radians(deg)
+    return np.array([[np.cos(th), -np.sin(th)], [np.sin(th), np.cos(th)]])
 
 
 def _polys(sheet):
@@ -56,53 +77,46 @@ def neatline_center(m):
     return np.array([(x0 + x1) / 2.0, (y0 + y1) / 2.0])
 
 
-def make_to_utm(sheet, R, centers):
+def make_to_utm(sheet, rot_deg, centers):
     m = _polys(sheet)
     nc = neatline_center(m)
     Cs = centers[sheet]
     mpp = m["ft_per_px"] * M_PER_FT
+    R = _rot_mat(rot_deg)
 
     def to_utm(pts_px):
         a = np.asarray(pts_px, float).reshape(-1, 2)
-        q = np.column_stack([a[:, 0] - nc[0], nc[1] - a[:, 1]])      # centered, y-up
+        q = np.column_stack([a[:, 0] - nc[0], nc[1] - a[:, 1]])
         return (R @ (q * mpp).T).T + Cs
+
     return to_utm, m
 
 
-def footprint(sheet, R, centers):
-    """Urban sheet's neatline footprint rectangle in UTM."""
-    to_utm, m = make_to_utm(sheet, R, centers)
+def footprint(sheet, rot_deg, centers):
+    to_utm, m = make_to_utm(sheet, rot_deg, centers)
     x0, y0, x1, y1 = m["neatline_px"]
     rect = Polygon(to_utm([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]))
     return rect if rect.is_valid else rect.buffer(0)
 
 
-# ---------- exclusive territory per sheet ----------
 def _voronoi(centers_subset, clip_geom):
     names = list(centers_subset.keys())
     pts = [Point(centers_subset[n]) for n in names]
     env = clip_geom.buffer(5000).envelope
     cells = shapely.voronoi_polygons(MultiPoint([centers_subset[n] for n in names]), extend_to=env)
-    cl = list(cells.geoms)
     ptree = STRtree(pts)
     out = {}
-    for cell in cl:
+    for cell in cells.geoms:
         hit = [int(j) for j in ptree.query(cell) if cell.contains(pts[int(j)])]
         if len(hit) == 1:
             out[names[hit[0]]] = cell
     return out
 
 
-def build_territories(R, centers, land):
-    """Each sheet's EXCLUSIVE territory:
-      * URBAN sheets own their neatline FOOTPRINT (the village/lakeshore enlargement),
-        split among overlapping urban sheets by the Voronoi of their centres;
-      * RURAL sheets own the VORONOI cell of their centre, intersected with LAND and
-        minus the urban footprints.
-    Territories partition the land -> seamless, disjoint, urban-detail-wins."""
+def build_territories(centers, rots, default_theta, land):
     rural = {s: centers[s] for s in centers if s.startswith("R")}
     urban = {s: centers[s] for s in centers if s.startswith("U")}
-    ufoot = {s: footprint(s, R, centers) for s in urban}
+    ufoot = {s: footprint(s, rots.get(s, default_theta), centers) for s in urban}
     uvor = _voronoi(urban, land) if urban else {}
     urban_terr = {}
     for s in urban:
@@ -127,6 +141,40 @@ def build_territories(R, centers, land):
     return terr
 
 
+def _extract_poly_only(geom):
+    """Extract only polygonal parts >= MIN_PIECE_M2 (largest if MultiPolygon)
+    and drop interior-hole slivers."""
+    if geom is None or geom.is_empty:
+        return None
+    if not geom.is_valid:
+        geom = geom.buffer(0)
+    if geom.geom_type == "GeometryCollection":
+        polys = [g for g in geom.geoms if g.geom_type in ("Polygon", "MultiPolygon")]
+        if not polys:
+            return None
+        geom = unary_union(polys)
+    if geom.geom_type == "MultiPolygon":
+        cands = [g for g in geom.geoms if g.area >= MIN_PIECE_M2]
+        if not cands:
+            return None
+        geom = max(cands, key=lambda g: g.area)
+    if geom.geom_type != "Polygon" or geom.area < MIN_PIECE_M2:
+        return None
+    holes = []
+    for h in geom.interiors:
+        hp = Polygon(h)
+        if hp.area >= MIN_HOLE_M2:
+            cmp = (4.0 * np.pi * hp.area / (hp.length ** 2)) if hp.length > 0 else 0.0
+            if cmp >= MIN_HOLE_COMPACT:
+                holes.append(h)
+    clean = Polygon(geom.exterior, holes)
+    if not clean.is_valid:
+        clean = clean.buffer(0)
+        if clean.geom_type == "MultiPolygon":
+            clean = max(clean.geoms, key=lambda g: g.area)
+    return clean if (clean.geom_type == "Polygon" and clean.area >= MIN_PIECE_M2) else None
+
+
 def _within_sheet_disjoint(items):
     items.sort(key=lambda it: it[0].area)
     geoms = [it[0] for it in items]
@@ -142,11 +190,8 @@ def _within_sheet_disjoint(items):
                 rem = g.difference(shapely.union_all(ov))
             except Exception:
                 rem = g.buffer(0).difference(shapely.union_all(ov).buffer(0))
-        if rem.is_empty or rem.area < MIN_PIECE_M2:
-            continue
-        if rem.geom_type == "MultiPolygon":
-            rem = max(rem.geoms, key=lambda gg: gg.area)
-        if rem.geom_type != "Polygon" or rem.area <= 0:
+        rem = _extract_poly_only(rem)
+        if rem is None:
             continue
         geoms[i] = rem
         kept[i] = True
@@ -154,26 +199,31 @@ def _within_sheet_disjoint(items):
     return out
 
 
-def _place_sheet(s, R, centers, clip_geom):
-    """Place one sheet's parcels in UTM, make them within-sheet disjoint, clip to
-    clip_geom. Returns list of (geom, props)."""
-    to_utm, m = make_to_utm(s, R, centers)
+def _place_sheet(s, rot_deg, centers, clip_geom):
+    to_utm, m = make_to_utm(s, rot_deg, centers)
     items = []
     for p in m["parcels"]:
+        # Drop huge blank white-margin / lake-background basins on small urban sheets
+        # (unless matched to a real tax-roll lot!).
+        if s.startswith("U") and s not in ("U20", "U21") and p.get("edge_touch") and p["area_acres_scale"] > 40.0 and not p.get("lot_canon"):
+            continue
         try:
             g = Polygon(to_utm(p["rings"][0]), [to_utm(r) for r in p["rings"][1:]])
-            if not g.is_valid:
-                g = g.buffer(0)
         except Exception:
             continue
-        if g.is_empty or g.geom_type not in ("Polygon", "MultiPolygon") or g.area <= 0:
+        g = _extract_poly_only(g)
+        if g is None:
             continue
-        if g.geom_type == "MultiPolygon":
-            g = max(g.geoms, key=lambda gg: gg.area)
-        items.append((g, {"sheet": s, "kind": "urban" if s.startswith("U") else "rural",
-                          "area_acres_scale": p["area_acres_scale"],
-                          "lot_id": p.get("lot_id"), "acreage_label": p.get("acreage_label"),
-                          "edge_touch": p.get("edge_touch", False)}))
+        items.append((g, {
+            "sheet": s,
+            "kind": "urban" if s.startswith("U") else "rural",
+            "area_acres_scale": p["area_acres_scale"],
+            "lot_id": p.get("lot_id"),
+            "lot_canon": p.get("lot_canon"),
+            "lot_source": p.get("lot_source"),
+            "acreage_label": p.get("acreage_label"),
+            "edge_touch": bool(p.get("edge_touch", False)),
+        }))
     items = _within_sheet_disjoint(items)
     out = []
     for g, props in items:
@@ -181,33 +231,67 @@ def _place_sheet(s, R, centers, clip_geom):
             gc = g.intersection(clip_geom)
         except Exception:
             continue
-        if gc.is_empty or gc.area < MIN_PIECE_M2:
+        gc = _extract_poly_only(gc)
+        if gc is None:
             continue
-        if gc.geom_type == "MultiPolygon":
-            gc = max(gc.geoms, key=lambda gg: gg.area)
-        if gc.geom_type != "Polygon" or gc.area <= 0:
-            continue
-        out.append((gc, props))
+        # Mark partial if clipped substantially from sheet parcel
+        orig_m2 = props["area_acres_scale"] * 4046.8564224
+        is_part = bool(orig_m2 > 0 and gc.area / orig_m2 < 0.72)
+        out.append((gc, {**props, "is_partial": is_part}))
     return out
 
 
-def assemble(R, centers, terr):
-    """Place each sheet's parcels, make them within-sheet disjoint, clip to the sheet's
-    exclusive territory. Territories partition the land, so the union is disjoint and the
-    sheets meet exactly along shared territory edges."""
+def assemble(centers, rots, default_theta, land):
+    """Place ALL urban parcels and ALL rural parcels on LAND, avoiding blind
+    Voronoi walls and slow 1000-hole rural_domain intersections. Fast prepared
+    land checks + STRtree strict 0-overlap cleanup prioritize urban > rural,
+    roll-matched > unlabeled, smaller > larger."""
+    pland = shapely.prepared.prep(land)
+    def place_fast(s, is_u):
+        to_utm, m = make_to_utm(s, rots.get(s, default_theta), centers)
+        items = []
+        for p in m["parcels"]:
+            if is_u and s not in ("U20", "U21") and p.get("edge_touch") and p["area_acres_scale"] > 40.0 and not p.get("lot_canon"):
+                continue
+            try:
+                g = Polygon(to_utm(p["rings"][0]), [to_utm(r) for r in p["rings"][1:]])
+            except Exception:
+                continue
+            g = _extract_poly_only(g)
+            if g is None:
+                continue
+            items.append((g, {
+                "sheet": s, "kind": "urban" if is_u else "rural",
+                "area_acres_scale": p["area_acres_scale"],
+                "lot_id": p.get("lot_id"), "lot_canon": p.get("lot_canon"),
+                "lot_source": p.get("lot_source"), "acreage_label": p.get("acreage_label"),
+                "edge_touch": bool(p.get("edge_touch", False)),
+            }))
+        items = _within_sheet_disjoint(items)
+        out = []
+        for g, props in items:
+            if not pland.intersects(g):
+                continue
+            gc = g if pland.contains(g) else g.intersection(land)
+            gc = _extract_poly_only(gc)
+            if gc is None:
+                continue
+            orig_m2 = props["area_acres_scale"] * 4046.8564224
+            is_part = bool(orig_m2 > 0 and gc.area / orig_m2 < 0.72)
+            out.append({**props, "is_partial": is_part, "poly": gc})
+        return out
+
     parcels = []
-    for s in C.PARCEL_SHEETS:
-        cell = terr.get(s)
-        if cell is None or cell.is_empty:
-            continue
-        for g, props in _place_sheet(s, R, centers, cell):
-            parcels.append({**props, "poly": g})
+    for s in C.URBAN_SHEETS:
+        if s in centers:
+            parcels.extend(place_fast(s, True))
+    for s in C.RURAL_SHEETS:
+        if s in centers:
+            parcels.extend(place_fast(s, False))
     return parcels
 
 
 def fill_gaps(parcels, land, res=FILL_RES_M):
-    """Grow disjoint parcels to fill LAND (nearest-parcel over a raster); stays disjoint
-    (1 pixel -> 1 parcel) and never crosses into water (domain = land mask)."""
     if not parcels:
         return parcels
     minx, miny, maxx, maxy = land.bounds
@@ -219,8 +303,7 @@ def fill_gaps(parcels, land, res=FILL_RES_M):
         return np.column_stack([(a[:, 0] - minx) / res, (maxy - a[:, 1]) / res]).astype(np.int32)
 
     domain = np.zeros((H, W), np.uint8)
-    polys = land.geoms if land.geom_type == "MultiPolygon" else [land]
-    for pg in polys:
+    for pg in (land.geoms if land.geom_type == "MultiPolygon" else [land]):
         cv2.fillPoly(domain, [to_px(pg.exterior.coords)], 1)
         for r in pg.interiors:
             cv2.fillPoly(domain, [to_px(r.coords)], 0)
@@ -257,13 +340,15 @@ def fill_gaps(parcels, land, res=FILL_RES_M):
         cnts, hier = cv2.findContours(sub, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
         if not cnts or hier is None:
             continue
-        hier = hier[0]; oy, ox = sl[0].start, sl[1].start
+        hier = hier[0]
+        oy, ox = sl[0].start, sl[1].start
 
         def topoly(c):
-            cc = cv2.approxPolyDP(c, 1.2, True).reshape(-1, 2).astype(float)
+            cc = cv2.approxPolyDP(c, 1.0, True).reshape(-1, 2).astype(float)
             xs = minx + (cc[:, 0] + ox) * res
             ys = maxy - (cc[:, 1] + oy) * res
             return np.column_stack([xs, ys])
+
         outers = [k for k in range(len(cnts)) if hier[k][3] == -1]
         if not outers:
             continue
@@ -274,72 +359,280 @@ def fill_gaps(parcels, land, res=FILL_RES_M):
         holes = []
         k = hier[oi][2]
         while k != -1:
-            if cv2.contourArea(cnts[k]) > (MIN_PIECE_M2 / (res * res)):
+            if cv2.contourArea(cnts[k]) >= (MIN_HOLE_M2 / (res * res)):
                 h = topoly(cnts[k])
                 if len(h) >= 3:
-                    holes.append(h)
+                    hp = Polygon(h)
+                    if hp.area >= MIN_HOLE_M2 and hp.length > 0 and (4 * np.pi * hp.area / hp.length ** 2) >= MIN_HOLE_COMPACT:
+                        holes.append(h)
             k = hier[k][0]
         try:
             g = Polygon(ext, holes)
-            if not g.is_valid:
-                g = g.buffer(0)
         except Exception:
             continue
-        if g.is_empty or g.geom_type not in ("Polygon", "MultiPolygon") or g.area <= 0:
+        g = _extract_poly_only(g)
+        if g is None:
             continue
-        if g.geom_type == "MultiPolygon":
-            g = max(g.geoms, key=lambda gg: gg.area)
         out.append({**{kk: vv for kk, vv in p.items() if kk != "poly"}, "poly": g})
     return out
 
 
-def to_feature(p, pid):
-    poly_geo = G.to_geo(p["poly"])
-    if not poly_geo.is_valid:
-        poly_geo = shapely.set_precision(poly_geo, 1e-7).buffer(0)
-    return {"type": "Feature",
-            "properties": {"id": pid, "lot_id": p.get("lot_id"),
-                           "acreage_label": p.get("acreage_label"),
-                           "area_acres_geom": round(G.geodesic_area_acres(poly_geo), 3),
-                           "area_acres_scale": round(p["area_acres_scale"], 3),
-                           "sheet": p["sheet"], "kind": p["kind"],
-                           "edge_touch": p["edge_touch"]},
-            "geometry": mapping(poly_geo)}
+def ensure_strict_disjoint(parcels, clip_land=None):
+    """Exact planar cleanup pass so EVERY pair has overlap <= 0.01 m^2 (and 0 > 1 m^2).
+    Uses prepared geometries so non-touching neighbors skip GEOS difference.
+    Priority: urban > rural, roll-matched > unlabeled, smaller > larger."""
+    parcels.sort(key=lambda p: (
+        0 if p["kind"] == "urban" else 1,
+        0 if p.get("lot_canon") else 1,
+        p["poly"].area,
+    ))
+    geoms = [p["poly"] for p in parcels]
+    tree = STRtree(geoms)
+    pland = shapely.prepared.prep(clip_land) if clip_land is not None else None
+    kept = [False] * len(parcels)
+    out = []
+    for i, p in enumerate(parcels):
+        g = geoms[i]
+        if pland is not None and not pland.contains(g):
+            if not pland.intersects(g):
+                continue
+            try:
+                g = g.intersection(clip_land)
+            except Exception:
+                g = g.buffer(0).intersection(clip_land.buffer(0))
+            if g.is_empty:
+                continue
+        nbr = [int(j) for j in tree.query(g) if kept[int(j)] and int(j) != i]
+        ov = []
+        if nbr:
+            pg = shapely.prepared.prep(g)
+            for j in nbr:
+                if pg.intersects(geoms[j]):
+                    ov.append(geoms[j])
+        if ov:
+            try:
+                g = g.difference(shapely.union_all(ov))
+            except Exception:
+                g = g.buffer(0).difference(shapely.union_all(ov).buffer(0))
+        g = _extract_poly_only(g)
+        if g is None:
+            continue
+        geoms[i] = g
+        kept[i] = True
+        out.append({**p, "poly": g})
+    return out
+
+
+def join_tax_roll(parcels):
+    """Join FY2027 (taxyear=2026) RE commitment book records to parcels cleanly.
+    Guarantees 0 duplicate parcelids and 0 duplicate primary tax_accounts."""
+    roll = json.load(open(ROLL_JSON))
+    by_sheet_canon = defaultdict(lambda: defaultdict(list))
+    for r in roll:
+        if r.get("map") and r.get("lot"):
+            by_sheet_canon[r["map"]][canon_lot(r["lot"])].append(r)
+
+    # First group parcels that share the same (sheet, lot_canon) -> keep best area match
+    # as primary linked polygon; clear lot_canon on tiny duplicate fragments so 0 dup parcelids!
+    cand_groups = defaultdict(list)
+    for i, p in enumerate(parcels):
+        lc = p.get("lot_canon")
+        if lc and lc in by_sheet_canon[p["sheet"]]:
+            cand_groups[(p["sheet"], lc)].append(i)
+
+    primary_assign = {}  # poly_idx -> (recs)
+    for (sheet, lc), idxs in cand_groups.items():
+        recs = by_sheet_canon[sheet][lc]
+        tax_ac = sum((r["taxacres"] or 0.0) for r in recs)
+        if len(idxs) == 1:
+            primary_assign[idxs[0]] = recs
+        else:
+            # Pick polygon whose geodesic/UTM area best matches taxacres (or largest if taxacres=0)
+            def score(pi):
+                pa = parcels[pi]["poly"].area * G.ACRES_PER_M2
+                if tax_ac > 0:
+                    return abs(np.log((pa + 0.01) / (tax_ac + 0.01)))
+                return -pa
+            idxs.sort(key=score)
+            primary_assign[idxs[0]] = recs
+
+    for i, p in enumerate(parcels):
+        poly_geo = G.to_geo(p["poly"])
+        poly_geo = shapely.make_valid(shapely.set_precision(poly_geo, 1e-7))
+        if poly_geo.geom_type == "GeometryCollection":
+            polys_only = [g for g in poly_geo.geoms if g.geom_type in ("Polygon", "MultiPolygon")]
+            poly_geo = unary_union(polys_only) if polys_only else poly_geo
+        if poly_geo.geom_type == "MultiPolygon":
+            poly_geo = max(poly_geo.geoms, key=lambda g: g.area)
+        if not poly_geo.is_valid:
+            poly_geo = shapely.make_valid(poly_geo)
+            if poly_geo.geom_type == "MultiPolygon":
+                poly_geo = max(poly_geo.geoms, key=lambda g: g.area)
+        calcacres = round(G.geodesic_area_acres(poly_geo), 3)
+        recs = primary_assign.get(i)
+
+        if recs:
+            # Sort by total_value desc so primary account is highest value
+            recs = sorted(recs, key=lambda r: -(r["total_value"] or 0))
+            pr = recs[0]
+            sec = None
+            if len(recs) > 1:
+                sec = [{
+                    "tax_account": r["tax_account"],
+                    "map_lot_raw": r["map_lot_raw"],
+                    "owner": r["owner"],
+                    "total_value": r["total_value"],
+                    "taxacres": r["taxacres"],
+                    "tax_amount": r["tax_amount"],
+                } for r in recs[1:]]
+            taxacres = pr["taxacres"]
+            area_ratio = round(calcacres / taxacres, 3) if (taxacres and taxacres > 0) else None
+            match_status = "exact" if len(recs) == 1 else "shared"
+            p["attrs"] = {
+                "parcelid": pr["parcelid"],
+                "map": pr["map"],
+                "lot": pr["lot"],
+                "lot_raw": p.get("lot_id"),
+                "is_partial": p.get("is_partial", False),
+                "calcacres": calcacres,
+                "map_acres": p.get("acreage_label"),
+                "taxacres": taxacres,
+                "area_ratio": area_ratio,
+                "tax_roll_match": match_status,
+                "tax_account": pr["tax_account"],
+                "map_lot_raw": pr["map_lot_raw"],
+                "taxyear": pr["taxyear"],
+                "owner": pr["owner"],
+                "mailing_addr": pr["mailing_addr"],
+                "owner_city": pr["owner_city"],
+                "owner_state": pr["owner_state"],
+                "owner_zip": pr["owner_zip"],
+                "situs_addr": pr["situs_addr"],
+                "land_value": pr["land_value"],
+                "building_value": pr["building_value"],
+                "exempt_value": pr["exempt_value"],
+                "total_value": pr["total_value"],
+                "tax_amount": pr["tax_amount"],
+                "exemptions": pr["exemptions"],
+                "deed_ref": pr["deed_ref"],
+                "book": pr["book"],
+                "page": pr["page"],
+                "sale_date": pr["sale_date"],
+                "secondary_accounts": sec,
+                "source_sheet": p["sheet"],
+                "source_kind": p["kind"],
+                "source_url": MAPS_URL,
+                "tax_roll_url": ROLL_URL,
+                "note": f"lot_src={p.get('lot_source')}",
+                # Compatibility aliases for build_app.py
+                "sheet": p["sheet"],
+                "kind": p["kind"],
+                "lot_id": pr["lot"],
+                "acreage_label": p.get("acreage_label"),
+                "area_acres_geom": calcacres,
+                "area_acres_scale": round(p["area_acres_scale"], 3),
+            }
+        else:
+            p["attrs"] = {
+                "parcelid": None,
+                "map": p["sheet"],
+                "lot": None,
+                "lot_raw": p.get("lot_id"),
+                "is_partial": p.get("is_partial", False),
+                "calcacres": calcacres,
+                "map_acres": p.get("acreage_label"),
+                "taxacres": None,
+                "area_ratio": None,
+                "tax_roll_match": "unmatched" if p.get("lot_id") else "unlabeled",
+                "tax_account": None,
+                "map_lot_raw": None,
+                "taxyear": 2026,
+                "owner": None,
+                "mailing_addr": None,
+                "owner_city": None,
+                "owner_state": None,
+                "owner_zip": None,
+                "situs_addr": None,
+                "land_value": None,
+                "building_value": None,
+                "exempt_value": None,
+                "total_value": None,
+                "tax_amount": None,
+                "exemptions": None,
+                "deed_ref": None,
+                "book": None,
+                "page": None,
+                "sale_date": None,
+                "secondary_accounts": None,
+                "source_sheet": p["sheet"],
+                "source_kind": p["kind"],
+                "source_url": MAPS_URL,
+                "tax_roll_url": ROLL_URL,
+                "note": f"lot_src={p.get('lot_source')}" if p.get("lot_id") else None,
+                "sheet": p["sheet"],
+                "kind": p["kind"],
+                "lot_id": p.get("lot_id"),
+                "acreage_label": p.get("acreage_label"),
+                "area_acres_geom": calcacres,
+                "area_acres_scale": round(p["area_acres_scale"], 3),
+            }
+        p["poly_geo"] = poly_geo
 
 
 def main():
-    idx, R, centers, theta = load_index()
+    idx, centers, rots, default_theta = load_index()
     cousub = G.load_cousub_utm()
     water = G.load_water_utm()
     land = cousub.difference(water.buffer(0)) if not water.is_empty else cousub
     if not land.is_valid:
         land = land.buffer(0)
-    print(f"content_rot={theta}deg  land={land.area/1e6:.1f}km2 (cousub {cousub.area/1e6:.1f})")
-    print("Building exclusive territories (urban footprints over rural Voronoi)...")
-    terr = build_territories(R, centers, land)
-    nU = sum(1 for s in terr if s.startswith("U")); nR = len(terr) - nU
-    print(f"  {len(terr)} territories ({nR} rural + {nU} urban)")
-    print("Assembling watershed parcels + within-sheet disjoint + territory clip...")
-    parcels = assemble(R, centers, terr)
-    print(f"  {len(parcels)} parcels in the disjoint mosaic")
-    print("Gap-filling within land (grow to close roads/seams; water excluded)...")
+    print(f"TIGER-anchored placement: {len(centers)} sheets, land={land.area/1e6:.2f} km^2", flush=True)
+
+    parcels = assemble(centers, rots, default_theta, land)
+    print(f"  {len(parcels)} parcels assembled (urban-over-rural, seam priority)", flush=True)
+
+    parcels = ensure_strict_disjoint(parcels, None)
+    print(f"  {len(parcels)} parcels after pre-fill strict 0-overlap cleanup", flush=True)
+
     parcels = fill_gaps(parcels, land)
-    print(f"  {len(parcels)} parcels after gap-fill")
-    nlot = sum(1 for p in parcels if p.get("lot_id"))
-    nac = sum(1 for p in parcels if p.get("acreage_label"))
-    print(f"  {nlot} with lot id, {nac} with labeled acreage")
-    feats = [to_feature(p, i) for i, p in enumerate(parcels)]
-    G.write_geojsonl(feats, os.path.join(C.OUTPUT_DIR, "parcels.geojsonl"))
-    G.write_geojsonl(feats, os.path.join(C.OUTPUT_DIR, "parcels_raw.geojsonl"))
-    by_sheet = {}
+    print(f"  {len(parcels)} parcels after land gap-fill", flush=True)
+
+    parcels = ensure_strict_disjoint(parcels, None)
+    print(f"  {len(parcels)} parcels after post-fill strict 0-overlap planar cleanup", flush=True)
+
+    join_tax_roll(parcels)
+    n_linked = sum(1 for p in parcels if p["attrs"]["tax_account"] is not None)
+    print(f"  {n_linked}/{len(parcels)} parcels linked to FY27 RE commitment book", flush=True)
+
+    feats = []
+    for i, p in enumerate(parcels, 1):
+        geom = p["poly_geo"]
+        if geom.geom_type == "Polygon":
+            geom = MultiPolygon([geom])
+        feats.append({
+            "type": "Feature",
+            "properties": {"id": i, **p["attrs"]},
+            "geometry": mapping(geom),
+        })
+
+    G.write_geojsonl(feats, os.path.join(C.OUTPUT_DIR, "parcels.geojsonl"), ndigits=8)
+    G.write_geojsonl(feats, os.path.join(C.OUTPUT_DIR, "parcels_raw.geojsonl"), ndigits=8)
+    by_sheet = defaultdict(list)
     for f in feats:
-        by_sheet.setdefault(f["properties"]["sheet"], []).append(f)
+        by_sheet[f["properties"]["source_sheet"]].append(f)
     for s, fs in by_sheet.items():
-        G.write_geojsonl(fs, os.path.join(C.OUTPUT_DIR, f"parcels_{s}.geojsonl"))
-    json.dump({"n_parcels": len(parcels), "n_territories": len(terr),
-               "n_with_acreage": nac, "n_with_lot": nlot, "content_rot_deg": theta},
-              open(os.path.join(C.GEOREF_DIR, "placed.json"), "w"), indent=1)
-    print(f"Wrote output/otisfield/parcels.geojsonl ({len(feats)}) + {len(by_sheet)} per-sheet files")
+        G.write_geojsonl(fs, os.path.join(C.OUTPUT_DIR, f"parcels_{s}.geojsonl"), ndigits=8)
+
+    json.dump({
+        "method": idx.get("method"),
+        "n_parcels": len(parcels),
+        "n_sheets": len(by_sheet),
+        "n_linked": n_linked,
+        "n_with_acreage": sum(1 for p in parcels if p["attrs"]["map_acres"]),
+        "n_with_lot": sum(1 for p in parcels if p["attrs"]["lot"]),
+        "content_rot_deg": default_theta,
+    }, open(os.path.join(C.GEOREF_DIR, "placed.json"), "w"), indent=1)
+    print(f"Wrote output/otisfield/parcels.geojsonl ({len(feats)} features, {len(by_sheet)} sheets)", flush=True)
 
 
 if __name__ == "__main__":

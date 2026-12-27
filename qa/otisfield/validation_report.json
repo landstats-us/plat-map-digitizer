@@ -1,40 +1,81 @@
 {
   "validity": {
-    "invalid_repaired": 0,
+    "n_parcels": 3029,
+    "invalid_geoms": 0,
+    "empty_geoms": 0,
     "multipart": 0,
-    "n_parcels": 1263,
-    "with_lot_id": 431,
-    "with_acreage": 362
+    "hole_slivers": 0,
+    "with_lot_id": 1481,
+    "with_map_acreage": 952,
+    "with_taxacres": 1260
   },
   "placement": {
-    "n_parcels": 1263,
-    "n_territories": 32,
-    "n_with_acreage": 362,
-    "n_with_lot": 431,
-    "content_rot_deg": 46.0
+    "method": "tiger_2024_roads_water_situs_anchored",
+    "n_parcels": 3029,
+    "n_sheets": 35,
+    "n_linked": 1351,
+    "n_with_acreage": 952,
+    "n_with_lot": 1351,
+    "content_rot_deg": 45.0
   },
   "overlaps": {
-    "overlapping_pairs": 0,
-    "overlap_acres": 0.0
+    "overlapping_pairs_gt_1m2": 0,
+    "overlapping_pairs_gt_50m2": 0,
+    "overlap_m2": 0.0,
+    "overlap_acres": 0.0,
+    "max_overlap_m2": 0.0
   },
   "containment_coverage": {
-    "n_features": 1263,
+    "n_features": 3029,
     "area_method": "geodesic (GRS80 ellipsoid)",
-    "containment_pct_inside_cousub": 99.96,
+    "containment_pct_inside_cousub": 99.953,
     "parcels_mostly_outside": 0,
-    "coverage_pct_of_land": 94.8,
-    "coverage_pct_of_cousub": 85.6,
+    "coverage_pct_of_land": 92.21,
+    "coverage_pct_of_cousub": 83.22,
+    "acres_vs_aland_pct": 92.26,
     "cousub_geodesic_acres": 28316.0,
     "land_ALAND_acres": 25553.8,
     "water_AWATER_acres": 2762.2,
-    "digitized_in_town_acres": 24226.4
+    "digitized_sum_geodesic_acres": 23574.8,
+    "digitized_in_town_acres": 23554.0
+  },
+  "tax_roll_linkage": {
+    "total_roll_accounts": 1956,
+    "mapped_roll_accounts": 1953,
+    "linked_accounts": 1358,
+    "linked_accounts_pct_of_total": 69.43,
+    "linked_accounts_pct_of_mapped": 69.53,
+    "linked_value": 485940425,
+    "total_re_value": 696016355,
+    "mapped_re_value": 677747225,
+    "linked_value_pct_of_total": 69.82,
+    "linked_value_pct_of_mapped": 71.7,
+    "duplicate_parcelids": 0,
+    "duplicate_parcelid_examples": [],
+    "boilerplate_owner_hits": 0,
+    "parcels_by_match_status": {
+      "exact": 1344,
+      "unmatched": 130,
+      "shared": 7,
+      "unlabeled": 1548
+    }
   },
   "acreage_reconciliation": {
-    "n": 362,
-    "median_ratio": 0.814,
-    "mean_ratio": 1.316,
-    "within_25pct": 162,
-    "pct_within_25": 44.8,
-    "median_abs_pct_err": 28.9
+    "vs_taxacres": {
+      "n": 1260,
+      "median_ratio": 0.755,
+      "mean_ratio": 1.113,
+      "within_25pct": 502,
+      "pct_within_25": 39.8,
+      "median_abs_pct_err": 33.5
+    },
+    "vs_map_label": {
+      "n": 952,
+      "median_ratio": 0.812,
+      "mean_ratio": 0.844,
+      "within_25pct": 443,
+      "pct_within_25": 46.5,
+      "median_abs_pct_err": 27.4
+    }
   }
 }
