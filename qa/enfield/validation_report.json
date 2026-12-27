@@ -1,0 +1,244 @@
+{
+  "town": "Enfield, ME",
+  "county_geoid": "23019",
+  "cosbidfp": "2301923620",
+  "source_url": "https://services8.arcgis.com/jqm5HC8ZxsAxibf0/arcgis/rest/services/Enfield_Parcels_2025/FeatureServer/0",
+  "tax_roll_url": "https://www.enfieldmaine.org/Documents/Tax%20Collector/2027%20RE%20CommitmentBook.pdf",
+  "tax_roll_year": 2027,
+  "tax_roll_reconciled": true,
+  "n_parcels": 1427,
+  "duplicate_parcelids": 0,
+  "invalid": 0,
+  "overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.0,
+  "interior_holes_le_25m2": 9,
+  "interior_holes_gt_25m2": 10,
+  "interior_holes_gt_25m2_acres": [
+    4.123,
+    3.722,
+    2.871,
+    2.298,
+    1.441,
+    1.23,
+    0.537,
+    0.209,
+    0.118,
+    0.046
+  ],
+  "total_acres": 17313.47,
+  "cousub_acres": 21116.44,
+  "containment_tiger_pct": 99.758,
+  "with_lot": 1427,
+  "with_taxacres": 1419,
+  "tax_roll_linked_parcels": 1379,
+  "match_breakdown": {
+    "exact": 1378,
+    "gis_only_exempt": 45,
+    "unmatched": 3,
+    "account_fallback": 1
+  },
+  "primary_lots_linked": 1378,
+  "all_lots_linked": 1379,
+  "distinct_lots_total": 1385,
+  "accounts_linked": 1400,
+  "parcel_accounts": 1406,
+  "total_accounts": 1408,
+  "primary_value": 255235000,
+  "assessment_linked": 256028200,
+  "parcel_book_value": 257037300,
+  "total_book_value": 270453200,
+  "parcel_value_linked_pct": 99.61,
+  "total_book_value_linked_pct": 94.67,
+  "tax_linked": 4326876.58,
+  "parcel_book_tax": 4343930.37,
+  "total_book_tax": 4570659.08,
+  "area_ratio_median": 1.004,
+  "area_ratio_p10": 0.8,
+  "area_ratio_p90": 1.273,
+  "within_10_pct": 54.4,
+  "within_25_pct": 85.5,
+  "unlinked_total_count": 8,
+  "unlinked_non_utility_count": 6,
+  "by_map": {
+    "1": {
+      "parcels": 37,
+      "calc_acres": 2534.1,
+      "all_lots_linked": 36,
+      "lots_total": 37
+    },
+    "2": {
+      "parcels": 94,
+      "calc_acres": 1586.6,
+      "all_lots_linked": 87,
+      "lots_total": 87
+    },
+    "3": {
+      "parcels": 30,
+      "calc_acres": 242.9,
+      "all_lots_linked": 29,
+      "lots_total": 29
+    },
+    "4": {
+      "parcels": 80,
+      "calc_acres": 1604.8,
+      "all_lots_linked": 80,
+      "lots_total": 80
+    },
+    "5": {
+      "parcels": 161,
+      "calc_acres": 2243.6,
+      "all_lots_linked": 156,
+      "lots_total": 157
+    },
+    "6": {
+      "parcels": 23,
+      "calc_acres": 161.1,
+      "all_lots_linked": 23,
+      "lots_total": 25
+    },
+    "7": {
+      "parcels": 73,
+      "calc_acres": 1297.8,
+      "all_lots_linked": 72,
+      "lots_total": 72
+    },
+    "8": {
+      "parcels": 38,
+      "calc_acres": 2341.7,
+      "all_lots_linked": 38,
+      "lots_total": 38
+    },
+    "9": {
+      "parcels": 9,
+      "calc_acres": 1028.3,
+      "all_lots_linked": 10,
+      "lots_total": 11
+    },
+    "10": {
+      "parcels": 154,
+      "calc_acres": 2934.6,
+      "all_lots_linked": 153,
+      "lots_total": 153
+    },
+    "11": {
+      "parcels": 20,
+      "calc_acres": 446.1,
+      "all_lots_linked": 19,
+      "lots_total": 19
+    },
+    "12": {
+      "parcels": 14,
+      "calc_acres": 31.7,
+      "all_lots_linked": 13,
+      "lots_total": 13
+    },
+    "13": {
+      "parcels": 35,
+      "calc_acres": 71.3,
+      "all_lots_linked": 34,
+      "lots_total": 34
+    },
+    "14": {
+      "parcels": 44,
+      "calc_acres": 55.8,
+      "all_lots_linked": 42,
+      "lots_total": 43
+    },
+    "15": {
+      "parcels": 66,
+      "calc_acres": 92.7,
+      "all_lots_linked": 63,
+      "lots_total": 63
+    },
+    "16": {
+      "parcels": 74,
+      "calc_acres": 88.8,
+      "all_lots_linked": 67,
+      "lots_total": 67
+    },
+    "17": {
+      "parcels": 60,
+      "calc_acres": 25.2,
+      "all_lots_linked": 59,
+      "lots_total": 59
+    },
+    "18": {
+      "parcels": 42,
+      "calc_acres": 28.0,
+      "all_lots_linked": 42,
+      "lots_total": 42
+    },
+    "19": {
+      "parcels": 47,
+      "calc_acres": 67.3,
+      "all_lots_linked": 46,
+      "lots_total": 46
+    },
+    "20": {
+      "parcels": 64,
+      "calc_acres": 59.6,
+      "all_lots_linked": 53,
+      "lots_total": 53
+    },
+    "21": {
+      "parcels": 37,
+      "calc_acres": 50.3,
+      "all_lots_linked": 37,
+      "lots_total": 37
+    },
+    "22": {
+      "parcels": 17,
+      "calc_acres": 23.2,
+      "all_lots_linked": 17,
+      "lots_total": 17
+    },
+    "23": {
+      "parcels": 20,
+      "calc_acres": 39.8,
+      "all_lots_linked": 20,
+      "lots_total": 20
+    },
+    "24": {
+      "parcels": 47,
+      "calc_acres": 33.6,
+      "all_lots_linked": 46,
+      "lots_total": 46
+    },
+    "25": {
+      "parcels": 29,
+      "calc_acres": 10.5,
+      "all_lots_linked": 28,
+      "lots_total": 28
+    },
+    "26": {
+      "parcels": 31,
+      "calc_acres": 17.2,
+      "all_lots_linked": 31,
+      "lots_total": 31
+    },
+    "27": {
+      "parcels": 23,
+      "calc_acres": 7.0,
+      "all_lots_linked": 23,
+      "lots_total": 23
+    },
+    "28": {
+      "parcels": 26,
+      "calc_acres": 46.8,
+      "all_lots_linked": 26,
+      "lots_total": 26
+    },
+    "29": {
+      "parcels": 29,
+      "calc_acres": 135.0,
+      "all_lots_linked": 29,
+      "lots_total": 29
+    },
+    "CEMETERY": {
+      "parcels": 3,
+      "calc_acres": 8.2,
+      "all_lots_linked": 0,
+      "lots_total": 0
+    }
+  }
+}
