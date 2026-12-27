@@ -40,6 +40,7 @@ All towns are in Maine. Boundary reference is the Census 2024 TIGER cousub
 | **Montville** | [`me_montville`](src/me_montville/README.md) | Waldo (46790) | Austin Engineering 2021 (`1"=200'`) | Raster (grayscale scan) | 1,153 | 98.95%⁸ | 91.3% land⁸ |
 | **Newport** | [`me_newport`](src/me_newport/README.md) | Penobscot (49065) | QGIS Vector 2025 (`1"=500'/100'`) | Vector (outlined text) | 2,183 | 99.59%⁹ | 77.0%⁹ |
 | **Stetson** | `me_stetson` | Penobscot (74055) | O'Donnell 1976 / upd. 2014 (`1"=500'/100'`) | Raster (1-bit CCITT) | 1,024 | 100%¹⁰ | 97.7% land¹⁰ |
+| **Exeter** | [`me_exeter`](src/me_exeter/README.md) | Penobscot (24110) | Plisga & Day 2026 (`1"=500'/200'`) | Vector (CAD) | 836 | 99.79%¹¹ | 96.47%¹¹ |
 
 ⁴ Belmont's 2026 ArcMap GeoPDFs carry embedded `/VP` `/Measure /Subtype /GEO`
 viewports (0.05–0.31 m residual, `1" = 500'`). Containment is 100% against the
@@ -142,6 +143,16 @@ reflecting ~765 un-inked NE acres of Frye Mountain WMA `13-99`), **1,046/1,084**
 2026 commitment accounts linked (`96.5%`), and `94.75%` of total value
 (`97.7%` excluding the 4 town-wide `060-*` utility accounts). Loaded into
 `acquire.montville_me`.
+
+¹¹ Exeter's 13 Plisga & Day CAD vector sheets (`M01`–`M12` at `1"=500'`,
+Exeter Corners inset `M13` at `1"=200'`, revised Jan 2026) lock to
+`Exeter_Map_Index_2026.pdf` (`14.3 m` median road error vs TIGER `2301924110`;
+`2.9–12.7 m` per-sheet edge error) with `M13` pinned directly to `M08`'s Cider
+Hill Rd / Exeter Rd SW ROW corner (`0.00–0.97 m`). Zero overlaps (`max = 0.00 m²`),
+`99.7874%` TIGER containment, `96.47%` of town area (`23,823.18 / 24,695.35 ac`),
+**843/846** map/lot accounts (`+ 2` recovered `no_ml` = **845 accounts**), and
+**`$100.95M / $105.08M` (96.07% total; 99.92% excluding `$4.05M` CMP/Emera
+utilities)**. Loaded into `acquire.exeter_me`.
 
 ---
 
