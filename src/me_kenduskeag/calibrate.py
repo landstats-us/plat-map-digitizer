@@ -18,13 +18,22 @@ def detect_neatline(gray: np.ndarray, is_index: bool = False):
     y0 = int(top_c.max()) + 16 if len(top_c) else 315
     y1 = int(bot_c.min()) - 16 if len(bot_c) else h - 315
 
-    # Vertical border lines: dark fraction across central 60%
+    # Vertical border lines: dark fraction across central 60%.
+    # Cluster contiguous dark columns and prefer the true thick inner neatline (max dark >= 0.985)
+    # so interior parcel lines running down the right edge (e.g. Map 5 x=8632, max 0.954) don't fool x1.
     vdark = (gray[int(h * 0.2):int(h * 0.8), :] < 150).mean(axis=0)
     vlines = np.where(vdark > 0.70)[0]
-    left_c = vlines[vlines < int(w * 0.12)]
-    right_c = vlines[vlines > int(w * 0.88)]
-    x0 = int(left_c.max()) + 16 if len(left_c) else 350
-    x1 = int(right_c.min()) - 16 if len(right_c) else w - 350
+    def _pick_edge(cands, side: str, default_val: int) -> int:
+        if not len(cands):
+            return default_val
+        clusters = np.split(cands, np.where(np.diff(cands) > 4)[0] + 1)
+        strong = [c for c in clusters if vdark[c].max() >= 0.985 and len(c) >= 5]
+        pool = strong if strong else clusters
+        if side == "left":
+            return int(pool[-1][-1]) + 16
+        return int(pool[0][0]) - 16
+    x0 = _pick_edge(vlines[vlines < int(w * 0.12)], "left", 350)
+    x1 = _pick_edge(vlines[vlines > int(w * 0.88)], "right", w - 350)
     return [x0, y0, x1, y1]
 
 

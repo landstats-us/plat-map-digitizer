@@ -268,7 +268,7 @@ def load_valid_lots_by_map():
     return by_map
 
 
-def ocr_sheet(sheet: str, valid_lots: set[str], workers: int = 8):
+def ocr_sheet(sheet: str, valid_lots: set[str], workers: int = 3):
     poly_path = os.path.join(C.WORK_DIR, f"map_{sheet}.polys.json")
     data = json.load(open(poly_path))
     gray = cv2.imread(C.raw_image_path(sheet), cv2.IMREAD_GRAYSCALE)
@@ -340,7 +340,7 @@ def main():
     sheets = args or C.ALL_SHEETS
     valid_by_map = load_valid_lots_by_map()
     for s in sheets:
-        ocr_sheet(s, valid_by_map.get(s, set()), workers=8)
+        ocr_sheet(s, valid_by_map.get(s, set()), workers=3)
 
 
 if __name__ == "__main__":

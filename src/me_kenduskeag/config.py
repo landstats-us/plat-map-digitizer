@@ -5,10 +5,13 @@ import os
 PKG_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(os.path.dirname(PKG_DIR))
 
-SOURCE_URL = "https://kenduskeag.org/tax-maps/"
-MAPS_PDF_URL = "https://kenduskeag.org/wp-content/uploads/2025/02/Full-Set-2.pdf"
+SOURCE_URL = "http://hamlinassociatesinc.com/Kenduskeag/ListFilesvb.aspx"
+MAPS_PDF_URL = "http://hamlinassociatesinc.com/Kenduskeag/ListFilesvb.aspx"
+MAPS_TOWN_SITE_URL = "https://kenduskeag.org/tax-maps/"
+MAPS_TOWN_FULLSET_URL = "https://kenduskeag.org/wp-content/uploads/2025/02/Full-Set-2.pdf"
 COMMITMENT_URL = "https://kenduskeag.org/wp-content/uploads/2026/09/2026-commitment.pdf"
-PDF_NAME = "Full-Set-2.pdf"
+VALUATION_BOOK_URL = "http://hamlinassociatesinc.com/Kenduskeag/Docs/ValuationBook.PDF"
+PDF_NAME = "hamlin_2026"
 
 TOWN_NAME = "Kenduskeag"
 TOWN_ZIP = "04450"
@@ -40,20 +43,21 @@ EDGES_GEO = os.path.join(REF_DIR, "kenduskeag_edges.geojson")
 NEIGHBORS_GEO = os.path.join(REF_DIR, "neighbors.geojson")
 ADDR_RANGES_GEO = os.path.join(REF_DIR, "kenduskeag_addr_ranges.geojson")
 
-# 11 pages in Full-Set-2.pdf: p1=Index, p2..p10=Maps 1..9 (1"=400'), p11=Map 10 (1"=100')
+# 11 pages from Hamlin Associates (created Jul 28, 2026, posted Jul 29, 2026):
+# 300 dpi lossless 1-bit CCITT Group 4 scans (9000 x ~7525 px)
 SHEETS = {
-    "1":  {"page": 2,  "image": "map_1.jpeg",  "kind": "rural",   "nominal_scale_ft_per_in": 400.0},
-    "2":  {"page": 3,  "image": "map_2.jpeg",  "kind": "rural",   "nominal_scale_ft_per_in": 400.0},
-    "3":  {"page": 4,  "image": "map_3.jpeg",  "kind": "rural",   "nominal_scale_ft_per_in": 400.0},
-    "4":  {"page": 5,  "image": "map_4.jpeg",  "kind": "rural",   "nominal_scale_ft_per_in": 400.0},
-    "5":  {"page": 6,  "image": "map_5.jpeg",  "kind": "rural",   "nominal_scale_ft_per_in": 400.0},
-    "6":  {"page": 7,  "image": "map_6.jpeg",  "kind": "rural",   "nominal_scale_ft_per_in": 400.0},
-    "7":  {"page": 8,  "image": "map_7.jpeg",  "kind": "rural",   "nominal_scale_ft_per_in": 400.0},
-    "8":  {"page": 9,  "image": "map_8.jpeg",  "kind": "rural",   "nominal_scale_ft_per_in": 400.0},
-    "9":  {"page": 10, "image": "map_9.jpeg",  "kind": "rural",   "nominal_scale_ft_per_in": 400.0},
-    "10": {"page": 11, "image": "map_10.jpeg", "kind": "village", "nominal_scale_ft_per_in": 100.0},
+    "1":  {"page": 1, "image": "map_1.png",  "kind": "rural",   "nominal_scale_ft_per_in": 400.0, "pdf_url": "http://hamlinassociatesinc.com/Kenduskeag/Maps/MAP%201.pdf"},
+    "2":  {"page": 1, "image": "map_2.png",  "kind": "rural",   "nominal_scale_ft_per_in": 400.0, "pdf_url": "http://hamlinassociatesinc.com/Kenduskeag/Maps/MAP%202.pdf"},
+    "3":  {"page": 1, "image": "map_3.png",  "kind": "rural",   "nominal_scale_ft_per_in": 400.0, "pdf_url": "http://hamlinassociatesinc.com/Kenduskeag/Maps/MAP%203.pdf"},
+    "4":  {"page": 1, "image": "map_4.png",  "kind": "rural",   "nominal_scale_ft_per_in": 400.0, "pdf_url": "http://hamlinassociatesinc.com/Kenduskeag/Maps/MAP%204.pdf"},
+    "5":  {"page": 1, "image": "map_5.png",  "kind": "rural",   "nominal_scale_ft_per_in": 400.0, "pdf_url": "http://hamlinassociatesinc.com/Kenduskeag/Maps/MAP%205.pdf"},
+    "6":  {"page": 1, "image": "map_6.png",  "kind": "rural",   "nominal_scale_ft_per_in": 400.0, "pdf_url": "http://hamlinassociatesinc.com/Kenduskeag/Maps/MAP%206.pdf"},
+    "7":  {"page": 1, "image": "map_7.png",  "kind": "rural",   "nominal_scale_ft_per_in": 400.0, "pdf_url": "http://hamlinassociatesinc.com/Kenduskeag/Maps/MAP%207.pdf"},
+    "8":  {"page": 1, "image": "map_8.png",  "kind": "rural",   "nominal_scale_ft_per_in": 400.0, "pdf_url": "http://hamlinassociatesinc.com/Kenduskeag/Maps/MAP%208.pdf"},
+    "9":  {"page": 1, "image": "map_9.png",  "kind": "rural",   "nominal_scale_ft_per_in": 400.0, "pdf_url": "http://hamlinassociatesinc.com/Kenduskeag/Maps/MAP%209.pdf"},
+    "10": {"page": 1, "image": "map_10.png", "kind": "village", "nominal_scale_ft_per_in": 100.0, "pdf_url": "http://hamlinassociatesinc.com/Kenduskeag/Maps/MAP%2010.pdf"},
 }
-INDEX_IMAGE = os.path.join(IMG_DIR, "map_index.jpeg")
+INDEX_IMAGE = os.path.join(IMG_DIR, "map_index.png")
 RURAL_SHEETS = [str(i) for i in range(1, 10)]
 VILLAGE_SHEETS = ["10"]
 ALL_SHEETS = RURAL_SHEETS + VILLAGE_SHEETS

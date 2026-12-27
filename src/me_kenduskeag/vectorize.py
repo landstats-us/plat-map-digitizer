@@ -147,15 +147,21 @@ def _bridge_dashes(ink: np.ndarray, lbl: np.ndarray, stats: np.ndarray,
 # Exact seam/match-line closures (full-image px) for the 3 lots whose outer match line
 # terminates or has dashed gaps >42 px on the source sheet (verified visually on crops).
 SEAM_CLOSURES = {
-    "2": [((6650, 1480), (8460, 1460))],  # Lot 20 north dashed match line to Map 5
-    "3": [((2650, 1375), (4900, 1326))],  # Lot 6 north dashed match line to Map 6
+    "1": [((6880, 3085), (6930, 3087))],  # Lot 16 north edge break under ROAD text
+    "2": [((6474, 1523), (8284, 1505))],  # Lot 20 north dashed match line to Map 5
+    "3": [((2418, 1397), (4667, 1350))],  # Lot 6 north dashed match line to Map 6
     "5": [
-        ((6760, 6718), (8886, 6698)),     # Lot 44 / P/O 2-20 full bottom match line
-        ((8881, 6600), (8881, 6705)),     # Lot 44 east corner to bottom match line
+        ((6514, 6791), (8639, 6772)),     # Lot 44 / P/O 2-20 full bottom match line
+        ((8634, 6674), (8634, 6779)),     # Lot 44 east corner to bottom match line
+    ],
+    "7": [
+        ((1637, 412), (1637, 593)),       # Lot 17-1 dashed east boundary
+        ((1442, 593), (1637, 593)),       # Lot 17-1 dashed south boundary
+        ((2428, 6772), (2616, 6978)),     # Lot 74 dashed diagonal boundary vs 74-1
     ],
     "8": [
-        ((5795, 6666), (6742, 6682)),     # Lot 55 south edge (Southard Ave -> Lot 56 SW)
-        ((4570, 6693), (4825, 6693)),     # Lot 55 / 55-2 dashed driveway gap onto Southard Ave
+        ((5671, 6694), (6618, 6706)),     # Lot 55 south edge (Southard Ave -> Lot 56 SW)
+        ((4447, 6726), (4702, 6725)),     # Lot 55 / 55-2 dashed driveway gap onto Southard Ave
     ],
 }
 

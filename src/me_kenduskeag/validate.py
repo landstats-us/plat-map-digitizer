@@ -59,10 +59,10 @@ def validate(geojsonl_path: str = C.PARCELS_GEOJSONL):
             if p["tax_account"] not in linked_acct_ids:
                 linked_acct_ids.add(p["tax_account"])
                 linked_val += int(p.get("total_value") or 0)
-            for sa in p.get("secondary_accounts") or []:
-                if sa["account"] not in linked_acct_ids:
-                    linked_acct_ids.add(sa["account"])
-                    linked_val += int(sa.get("total_value") or 0)
+        for sa in p.get("secondary_accounts") or []:
+            if sa["account"] not in linked_acct_ids:
+                linked_acct_ids.add(sa["account"])
+                linked_val += int(sa.get("total_value") or 0)
         # Count vertices
         parts = g.geoms if hasattr(g, "geoms") else [g]
         for part in parts:

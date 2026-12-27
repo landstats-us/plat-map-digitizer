@@ -134,7 +134,11 @@ def _collect_all_matching_accounts(sheet: str, lot: str | None, exact, by_lot, b
         if kind == "unmatched":
             kind = "alt_lot"
     # Map-specific verified parent aliases (e.g. Map 10 21A/21B == roll 21-1/21-2;
-    # Map 10 47 encloses tiny 0.1 ac 48; Map 1 19-1 drawn combined with 19; Map 8 21-1 with 21)
+    # Map 10 47 encloses tiny 0.1 ac 48; Map 1 19-1 drawn combined with 19; Map 8 21-1 with 21;
+    # Map 3 1-13-2 == roll 003-013-001-2 (Danforth Dr, 2.0 ac); Map 3 8A-1 == roll 003-008-001-001 (1.7 ac);
+    # Map 4 14 (56.8 ac) <-> 14-1 (2.5 ac) are swapped vs roll 004-014-001 (58 ac) / 004-014 (3 ac);
+    # Map 4 23 (5.3 ac) == roll 004-023-001-000 (5.0 ac); Map 7 62 (11.8 ac) == roll 007-062-004-000 (12.9 ac);
+    # Map 5 48-3 (9.1 ac) == roll 005-048-099 (10.0 ac, listed as 05-048-03-00 in Hamlin ValuationBook))
     if sheet == "10" and lk == "21A":
         add(exact.get(("10", "21-1"), []))
         if kind == "unmatched" and recs:
@@ -149,6 +153,34 @@ def _collect_all_matching_accounts(sheet: str, lot: str | None, exact, by_lot, b
         add(exact.get(("1", "19"), []))
     elif sheet == "8" and lk == "21-1":
         add(exact.get(("8", "21"), []))
+    elif sheet == "3" and lk == "1-13-2":
+        add(exact.get(("3", "13-1-2"), []))
+        if kind == "unmatched" and recs:
+            kind = "alias"
+    elif sheet == "3" and lk == "8A-1":
+        add(exact.get(("3", "8-1-1"), []))
+        if kind == "unmatched" and recs:
+            kind = "alias"
+    elif sheet == "4" and lk == "14":
+        recs.clear(); seen.clear()
+        add(exact.get(("4", "14-1"), []))
+        kind = "alias" if recs else "unmatched"
+    elif sheet == "4" and lk == "14-1":
+        recs.clear(); seen.clear()
+        add(exact.get(("4", "14"), []))
+        kind = "alias" if recs else "unmatched"
+    elif sheet == "4" and lk == "23":
+        add(exact.get(("4", "23-1"), []))
+        if kind == "unmatched" and recs:
+            kind = "alias"
+    elif sheet == "5" and lk == "48-3":
+        add(exact.get(("5", "48-99"), []))
+        if kind == "unmatched" and recs:
+            kind = "alias"
+    elif sheet == "7" and lk == "62":
+        add(exact.get(("7", "62-4"), []))
+        if kind == "unmatched" and recs:
+            kind = "alias"
     # Fallback: match letter-suffixed map lots like 14A/17A/17B/26A/26B/35C to parent if not exact
     if kind == "unmatched":
         m_let = re.fullmatch(r"(\d+(?:-\d+)*)[A-Z]", lk)
@@ -274,7 +306,7 @@ def _load_seed_parcels(georef: dict, cousub_utm):
                 "label_raw": lbl.get("raw", ""),
                 "label_verified": verified,
                 "source_page": C.SHEETS[s]["page"],
-                "source_url": C.MAPS_PDF_URL,
+                "source_url": C.SHEETS[s].get("pdf_url", C.MAPS_PDF_URL),
             })
 
     # Disjoint placement: Map 10 first (cuts cleanly out of Map 5), then labeled before unlabeled, smallest-first
