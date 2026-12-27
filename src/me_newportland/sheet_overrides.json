@@ -1,0 +1,14 @@
+{
+  "21": {
+    "labels": {
+      "0": "6"
+    },
+    "notes": "id=0 (178.8 ac) OCR read \"2'4..\\n\\n6\" and selected 4; verified visually on map_21.png as lot 6 (159.5 ac, account 835)."
+  },
+  "24": {
+    "labels": {
+      "0": "17"
+    },
+    "notes": "id=0 (496.4 ac) OCR read \"16\\n\\n17\" (bleed from adjacent M16 label) and selected 16; verified visually on map_24.png as lot 17 (454.0 ac, account 215)."
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "town": "New Portland",
+  "cosbidfp": "2302549205",
+  "parcels": 1612,
+  "duplicate_parcelids": 0,
+  "invalid_geoms": 0,
+  "empty_geoms": 0,
+  "pairwise_overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.076,
+  "top_overlaps": [],
+  "interior_holes_total": 190,
+  "small_hole_slivers_lt_50m2": 0,
+  "union_interior_holes": 73,
+  "total_calc_acres": 26260.34,
+  "tiger_town_acres": 28308.78,
+  "pct_of_tiger_town": 92.76,
+  "containment_pct": 99.8259,
+  "with_lot_label": 920,
+  "linked_parcels": 876,
+  "linked_accounts": 865,
+  "roll_total_accounts": 1161,
+  "roll_with_map_lot": 1161,
+  "pct_ml_accounts_linked": 74.5,
+  "linked_value": 110630700,
+  "roll_non_utility_value": 144120700,
+  "roll_total_value": 144120700,
+  "pct_non_utility_value_linked": 76.76,
+  "pct_total_value_linked": 76.76,
+  "linked_tax": 1393946.82,
+  "roll_non_utility_tax": 1815920.82,
+  "roll_total_tax": 1815920.82,
+  "pct_non_utility_tax_linked": 76.76,
+  "area_ratio_stats": {
+    "n": 876,
+    "median": 0.911,
+    "p10": 0.476,
+    "p90": 1.417,
+    "pct_within_25": 60.4
+  },
+  "unlinked_count": 296,
+  "unlinked_sample": [
+    {
+      "account": 134,
+      "parcelid": "17-21",
+      "map_lot_raw": "017-021",
+      "owner": "CENTRAL MAINE POWER C/O; AVANGRID MANAGEMENT CO.",
+      "taxacres": 4.0,
+      "total_value": 3623600
+    },
+    {
+      "account": 266,
+      "parcelid": "3-28",
+      "map_lot_raw": "003-028&026",
+      "owner": "JORDAN, JUSTIN, DBA; JRFRICATION",
+      "taxacres": 9.3,
+      "total_value": 503800
+    },
+    {
+      "account": 115,
+      "parcelid": "7-9",
+      "map_lot_raw": "007-009",
+      "owner": "BURR, ELIZABETH PAGE ET",
+      "taxacres": 207.47,
+      "total_value": 452000
+    },
+    {
+      "account": 335,
+      "parcelid": "7-17",
+      "map_lot_raw": "007-017",
+      "owner": "TRANTEN, MICHAEL S; TRANTEN, PAMELA M",
+      "taxacres": 83.2,
+      "total_value": 419100
+    },
+    {
+      "account": 1122,
+      "parcelid": "19-14-2",
+      "map_lot_raw": "019-014-002",
+      "owner": "MILLER, ANDREW; MILLER, OCEANNA",
+      "taxacres": 2.4,
+      "total_value": 387300
+    },
+    {
+      "account": 358,
+      "parcelid": "6-15",
+      "map_lot_raw": "006-015",
+      "owner": "SCRIBNER, MARK",
+      "taxacres": 115.0,
+      "total_value": 373100
+    },
+    {
+      "account": 1153,
+      "parcelid": "8-10-6",
+      "map_lot_raw": "008-010-006",
+      "owner": "FARRIN, JONATHAN M",
+      "taxacres": 2.53,
+      "total_value": 365500
+    },
+    {
+      "account": 585,
+      "parcelid": "10-10",
+      "map_lot_raw": "010-010",
+      "owner": "MCMULLEN, CATHERINE A; MCMULLEN, HAZEN M",
+      "taxacres": 15.0,
+      "total_value": 345100
+    },
+    {
+      "account": 231,
+      "parcelid": "1-22",
+      "map_lot_raw": "001-022",
+      "owner": "ROYCE, DAVID A; ROYCE, MARY ELLEN",
+      "taxacres": 2.76,
+      "total_value": 339500
+    },
+    {
+      "account": 1227,
+      "parcelid": "7-6-6",
+      "map_lot_raw": "007-006-006",
+      "owner": "DUNN, STEPHANIE L",
+      "taxacres": 3.92,
+      "total_value": 327300
+    },
+    {
+      "account": 759,
+      "parcelid": "16-28",
+      "map_lot_raw": "016-028",
+      "owner": "VANASSE, KAREN; (HALLIDAY); VANASSE, JAMES P",
+      "taxacres": 84.0,
+      "total_value": 327000
+    },
+    {
+      "account": 492,
+      "parcelid": "24-26",
+      "map_lot_raw": "024-026",
+      "owner": "YOUNG, MICHAEL; YOUNG, PAULA S",
+      "taxacres": 2.76,
+      "total_value": 323700
+    },
+    {
+      "account": 1148,
+      "parcelid": "8-10-1",
+      "map_lot_raw": "008-010-001",
+      "owner": "LEHIGH, CRAIG",
+      "taxacres": 3.94,
+      "total_value": 300200
+    },
+    {
+      "account": 1262,
+      "parcelid": "16-43-1",
+      "map_lot_raw": "016-043-001",
+      "owner": "CAMPBELL, JESSICA A; HALL, DARRELL R",
+      "taxacres": 3.4,
+      "total_value": 286800
+    },
+    {
+      "account": 1026,
+      "parcelid": "11-54",
+      "map_lot_raw": "011-054",
+      "owner": "DUNHAM, ALEX; BROOKS, ANDERSON",
+      "taxacres": 3.14,
+      "total_value": 285900
+    },
+    {
+      "account": 1201,
+      "parcelid": "6-10-1",
+      "map_lot_raw": "006-010-1",
+      "owner": "PAQUETTE, JASON T; PAQUETTE, KARLA A",
+      "taxacres": 2.0,
+      "total_value": 279700
+    },
+    {
+      "account": 35,
+      "parcelid": "16-38-1",
+      "map_lot_raw": "016-038-001",
+      "owner": "WHITE, JANINE R",
+      "taxacres": 38.8,
+      "total_value": 263900
+    },
+    {
+      "account": 620,
+      "parcelid": "17-75-10",
+      "map_lot_raw": "017-075-010",
+      "owner": "CAFARELLI, KATHY L; CAFARELLI, CAFARELLI,; WILLIAM",
+      "taxacres": 11.2,
+      "total_value": 260400
+    },
+    {
+      "account": 854,
+      "parcelid": "10-7-A",
+      "map_lot_raw": "010-007-A",
+      "owner": "DUGGAN, MARK TIMOTHY; (TRUSTEE); DUGGAN, TRACEY LYNN; (TRUSTEE)",
+      "taxacres": 29.82,
+      "total_value": 260400
+    },
+    {
+      "account": 1311,
+      "parcelid": "13-7-1",
+      "map_lot_raw": "013-007-001",
+      "owner": "WILLS, DANA T",
+      "taxacres": 36.0,
+      "total_value": 257700
+    },
+    {
+      "account": 313,
+      "parcelid": "20-2",
+      "map_lot_raw": "020-002",
+      "owner": "EMERY, DONALD W",
+      "taxacres": 173.0,
+      "total_value": 250000
+    },
+    {
+      "account": 325,
+      "parcelid": "13-37",
+      "map_lot_raw": "013-037",
+      "owner": "ENTWISTLE, GEORGE H III; ENTWISTLE, NANCY B",
+      "taxacres": 0.71,
+      "total_value": 248200
+    },
+    {
+      "account": 369,
+      "parcelid": "17-85",
+      "map_lot_raw": "017-085",
+      "owner": "QUESADA, MICHAEL S; ALLEN, KERRI A",
+      "taxacres": 15.0,
+      "total_value": 242200
+    },
+    {
+      "account": 621,
+      "parcelid": "17-75-1",
+      "map_lot_raw": "017-075-001",
+      "owner": "THAYER, ALISON M; TURCOTTE, BARRY J",
+      "taxacres": 10.78,
+      "total_value": 237300
+    },
+    {
+      "account": 1101,
+      "parcelid": "16-7-3",
+      "map_lot_raw": "016-007-003",
+      "owner": "CARY, DAVID J; CARY, LYNNE M",
+      "taxacres": 2.78,
+      "total_value": 236400
+    }
+  ]
+}
