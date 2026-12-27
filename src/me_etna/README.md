@@ -29,8 +29,13 @@ and **2026** (latest assessment/ownership) Real Estate Tax Commitment Books.
     mismatches).
   - Map 9 (`009-001`–`009-070`, `49` accounts, `$915,120`) is **Camp Etna**
     (Etna Spiritualist Association): 1 land-owning parent (`9-1`, `30.0 ac`) +
-    48 leased-cottage accounts (`$0` land value). There is no Map 9 PDF; `9-1`
-    appears directly on `Map 8` labeled `SEE MAP 9` (separate from `8-92`).
+    48 leased-cottage accounts (`$0` land value). There is no standalone Map 9
+    vector PDF; `9-1` appears directly on `Map 8` labeled `SEE MAP 9` (separate
+    from `8-92`). An archival scanned PDF uploaded April 29, 2024
+    (`data/etna/pdfs/Tax-Maps-2024-scan-incl-Map9.pdf`, from
+    `/wp-content/uploads/2024/04/Tax-Maps.pdf`) contains scanned copies of the
+    same June 17, 2022 Maps 1–8 plus **Map 9** (Camp Etna, Oct 2014, Perry Land
+    Surveying, `1" = 80'`, showing the leased cottage footprints inside `9-1`).
   - Utility account `099-001` (`acct 564`, Central Maine Power lines,
     `$3,486,000` in 2022 / `$2,483,640` in 2026) has no parcel polygon.
 
@@ -65,20 +70,30 @@ Run from `src/me_etna/`:
      `302.6 vs 314.0 ac`, `P/O MAP 4 LOT 25` on `M02`, `P/O MAP 5 LOT 28` on
      `M05`, `P/O MAP 8 LOT 120` on `M06` → `8-120` = `81.9 vs 75.5 ac`, and
      Camp Etna `9-1` on `M08` = `26.1 vs 30.0 ac`)
-   - Four verified `M08` map-vs-roll label swaps (`55↔59`, `77↔77-1`, `80↔80-1`,
-     `95↔95A`)
+   - Two persistent `M08` map-vs-roll label swaps (`55↔59`, `95↔95A`) resolved
+     to match both rolls. For `77`/`77-1` and `80`/`80-1`, the **2026** roll
+     corrected the **2022** roll's reversal to match `Map 8`'s printed labels
+     (`8-77` = `28.81 ac` Bellefleur, `8-77-1` = `2.19 ac` Leighton, `8-80` =
+     `52.20 ac` Smith, `8-80-1` = `2.24 ac` McDonough); `M08.py` retains the
+     printed labels and `clip_merge.py` maps their 2022 account overrides.
    - Exclusion of I-95 / town road ROWs, `ETNA POND` water, adjacent-sheet
      colored masks, and outer-town margins (Plymouth, Newport, Stetson, Carmel,
      Dixmont) while keeping dashed utility/easement lines from splitting fee
      parcels (`MAINE CENTRAL RAILROAD` `8-121` preserved as a real lot).
 5. `clip_merge.py` — dissolves same-key cross-sheet `P/O` partials, clips to
    TIGER boundary + `30 m` survey buffer, guarantees zero overlaps via STRtree
-   difference, links 2022 accounts (incl. `ACCOUNT_OVERRIDE_BY_PID`,
-   `SHARED_ACCOUNT_BY_PID`, and `EXTRA_SECONDARY_BY_PID` for unmapped
-   sub-accounts/trailers/cell towers and all 48 Camp Etna cottages on `9-1`),
-   and enriches active rows from the 2026 book.
-6. `validate.py` — checks validity, pairwise overlaps, TIGER containment, area
-   ratios, and roll reconciliation.
+   difference, fills empty interior-hole seam slivers `< 500 m²` (removed `6`
+   slivers on `1-6`, `6-5-1`, `8-120`, `8-41-2` while preserving `6-11`'s real
+   enclave hole for `6-14`), links 2022 accounts (incl.
+   `ACCOUNT_OVERRIDE_BY_PID`, `SHARED_ACCOUNT_BY_PID`, and
+   `EXTRA_SECONDARY_BY_PID` for unmapped sub-accounts/trailers/cell towers and
+   all 48 Camp Etna cottages on `9-1`), enriches active rows from the 2026 book
+   (applying override/shared account IDs before `parcelid` fallback so
+   `1-12.1`, `4-5`, `5-23-3`, `6-2`, `6-3`, `6-11`, `6-20-1` stay on 2026), and
+   renders the hole-aware `PathPatch` QA sheet `qa/etna/etna_qa_overview.png`.
+6. `validate.py` — checks validity, pairwise overlaps, interior holes, TIGER
+   containment, area ratios, and roll reconciliation; writes
+   `output/etna/validation_report.json`.
 7. `load_db.py` — loads `output/etna/parcels.geojsonl` into `acquire.etna_me`.
 
 ## Results
@@ -87,13 +102,14 @@ Run from `src/me_etna/`:
 |---|---|
 | Final parcels | **790** (`788/790` = `99.7%` labeled) |
 | Invalid / empty / overlaps (>1 m²) | **0** / **0** / **0** (`max = 0.00 m²`) |
-| Total area | **15,071.31 ac** / `15,903.68 ac` (`94.77%`; remainder = I-95/road ROWs + Etna Pond) |
+| Interior holes | **1** (real enclave `6-11` → `6-14`; `6` seam slivers filled) |
+| Total area | **15,071.35 ac** / `15,903.68 ac` (`94.77%`; remainder = I-95/road ROWs + Etna Pond) |
 | TIGER containment | **99.7268%** |
 | 2022 roll accounts (`M01`–`M08`) | **807 / 810** (`99.63%`) |
 | 2022 roll accounts (incl. Map 9 Camp Etna) | **856 / 860** (`99.53%`) |
 | 2022 taxable value linked | **$66,002,550 / $69,675,980** (`94.73%`; **`99.72%`** excl. CMP utility `099-001` `$3,486,000`) |
-| 2026 roll accounts enriched | **780** (`772` active rows at `taxyear=2026`, `14` at `taxyear=2022`) |
-| Area ratio (`calcacres / taxacres`) | median **1.000**, p10 `0.860`, p90 `1.156`, **688/786 (87.5%)** within ±25% |
+| 2026 roll accounts enriched | **783** (`779` active rows at `taxyear=2026`, `7` at `taxyear=2022`, `4` unmatched/unlabeled) |
+| Area ratio (`calcacres / taxacres`) | median **1.000**, p10 `0.863`, p90 `1.149`, **692/786 (88.0%)** within ±25% |
 
 ### Per-Sheet Breakdown
 
@@ -104,7 +120,7 @@ Run from `src/me_etna/`:
 | M03 | 56 | 2,102.5 | 56 | 55 |
 | M04 | 65 | 1,855.3 | 65 | 65 |
 | M05 | 91 | 1,962.2 | 91 | 91 |
-| M06 | 60 | 1,747.8 | 60 | 60 |
+| M06 | 60 | 1,747.9 | 60 | 60 |
 | M07 | 164 | 2,061.3 | 164 | 163 |
 | M08 | 187 | 1,984.3 | 186 | 186 |
 

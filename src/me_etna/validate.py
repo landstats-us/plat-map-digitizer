@@ -6,7 +6,7 @@ import json
 from collections import Counter, defaultdict
 import numpy as np
 from shapely import STRtree
-from shapely.geometry import shape
+from shapely.geometry import Polygon, shape
 from shapely.ops import unary_union
 import config as C
 import geo_utils as G
@@ -43,6 +43,12 @@ def main():
     with_lot = sum(1 for f in feats if f["properties"].get("lot"))
     with_ta = sum(1 for f in feats if f["properties"].get("taxacres"))
     linked_p = sum(1 for f in feats if f["properties"].get("tax_account") is not None)
+    ty_counts = Counter(f["properties"].get("taxyear") for f in feats)
+    holes_total = 0
+    for g in geoms_w:
+        for poly in (g.geoms if hasattr(g, "geoms") else [g]):
+            if isinstance(poly, Polygon):
+                holes_total += len(poly.interiors)
     ratios = [
         f["properties"]["area_ratio"] for f in feats
         if f["properties"].get("area_ratio") is not None and f["properties"]["area_ratio"] > 0
@@ -56,8 +62,10 @@ def main():
     print(f"Overlaps (>1 m2):  {ov_n} (max={ov_max:.2f} m2)")
     print(f"Total area:        {tot_ac:.2f} ac / {town_ac:.2f} ac town ({100*tot_ac/town_ac:.2f}%)")
     print(f"Containment:       {contain_pct:.4f}%")
+    print(f"Interior holes:    {holes_total}")
     print(f"With lot label:    {with_lot}/{len(feats)} ({100*with_lot/len(feats):.1f}%)")
     print(f"With taxacres:     {with_ta}/{len(feats)} ({100*with_ta/len(feats):.1f}%)")
+    print(f"Tax years:         {dict(sorted((str(k), v) for k, v in ty_counts.items()))}")
     print(
         f"Linked 2022 roll:  {linked_p}/{len(feats)} parcels | "
         f"{recon['linked_2022_accounts_m1_8']}/{recon['roll22_maps1_8_accounts']} M01-M08 accts "
@@ -86,8 +94,50 @@ def main():
         if p.get("tax_account") is not None:
             roll_s[s] += 1
     print("\nBy sheet:")
+    by_sheet_report = {}
     for s in C.ALL_SHEETS:
         print(f"  {s}: {by_s[s]:3d} parcels  {ac_s[s]:7.1f} ac  lot={lot_s[s]:3d}  linked={roll_s[s]:3d}")
+        by_sheet_report[s] = {"parcels": by_s[s], "acres": round(ac_s[s], 2), "labeled": lot_s[s], "linked": roll_s[s]}
+
+    report = {
+        "town": "Etna, ME",
+        "geoid": C.COUSUB_FULL,
+        "parcels": len(feats),
+        "invalid_geoms": invalid,
+        "overlaps_gt_1m2": ov_n,
+        "max_overlap_m2": round(ov_max, 4),
+        "interior_holes": holes_total,
+        "total_acres": round(tot_ac, 2),
+        "town_aland_acres": round(town_ac, 2),
+        "acres_vs_aland_pct": round(100.0 * tot_ac / town_ac, 2),
+        "tiger_containment_pct": round(contain_pct, 4),
+        "with_lot_label": with_lot,
+        "with_taxacres": with_ta,
+        "linked_parcels": linked_p,
+        "linked_pct": round(100.0 * linked_p / max(1, len(feats)), 2),
+        "linked_2022_accounts_m1_8": recon["linked_2022_accounts_m1_8"],
+        "roll22_maps1_8_accounts": recon["roll22_maps1_8_accounts"],
+        "linked_2022_accounts_total": recon["linked_2022_accounts_total"],
+        "roll22_total_accounts": recon["roll22_total_accounts"],
+        "roll22_value_linked": recon["roll22_value_linked"],
+        "roll22_value_total": recon["roll22_value_total"],
+        "roll22_value_pct": recon["roll22_value_pct"],
+        "linked_2026_accounts": recon["linked_2026_accounts"],
+        "taxyear_counts": {str(k): v for k, v in sorted(ty_counts.items(), key=lambda kv: str(kv[0]))},
+        "area_ratio": {
+            "n": int(len(r_arr)),
+            "median": round(float(np.median(r_arr)), 3) if len(r_arr) else None,
+            "p10": round(float(np.percentile(r_arr, 10)), 3) if len(r_arr) else None,
+            "p90": round(float(np.percentile(r_arr, 90)), 3) if len(r_arr) else None,
+            "within_25pct": within25,
+            "within_25pct_share": round(100.0 * within25 / len(r_arr), 1) if len(r_arr) else None,
+        },
+        "by_sheet": by_sheet_report,
+    }
+    out_path = f"{C.OUTPUT_DIR}/validation_report.json"
+    with open(out_path, "w") as f:
+        json.dump(report, f, indent=2)
+    print(f"\nWrote {out_path}")
 
 
 if __name__ == "__main__":

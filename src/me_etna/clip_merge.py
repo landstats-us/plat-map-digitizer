@@ -24,6 +24,11 @@ ACCOUNT_OVERRIDE_BY_PID: dict[str, list[int]] = {
     "1-12.1": [12],        # 001-012.1 (leading zero before decimal)
     "1-20.1": [1009],      # 001-020.1 (merged into 1-20 in 2026)
     "2-51-1": [995],       # 002-051.1 (map prints 51-1; merged into 2-51 in 2026)
+    # 2026 roll fixed the 2022 roll's reversed 77/77-1 and 80/80-1 numbering to match Map 8
+    "8-77": [1073],        # 2022 008-077-01 -> 2026 008-077 (Bellefleur, 28.94 ac)
+    "8-77-1": [282],       # 2022 008-077 -> 2026 008-077-01 (Leighton, 2.23 ac)
+    "8-80": [23],          # 2022 008-080-1 -> 2026 008-080 (Smith, 57.0 ac)
+    "8-80-1": [1058],      # 2022 008-080 -> 2026 008-080-001 (McDonough, 2.2 ac)
 }
 SHARED_ACCOUNT_BY_PID: dict[str, list[int]] = {
     "4-5": [71],           # Z-hooked across Fickett Rd to 4-3 (004-003, 129 ac)
@@ -158,12 +163,126 @@ def _render_overview(features: list[dict], town_bdy, roads):
     print(f"Saved {out_png} ({W}x{H})")
 
 
+def _render_qa_pathpatch(features: list[dict], town_bdy, roads):
+    """Render hole-aware PathPatch QA overview + key zoom panels."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import PathPatch
+    from matplotlib.path import Path
+
+    def _poly_path(poly: Polygon) -> Path:
+        verts = []
+        codes = []
+        rings = [list(poly.exterior.coords)] + [list(r.coords) for r in poly.interiors]
+        for ring in rings:
+            if len(ring) < 4:
+                continue
+            verts.extend(ring)
+            codes.append(Path.MOVETO)
+            codes.extend([Path.LINETO] * (len(ring) - 2))
+            codes.append(Path.CLOSEPOLY)
+        return Path(verts, codes)
+
+    palette = {
+        "M01": "#b8dcb8", "M02": "#b7cfe6", "M03": "#e8c4c4", "M04": "#ebe3b5",
+        "M05": "#b8dce6", "M06": "#e3c0e3", "M07": "#d4e3b8", "M08": "#c9c4e6",
+    }
+
+    geoms_by_pid = {}
+    items = []
+    for ft in features:
+        p = ft["properties"]
+        g = G.to_work(shape(ft["geometry"]))
+        items.append((p, g))
+        geoms_by_pid[p["parcelid"]] = (p, g)
+
+    def _draw_scene(ax, xlim, ylim, label_pids=None, show_all_labels=False, hole_highlight=None):
+        for p, g in items:
+            if not (g.bounds[2] >= xlim[0] and g.bounds[0] <= xlim[1] and g.bounds[3] >= ylim[0] and g.bounds[1] <= ylim[1]):
+                continue
+            fc = palette.get(p["source_sheet"], "#dddddd")
+            if hole_highlight and p["parcelid"] == hole_highlight:
+                fc = "#f7d388"
+            elif label_pids and p["parcelid"] in label_pids:
+                fc = "#ffe49e"
+            polys = list(g.geoms) if hasattr(g, "geoms") else [g]
+            for poly in polys:
+                if isinstance(poly, Polygon) and len(poly.exterior.coords) >= 4:
+                    patch = PathPatch(_poly_path(poly), facecolor=fc, edgecolor="#444444", linewidth=0.45, alpha=0.82)
+                    ax.add_patch(patch)
+        for r in roads:
+            for ls in (r.geoms if hasattr(r, "geoms") else [r]):
+                if isinstance(ls, LineString):
+                    xs, ys = ls.xy
+                    ax.plot(xs, ys, color="#2457a6", linewidth=0.65, alpha=0.7)
+        bg = town_bdy.boundary
+        for ls in (bg.geoms if hasattr(bg, "geoms") else [bg]):
+            if isinstance(ls, LineString):
+                xs, ys = ls.xy
+                ax.plot(xs, ys, color="#c81e1e", linewidth=1.2)
+        if label_pids or show_all_labels:
+            for p, g in items:
+                if not show_all_labels and p["parcelid"] not in label_pids:
+                    continue
+                pt = g.representative_point()
+                if xlim[0] <= pt.x <= xlim[1] and ylim[0] <= pt.y <= ylim[1]:
+                    own = (p.get("owner") or "").split(",")[0][:12]
+                    txt = f"{p['parcelid']}\n{p['calcacres']:.1f}/{p['taxacres'] or 0:.1f}ac\n{own}"
+                    ax.text(pt.x, pt.y, txt, fontsize=6.5, ha="center", va="center",
+                            bbox=dict(boxstyle="round,pad=0.15", facecolor="white", edgecolor="#666666", alpha=0.85, lw=0.4))
+        ax.set_xlim(xlim)
+        ax.set_ylim(ylim)
+        ax.set_aspect("equal")
+        ax.set_xticks([])
+        ax.set_yticks([])
+
+    fig = plt.figure(figsize=(14, 10), facecolor="white")
+    gs = fig.add_gridspec(3, 2, width_ratios=[1.45, 1.0], wspace=0.05, hspace=0.12)
+
+    ax_main = fig.add_subplot(gs[:, 0])
+    minx, miny, maxx, maxy = town_bdy.bounds
+    _draw_scene(ax_main, (minx - 300, maxx + 300), (miny - 300, maxy + 300))
+    ax_main.set_title(f"Etna, ME — {len(features)} Parcels (PathPatch hole-aware, EPSG:26919)", fontsize=11, fontweight="bold")
+
+    # Zoom 1: M08 fixed 77/77-1 and 80/80-1
+    ax_z1 = fig.add_subplot(gs[0, 1])
+    z1_pids = {"8-77", "8-77-1", "8-80", "8-80-1"}
+    z1_g = unary_union([geoms_by_pid[k][1] for k in z1_pids if k in geoms_by_pid])
+    b = z1_g.bounds
+    _draw_scene(ax_z1, (b[0] - 120, b[2] + 120), (b[1] - 120, b[3] + 120), label_pids=z1_pids)
+    ax_z1.set_title("M08 Swap Fix: 8-77/77-1 & 8-80/80-1 (2026 Roll)", fontsize=9.5, fontweight="bold")
+
+    # Zoom 2: M06 6-11 true enclave hole containing 6-14
+    ax_z2 = fig.add_subplot(gs[1, 1])
+    if "6-14" in geoms_by_pid:
+        b = geoms_by_pid["6-14"][1].bounds
+        _draw_scene(ax_z2, (b[0] - 250, b[2] + 250), (b[1] - 250, b[3] + 250),
+                    label_pids={"6-11", "6-14"}, hole_highlight="6-11")
+    ax_z2.set_title("Hole-Aware Check: 6-11 Real Enclave Hole (6-14)", fontsize=9.5, fontweight="bold")
+
+    # Zoom 3: 1-6 seam (former 2 tiny empty sliver holes filled)
+    ax_z3 = fig.add_subplot(gs[2, 1])
+    cx, cy = 487570, 4956890  # approx UTM for (-69.1571, 44.7654)
+    if "1-6" in geoms_by_pid:
+        import pyproj
+        tr = pyproj.Transformer.from_crs("EPSG:4326", C.CRS_WORK, always_xy=True)
+        cx, cy = tr.transform(-69.1571, 44.7654)
+    _draw_scene(ax_z3, (cx - 160, cx + 160), (cy - 120, cy + 120), label_pids={"1-6"})
+    ax_z3.set_title("M01/M03 Seam Check: 1-6 Empty Sliver Holes Filled", fontsize=9.5, fontweight="bold")
+
+    out_png = os.path.join(C.QA_DIR, "etna_qa_overview.png")
+    fig.savefig(out_png, dpi=150, bbox_inches="tight")
+    plt.close(fig)
+    print(f"Saved {out_png}")
+
+
 def main():
     C.ensure_dirs()
     roll22 = json.load(open(C.TAX_ROLL_2022_JSON))
     roll26 = json.load(open(C.TAX_ROLL_2026_JSON))
     by_pid22, by_par22, by_acct22 = _index_roll(roll22)
-    by_pid26, by_par26, _ = _index_roll(roll26)
+    by_pid26, by_par26, by_acct26 = _index_roll(roll26)
     transforms = json.load(open(os.path.join(C.WORK_DIR, "transforms.json")))
     town_bdy = G.to_work(G.load_geojson_geom(C.COUSUB_GEO))
     roads_fc = json.load(open(C.ROADS_GEO))
@@ -272,6 +391,50 @@ def main():
         accepted_geoms.append(g)
         accepted_items.append(it)
 
+    # Interior-hole sliver guard: fill empty seam-sliver holes < 500 m2 that do NOT
+    # contain/intersect another parcel (preserving real enclave holes like 6-11 -> 6-14).
+    fill_tree = STRtree(accepted_geoms)
+    filled_holes = 0
+    for idx, it in enumerate(accepted_items):
+        g = it["geom"]
+        polys = list(g.geoms) if hasattr(g, "geoms") else [g]
+        changed = False
+        new_polys = []
+        for poly in polys:
+            if not isinstance(poly, Polygon) or not poly.interiors:
+                new_polys.append(poly)
+                continue
+            keep_holes = []
+            for ring in poly.interiors:
+                hpoly = Polygon(ring)
+                if hpoly.area < 500.0:
+                    has_neighbor = False
+                    for h in fill_tree.query(hpoly):
+                        h = int(h)
+                        if h == idx:
+                            continue
+                        if accepted_geoms[h].intersects(hpoly) and accepted_geoms[h].intersection(hpoly).area > 1.0:
+                            has_neighbor = True
+                            break
+                    if not has_neighbor:
+                        changed = True
+                        filled_holes += 1
+                        continue
+                keep_holes.append(ring.coords)
+            new_polys.append(Polygon(poly.exterior.coords, keep_holes))
+        if changed:
+            ng = G.clean_polygonal(unary_union(new_polys))
+            if ng is not None:
+                # Guarantee filling did not introduce any overlap > 0
+                hits = [int(h) for h in fill_tree.query(ng) if int(h) != idx]
+                ovs = [accepted_geoms[h] for h in hits if accepted_geoms[h].intersects(ng)]
+                if ovs:
+                    ng = G.clean_polygonal(ng.difference(unary_union(ovs)))
+                if ng is not None:
+                    it["geom"] = ng
+                    accepted_geoms[idx] = ng
+    print(f"Interior-hole sliver guard: filled {filled_holes} empty seam-sliver holes (<500 m2)")
+
     # Attach all 48 Map 9 Camp Etna leased-cottage accounts (excl. parent 9-1) onto host lot 9-1
     m9_cottages = [
         r["account"] for r in roll22["records"]
@@ -314,8 +477,15 @@ def main():
             for srec in sec22:
                 linked22.add(srec["account"])
 
-        # Enrich from 2026 book when exact map_lot exists in 2026
-        recs26 = list({r["account"]: r for r in (by_pid26.get(pid.upper(), []) + by_par26.get(pid.upper(), []))}.values())
+        # Enrich from 2026 book (apply override/shared account IDs before pid fallback so
+        # leading-zero decimal lots like 1-12.1 and shared multi-lots stay on 2026 taxyear).
+        pid_u = pid.upper()
+        if pid_u in ACCOUNT_OVERRIDE_BY_PID:
+            recs26 = [by_acct26[a] for a in ACCOUNT_OVERRIDE_BY_PID[pid_u] if a in by_acct26]
+        elif pid_u in SHARED_ACCOUNT_BY_PID:
+            recs26 = [by_acct26[a] for a in SHARED_ACCOUNT_BY_PID[pid_u] if a in by_acct26]
+        else:
+            recs26 = list({r["account"]: r for r in (by_pid26.get(pid_u, []) + by_par26.get(pid_u, []))}.values())
         prim26, _ = _pick_primary(recs26) if recs26 else (None, [])
         if prim26:
             linked26.add(prim26["account"])
@@ -374,7 +544,7 @@ def main():
             ] if sec22 else None,
             "source_sheet": it["sheet"],
             "source_url": C.SHEETS[it["sheet"]]["url"],
-            "tax_roll_url": C.COMMITMENT_2026_URL if active_yr == 2026 else C.COMMITMENT_2022_URL,
+            "tax_roll_url": C.COMMITMENT_2026_URL if active_yr == 2026 else (C.COMMITMENT_2022_URL if active_yr == 2022 else None),
             "note": it.get("note") or None,
         }
         ft = {"type": "Feature", "properties": props, "geometry": mapping(g_geo)}
@@ -386,6 +556,7 @@ def main():
         G.write_geojsonl(os.path.join(C.BY_SHEET_DIR, f"{s}.geojsonl"), fts)
 
     _render_overview(final_features, town_bdy, roads)
+    _render_qa_pathpatch(final_features, town_bdy, roads)
 
     ml22_all = [r for r in roll22["records"] if r.get("map_lot")]
     ml22 = [r for r in ml22_all if int(r["map_lot"]["map_num"]) <= 8]

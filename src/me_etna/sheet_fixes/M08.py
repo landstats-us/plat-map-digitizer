@@ -19,8 +19,11 @@ Key M08 structure & fixes:
     100-5 (leaving the 60' ROW easement inside 100-5).
   * Excludes Etna Pond water faces, outer-town Stetson/Carmel background,
     and road ROW corridors (Stage Rd E, Abbott Ln, Station Rd, Dennett Rd).
-  * Resolves all 4 map-vs-roll label swaps (proven by acreage + situs):
-      55 <-> 59, 77 <-> 77-1, 80 <-> 80-1, 95 <-> 95A.
+  * Resolves the 2 map-vs-roll swaps present in both 2022 & 2026 rolls
+      (55 <-> 59, 95 <-> 95A). Lots 77/77-1 and 80/80-1 keep their printed
+      Map 8 labels (77=28.81 ac, 77-1=2.19 ac, 80=52.20 ac, 80-1=2.24 ac)
+      because the 2026 roll fixed the 2022 roll reversal to match Map 8;
+      clip_merge.py maps their 2022 account overrides accordingly.
   * Follows black w=1.02 Z-hooks / merges: 44+45 -> 44, 88+89 -> 89,
     82 (main + east + sliver) -> 82, 7+8 -> 8, 18+19 -> 18, 38-6 (+strip),
     121 (railroad W + E of Station Rd).
@@ -183,9 +186,9 @@ FACE_SPECS: list[tuple[float, float, str | None, str | None, str | None, str]] =
     (940.3, 865.8, "38-8", "38-8", None, ""),
     (1333.1, 887.2, "48", "48", None, ""),
     (1509.3, 855.8, "54", "54", None, ""),
-    (1574.6, 848.4, "77", "77-1", None,
-     "Map/roll swap: map labels this 2.18 ac lot '77-1' and the 28.79 ac lot '77'; "
-     "2022 roll has 008-077 = 4.06 ac (Leighton) and 008-077-01 = 28.94 ac (Bellefleur)"),
+    (1574.6, 848.4, "77-1", "77-1", None,
+     "Printed map label '77-1' (2.19 ac); matches 2026 roll 008-077-01 = 2.23 ac (Leighton, acct 282); "
+     "2022 roll had 77/77-1 reversed (008-077 = 4.06 ac)"),
     (1779.3, 862.2, "74", "74", None, ""),
     (1889.3, 901.1, "__DROP__", "STAGE RD E", None, "Stage Rd east ROW"),
 
@@ -224,9 +227,9 @@ FACE_SPECS: list[tuple[float, float, str | None, str | None, str | None, str]] =
     (1413.6, 1044.6, "49-1", "49-1", None, ""),
     (1447.0, 1047.4, "49", "49", None, ""),
     (1490.7, 1007.4, "50", "50", None, ""),
-    (1596.0, 1005.2, "77-1", "77", None,
-     "Map/roll swap: map labels this 28.79 ac lot '77' and the 2.18 ac lot '77-1'; "
-     "2022 roll has 008-077-01 = 28.94 ac (Bellefleur) and 008-077 = 4.06 ac (Leighton)"),
+    (1596.0, 1005.2, "77", "77", None,
+     "Printed map label '77' (28.81 ac); matches 2026 roll 008-077 = 28.94 ac (Bellefleur, acct 1073); "
+     "2022 roll had 77/77-1 reversed (008-077-01 = 28.94 ac)"),
     (1607.7, 1062.9, "78", "78", None,
      "Mapped dimensions 230' x 355' (~1.9 ac) vs 2022 taxacres 0.59 ac (Leighton)"),
     (1740.4, 1048.8, "76", "76", None, ""),
@@ -243,9 +246,9 @@ FACE_SPECS: list[tuple[float, float, str | None, str | None, str | None, str]] =
     (1241.9, 1127.5, "14-1", "14-1", None, "Town of Etna"),
     (1306.0, 1083.4, "14", "14", None, "Etna Town Hall"),
     (1394.4, 1144.5, "13", "13", None, ""),
-    (1475.2, 1109.5, "80", "80-1", None,
-     "Map/roll swap: map labels this 2.24 ac Stage Rd lot '80-1' and the 52.21 ac back lot '80'; "
-     "2022 roll has 008-080 = 2.2 ac (342 Stage Rd, McDonough) and 008-080-1 = 57.0 ac (Smith)"),
+    (1475.2, 1109.5, "80-1", "80-1", None,
+     "Printed map label '80-1' (2.24 ac); matches 2026 roll 008-080-001 = 2.2 ac (342 Stage Rd, McDonough, acct 1058); "
+     "2022 roll had 80/80-1 reversed (008-080 = 2.2 ac)"),
     (1527.3, 1123.3, "81-1", "81-1", None, ""),
     (1594.9, 1130.8, "81", "81", None, ""),
     (1641.8, 1140.9, "82", "82", None, "Small NE corner sliver merged into 8-82"),
@@ -322,9 +325,9 @@ FACE_SPECS: list[tuple[float, float, str | None, str | None, str | None, str]] =
     (986.6, 1380.0, "3", "3", None, "Clipped cleanly along north edge of M06 magenta overlap mask"),
     (1189.9, 1405.7, "9-1", "9", None,
      "Combined face matches 008-009-001 (74.51 ac, Steve & Hollie Mitchell) + unsplit 008-009 (2.05 ac, Steve Mitchell, 72 Shadow Ln); 76.01 vs 76.56 ac"),
-    (1418.6, 1459.6, "80-1", "80", None,
-     "Map/roll swap: map labels this 52.16 ac back lot '80' and the 2.24 ac Stage Rd lot '80-1'; "
-     "2022 roll has 008-080-1 = 57.0 ac (Smith) and 008-080 = 2.2 ac (McDonough)"),
+    (1418.6, 1459.6, "80", "80", None,
+     "Printed map label '80' (52.20 ac); matches 2026 roll 008-080 = 57.0 ac (Smith, acct 23); "
+     "2022 roll had 80/80-1 reversed (008-080-1 = 57.0 ac)"),
     (1568.7, 1395.0, "120", "120", None,
      "Clipped along M06 magenta mask (26.65 ac on M08 vs 75.48 ac roll; parcel continues south onto M06)"),
     (1739.4, 1445.7, "117", "117", None, ""),
@@ -592,7 +595,7 @@ def main():
         raw_p = faces[fid]
         # Subtract adjacent-sheet overlap mask; drop tiny <0.02 ac raster slivers
         # For F192 (120) and F189 (3) keep parts >= 0.15 ac to exclude detached seam slivers under M06
-        min_part = 0.15 if lc in ("3", "120", "1", "1-1", "9-1", "80-1", "100-2-1", "121") else 0.02
+        min_part = 0.15 if lc in ("3", "120", "1", "1-1", "9-1", "80", "100-2-1", "121") else 0.02
         clipped_g = raw_p.difference(mask_union)
         parts = _largest_poly_or_keep(clipped_g, min_part, tf)
         if not parts:
