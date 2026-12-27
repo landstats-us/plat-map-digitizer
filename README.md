@@ -25,7 +25,7 @@ All towns are in Maine. Boundary reference is the Census 2024 TIGER cousub
 | **Andover** | [`me_andover`](src/me_andover/README.md) | Oxford (01325) | `DONE` | Vector PDF / GeoPDF | 1,084 | 36,393.2 | 930/951 (97.79%) |
 | **Ashland** | [`me_ashland`](src/me_ashland/README.md) | Aroostook (01710) | `DONE` | Scanned raster PDF | 1,641 | 48,137.3 | 957/1238 (77.3%); 0 invalid, 0 overlaps (0.0 m2); 2021 tax cards (no newer roll online); 79.6% ... |
 | **Athens** | [`me_athens`](src/me_athens/README.md) | Somerset (01885) | `PARTIAL` | Scanned raster PDF | 1,562 | 25,052.8 | 638/961 non-utility accts (66.39%); Pass-2 OCR/split audit needed on 324 small/post-map waterfront lots |
-| **Belmont** | [`me_belmont`](src/me_belmont/README.md) | Waldo (04125) | `DONE` | Raster+GeoPDF (300 dpi color) — ArcMap GeoPDF 2026 | 639 | — | 95.5% land (100% inside) |
+| **Belmont** | [`me_belmont`](src/me_belmont/README.md) | Waldo (04125) | `DONE` | Raster+GeoPDF (300 dpi color) — ArcMap GeoPDF 2026 | 639 | 8,411.2 | 95.5% land (98.9% TIGER); 692/696 accts (99.43%), 99.87% val; 2 sliver holes removed |
 | **Bradford** | [`me_bradford`](src/me_bradford/README.md) | Penobscot (06575) | `DONE` | Vector PDF / GeoPDF | 983 | 25,934.8 | 887/895 (99.11%) |
 | **Brighton** | [`me_brighton`](src/me_brighton/README.md) | Somerset (07380) | `DONE` | Scanned raster PDF | 209 | 25,160.2 | 210/219 land accts (95.9%) |
 | **Brownville** | [`me_brownville`](src/me_brownville/README.md) | Piscataquis (08325) | `DONE` | Vector PDF / GeoPDF | 1,314 | 27,433.6 | 1290/1292 accts (99.85%) |
@@ -37,15 +37,15 @@ All towns are in Maine. Boundary reference is the Census 2024 TIGER cousub
 | **Charleston** | [`me_charleston`](src/me_charleston/README.md) | Penobscot (12105) | `DONE` | Scanned raster PDF | 939 | 25,240.0 | 833/926 RE accts (89.96%) |
 | **Chebeague Island** | [`me_chebeagueisland`](src/me_chebeagueisland/README.md) | Cumberland (12300) | `DONE` | Vector PDF / GeoPDF | 840 | 2,117.9 | 700/701 (99.86%) |
 | **Chester** | [`me_chester`](src/me_chester/README.md) | Penobscot (12525) | `DONE` | Scanned raster PDF | 487 | 27,763.5 | 489/511 RE accts (95.69%) |
-| **Cornish** | [`me_cornish`](src/me_cornish/README.md) | York (14485) | `DONE` | Raster (mixed 1-bit/RGB) — O'Donnell 2024 | 2,484 | — | ~81% (100% inside) |
+| **Cornish** | [`me_cornish`](src/me_cornish/README.md) | York (14485) | `DONE` | Raster (mixed 1-bit/RGB) — O'Donnell 2024 | 2,069 | 12,957.9 | 91.3% ALAND (100% inside); 2026 roll 733/1,043 accts (70.3%), 74.7% val ($203.92M) |
 | **Cornville** | [`me_cornville`](src/me_cornville/README.md) | Somerset (14555) | `DONE` | Scanned raster PDF | 1,121 | 23,179.9 | 857/1022 RE accts (83.86%) |
 | **Eagle Lake** | [`me_eaglelake`](src/me_eaglelake/README.md) | Aroostook (19420) | `DONE` | KMZ | 920 | 23,616.2 | 891/920 owned (96.8%); 0 invalid, 0 overlaps >0.01 m2 in EPSG:26919; $77.49M total (2024 KMZ + 2021-... |
 | **Edinburg** | [`me_edinburg`](src/me_edinburg/README.md) | Penobscot (22710) | `DONE` | Scanned raster PDF | 146 | 21,995.6 | 158/158 land accts (100.00%) |
 | **Embden** | [`me_embden`](src/me_embden/README.md) | Somerset (23410) | `DONE` | Vector PDF / GeoPDF | 1,614 | 24,920.3 | 1530/1534 accts (99.74%) |
 | **Enfield** | [`me_enfield`](src/me_enfield/README.md) | Penobscot (23620) | `DONE` | ArcGIS FeatureServer | 1,427 | 17,313.5 | 1379/1385 (99.57%) |
-| **Etna** | [`me_etna`](src/me_etna/README.md) | Penobscot (23865) | `DONE` | Vector (CAD) — Perry Land Surveying 2022 (`1"=400'`) | 790 | — | 94.77% (99.73% inside) |
-| **Exeter** | [`me_exeter`](src/me_exeter/README.md) | Penobscot (24110) | `DONE` | Vector (CAD) — Plisga & Day 2026 (`1"=500'/200'`) | 836 | — | 96.47% (99.79% inside) |
-| **Farmingdale** | [`me_farmingdale`](src/me_farmingdale/README.md) | Kennebec (24670) | `DONE` | Vector — 2024 (CivicPlus) | 784 | — | ~34% (100% inside) |
+| **Etna** | [`me_etna`](src/me_etna/README.md) | Penobscot (23865) | `DONE` | Vector (CAD) — Perry Land Surveying 2022 (`1"=400'`) | 790 | 15,071.4 | 94.8% ALAND (99.73% inside); 786/790 linked, 779 at 2026 roll, 99.72% non-util val |
+| **Exeter** | [`me_exeter`](src/me_exeter/README.md) | Penobscot (24110) | `DONE` | Vector (CAD) — Plisga & Day 2026 (`1"=500'/200'`) | 836 | 23,823.5 | 96.5% ALAND (99.79% inside); 845/850 accts, 99.92% non-util val; 16 M09 holes removed |
+| **Farmingdale** | [`me_farmingdale`](src/me_farmingdale/README.md) | Kennebec (24670) | `DONE` | Vector — April 2026 (33 sheets + Index) | 1,293 | 6,787.1 | 94.4% ALAND (100% inside); FY27 roll 1,025/1,454 accts (70.5%), 70.3% non-CMP val |
 | **Frenchville** | [`me_frenchville`](src/me_frenchville/README.md) | Aroostook (26735) | `DONE` | Vector PDF / GeoPDF | 1,012 | 17,697.6 | 1007/1029 IDs (97.86%); 0 invalid, 0 overlaps >1 m2; $101.89M exact $0 diff; 346 ac outside TIGER gen... |
 | **Garland** | [`me_garland`](src/me_garland/README.md) | Penobscot (27190) | `DONE` | Scanned raster PDF | 1,107 | 22,608.8 | 944/968 (97.52%) |
 | **Grand Isle** | [`me_grandisle`](src/me_grandisle/README.md) | Aroostook (28590) | `DONE` | Vector PDF / GeoPDF | 616 | 22,000.2 | 519/616 map/lot (84.3%), 523 owners (84.9%), 437 deeds (70.9%); 0 invalid in PostGIS, 0 overlaps (0.0 m2); no online commitment book; 28/1 ve... |
@@ -53,11 +53,11 @@ All towns are in Maine. Boundary reference is the Census 2024 TIGER cousub
 | **Harmony** | [`me_harmony`](src/me_harmony/README.md) | Somerset (31355) | `DONE` | Scanned raster PDF | 869 | 20,706.6 | 858/1011 non-utility (84.87%) (88.0% val); 0 invalid, 0 overlaps >1 m2; 97.9% labeled; 16-12/16-13 inverted vs book; 153... |
 | **Haynesville** | [`me_haynesville`](src/me_haynesville/README.md) | Aroostook (32195) | `DONE` | Vector PDF / GeoPDF | 257 | 26,263.1 | 210/210 non-utility (100.0%) (100.0% val); 0 invalid, 0 overlaps (0.000 m2); exact penny match ($18.78M); IoU 0.9796 vs ... |
 | **Jackman** | [`me_jackman`](src/me_jackman/README.md) | Somerset (35345) | `DONE` | Scanned raster PDF | 1,254 | 24,046.9 | 600/1007 (59.58%) (66.4% val); 0 invalid, 0 overlaps >1 m2; 407 unlinked accts (mostly dense M3-M6) + ~800 a... |
-| **Kenduskeag** | [`me_kenduskeag`](src/me_kenduskeag/README.md) | Penobscot (36325) | `DONE` | Raster (300 dpi grayscale) — Sewall 1973 / upd. 2025 | 692 | — | 96.0% ALAND (100% inside) |
+| **Kenduskeag** | [`me_kenduskeag`](src/me_kenduskeag/README.md) | Penobscot (36325) | `DONE` | Raster (300 dpi 1-bit) — Hamlin July 2026 | 707 | 10,292.8 | 96.0% ALAND (100% inside); 2026 roll 834/855 accts (97.54%), 98.45% val (+15 splits) |
 | **Lagrange** | [`me_lagrange`](src/me_lagrange/README.md) | Penobscot (37760) | `PARTIAL` | Scanned raster PDF | 766 | 30,751.3 | 370/661 accts (55.98%); Pass-2 needed for Woodman Tract & crowded village lots |
 | **Lee** | [`me_lee`](src/me_lee/README.md) | Penobscot (38530) | `DONE` | Scanned raster PDF | 1,061 | 22,859.6 | 830/1223 accts (67.87%); 32-yr gap (1992-93 maps vs 2025 roll); post-1993 splits unmapped |
-| **Leeds** | [`me_leeds`](src/me_leeds/README.md) | Androscoggin (38565) | `DONE` | Raster (grayscale scan) — James W. Sewall, 1"=500' | 2,183 | — | ~93% (100% inside) |
-| **Livermore** | [`me_livermore`](src/me_livermore/README.md) | Androscoggin (40665) | `DONE` | Raster (mixed 1-bit/RGB) — O'Donnell 2025 | 3,511 | — | 95.5% / ~100% land (100% inside) |
+| **Leeds** | [`me_leeds`](src/me_leeds/README.md) | Androscoggin (38565) | `DONE` | Raster (1-bit CCITT) — Sewall Aug 2026 | 3,224 | 23,492.9 | 91.7% ALAND (100% inside); FY27 roll 1,019/1,700 mappable (59.9%), 49.5% val |
+| **Livermore** | [`me_livermore`](src/me_livermore/README.md) | Androscoggin (40665) | `DONE` | Raster+Vector — O'Donnell 2026 (45 sheets) | 2,539 | 24,089.5 | 100.1% ALAND (100% inside); 2026 CAMA 1,334/1,862 accts (71.6%), 72.1% val |
 | **Lowell** | [`me_lowell`](src/me_lowell/README.md) | Penobscot (41435) | `PARTIAL` | Scanned raster PDF | 521 | 20,332.1 | 520/631 accts (82.41%); 111 tiny shoreline camp & post-2021 lots remaining for follow-up |
 | **Mattawamkeag** | [`me_mattawamkeag`](src/me_mattawamkeag/README.md) | Penobscot (44270) | `DONE` | Scanned raster PDF | 750 | 19,340.7 | 494/661 RE accts (74.74%) |
 | **Medway** | [`me_medway`](src/me_medway/README.md) | Penobscot (45005) | `DONE` | Scanned raster PDF | 837 | 22,430.0 | 809/910 accts (88.90%) |
@@ -66,43 +66,43 @@ All towns are in Maine. Boundary reference is the Census 2024 TIGER cousub
 | **Millinocket** | [`me_millinocket`](src/me_millinocket/README.md) | Penobscot (45810) | `DONE` | Scanned raster PDF | 2,363 | 5,325.6 | 1748/2501 accts (69.9%); R02/R03 southern peninsula (~2,147 ac) open; 80 KTP-* MHP pads unmapped |
 | **Milo** | [`me_milo`](src/me_milo/README.md) | Piscataquis (46020) | `DONE` | KMZ | 1,712 | 20,351.0 | 1681/1712 polys (1685 owned) |
 | **Monson** | [`me_monson`](src/me_monson/README.md) | Piscataquis (46580) | `DONE` | ArcGIS FeatureServer | 1,098 | 29,596.8 | 1041/1047 (99.43%) |
-| **Montville** | [`me_montville`](src/me_montville/README.md) | Waldo (46790) | `DONE` | Raster (grayscale scan) — Austin Engineering 2021 (`1"=200'`) | 1,153 | — | 91.3% land (98.95% inside) |
+| **Montville** | [`me_montville`](src/me_montville/README.md) | Waldo (46790) | `DONE` | Raster scan — Austin 2021 + MDIFW WMA | 1,148 | 26,256.9 | 96.2% ALAND (99.0% inside); 2026 roll 1,058/1,092 accts (96.9%), 98.3% non-util val |
 | **Moose River** | [`me_mooseriver`](src/me_mooseriver/README.md) | Somerset (47140) | `PARTIAL` | Scanned raster PDF | — | — | 2026 roll complete (249 accts, $38.95M exact); maps truncated server-side — c... |
-| **Morrill** | [`me_morrill`](src/me_morrill/README.md) | Waldo (47245) | `DONE` | Vector (GeoPDF) — CAI / ArcMap GeoPDF 2024 | 591 | — | 93.8% (99.2% inside) |
+| **Morrill** | [`me_morrill`](src/me_morrill/README.md) | Waldo (47245) | `DONE` | Vector (GeoPDF) — CAI / ArcMap GeoPDF 2024 | 591 | 10,240.6 | 93.8% ALAND (99.2% inside); 2026 roll 601/606 non-util (99.2%), 99.97% val; 22 seams healed |
 | **New Canada** | [`me_newcanada`](src/me_newcanada/README.md) | Aroostook (48575) | `DONE` | Vector PDF / GeoPDF | 302 | 22,698.3 | 301/302 owners (99.67%), 295/302 deeds; 0 invalid, 0 overlaps >0.01 m2; 0.997 IoU vs NMGIS sample; no online commitme... |
 | **New Portland** | [`me_newportland`](src/me_newportland/README.md) | Somerset (49205) | `DONE` | Scanned raster PDF | 1,612 | 26,260.3 | 865/1161 (74.50%) (76.8% val); 0 invalid, 0 overlaps >1 m2; 296 unlinked accts (leader-line/sliver/ON/open M... |
-| **Newfield** | [`me_newfield`](src/me_newfield/README.md) | York (48750) | `DONE` | Raster (RGB scan) — O'Donnell 1977 | 2,094 | — | ~95% (99.99% inside) |
-| **Newport** | [`me_newport`](src/me_newport/README.md) | Penobscot (49065) | `DONE` | Vector (outlined text) — QGIS Vector 2025 (`1"=500'/100'`) | 2,183 | — | 77.0% (99.59% inside) |
+| **Newfield** | [`me_newfield`](src/me_newfield/README.md) | York (48750) | `DONE` | Raster (RGB scan) — O'Donnell 1977 / M39 2025 | 3,344 | 19,863.8 | 96.2% ALAND (100% inside); 2026 roll 1,379/1,768 accts (78.0%), 78.1% val |
+| **Newport** | [`me_newport`](src/me_newport/README.md) | Penobscot (49065) | `DONE` | Vector (outlined text) — QGIS Vector 2025 (`1"=500'/100'`) | 2,183 | 18,213.7 | 77.0% ALAND (99.6% inside); 2026-27 roll 2,306/2,308 accts (99.91%), 100.0% val; exact-only join |
 | **Oakfield** | [`me_oakfield`](src/me_oakfield/README.md) | Aroostook (54385) | `PARTIAL` | Scanned raster PDF | 1,314 | 18,832.3 | 439/755 (58.15%; 61.14% avail) (63.4% val); 0 invalid, 0 overlaps >0.05 m2; missing Maps 09 (24 accts) & 22A (13 accts); ... |
 | **Orient** | [`me_orient`](src/me_orient/README.md) | Aroostook (55435) | `DONE` | Scanned raster PDF | 312 | 22,648.7 | 299/446 lots (67.0%; 311/312 polys); 0 invalid, 0 overlaps (0.0 m2); 99.78% of land ex-lakes; 134 unclosed/small l... |
 | **Otis** | [`me_otis`](src/me_otis/README.md) | Hancock (55890) | `DONE` | ArcGIS FeatureServer | 1,041 | 16,430.0 | 1040/1040 (100.00%) (100.0% val); 0 invalid, 0 overlaps >1 m2; 100% accounts/value/tax ($220.93M / $2.34M) reco... |
-| **Otisfield** | [`me_otisfield`](src/me_otisfield/README.md) | Oxford (55960) | `DONE` | Raster (mixed 1-bit/RGB) — O'Donnell 1969 | 1,263 | — | ~95% (99.96% inside) |
+| **Otisfield** | [`me_otisfield`](src/me_otisfield/README.md) | Oxford (55960) | `DONE` | Raster (mixed 1-bit/RGB) — O'Donnell 2026 | 3,029 | 23,574.8 | 92.3% ALAND (99.95% inside); FY27 roll 1,358/1,953 mapped (69.5%), 71.7% val |
 | **Palmyra** | [`me_palmyra`](src/me_palmyra/README.md) | Somerset (56520) | `DONE` | KML | 1,369 | 24,838.1 | 1291/1447 accts (89.2%) |
 | **Parkman** | [`me_parkman`](src/me_parkman/README.md) | Piscataquis (56765) | `DONE` | Scanned raster PDF | 1,261 | 27,519.1 | 776/945 RE accts (82.12%) |
-| **Parsonsfield** | [`me_parsonsfield`](src/me_parsonsfield/README.md) | York (56870) | `DONE` | Raster (faint scan) — O'Donnell 1976 | — | — | ~35% / ~99% (100% inside) |
+| **Parsonsfield** | [`me_parsonsfield`](src/me_parsonsfield/README.md) | York (56870) | `DONE` | Raster (scanned 1970) — 2025 Tax Maps (37 panels) | 3,727 | 20,224.3 | 53.7% ALAND (100% clipped); 2026 roll 1,133/1,800 accts (62.9%), 70.6% val |
 | **Passadumkeag** | [`me_passadumkeag`](src/me_passadumkeag/README.md) | Penobscot (57045) | `DONE` | Scanned raster PDF | 352 | 13,963.0 | 358/358 RE accts (100.00%) |
-| **Pittston** | [`me_pittston`](src/me_pittston/README.md) | Kennebec (59110) | `DONE` | Vector — O'Donnell 1975 / updated 2025 | 1,391 | — | ~90% (100% inside) |
+| **Pittston** | [`me_pittston`](src/me_pittston/README.md) | Kennebec (59110) | `DONE` | Official GIS — Parcel_Poly2026.gpkg (Apr 2026) | 1,658 | 20,069.5 | 97.5% ALAND (99.99% inside); FY27 roll 1,727/1,743 accts (99.1%), 99.6% non-util val |
 | **Portage Lake** | [`me_portagelake`](src/me_portagelake/README.md) | Aroostook (60300) | `DONE` | Scanned raster PDF | 970 | 17,323.9 | 465/704 (66.1%) (66.9% val); 0 invalid, 0 overlaps (0.00 m2); 239 unlinked incl. $4.52M 02-on 1-A & $960.5... |
-| **Prospect** | [`me_prospect`](src/me_prospect/README.md) | Waldo (61210) | `DONE` | Vector (GeoPDF) — ArcGIS Pro 2026 GeoPDF | 603 | — | 99.6% land (99.89% inside) |
+| **Prospect** | [`me_prospect`](src/me_prospect/README.md) | Waldo (61210) | `DONE` | Vector (GeoPDF) — ArcGIS Pro 2026 GeoPDF | 603 | 11,528.3 | 99.6% land (99.89% inside); 2025 roll (latest online) 617/620 (99.5%), 99.95% non-util val |
 | **Rome** | [`me_rome`](src/me_rome/README.md) | Kennebec (63835) | `DONE` | ArcGIS FeatureServer | 1,739 | 15,741.7 | 1670/1677 (99.58%) |
 | **Roxbury** | [`me_roxbury`](src/me_roxbury/README.md) | Oxford (64185) | `DONE` | Scanned raster PDF | 1,028 | 26,000.3 | 399/1028 labeled (93.6% area; no roll online); No commitment book online; small inset lots need label pass if roll obtained |
 | **Sangerville** | [`me_sangerville`](src/me_sangerville/README.md) | Piscataquis (65865) | `DONE` | Scanned raster PDF | 1,174 | 23,525.8 | 1072/1263 RE accts (84.88%) |
 | **Sebec** | [`me_sebec`](src/me_sebec/README.md) | Piscataquis (66950) | `DONE` | Vector PDF / GeoPDF | 979 | 21,786.2 | 747/817 (91.43%) |
 | **Shirley** | [`me_shirley`](src/me_shirley/README.md) | Piscataquis (68140) | `PARTIAL` | Scanned raster PDF | 259 | 34,651.6 | 189/398 accts (47.49%); 18-yr gap (2007 scans vs 2025 roll); faint-line rural tracts merged into 03-0... |
 | **Smithfield** | [`me_smithfield`](src/me_smithfield/README.md) | Somerset (69155) | `DONE` | ArcGIS FeatureServer | 936 | 12,614.2 | 961/987 (97.37%) |
-| **Somerville** | [`me_somerville`](src/me_somerville/README.md) | Lincoln (69645) | `DONE` | Vector — Northern Geomantics 2024 | 407 | — | ~70% (100% inside) |
+| **Somerville** | [`me_somerville`](src/me_somerville/README.md) | Lincoln (69645) | `DONE` | Vector (GeoPDF) — Northern Geomantics 2024 | 541 | 13,752.2 | 98.0% ALAND (99.35% inside); 2026-27 roll 535/554 accts (96.6%), 98.5% non-util val |
 | **St. Albans** | [`me_stalbans`](src/me_stalbans/README.md) | Somerset (64850) | `DONE` | Vector PDF / GeoPDF | 2,125 | 28,300.0 | 1657/1916 (86.48%) (88.2% val); 0 invalid, 0 overlaps >1 m2; 4 unsplit world-gap polys (M08-42A, M17-9, M05-2... |
-| **Stetson** | `me_stetson` | Penobscot (74055) | `DONE` | Raster (1-bit CCITT) — O'Donnell 1976 / upd. 2014 (`1"=500'/100'`) | 1,024 | — | 97.7% land (100% inside) |
-| **Stockton Springs** | [`me_stocktonsprings`](src/me_stocktonsprings/README.md) | Waldo (74475) | `DONE` | Vector (GeoPDF) — ArcGIS GeoPDF 2025 | 1,535 | — | 95.4% land (99.86% inside) |
-| **Temple** | [`me_temple`](src/me_temple/README.md) | Franklin (75980) | `DONE` | Raster (1-bit CCITT) — Acme/Mitchell 1976→2005 | 705 | — | ~99.9% (100% inside) |
+| **Stetson** | [`me_stetson`](src/me_stetson/README.md) | Penobscot (74055) | `DONE` | Raster (1-bit CCITT) — O'Donnell 1976 / upd. 2014 | 1,030 | 21,895.4 | 97.7% ALAND (100% inside); 2026-27 roll 992/1,041 accts (95.3%), 96.7% non-util val |
+| **Stockton Springs** | [`me_stocktonsprings`](src/me_stocktonsprings/README.md) | Waldo (74475) | `DONE` | Vector (GeoPDF) — ArcGIS GeoPDF 2025 | 1,535 | 11,985.5 | 95.4% land (99.86% inside); 2026 roll 1,635/1,642 (99.6%), 99.97% val |
+| **Temple** | [`me_temple`](src/me_temple/README.md) | Franklin (75980) | `DONE` | Raster (1-bit CCITT) — Acme/Mitchell 1976→2005 (13 sheets) | 879 | 22,702.8 | 99.9% ALAND (100% inside); 2026 CAMA 562/703 accts (79.9%), 76.7% val |
 | **Van Buren** | [`me_vanburen`](src/me_vanburen/README.md) | Aroostook (78570) | `DONE` | Scanned raster PDF | 1,757 | 18,800.6 | 1070/1345 (79.55%) (81.8% val); 0 invalid, 0 overlaps (0.0 m2); 95.1% of roll acres; $65.47M exact penny matc... |
 | **Vienna** | [`me_vienna`](src/me_vienna/README.md) | Kennebec (79025) | `DONE` | Scanned raster PDF | 690 | 13,930.6 | 382/625 accts (61.1%, 2018 roll); 8-yr gap (2018 book vs 2026 maps); request newer book from ClerkTax@Viennamai... |
-| **Waldo** | `me_waldo` | Waldo (79480) | `DONE` | Raster (grayscale scan) — O'Donnell 1977 / upd. 2026 | 688 | — | 99.3% (100% inside) |
+| **Waldo** | [`me_waldo`](src/me_waldo/README.md) | Waldo (79480) | `DONE` | Raster (grayscale scan) — O'Donnell 1977 / upd. 2026 | 611 | 12,293.5 | 99.5% ALAND (100% inside); 2026 roll 588/593 accts (99.2%), 99.7% non-pipeline val |
 | **Wellington** | [`me_wellington`](src/me_wellington/README.md) | Piscataquis (81405) | `DONE` | Scanned raster PDF | 602 | 23,034.5 | 398/503 RE accts (79.13%) |
 | **Weston** | [`me_weston`](src/me_weston/README.md) | Aroostook (83785) | `DONE` | Scanned raster PDF | 690 | 16,310.5 | 549/661 RE (83.06%) (87.4% val); 0 invalid, 0 overlaps (0.0000 m2); 94.34% of taxed ac (lakes open); 112 unlin... |
 | **Willimantic** | [`me_willimantic`](src/me_willimantic/README.md) | Piscataquis (85710) | `PARTIAL` | Scanned raster PDF | 573 | 25,398.8 | 309/480 (64.38%) (68.8% val); 0 invalid, 0 overlaps >1 m2; 171 unlinked (mostly M19-26 cottages), ~2k ac P/... |
-| **Windsor** | [`me_windsor`](src/me_windsor/README.md) | Kennebec (86165) | `DONE` | Raster (1-bit CCITT) — O'Donnell 1976, AutoCAD plot | 2,969 | — | ~67% (100% inside) |
-| **Winterport** | [`me_winterport`](src/me_winterport/README.md) | Waldo (86760) | `DONE` | Vector — Aerial Survey & Photo 2023 | 2,190 | — | 91.0% land (99.9999% inside) |
+| **Windsor** | [`me_windsor`](src/me_windsor/README.md) | Kennebec (86165) | `DONE` | Raster (1-bit CCITT) — 2025 Tax Maps (17 sheets) | 2,340 | 18,910.5 | 85.3% ALAND (100% inside); FY27 roll 1,146/1,687 accts (67.9%), 78.3% val |
+| **Winterport** | [`me_winterport`](src/me_winterport/README.md) | Waldo (86760) | `DONE` | Vector — Aerial Survey & Photo 2023 | 2,194 | 21,246.2 | 93.4% ALAND (100% inside); 2027 roll 2,099/2,197 (95.5%), 2023 roll 98.1% |
 
 ---
 
