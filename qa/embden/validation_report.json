@@ -1,0 +1,208 @@
+{
+  "town": "Embden",
+  "county_geoid": "23025",
+  "cosbidfp": "2302523410",
+  "source_url": "https://embden.maine.gov/town-departments/tax-collector/tax-maps/",
+  "commitment_url": "https://embden.maine.gov/wp-content/uploads/2026/09/2026-RE-Commitment-Book.pdf",
+  "maps_count": 35,
+  "feature_count": 1614,
+  "exact_primary_matches": 1485,
+  "loose_primary_matches": 1,
+  "unmatched_labeled": 61,
+  "unlabeled_faces": 67,
+  "tax_roll_records": 1534,
+  "tax_roll_reconciled_exact": true,
+  "tax_accounts_linked": 1530,
+  "tax_accounts_linked_pct": 99.74,
+  "secondary_links_by_type": {
+    "building_only_on": 13,
+    "parent_split": 69,
+    "unsplit_sibling_label": 10,
+    "same_key_additional": 1
+  },
+  "missing_tax_accounts_count": 4,
+  "missing_tax_accounts_sample": [
+    {
+      "account": 1508,
+      "key": "34-12-2",
+      "raw": "034-012-002",
+      "acres": 1.46,
+      "owner": "BITHER, MARK H. REVOCABLE CONVERTIBLE"
+    },
+    {
+      "account": 1089,
+      "key": "9-50",
+      "raw": "009-050",
+      "acres": 0.74,
+      "owner": "FERRARI, KARL T"
+    },
+    {
+      "account": 1617,
+      "key": "34-12-2-1",
+      "raw": "034-012-002-001",
+      "acres": 1.46,
+      "owner": "LORENZ, FONDA LORENZ, MITCHELL"
+    },
+    {
+      "account": 1601,
+      "key": null,
+      "raw": null,
+      "acres": null,
+      "owner": "New England Clean"
+    }
+  ],
+  "tiger_area_ac": 27814.69,
+  "parcel_union_ac": 24903.67,
+  "sum_calcacres": 24920.29,
+  "tax_roll_total_acres": 23718.91,
+  "iou_vs_tiger": 0.88277,
+  "tiger_covered_pct": 88.87,
+  "invalid_geoms": 0,
+  "empty_geoms": 0,
+  "overlap_pairs_gt_0_5m2": 0,
+  "overlaps_sample": [],
+  "interior_holes_gt_10m2": [
+    {
+      "parcelid": "6-47-5",
+      "hole_m2": 3145.4,
+      "hole_ac": 0.78
+    },
+    {
+      "parcelid": "12-10",
+      "hole_m2": 3840.9,
+      "hole_ac": 0.95
+    },
+    {
+      "parcelid": "22-UNL-3",
+      "hole_m2": 2389.0,
+      "hole_ac": 0.59
+    },
+    {
+      "parcelid": "24-UNL-0",
+      "hole_m2": 199.2,
+      "hole_ac": 0.05
+    },
+    {
+      "parcelid": "24-UNL-0",
+      "hole_m2": 228.3,
+      "hole_ac": 0.06
+    },
+    {
+      "parcelid": "24-UNL-0",
+      "hole_m2": 181.6,
+      "hole_ac": 0.04
+    },
+    {
+      "parcelid": "24-UNL-0",
+      "hole_m2": 248.1,
+      "hole_ac": 0.06
+    },
+    {
+      "parcelid": "24-UNL-0",
+      "hole_m2": 202.1,
+      "hole_ac": 0.05
+    },
+    {
+      "parcelid": "24-UNL-0",
+      "hole_m2": 182.5,
+      "hole_ac": 0.05
+    },
+    {
+      "parcelid": "24-UNL-0",
+      "hole_m2": 282.8,
+      "hole_ac": 0.07
+    },
+    {
+      "parcelid": "24-UNL-0",
+      "hole_m2": 154.6,
+      "hole_ac": 0.04
+    },
+    {
+      "parcelid": "24-UNL-0",
+      "hole_m2": 221.5,
+      "hole_ac": 0.05
+    },
+    {
+      "parcelid": "24-UNL-0",
+      "hole_m2": 184.8,
+      "hole_ac": 0.05
+    },
+    {
+      "parcelid": "24-UNL-0",
+      "hole_m2": 250.5,
+      "hole_ac": 0.06
+    },
+    {
+      "parcelid": "24-UNL-0",
+      "hole_m2": 504.1,
+      "hole_ac": 0.12
+    },
+    {
+      "parcelid": "24-UNL-0",
+      "hole_m2": 183.4,
+      "hole_ac": 0.05
+    },
+    {
+      "parcelid": "24-UNL-0",
+      "hole_m2": 176.1,
+      "hole_ac": 0.04
+    },
+    {
+      "parcelid": "24-UNL-0",
+      "hole_m2": 143.6,
+      "hole_ac": 0.04
+    },
+    {
+      "parcelid": "24-UNL-0",
+      "hole_m2": 186.8,
+      "hole_ac": 0.05
+    },
+    {
+      "parcelid": "24-UNL-0",
+      "hole_m2": 549.3,
+      "hole_ac": 0.14
+    },
+    {
+      "parcelid": "24-UNL-0",
+      "hole_m2": 174.3,
+      "hole_ac": 0.04
+    },
+    {
+      "parcelid": "24-UNL-0",
+      "hole_m2": 526.5,
+      "hole_ac": 0.13
+    },
+    {
+      "parcelid": "24-UNL-0",
+      "hole_m2": 585.8,
+      "hole_ac": 0.14
+    },
+    {
+      "parcelid": "24-UNL-0",
+      "hole_m2": 282.9,
+      "hole_ac": 0.07
+    },
+    {
+      "parcelid": "24-UNL-0",
+      "hole_m2": 201.7,
+      "hole_ac": 0.05
+    },
+    {
+      "parcelid": "24-UNL-0",
+      "hole_m2": 284.5,
+      "hole_ac": 0.07
+    },
+    {
+      "parcelid": "24-UNL-0",
+      "hole_m2": 285.5,
+      "hole_ac": 0.07
+    }
+  ],
+  "area_ratio_tax_ge_0_5ac": {
+    "n": 1286,
+    "median": 0.9997,
+    "within_10pct": 81.3,
+    "within_20pct": 87.4,
+    "within_35pct": 90.1
+  }
+}
