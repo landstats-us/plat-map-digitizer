@@ -151,7 +151,7 @@ def _snap_parcels_utm(items: list[dict], cousub_utm, close_r: float = 4.5, snap_
             parts.append(Polygon(p.exterior, keep_h))
         g2 = _mp_prec(union_all(parts, grid_size=grid), grid)
         g2 = _mp_prec(
-            g2.buffer(close_r, join_style=2, mitre_limit=1.6).buffer(-close_r, join_style=2, mitre_limit=1.6),
+            g2.buffer(close_r, join_style=2, mitre_limit=2.5).buffer(-close_r, join_style=2, mitre_limit=2.5),
             grid,
         )
         g2 = _mp_prec(intersection(g2, town, grid_size=grid), grid) if g2 else g
@@ -182,7 +182,7 @@ def _snap_parcels_utm(items: list[dict], cousub_utm, close_r: float = 4.5, snap_
         for idx in idxs:
             g = cur[idx]
             cand = _mp_prec(
-                intersection(g.buffer(1.0, join_style=2, mitre_limit=1.5), town, grid_size=grid),
+                intersection(g.buffer(1.0, join_style=2, mitre_limit=2.5), town, grid_size=grid),
                 grid,
             )
             if cand is None:
@@ -206,7 +206,98 @@ def _snap_parcels_utm(items: list[dict], cousub_utm, close_r: float = 4.5, snap_
             flush=True,
         )
 
-    # Step 3: drop ALL fake residual interior holes (keep ONLY real enclaves)
+    # Step 3: fill ALL non-road/non-rail trapped gaps & slivers (<= 4.0 ac) plus
+    # any parcel-surrounded hairline corner cracks (<= 300 m2, >= 60% parcel contact)
+    # so adjacent parcels fit together tightly without touching roads or rail corridors.
+    roads = [g for _, g in G.load_edges_utm("road")]
+    rails = [g for _, g in G.load_edges_utm("rail")]
+    road_u = _mp_prec(union_all([r.buffer(12.0) for r in roads], grid_size=grid), grid) if roads else None
+    rail_u = _mp_prec(union_all([r.buffer(12.0) for r in rails], grid_size=grid), grid) if rails else None
+    cur_u = _mp_prec(union_all(cur, grid_size=grid), grid)
+    gap_all = _mp_prec(difference(town, cur_u, grid_size=grid), grid) if cur_u is not None else None
+
+    if gap_all is not None and not gap_all.is_empty:
+        nrg = gap_all
+        if road_u is not None:
+            nrg = _mp_prec(difference(nrg, road_u, grid_size=grid), grid)
+        if rail_u is not None and nrg is not None:
+            nrg = _mp_prec(difference(nrg, rail_u, grid_size=grid), grid)
+
+        fill_targets = []
+        if nrg is not None and not nrg.is_empty:
+            for gp in nrg.geoms:
+                if gp.area <= 16187.0:  # <= 4.0 ac: streams, ponds, match-line cracks, slivers
+                    fill_targets.append(gp)
+
+        # Also catch tiny corner-bevel / hairline cracks (<= 300 m2) enclosed mostly by parcels
+        ct_all = STRtree(cur)
+        for gp in gap_all.geoms:
+            if gp.area <= 300.0:
+                p_len = gp.exterior.length
+                if p_len <= 0:
+                    continue
+                touch_len = sum(
+                    gp.boundary.intersection(cur[j].boundary).length
+                    for j in ct_all.query(gp.buffer(0.5))
+                    if cur[j].distance(gp) <= 0.5
+                )
+                if touch_len / p_len >= 0.60:
+                    fill_targets.append(gp)
+
+        filled_count = 0
+        filled_area = 0.0
+        if fill_targets:
+            # Deduplicate overlapping targets (when a tiny crack is in both lists)
+            targets_u = _mp_prec(union_all(fill_targets, grid_size=grid), grid)
+            ct_fill = STRtree(cur)
+            for gp in (targets_u.geoms if targets_u is not None else []):
+                if gp.area < 0.2:
+                    continue
+                nb = [j for j in ct_fill.query(gp.buffer(1.5)) if cur[j].distance(gp) <= 1.5]
+                if not nb:
+                    continue
+                if len(nb) == 1:
+                    idx = nb[0]
+                    merged = _mp_prec(union_all([cur[idx], gp], grid_size=grid), grid)
+                    if merged is not None:
+                        cur[idx] = merged
+                        filled_count += 1
+                        filled_area += gp.area
+                else:
+                    # Partition gp strictly across its touching neighbors via progressive growth
+                    rem = gp
+                    for step in (1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0):
+                        if rem is None or rem.is_empty or rem.area < 0.2:
+                            break
+                        # Prefer parcel with longer shared boundary contact on final catch-all
+                        nb_order = sorted(
+                            nb,
+                            key=lambda j: (0 if items[j]["lot"] else 1, -cur[j].boundary.intersection(rem.boundary).length),
+                        )
+                        for idx in nb_order:
+                            if rem is None or rem.is_empty or rem.area < 0.2:
+                                break
+                            claim = _mp_prec(intersection(cur[idx].buffer(step, join_style=2, mitre_limit=2.5), rem, grid_size=grid), grid)
+                            if claim is not None and not claim.is_empty:
+                                merged = _mp_prec(union_all([cur[idx], claim], grid_size=grid), grid)
+                                if merged is not None:
+                                    cur[idx] = merged
+                                    rem = _mp_prec(difference(rem, claim, grid_size=grid), grid)
+                    if rem is not None and not rem.is_empty and rem.area >= 0.2:
+                        # Assign tiny leftover inside gp to nearest touching neighbor
+                        rp = rem.representative_point()
+                        best = min(nb, key=lambda j: cur[j].distance(rp))
+                        merged = _mp_prec(union_all([cur[best], rem], grid_size=grid), grid)
+                        if merged is not None:
+                            cur[best] = merged
+                    filled_count += 1
+                    filled_area += gp.area
+        print(
+            f"  closed {filled_count} non-road gaps/slivers (+{filled_area / 4046.8564224:.1f} ac)",
+            flush=True,
+        )
+
+    # Step 4: drop ALL fake residual interior holes (keep ONLY real enclaves)
     # and enforce strict zero overlap
     pts2 = [g.representative_point() for g in cur]
     pt_tree2 = STRtree(pts2)
@@ -260,7 +351,7 @@ def run():
         lbl_path = os.path.join(C.WORK_DIR, f"map_{s}.labels.json")
         labels = json.load(open(lbl_path)) if os.path.exists(lbl_path) else {}
         tr = georef[s]
-        sheet_mask = Polygon(priors["sheets"][s]["polygon_epsg26919"]).buffer(45.0).intersection(cousub_utm)
+        sheet_mask = Polygon(priors["sheets"][s]["polygon_epsg26919"]).buffer(160.0).intersection(cousub_utm)
         for p in data["parcels"]:
             ext = _tx_ring(p["rings"][0], tr)
             holes = [_tx_ring(hr, tr) for hr in p["rings"][1:]]
@@ -373,6 +464,7 @@ def run():
         wgs_items.append((item, mp))
 
     # Resolve any tiny sliver overlaps introduced by 7-dp quantization (smallest-first wins)
+    # Do NOT re-run set_precision on the trimmed result before saving so overlaps stay literally 0.
     wgs_order = sorted(range(len(wgs_items)), key=lambda i: (0 if wgs_items[i][0]["lot"] else 1, wgs_items[i][1].area))
     wgs_placed = []
     wgs_final = [None] * len(wgs_items)
@@ -382,9 +474,9 @@ def run():
             wt = STRtree(wgs_placed)
             hits = [wgs_placed[k] for k in wt.query(g) if wgs_placed[k].intersects(g)]
             if hits:
-                uh = G.to_multipolygon(make_valid(set_precision(union_all(hits, grid_size=1e-7), 1e-7)))
+                uh = G.to_multipolygon(make_valid(union_all(hits)))
                 if uh is not None:
-                    g2 = G.to_multipolygon(G.clean_wgs84(difference(g, uh, grid_size=1e-7)))
+                    g2 = G.to_multipolygon(make_valid(difference(g, uh)))
                     if g2 is not None and not g2.is_empty:
                         g = g2
         wgs_final[idx] = g
