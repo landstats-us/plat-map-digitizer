@@ -1,0 +1,94 @@
+{
+  "town": "Cambridge",
+  "county_geoid": "23025",
+  "cosbidfp": "2302509655",
+  "n_parcels": 402,
+  "invalid": 0,
+  "empty": 0,
+  "total_vertices": 36521,
+  "interior_holes": 11,
+  "overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.0,
+  "total_acres": 11267.97,
+  "town_acres": 12400.79,
+  "coverage_pct": 90.86,
+  "containment_pct": 100.0,
+  "with_lot": 402,
+  "with_taxacres": 390,
+  "linked_parcels": 398,
+  "linked_accounts": 400,
+  "total_real_accounts": 461,
+  "pct_accounts_linked": 86.77,
+  "linked_value": 43341892,
+  "total_roll_value": 49700572,
+  "pct_value_linked": 87.21,
+  "area_ratio_stats": {
+    "n": 390,
+    "median": 0.9766,
+    "p10": 0.6334,
+    "p90": 1.4802,
+    "within_25pct": 69.23
+  },
+  "by_sheet": {
+    "1": {
+      "parcels": 30,
+      "acres": 623.11,
+      "labeled": 30,
+      "linked": 30
+    },
+    "2": {
+      "parcels": 49,
+      "acres": 155.97,
+      "labeled": 49,
+      "linked": 48
+    },
+    "3": {
+      "parcels": 23,
+      "acres": 768.32,
+      "labeled": 23,
+      "linked": 23
+    },
+    "4": {
+      "parcels": 107,
+      "acres": 2593.88,
+      "labeled": 107,
+      "linked": 106
+    },
+    "5": {
+      "parcels": 41,
+      "acres": 1831.46,
+      "labeled": 41,
+      "linked": 40
+    },
+    "6": {
+      "parcels": 32,
+      "acres": 1078.94,
+      "labeled": 32,
+      "linked": 31
+    },
+    "7": {
+      "parcels": 51,
+      "acres": 1179.33,
+      "labeled": 51,
+      "linked": 51
+    },
+    "8": {
+      "parcels": 12,
+      "acres": 1262.8,
+      "labeled": 12,
+      "linked": 12
+    },
+    "9": {
+      "parcels": 45,
+      "acres": 1359.27,
+      "labeled": 45,
+      "linked": 45
+    },
+    "10": {
+      "parcels": 12,
+      "acres": 414.82,
+      "labeled": 12,
+      "linked": 12
+    }
+  }
+}
