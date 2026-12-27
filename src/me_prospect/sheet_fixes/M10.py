@@ -72,8 +72,8 @@ RECOVERED_FACES = [
     ("7", "7", 0.31, False, (1693.2, 1117.8),
      "Recovered from label '7' / gray leader dot '0.31 AC' sitting inside lot 8"),
     # 11 Z-hooked secondary parcel pieces (verified via black Misc_Lines hooks)
-    ("60-61", "p/o 60-61", 0.88, True, (1919.8, 1098.4),
-     "North of Ferry Rd (raw id=2); contains '0.88 AC' label, Z-hooked across Ferry Rd to lot 60-61"),
+    ("60-61", "p/o 60-61", None, True, (1919.8, 1098.4),
+     "North of Ferry Rd (raw id=2); '0.88 AC' label lives here (recorded on main 60-61), Z-hooked across Ferry Rd"),
     ("60-61", "p/o 60-61", None, True, (1889.1, 1127.4),
      "Narrow strip inset in lot 62, Z-hooked to lot 60-61"),
     ("29", "p/o 29", None, True, (950.1, 171.0),
@@ -118,7 +118,15 @@ RAW_OVERRIDES = {
         "note": "Map '0.70 AC' attached via gray leader dot",
     },
     "16": {
-        "note": "Labeled '16' on map with no acreage, not in 2025 roll; Z-hook connects to lot 16-1 (acct 618, 2.20 ac)",
+        "lot_canon": "16-1",
+        "lot_raw": "p/o 16",
+        "is_partial": True,
+        "note": (
+            "Labeled '16' on map with no acreage, absent from 2025 roll; explicit black Z-hook "
+            "(Misc_Lines[261]) connects directly to lot 16-1 (Babich, Andrew, acct 618, 2.20 ac). "
+            "Deed review advised: 16-1 alone is 2.08 ac (combined 3.46 ac vs 2.20 ac); adjacent "
+            "17 is 0.33 ac vs 2.00 ac (B4914P315/B3999P80 vs B2026P198)."
+        ),
     },
     "43": {
         "note": "Excludes Harriman/Ferry Cemetery carve-out (0.503 ac, unnumbered exempt cemetery); Z-hooked to riverfront p/o 43",
@@ -224,6 +232,9 @@ def build_verified():
         note = ""
         if lot_raw in RAW_OVERRIDES:
             ov = RAW_OVERRIDES[lot_raw]
+            lot_canon = ov.get("lot_canon", lot_canon)
+            lot_raw = ov.get("lot_raw", lot_raw)
+            is_partial = ov.get("is_partial", is_partial)
             map_acres = ov.get("map_acres", map_acres)
             note = ov.get("note", note)
         parcels.append({

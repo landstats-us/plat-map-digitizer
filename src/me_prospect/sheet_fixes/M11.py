@@ -98,10 +98,32 @@ def _utm_acres(poly: Polygon, tf: dict) -> float:
     return abs(Polygon(ext, holes).area) / 4046.8564224
 
 
+def _prune_spikes(ring: list[list[float]]) -> list[list[float]]:
+    if len(ring) < 5:
+        return ring
+    pts = list(ring[:-1])
+    changed = True
+    while changed and len(pts) >= 4:
+        changed = False
+        n = len(pts)
+        for i in range(n):
+            a = pts[(i - 1) % n]
+            b = pts[i]
+            c = pts[(i + 1) % n]
+            d1 = ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** 0.5
+            d2 = ((c[0] - b[0]) ** 2 + (c[1] - b[1]) ** 2) ** 0.5
+            d3 = ((c[0] - a[0]) ** 2 + (c[1] - a[1]) ** 2) ** 0.5
+            if d1 > 2.0 and d2 > 2.0 and d3 < 1.0:
+                del pts[i]
+                changed = True
+                break
+    return pts + [pts[0]]
+
+
 def _poly_to_rings(poly: Polygon) -> list[list[list[float]]]:
-    rings = [[[round(x, 2), round(y, 2)] for x, y in poly.exterior.coords]]
+    rings = [_prune_spikes([[round(x, 2), round(y, 2)] for x, y in poly.exterior.coords])]
     for h in poly.interiors:
-        rings.append([[round(x, 2), round(y, 2)] for x, y in h.coords])
+        rings.append(_prune_spikes([[round(x, 2), round(y, 2)] for x, y in h.coords]))
     return rings
 
 

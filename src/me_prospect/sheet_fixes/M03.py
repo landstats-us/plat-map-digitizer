@@ -22,9 +22,11 @@ Key findings on M03:
      hook across the 645' line to '36-1' (6.93 ac, Timothy Rego, 13.6 ac taxed; sum = 13.89 ac, 1.02x).
      Reassigned lot_canon='36-1', lot_raw='36-3', is_partial=True, in_roll_2025=True.
   5. Note: Map 3 also has 3 multi-part lots already extracted cleanly:
-       - lot 1 (State of Maine, 266 ac): 3 raw parts (1, p/o 1 north, p/o 1 south) + 3 recovered = 6 parts.
-       - lot 10 (Sawtelle, 20 ac): 2 parts (10, p/o 10 across P/O 10-9-1 RR).
+       - lot 1 (State of Maine, 266 ac): 3 raw parts + 4 recovered (incl. 29.70 ac Marsh River /
+         Colson Stream buffer face#35 tied by 3 Misc_Lines hooks) = 7 parts on Map 3.
+       - lot 10 (Sawtelle, 20 ac): 2 parts (10, p/o 10 across P/O 10-9-1 CMP corridor).
        - lot 41 (Clements, 83 ac): 2 parts (41, p/o 41 across Carley Brook).
+     Unlotted white face#141 (13.31 ac) south of Fort Knox Rd is Aroostook Railroad ROW (excluded).
 """
 from __future__ import annotations
 
@@ -124,18 +126,29 @@ RECOVERED_FACES = [
             "(possible CMP/lot 32 boundary overlap)."
         ),
     },
+    {
+        "seed": (860.0, 260.0),
+        "lot_canon": "1",
+        "lot_raw": "p/o 1 (Marsh River buffer)",
+        "is_partial": True,
+        "note": (
+            "Recovered white Marsh River / Colson Stream buffer corridor (face#35, 29.70 ac, "
+            "0% Water fill); tied to lot 1 by 3 Misc_Lines parcel hooks and independently "
+            "labeled P/O 3-1 on Map 6."
+        ),
+    },
 ]
 
 # Extra notes for multi-part or high-discrepancy existing parcels.
 EXISTING_NOTES = {
-    "1": "Multi-part State of Maine parcel (266 ac total across Map 3, Map 9, and Map 12).",
-    "10": "Multi-part parcel split by P/O 10-9-1 RR; 9.87 + 16.28 = 26.15 ac vs 20.0 ac taxed (1.31x).",
+    "1": "Multi-part State of Maine parcel (266 ac total across Map 3 [7 parts, 121.63 ac], Map 6, Map 8, Map 9, Map 11 [98.69 ac], and Map 12).",
+    "10": "Multi-part parcel split by P/O 10-9-1 CMP corridor; 9.87 + 16.28 = 26.15 ac vs 20.0 ac taxed (1.31x).",
     "41": "Multi-part parcel split by Carley Brook; 43.46 + 46.81 = 90.27 ac vs 83.0 ac taxed (1.09x).",
     "3": "Clean single-label vector polygon; GIS 15.21 ac vs 8.40 ac taxed (1.81x, historic acreage diff).",
     "15": "Clean single-label vector polygon; GIS 1.16 ac vs 0.61 ac taxed (1.91x, historic acreage diff).",
     "11": "Clean single-label vector polygon; GIS 27.22 ac vs 19.0 ac taxed (1.43x, historic acreage diff).",
     "43": "Clean single-label vector polygon; GIS 1.28 ac vs 1.90 ac taxed (0.68x, historic acreage diff).",
-    "17-1": "Extends onto Map 4 ('P/O 3-17-1'); 44.39 ac on Map 3 vs 132.0 ac total taxed.",
+    "17-1": "44.39 ac on Map 3 (Map 4's 'P/O 3-17-1' 27.00 ac lies completely inside M03); 132.0 ac roll figure appears historic/pre-subdivision.",
     "19": "Part of Harriman cluster; GIS 11.29 ac + 2.30 ac hooked wedge = 13.59 ac vs 4.67 ac taxed.",
     "12": "0 ac / $0 value CMP corridor parcel (extends onto Maps 4, 9, 10).",
     "10-2": "0 ac / $0 value CMP corridor parcel.",

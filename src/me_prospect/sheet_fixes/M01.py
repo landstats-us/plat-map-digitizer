@@ -17,8 +17,10 @@ Fixes applied on top of M01.raw_polys.json:
 4. Preserve all other 77 clean polygons verbatim from M01.raw_polys.json, verify zero
    overlaps / zero outside parcels / zero road ROWs / zero water channels, and add
    concise audit notes on >25% area discrepancies and multi-part parcels.
-   - Note: unlabeled ~52 ft x 882 ft corridor (1.0450 ac) south of 31-4/31 and
-     1086' ROW (1.1820 ac) between 35-1/36 are intentionally excluded as ROW strips.
+   - Note: 1086' ROW (1.1820 ac) between 35-1/36 is intentionally excluded as ROW.
+   - Recovered unlabeled 52' x 882' strip (1.0450 ac) south of 31-4/31 as p/o 28:
+     Misc_Lines[1] and [2] form a split 'Z' parcel hook linking it across the 53.1'
+     29/35-2 edge to p/o 28 (deed review advised: B886P82 vs B3507P290).
 """
 from __future__ import annotations
 
@@ -193,6 +195,27 @@ def main() -> None:
         ),
     })
 
+    # Recover unlabeled 1.0450-ac strip south of 31-4/31 linked to p/o 28 via split Z-hook (Misc_Lines[1]/[2])
+    p_strip31 = _find_face_containing(faces, 1492.6, 610.8)
+    p_strip31_ac = _poly_utm_acres(p_strip31, tf)
+    p_strip31_rp = p_strip31.representative_point()
+    parcels.append({
+        "id": 0,
+        "lot_canon": "28",
+        "lot_raw": "p/o 28 (hooked strip)",
+        "map_acres": None,
+        "calc_acres_utm": round(p_strip31_ac, 4),
+        "is_partial": True,
+        "in_roll_2025": "28" in exp_lots,
+        "rep_pt": [round(p_strip31_rp.x, 2), round(p_strip31_rp.y, 2)],
+        "rings": _poly_rings(p_strip31),
+        "note": (
+            "Recovered unlabeled 52'x881' strip south of 31-4/31 (no 'ROW' label); "
+            "Misc_Lines[1]/[2] form a split 'Z' parcel hook across the 29/35-2 edge to p/o 28. "
+            "Flag for deed review (1-28/1-35-1 share B886P82 vs 1-35-2 B3507P290)."
+        ),
+    })
+
     # Compute combined area per lot_canon and annotate >25% discrepancies and multi-part lots
     by_lot: dict[str, list[dict]] = {}
     for p in parcels:
@@ -203,15 +226,23 @@ def main() -> None:
             "Main parcel is 5.1941 ac vs 5.19 AC map/roll (+0.1%). A separate 2.9169-ac strip "
             "south of 19-2 is linked by a 'Z' parcel hook (combined 8.1110 ac, +56.3% vs roll)."
         ),
+        "24": (
+            "Area mismatch: calc 1.9135 ac vs map/roll 2.5 AC (-23.5% / ratio 0.765). "
+            "Cleanly bounded by N Searsport Rd, 23, 20, and 19-1 (440' frontage x ~197' depth)."
+        ),
+        "24-1": (
+            "Area mismatch: calc 1.9599 ac vs map/roll 2.5 AC (-21.6% / ratio 0.784). "
+            "Cleanly bounded by N Searsport Rd, 24, 20, and 19-1 (432' x ~197' measured)."
+        ),
         "27": (
             "Area mismatch: calc 105.9598 ac vs map/roll 150.0 AC (-29.4%). Polygon is visually "
             "complete inside Prospect bounds (Coastal Mountains Land Trust, $0 exempt); no "
             "missing portion on Map 1 — likely historical/estimated assessed acreage."
         ),
         "28": (
-            "Two-part lot (28: 5.2772 ac + p/o 28: 67.7420 ac = 73.0192 ac vs 71.0 AC map/roll, "
-            "+2.8%). Note: legacy 'Z' parcel hook also appears on line to lot 29 (different owner "
-            "in 2025 roll — Reynolds, Alfred, 25.0 AC vs Tripp, Kendal D for 28)."
+            "Three-part lot (28: 5.2772 ac + p/o 28: 67.7420 ac + hooked strip south of 31-4/31: "
+            "1.0450 ac = 74.0642 ac vs 71.0 AC map/roll, +4.3%). Legacy 'Z' hook also appears on "
+            "line to lot 29 (different owner in 2025 roll — Reynolds, Alfred, 25.0 AC)."
         ),
         "30": (
             "Two-part lot split by lot 30-2 and Wagner Rd (30: 27.4369 ac + p/o 30: 15.5155 ac "
@@ -320,7 +351,7 @@ def main() -> None:
     overlay = img.copy()
     for p in parcels:
         pts = np.array([[x * sc, y * sc] for x, y in p["rings"][0]], dtype=np.int32)
-        if p["lot_raw"] in ("21", "p/o 19-1 (hooked)"):
+        if p["lot_raw"] in ("21", "p/o 19-1 (hooked)", "p/o 28 (hooked strip)"):
             col = (255, 160, 0)       # cyan-blue = newly recovered
         elif p["is_partial"]:
             col = (220, 180, 70)      # teal/blue = p/o multi-part

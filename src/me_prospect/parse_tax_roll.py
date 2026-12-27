@@ -138,7 +138,10 @@ def _parse_account_block(block: list, acct: int, page: int, start_y: float) -> d
     tot_val = _col_val(top, 444, 520)
     tax_amt = _col_val(top, 520, 610, as_float=True)
 
-    owner1 = " ".join(w[4] for w in sorted(top, key=lambda z: z[0]) if 80 <= w[0] < 220).strip()
+    owner1 = " ".join(
+        w[4] for w in sorted(top, key=lambda z: z[0])
+        if 80 <= w[0] < 220 and not (w[2] >= 210 and re.match(r"^-?[\d,]+(?:\.\d{2})?$", w[4]))
+    ).strip()
 
     left_words = [w for w in rest if w[0] < 206]
     mid_words = [w for w in rest if 206 <= w[0] < 330]

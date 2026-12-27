@@ -32,7 +32,7 @@ All towns are in Maine. Boundary reference is the Census 2024 TIGER cousub
 | **Livermore** | [`me_livermore`](src/me_livermore/README.md) | Androscoggin (40665) | O'Donnell 2025 | Raster (mixed 1-bit/RGB) | 3,511 | 100% | 95.5% / ~100% land² |
 | **Winterport** | [`me_winterport`](src/me_winterport/README.md) | Waldo (86760) | Aerial Survey & Photo 2023 | Vector | 2,190 | 99.9999% | 91.0% land |
 | **Belmont** | [`me_belmont`](src/me_belmont/README.md) | Waldo (04125) | ArcMap GeoPDF 2026 | Raster+GeoPDF (300 dpi color) | 639 | 100%⁴ | 95.5% land⁴ |
-| **Prospect** | [`me_prospect`](src/me_prospect/README.md) | Waldo (61210) | ArcGIS Pro 2026 GeoPDF | Vector (GeoPDF) | 605 | 99.89%⁵ | 96.8% land⁵ |
+| **Prospect** | [`me_prospect`](src/me_prospect/README.md) | Waldo (61210) | ArcGIS Pro 2026 GeoPDF | Vector (GeoPDF) | 603 | 99.89%⁵ | 99.6% land⁵ |
 | **Morrill** | [`me_morrill`](src/me_morrill/README.md) | Waldo (47245) | CAI / ArcMap GeoPDF 2024 | Vector (GeoPDF) | 591 | 99.2%⁶ | 93.8%⁶ |
 | **Waldo** | `me_waldo` | Waldo (79480) | O'Donnell 1977 / upd. 2026 | Raster (grayscale scan) | 688 | 100% | 97.5%⁴ |
 
@@ -46,9 +46,10 @@ official `Index_2026.pdf` sheet union (`98.90%` vs TIGER 2024, which shifts
 ⁵ Prospect's 12 ArcGIS Pro 3.6.1 GeoPDFs carry embedded `/VP`
 `/Measure /Subtype /GEO` viewports in Maine East State Plane feet
 (`0.0024–0.2793 m` affine fit residual in EPSG:26919). Polygons are kept
-unclipped against TIGER 2024's generalized town line (`99.8941%` containment,
-`96.8%` of `ALAND`), linking 617/620 map/lot accounts (`99.52%`) and `99.95%`
-of real-estate parcel value (`$107.52M / $107.57M` excluding town-wide CMP
+unclipped against TIGER 2024's generalized town line (`99.8928%` containment,
+`99.6%` of `ALAND` after cross-sheet `P/O 10-9-1`, `P/O 3-1`, and `P/O 8-9`
+recovery), linking 617/620 map/lot accounts (`99.52%`) and `99.95%` of
+real-estate parcel value (`$107.52M / $107.57M` excluding town-wide CMP
 utility account `01-99`).
 
 ⁶ Morrill's 11 CAI Technologies GeoPDFs (April 2024) are pure born-digital

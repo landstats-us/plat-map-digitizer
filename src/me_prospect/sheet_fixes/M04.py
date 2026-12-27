@@ -18,6 +18,9 @@ Fixes applied on top of M04.raw_polys.json:
 3. Verify all remaining 34 polygons, confirm zero overlaps, zero 'Parcels (Outside)'
    / road / Penobscot River bleed, preserve exact transform and vp_ydown verbatim,
    and note significant calc_acres_utm vs map_acres/taxacres discrepancies.
+   - Note: white L-shaped box face[116] (38.06 ac, labeled '(Stockton Springs)',
+     eastbound Misc_Lines hook d[191]) sits inside TIGER Prospect but is taxed by
+     Stockton Springs; intentionally excluded.
 """
 from __future__ import annotations
 
@@ -179,9 +182,9 @@ def main() -> None:
             )
         elif pid == 32 and lot_canon == "5":
             extra_note = (
-                "Contains 0.2295-ac cutout hole labeled 'TOWER' (preserved as hole; "
-                "American Tower sub-acct 04-05-00-99 / 3.0 taxacres listed in missing_roll_lots); "
-                "map label reads '5.00 AC (?)'"
+                "Contains 0.2295-ac cutout hole labeled 'TOWER' (American Tower sub-acct "
+                "04-05-00-99 / 3.0 taxacres linked as secondary on 4-5); map label reads "
+                "'5.00 AC (?)'; SMOLK family sum 5 + 5-3 + 5-4 = 68.56 vs 69.87 ac roll (0.981x)."
             )
         elif lot_canon == "4-1":
             extra_note = "Map label '26.1 AC' likely predates 4.94-ac split of 4-2 (20.4+4.94=25.34)"

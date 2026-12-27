@@ -14,8 +14,11 @@ viewport) and applies the audited fixes for M05:
 4. Merge the two hooked strips directly north and south of 55 (black Misc_Lines
    parcel hooks at [2080.6..2088.3, 1338.7..1348.9] and [2090.0..2097.7, 1372.2..1382.5])
    into 55 (2.307 + 2.369 + 2.597 = 7.273 AC vs 7.60 AC roll).
-5. Preserve 27 and 27-3 as separate polygons (both exist as distinct 2025 roll
-   accounts) and document their parcel hook / '(w/ 5-27-3)' relationship in note.
+5. Merge lot 27 ('(w/ 5-27-3)', 71.145 ac, $0 acct 167, deed B4913P240) into
+   lot 27-3 (7.875 ac, 68.3 ac roll acct 168, deed B4913P240) following the
+   black Misc_Lines parcel hook at [1829.3..1838.9, 1256.8..1261.9]. Combined
+   area = 79.02 ac geo vs 68.3 ac roll (1.157x). clip_merge.py rolls acct 167
+   onto 5-27-3 as a secondary account.
 6. Document 13-1 (drawn and labeled '13-1 / 0 AC (?)' on Map 5, absent from 2025 roll),
    5-2 ('0 AC (?)' on Map 5, $0 / null-acre roll account), and exempt Clark Cemetery
    cutout (unlabeled, not in roll, excluded).
@@ -241,12 +244,23 @@ def build_verified():
     parcels: list[dict] = []
     for rp in raw["parcels"]:
         lc = rp["lot_canon"]
+        lot_raw_val = rp["lot_raw"]
+        is_part_val = bool(rp["is_partial"])
         poly = Polygon(rp["rings"][0], rp["rings"][1:])
         map_acres = rp["map_acres"]
         calc_ac = rp["calc_acres_utm"]
         note = ""
 
-        if lc == "8-2":
+        if lc == "27":
+            lc = "27-3"
+            lot_raw_val = "27 (w/ 5-27-3)"
+            is_part_val = True
+            map_acres = None
+            note = (
+                "Labeled '(w/ 5-27-3)' on Map 5; merged into 5-27-3 following Misc_Lines black "
+                "parcel hook and shared deed B4913P240 (acct 167 rolled onto 5-27-3 as secondary)."
+            )
+        elif lc == "8-2":
             # Raw extractor caught '17' and '0.23 AC' inside 8-2 due to callout placement
             map_acres = 10.9
             note = (
@@ -276,16 +290,10 @@ def build_verified():
                 f"parcel hooks) into 55: calc_acres_utm {old_ac:.3f} -> {calc_ac:.3f} AC "
                 f"(vs 7.60 AC map/roll)."
             )
-        elif lc == "27":
-            note = (
-                "Labeled '(w/ 5-27-3)' on Map 5; linked by Misc_Lines parcel hook to lot 27-3. "
-                "Kept separate from 27-3 because 5-27 is a distinct 2025 roll account "
-                "(account 167, taxacres=null, total_value=0)."
-            )
         elif lc == "27-3":
             note = (
-                "Linked by Misc_Lines parcel hook to lot 27 ('w/ 5-27-3'); roll lists 68.3 AC "
-                "under 27-3 (combined 27 + 27-3 calc_acres_utm = 78.957 AC)."
+                "Merged with hooked lot 27 ('w/ 5-27-3', shared deed B4913P240; acct 167 "
+                "secondary): combined 78.957 ac UTM / 79.020 ac geo vs 68.3 AC roll (1.157x)."
             )
         elif lc == "13-1":
             note = (
@@ -310,10 +318,10 @@ def build_verified():
         parcels.append({
             "id": len(parcels),
             "lot_canon": lc,
-            "lot_raw": rp["lot_raw"],
+            "lot_raw": lot_raw_val,
             "map_acres": map_acres,
             "calc_acres_utm": round(float(calc_ac), 4),
-            "is_partial": bool(rp["is_partial"]),
+            "is_partial": is_part_val,
             "in_roll_2025": bool(lc and lc in exp_lots),
             "rep_pt": [round(rpt.x, 2), round(rpt.y, 2)],
             "rings": _poly_to_rings(poly),
@@ -340,14 +348,15 @@ def build_verified():
         ),
     })
 
-    # Validate geometry integrity: valid, no duplicate lot_canon, no significant overlaps
+    # Validate geometry integrity: valid, no duplicate non-partial lot_canon, no significant overlaps
     lot_seen = set()
     geoms = []
     for p in parcels:
         lc = p["lot_canon"]
-        if lc in lot_seen:
-            raise AssertionError(f"Duplicate lot_canon: {lc}")
-        lot_seen.add(lc)
+        if not p["is_partial"]:
+            if lc in lot_seen:
+                raise AssertionError(f"Duplicate lot_canon: {lc}")
+            lot_seen.add(lc)
         g = Polygon(p["rings"][0], p["rings"][1:])
         assert g.is_valid and g.area > 0, f"Invalid polygon for {lc}: {g.is_valid}"
         geoms.append((lc, g))
@@ -366,10 +375,16 @@ def build_verified():
 
     present_roll = {p["lot_canon"] for p in parcels if p["in_roll_2025"]}
     missing_lots = sorted(exp_lots - present_roll)
-    missing_roll_lots = [
-        {"lot": lot, "reason": MISSING_SUB_ACCOUNT_REASONS.get(lot, "Missing from map")}
-        for lot in missing_lots
-    ]
+    missing_roll_lots = []
+    for lot in missing_lots:
+        if lot == "27":
+            reason = (
+                "Merged into 5-27-3 (black Misc_Lines hook, '(w/ 5-27-3)', shared deed "
+                "B4913P240; acct 167 attached as secondary in clip_merge.py)."
+            )
+        else:
+            reason = MISSING_SUB_ACCOUNT_REASONS.get(lot, "Missing from map")
+        missing_roll_lots.append({"lot": lot, "reason": reason})
 
     counts = {
         "polys": len(parcels),

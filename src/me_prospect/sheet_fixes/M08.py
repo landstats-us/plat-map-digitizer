@@ -5,8 +5,8 @@ Recovers three valid in-map 'Parcels' layer partial polygons dropped by extract_
      Brings lot 17-2 from 8.1392 ac to 15.5982 ac (vs 17.7 ac roll, ratio 0.88).
   2. p/o 8-9  (4.2014 ac): falsely matched PO_OTHER_MAP_RE even though '8' is Map 8.
      White in-map fill, linked to lot 9 via parcel hook pair across the map.
-  3. p/o 9    (2.6753 ac): unlabeled white in-map triangle south of railroad corridor
-     P/O 10-9-1 at the southern neatline, linked to lot 9 via parcel hook pair.
+  3. p/o 9    (2.6753 ac): unlabeled white in-map triangle south of CMP transmission
+     corridor P/O 10-9-1 at the southern neatline, linked to lot 9 via parcel hook pair.
 
 All 39 baseline polygons are retained after auditing geometry, labels, acreages,
 and verifying zero overlap with 'Parcels (Outside)', roads, or water.
@@ -67,18 +67,19 @@ RECOVERED_SPECS = [
         "is_partial": True,
         "map_acres": None,
         "note": (
-            "Recovered from Parcels layer; unlabeled white in-map triangle south of railroad "
-            "corridor P/O 10-9-1 at the southern neatline, linked to lot 9 by parcel hook pair."
+            "Recovered from Parcels layer; unlabeled white in-map triangle south of CMP "
+            "transmission corridor P/O 10-9-1 at the southern neatline, linked to lot 9 "
+            "by parcel hook pair."
         ),
     },
 ]
 
 BASELINE_NOTES = {
-    "p/o 1": "Split across railroad corridor P/O 10-9-1; linked to lot 1 by parcel hook pair.",
-    "p/o 4": "Split across railroad corridor P/O 10-9-1; linked to lot 4 by parcel hook pair.",
-    "p/o 5": "Split across railroad corridor P/O 10-9-1; linked to lot 5 by parcel hook pair.",
-    "p/o 6": "Split across railroad corridor P/O 10-9-1; linked to lot 6 by parcel hook pair.",
-    "p/o 7": "Split across railroad corridor P/O 10-9-1; linked to lot 7 by parcel hook pair.",
+    "p/o 1": "Split across CMP transmission corridor P/O 10-9-1; linked to lot 1 by parcel hook pair.",
+    "p/o 4": "Split across CMP transmission corridor P/O 10-9-1; linked to lot 4 by parcel hook pair.",
+    "p/o 5": "Split across CMP transmission corridor P/O 10-9-1; linked to lot 5 by parcel hook pair.",
+    "p/o 6": "Split across CMP transmission corridor P/O 10-9-1; linked to lot 6 by parcel hook pair.",
+    "p/o 7": "Split across CMP transmission corridor P/O 10-9-1; linked to lot 7 by parcel hook pair.",
     "17": "Map prints '97.0 AC (?)'; GIS area is 138.85 ac after excluding p/o 17-2.",
     "5": "Verified against blue parcel lines; GIS total with p/o 5 (9.84 ac) exceeds 5.0 ac roll.",
     "4": "Verified against blue parcel lines; GIS total with p/o 4 (57.13 ac) exceeds 42.0 ac roll.",

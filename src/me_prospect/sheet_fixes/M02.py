@@ -15,7 +15,7 @@ Fixes applied on top of M02.raw_polys.json:
      43.5 ac map/tax) connected by parcel hooks across Partridge Rd and Hatch Rd:
        - Middle segment between Hatch Rd and Partridge Rd (17.9277 ac UTM)
        - Southwest segment south of Hatch Rd to Stockton Springs line (5.4744 ac UTM)
-     Combined 3-part area = 42.2104 ac UTM (0.97x of 43.5 ac map/tax).
+     Combined 3-part area = 42.2136 ac UTM (0.97x of 43.5 ac map/tax).
   6. Repair degenerate 0-area self-intersection pinch vertices on lots '4-1'
      and '9' via make_valid (keeping largest polygon; area change < 1e-4 pt^2).
 
@@ -102,9 +102,20 @@ def _largest_valid_poly(poly: Polygon) -> Polygon:
     return max(polys, key=lambda p: p.area)
 
 
+def _dedup_ring(coords) -> list[list[float]]:
+    out = []
+    for x, y in coords:
+        pt = [round(x, 2), round(y, 2)]
+        if not out or pt != out[-1]:
+            out.append(pt)
+    if len(out) >= 2 and out[0] != out[-1]:
+        out.append(list(out[0]))
+    return out
+
+
 def _poly_to_rings(poly: Polygon) -> list[list[list[float]]]:
-    ext = [[round(x, 2), round(y, 2)] for x, y in poly.exterior.coords]
-    holes = [[[round(x, 2), round(y, 2)] for x, y in h.coords] for h in poly.interiors]
+    ext = _dedup_ring(poly.exterior.coords)
+    holes = [_dedup_ring(h.coords) for h in poly.interiors]
     return [ext] + holes
 
 
