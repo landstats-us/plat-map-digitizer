@@ -1,0 +1,145 @@
+{
+  "town": "Milo",
+  "state": "ME",
+  "county": "Piscataquis",
+  "county_geoid": "23021",
+  "cosbidfp": "2302146020",
+  "source_kind": "official_kmz_plus_commitment_pdf",
+  "kmz_url": "https://4a1b1e2a-906f-4969-8e26-d6a9ca3c78df.filesusr.com/ugd/85f57f_fb8e8813dca446a8ac48051235e8bc2b.kmz?dn=MiloParcels.kmz",
+  "kmz_kml_timestamp": "2026-03-25",
+  "commitment_url": "https://www.maineassessment.com/_files/ugd/85f57f_e202455444ff474098f02adb4e2cf907.pdf",
+  "commitment_totals_exact_match": true,
+  "parcels_total": 1712,
+  "dissolved_split_parcels": 75,
+  "included_island_parcels": 1,
+  "duplicate_parcelids": 0,
+  "invalid_geoms": 0,
+  "empty_geoms": 0,
+  "tiny_parcel_holes_lt5m2": 0,
+  "pairwise_overlaps_gt0_01m2": 5,
+  "pairwise_overlaps_gt1m2": 0,
+  "pairwise_overlaps_gt5m2": 0,
+  "max_overlap_m2": 0.0283,
+  "tiger_boundary_ac": 21716.2,
+  "ref_town_ac": 21734.2,
+  "parcel_sum_ac": 20334.77,
+  "parcel_union_ac": 20334.77,
+  "parcels_inside_tiger_ac": 20330.59,
+  "parcels_inside_tiger_pct": 93.62,
+  "parcels_outside_tiger_ac": 4.18,
+  "all_layers_inside_tiger_ac": 21661.08,
+  "all_layers_inside_tiger_pct": 99.75,
+  "uncovered_tiger_edge_ac": 55.12,
+  "roll_matched": 1681,
+  "roll_accounts_total": 1780,
+  "roll_only_with_acres_or_land_count": 18,
+  "roll_only_with_acres_or_land_sample": [
+    {
+      "account": 15,
+      "map_lot": "001-100",
+      "acres": null
+    },
+    {
+      "account": 109,
+      "map_lot": "002-058",
+      "acres": 7.0
+    },
+    {
+      "account": 668,
+      "map_lot": "008-005-000-014",
+      "acres": 4.33
+    },
+    {
+      "account": 669,
+      "map_lot": "008-005-000-015",
+      "acres": 26.96
+    },
+    {
+      "account": 673,
+      "map_lot": "008-005-000-019",
+      "acres": 2.05
+    },
+    {
+      "account": 674,
+      "map_lot": "008-005-000-020",
+      "acres": 6.88
+    },
+    {
+      "account": 675,
+      "map_lot": "008-005-000-021",
+      "acres": 26.2
+    },
+    {
+      "account": 744,
+      "map_lot": "008-041-012",
+      "acres": 1.3
+    },
+    {
+      "account": 1005,
+      "map_lot": "014-003",
+      "acres": 0.06
+    },
+    {
+      "account": 1006,
+      "map_lot": "014-004",
+      "acres": 0.03
+    },
+    {
+      "account": 1182,
+      "map_lot": "014-180-099",
+      "acres": 0.51
+    },
+    {
+      "account": 1269,
+      "map_lot": "015-044-099",
+      "acres": 0.2
+    },
+    {
+      "account": 1336,
+      "map_lot": "015-103-099",
+      "acres": null
+    },
+    {
+      "account": 1430,
+      "map_lot": "018-007-099",
+      "acres": 0.46
+    },
+    {
+      "account": 1719,
+      "map_lot": "021-032-099",
+      "acres": 0.13
+    },
+    {
+      "account": 1797,
+      "map_lot": "005-039-002-002",
+      "acres": 7.83
+    },
+    {
+      "account": 1844,
+      "map_lot": "007-011-007",
+      "acres": 0.61
+    },
+    {
+      "account": 1848,
+      "map_lot": "019-063",
+      "acres": 0.69
+    }
+  ],
+  "owned_kmz_only": 4,
+  "unowned_or_special": 27,
+  "with_owner": 1685,
+  "with_mailing_addr": 1681,
+  "with_situs_addr": 1682,
+  "with_total_value": 1685,
+  "with_tax_2025": 1681,
+  "with_book": 1640,
+  "with_sale_date": 934,
+  "with_taxacres": 1684,
+  "sum_land_value": 23278700,
+  "sum_building_value": 84009300,
+  "sum_exempt_value": 24853400,
+  "sum_net_assess": 82434600,
+  "commitment_final_net_assess": 94229400,
+  "net_assess_delta_vs_commitment": -11794800,
+  "qa_plot": "/mnt/big2/home/tjwebb/workspace/landstats/plat-map-digitizer/qa/milo/final_parcels_vs_tiger.png"
+}
