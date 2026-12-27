@@ -1,0 +1,171 @@
+{
+  "town": "Oakfield",
+  "state": "ME",
+  "cosbidfp": "2300354385",
+  "tax_year": 2020,
+  "tiger_town_acres": 22965.9,
+  "n_sheets_digitized": 27,
+  "missing_online_sheets": [
+    "9",
+    "22A"
+  ],
+  "n_parcels": 1314,
+  "n_invalid": 0,
+  "n_empty": 0,
+  "n_with_lot": 704,
+  "n_linked_primary": 433,
+  "n_distinct_accounts_linked": 439,
+  "n_roll_accounts_with_maplot_excl_99": 755,
+  "account_coverage_pct": 58.15,
+  "account_coverage_avail_sheets_pct": 61.14,
+  "value_coverage_pct": 63.38,
+  "tax_coverage_pct": 63.38,
+  "sum_calcacres": 18832.3,
+  "union_coverage_of_town_pct": 81.95,
+  "containment_in_tiger_pct": 100.0,
+  "area_ratio_n": 335,
+  "area_ratio_median": 0.912,
+  "area_ratio_within_0.5_2.0_pct": 75.8,
+  "overlap_pairs_gt_0.05m2": 0,
+  "sum_overlap_m2": 0.0,
+  "max_overlap_m2": 0.0,
+  "total_interior_holes": 323,
+  "sliver_holes_lt_150m2": 0,
+  "by_map": {
+    "1": {
+      "polys": 106,
+      "linked": 22,
+      "acres": 2460.7
+    },
+    "2": {
+      "polys": 41,
+      "linked": 11,
+      "acres": 1961.4
+    },
+    "3": {
+      "polys": 56,
+      "linked": 6,
+      "acres": 1942.1
+    },
+    "4": {
+      "polys": 164,
+      "linked": 29,
+      "acres": 2028.6
+    },
+    "5": {
+      "polys": 50,
+      "linked": 22,
+      "acres": 2019.3
+    },
+    "6": {
+      "polys": 25,
+      "linked": 8,
+      "acres": 2279.9
+    },
+    "7": {
+      "polys": 121,
+      "linked": 18,
+      "acres": 1568.7
+    },
+    "8": {
+      "polys": 133,
+      "linked": 26,
+      "acres": 1952.3
+    },
+    "10": {
+      "polys": 58,
+      "linked": 9,
+      "acres": 826.6
+    },
+    "11": {
+      "polys": 84,
+      "linked": 15,
+      "acres": 957.1
+    },
+    "12": {
+      "polys": 14,
+      "linked": 3,
+      "acres": 401.3
+    },
+    "13": {
+      "polys": 29,
+      "linked": 21,
+      "acres": 4.9
+    },
+    "13A": {
+      "polys": 10,
+      "linked": 1,
+      "acres": 3.1
+    },
+    "14": {
+      "polys": 16,
+      "linked": 8,
+      "acres": 19.4
+    },
+    "15": {
+      "polys": 19,
+      "linked": 11,
+      "acres": 7.7
+    },
+    "16": {
+      "polys": 43,
+      "linked": 34,
+      "acres": 24.2
+    },
+    "16A": {
+      "polys": 27,
+      "linked": 14,
+      "acres": 16.3
+    },
+    "17": {
+      "polys": 53,
+      "linked": 39,
+      "acres": 25.5
+    },
+    "18": {
+      "polys": 59,
+      "linked": 33,
+      "acres": 33.9
+    },
+    "19": {
+      "polys": 11,
+      "linked": 9,
+      "acres": 21.2
+    },
+    "20": {
+      "polys": 25,
+      "linked": 13,
+      "acres": 97.0
+    },
+    "21": {
+      "polys": 16,
+      "linked": 4,
+      "acres": 92.4
+    },
+    "22": {
+      "polys": 37,
+      "linked": 18,
+      "acres": 24.3
+    },
+    "23": {
+      "polys": 38,
+      "linked": 20,
+      "acres": 20.4
+    },
+    "23A": {
+      "polys": 28,
+      "linked": 15,
+      "acres": 15.1
+    },
+    "24": {
+      "polys": 20,
+      "linked": 10,
+      "acres": 10.1
+    },
+    "25": {
+      "polys": 31,
+      "linked": 14,
+      "acres": 19.1
+    }
+  }
+}
