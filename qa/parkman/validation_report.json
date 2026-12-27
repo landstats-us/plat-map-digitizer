@@ -1,0 +1,132 @@
+{
+  "town": "Parkman",
+  "county_geoid": "23021",
+  "cosbidfp": "2302156765",
+  "n_parcels": 1261,
+  "invalid": 0,
+  "empty": 0,
+  "total_vertices": 33736,
+  "interior_holes": 22,
+  "overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.0,
+  "total_acres": 27519.14,
+  "town_acres": 29474.56,
+  "aland_acres": 28948.49,
+  "coverage_pct_total": 93.37,
+  "coverage_pct_aland": 95.06,
+  "containment_pct": 100.0,
+  "with_lot": 838,
+  "with_taxacres": 755,
+  "linked_parcels": 761,
+  "linked_accounts": 776,
+  "total_real_accounts": 945,
+  "pct_accounts_linked": 82.12,
+  "linked_value": 101975881,
+  "total_roll_value": 120621941,
+  "pct_value_linked": 84.54,
+  "area_ratio_stats": {
+    "n": 755,
+    "median": 1.0051,
+    "p10": 0.6049,
+    "p90": 1.3527,
+    "within_25pct": 72.19
+  },
+  "by_sheet": {
+    "1": {
+      "parcels": 73,
+      "acres": 2573.66,
+      "labeled": 38,
+      "linked": 33
+    },
+    "2": {
+      "parcels": 94,
+      "acres": 1753.4,
+      "labeled": 61,
+      "linked": 56
+    },
+    "3": {
+      "parcels": 50,
+      "acres": 1650.76,
+      "labeled": 42,
+      "linked": 36
+    },
+    "4": {
+      "parcels": 83,
+      "acres": 1827.57,
+      "labeled": 66,
+      "linked": 64
+    },
+    "5": {
+      "parcels": 60,
+      "acres": 1070.52,
+      "labeled": 24,
+      "linked": 22
+    },
+    "6": {
+      "parcels": 82,
+      "acres": 1932.89,
+      "labeled": 55,
+      "linked": 45
+    },
+    "7": {
+      "parcels": 55,
+      "acres": 1084.62,
+      "labeled": 20,
+      "linked": 10
+    },
+    "8": {
+      "parcels": 98,
+      "acres": 1984.58,
+      "labeled": 57,
+      "linked": 55
+    },
+    "9": {
+      "parcels": 38,
+      "acres": 1405.97,
+      "labeled": 31,
+      "linked": 30
+    },
+    "10": {
+      "parcels": 111,
+      "acres": 1930.93,
+      "labeled": 76,
+      "linked": 72
+    },
+    "11": {
+      "parcels": 79,
+      "acres": 1792.29,
+      "labeled": 60,
+      "linked": 55
+    },
+    "12": {
+      "parcels": 67,
+      "acres": 1582.3,
+      "labeled": 55,
+      "linked": 54
+    },
+    "13": {
+      "parcels": 67,
+      "acres": 1880.9,
+      "labeled": 35,
+      "linked": 30
+    },
+    "14": {
+      "parcels": 64,
+      "acres": 1473.2,
+      "labeled": 42,
+      "linked": 39
+    },
+    "15": {
+      "parcels": 112,
+      "acres": 1975.94,
+      "labeled": 89,
+      "linked": 82
+    },
+    "16": {
+      "parcels": 128,
+      "acres": 1599.5,
+      "labeled": 87,
+      "linked": 78
+    }
+  }
+}
