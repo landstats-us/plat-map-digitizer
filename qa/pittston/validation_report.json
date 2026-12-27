@@ -1,51 +1,270 @@
 {
-  "global_fit": {
-    "R": [
-      [
-        0.9999830347233487,
-        -0.005824969140048617
-      ],
-      [
-        0.005824969140048644,
-        0.9999830347233487
-      ]
-    ],
-    "t": [
-      440021.36114386865,
-      4892319.706306076
-    ],
-    "scale_m_per_ft": 0.3048,
-    "rms_m": 86.7,
-    "median_m": 17.2,
-    "rotation_deg": 0.334,
-    "n_townline_pts": 1285
+  "sources": {
+    "maps_and_gis": "Town of Pittston Official GIS 2026.04.01 (Parcel_Poly2026.gpkg, Eastern Mapping Services, updated 2026-09-29; matches 2026.04.01 Tax Map PDFs printed 2026-09-30)",
+    "gis_url": "https://drive.google.com/file/d/1JlNJgDEUWemcs2maLQL1ojwOQEQ7sZPz/view?usp=drive_web",
+    "tax_roll": "FY2027 Real Estate Tax Commitment Book (Map & Lot).pdf (Tax Date 2026-04-01, Commitment 2026-08-05, Mill Rate 11.700, 302 pp)",
+    "tax_roll_url": "https://drive.google.com/file/d/1q_qf9VfUbuujD9fLNIwgMYBvZwtoQIg2/view?usp=drive_web"
   },
-  "validity": {
-    "invalid_repaired": 0,
-    "multipart": 1
+  "commitment_reconciliation": {
+    "reconciled": true,
+    "page_mismatches": 0,
+    "account_count": 1743,
+    "printed_final_totals": {
+      "land": 133245500,
+      "building": 256502900,
+      "exempt": 34291600,
+      "total": 355456800,
+      "tax": 4158844.97
+    },
+    "parsed_totals": {
+      "land": 133245500,
+      "building": 256502900,
+      "exempt": 34291600,
+      "total": 355456800,
+      "tax": 4158844.97
+    },
+    "primary_accounts_linked": 1615,
+    "primary_value_linked": 337632440,
+    "secondary_accounts_linked": 112,
+    "secondary_value_linked": 1439180,
+    "total_accounts_linked": 1727,
+    "total_accounts_linked_pct": 99.08,
+    "total_value_linked": 339071620,
+    "total_value_linked_pct": 95.39,
+    "non_utility_accounts": 1740,
+    "non_utility_accounts_linked_pct": 99.25,
+    "non_utility_value": 340534200,
+    "non_utility_value_linked_pct": 99.57,
+    "town_wide_utility_value": 14922600,
+    "unmatched_non_utility": [
+      {
+        "tax_account": 1229,
+        "map_lot_raw": "R07-004A-001",
+        "owner": "MCLAUGHLIN, NATHAN A MCLAUGHLIN, KELLY A",
+        "acres": 2.25,
+        "total_value": 217000
+      },
+      {
+        "tax_account": 1806,
+        "map_lot_raw": "R09-030D",
+        "owner": "HENDRICKSON, BRADLEY H",
+        "acres": 92.97,
+        "total_value": 132500
+      },
+      {
+        "tax_account": 187,
+        "map_lot_raw": "R10-039-001A",
+        "owner": "GAY, JOSEPH S",
+        "acres": 2.0,
+        "total_value": 30100
+      },
+      {
+        "tax_account": 1532,
+        "map_lot_raw": "R11-034A",
+        "owner": "WAKEFIELD, ALEXANDER S",
+        "acres": 0.03,
+        "total_value": 500
+      },
+      {
+        "tax_account": 1725,
+        "map_lot_raw": "R11-071C",
+        "owner": "HINKLEY, AMISHIA",
+        "acres": 2.3,
+        "total_value": 124400
+      },
+      {
+        "tax_account": 1834,
+        "map_lot_raw": "R12-062-001",
+        "owner": "PTBC RENTALS,LLC.",
+        "acres": 3.8,
+        "total_value": 378200
+      },
+      {
+        "tax_account": 1835,
+        "map_lot_raw": "R12-062-002",
+        "owner": "PTBC RENTALS,LLC.",
+        "acres": 5.5,
+        "total_value": 48000
+      },
+      {
+        "tax_account": 1933,
+        "map_lot_raw": "R12-062-003",
+        "owner": "PTBC RENTALS, LLC",
+        "acres": 5.6,
+        "total_value": 48400
+      },
+      {
+        "tax_account": 1750,
+        "map_lot_raw": "U08-013C",
+        "owner": "MCGEE PROPERTIES, LLC.",
+        "acres": 0.43,
+        "total_value": 4100
+      },
+      {
+        "tax_account": 1849,
+        "map_lot_raw": "U13-004A",
+        "owner": "MARSTON, BLAINE E MARSTON, LINDA L",
+        "acres": 2.0,
+        "total_value": 224500
+      },
+      {
+        "tax_account": 1727,
+        "map_lot_raw": "U17-002A",
+        "owner": "RANKINS, DAVID L RANKINS, MARIE E",
+        "acres": 2.08,
+        "total_value": 177080
+      },
+      {
+        "tax_account": 1702,
+        "map_lot_raw": "U19-002-001A",
+        "owner": "MCGEE, JAIME L",
+        "acres": 2.2,
+        "total_value": 34800
+      },
+      {
+        "tax_account": 1936,
+        "map_lot_raw": "U26-001C",
+        "owner": "WELLS, SAMANTHA WELLS, CHRISTOPHER",
+        "acres": 3.0,
+        "total_value": 43000
+      }
+    ]
+  },
+  "geometry_and_topology": {
+    "raw_gpkg_features": 1703,
+    "dropped_ptype": {
+      "Road": 2,
+      "Cemetery": 11,
+      "Water": 15
+    },
+    "dropped_artifacts": [
+      {
+        "fid": 1619,
+        "map_lot": null,
+        "reason": "0.88 m2 unlabeled sliver artifact"
+      },
+      {
+        "fid": 1672,
+        "map_lot": "R-6/18-II-1",
+        "reason": "Exact pasted duplicate of R-6/18-II-1 (fid=173 matches centroid; fid=1672 overlaps R-6/9-2A & R-6/9-2)"
+      },
+      {
+        "fid": 1694,
+        "map_lot": "R-4/8",
+        "reason": "Zero-area split artifact labeled R-4/8"
+      },
+      {
+        "fid": 1712,
+        "map_lot": "R-10/39",
+        "reason": "Zero-area split artifact labeled R-10/39"
+      }
+    ],
+    "repaired_invalid_source": [
+      {
+        "fid": 911,
+        "map_lot": "R-12/59"
+      },
+      {
+        "fid": 1310,
+        "map_lot": "U-13/17"
+      }
+    ],
+    "fid_label_overrides": [
+      {
+        "fid": 280,
+        "from": "R-7/35",
+        "to": "R-7/35A",
+        "reason": "Disambiguated from duplicate R-7/35: 1.82 ac matches R07-035A (2.00 ac); fid=277 (5.25 ac) matches R07-035 (6.50 ac)"
+      },
+      {
+        "fid": 331,
+        "from": "R-7/64B",
+        "to": "R-7/64C",
+        "reason": "Disambiguated from duplicate R-7/64B: 9.61 ac matches R07-064C (10.01 ac); fid=251 (39.61 ac) matches R07-064B (37.59 ac)"
+      },
+      {
+        "fid": 459,
+        "from": "R-8/1A",
+        "to": "R-8/1B",
+        "reason": "Disambiguated from duplicate R-8/1A: 91.39 ac matches R08-001B (116.40 ac); fid=397 (2.93 ac) matches R08-001A (2.58 ac)"
+      },
+      {
+        "fid": 651,
+        "from": "R-10/19",
+        "to": "R-10/19A",
+        "reason": "Disambiguated from duplicate R-10/19: 3.70 ac matches R10-019A (4.19 ac); fid=1674 (2.04 ac) matches R10-019 (2.01 ac)"
+      },
+      {
+        "fid": 1456,
+        "from": "U-21/10C",
+        "to": "U-21/10D",
+        "reason": "Disambiguated from duplicate U-21/10C: 2.71 ac matches U21-010D (2.95 ac); fid=1459 (2.24 ac) matches U21-010C (2.20 ac)"
+      },
+      {
+        "fid": 1659,
+        "from": "R-13/14",
+        "to": "R-13/14A",
+        "reason": "Disambiguated from duplicate R-13/14: 7.66 ac matches R13-014A (7.94 ac); fid=1660 (65.30 ac) matches R13-014 (63.06 ac)"
+      }
+    ],
+    "merged_groups": 13,
+    "trimmed_overlap_slivers": [
+      {
+        "kept": "R-12/53-1",
+        "trimmed": "R-12/55-2",
+        "overlap_m2": 2.054
+      },
+      {
+        "kept": "R-12/55-4",
+        "trimmed": "R-12/55",
+        "overlap_m2": 1.175
+      },
+      {
+        "kept": "R-12/55-10",
+        "trimmed": "R-12/55",
+        "overlap_m2": 1.563
+      }
+    ],
+    "final_parcels": 1658,
+    "duplicate_parcelids": [],
+    "invalid_geoms_pre_round": 0,
+    "invalid_geoms_post_round": 0,
+    "overlaps_gt_1m2": 0,
+    "overlap_area_m2": 0.0,
+    "total_interior_holes": 5,
+    "interior_hole_slivers_lt_5m2": [],
+    "multipart_parcels": 14,
+    "match_breakdown": {
+      "exact": 1583,
+      "combined_union": 11,
+      "gis_only_no_roll_match": 16,
+      "canonical": 7,
+      "combined_partial": 1,
+      "reconciled_2026_merge": 1,
+      "roman_numeral": 12,
+      "unlabeled_gis": 27
+    }
   },
   "area_reconciliation": {
-    "n": 496,
-    "median_ratio": 1.004,
-    "mean_ratio": 2.128,
-    "median_abs_pct_err": 7.5,
-    "within_10pct": 292,
-    "within_25pct": 366,
-    "pct_within_25": 73.8
+    "n": 1615,
+    "median_ratio": 1.0,
+    "mean_ratio": 1.055,
+    "median_abs_pct_err": 6.1,
+    "within_10pct": 1074,
+    "within_25pct": 1419,
+    "pct_within_10": 66.5,
+    "pct_within_25": 87.9
   },
-  "overlaps": {
-    "overlapping_pairs": 173,
-    "overlap_acres": 166.3
-  },
-  "georeferenced": {
-    "n_features": 1391,
+  "tiger_comparison": {
     "area_method": "geodesic (GRS80 ellipsoid)",
-    "containment_pct_inside_cousub": 100.0,
-    "parcels_mostly_outside": 0,
-    "town_coverage_pct": 90.2,
-    "cousub_geodesic_m2": 86597058.77,
+    "parcel_union_acres": 20069.5,
+    "parcel_sum_acres": 20069.5,
     "cousub_geodesic_acres": 21398.6,
     "cousub_ALAND_m2": 83328106,
-    "digitized_in_town_acres": 19295.2
+    "cousub_ALAND_acres": 20590.8,
+    "acres_vs_aland_pct": 97.47,
+    "town_coverage_pct_incl_water": 93.78,
+    "tiger_containment_pct": 99.99,
+    "outside_tiger_acres": 1.59
   }
 }
