@@ -1,0 +1,63 @@
+{
+  "town": "New Canada",
+  "cosbidfp": "2300348575",
+  "county_geoid": "23003",
+  "parcel_count": 302,
+  "raw_tax_lot_polygons": 309,
+  "counts_by_map": {
+    "1": 25,
+    "2A": 82,
+    "2B": 94,
+    "2C": 69,
+    "3": 32
+  },
+  "counts_by_match": {
+    "map_face": 119,
+    "pdf_table": 182,
+    "unlabeled": 1
+  },
+  "counts_by_confidence": {
+    "high": 289,
+    "medium:nearest_unlabeled_28.3m": 1,
+    "medium:nearest_unlabeled_31.9m": 1,
+    "unlabeled": 1,
+    "verified": 10
+  },
+  "owner_populated": 301,
+  "owner_pct": 99.67,
+  "deed_populated": 295,
+  "deed_pct": 97.68,
+  "unlabeled_parcels": [
+    "3-UNL-290"
+  ],
+  "invalid_or_empty": 0,
+  "duplicate_ids": 0,
+  "duplicate_parcelids": [],
+  "overlap_pairs_gt_0_01_m2": 0,
+  "overlap_total_m2": 0.0,
+  "overlap_max_m2": 0.0,
+  "interior_sliver_holes_lt_50_m2": [],
+  "tiger_acres_prompt_ref": 23278.4,
+  "tiger_acres_postgis": 23260.14,
+  "parcel_sum_acres": 22680.92,
+  "parcel_union_acres": 22680.92,
+  "parcel_coverage_pct_of_tiger": 97.51,
+  "outside_tiger_acres": 0.0,
+  "gap_total_acres": 579.22,
+  "gap_waterbody_acres": 400.85,
+  "gap_road_row_other_acres": 178.37,
+  "nmgis_tm1_sample_crosscheck": {
+    "features_checked": 26,
+    "exact_parcelid_matches": 25,
+    "median_part_iou": 0.99735,
+    "min_part_iou": 0.96879,
+    "differences": [
+      {
+        "sample_lot": "1-12A",
+        "got_parcelid": "1-12",
+        "part_iou": 0.9916
+      }
+    ]
+  },
+  "pass": true
+}
