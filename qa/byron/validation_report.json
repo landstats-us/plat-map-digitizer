@@ -1,0 +1,132 @@
+{
+  "status": "PARTIAL",
+  "town": "Byron",
+  "county_geoid": "23017",
+  "cosbidfp": "2301709550",
+  "maps_source": "https://jeodonnell.com/services/digital-map-samples/",
+  "index_pdf_url": "https://jeodonnell.com/wp-content/uploads/2024/03/Byron2023-Index.pdf",
+  "map18_pdf_url": "https://jeodonnell.com/wp-content/uploads/2024/03/Byron2023-Map18.pdf",
+  "map001_pdf_url": "https://jeodonnell.com/wp-content/uploads/2016/03/Byron-Map001.pdf",
+  "commitment_book_url": null,
+  "n_parcels": 489,
+  "duplicate_parcelids": 0,
+  "invalid": 0,
+  "overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.0,
+  "union_interior_holes": 97,
+  "union_water_road_holes_ge_0_25ac": 7,
+  "union_sliver_holes_10_to_1000m2": 0,
+  "union_wgs84_seams_lt_10m2": 90,
+  "union_max_wgs84_seam_m2": 3.52,
+  "total_acres": 33163.63,
+  "cousub_acres": 33639.14,
+  "coverage_pct": 98.59,
+  "containment_tiger_pct": 99.8139,
+  "town_boundary_iou": 0.99719,
+  "affine_corner_rms_m": 13.38,
+  "with_lot": 41,
+  "with_taxacres": 39,
+  "with_owner": 39,
+  "label_verified": 28,
+  "area_ratio_median": 0.941,
+  "area_ratio_p10": 0.467,
+  "area_ratio_p90": 1.84,
+  "within_25_pct": 66.7,
+  "by_sheet": {
+    "1": {
+      "parcels": 35,
+      "calc_acres": 239.1,
+      "labeled": 18
+    },
+    "2": {
+      "parcels": 18,
+      "calc_acres": 27.9,
+      "labeled": 0
+    },
+    "3": {
+      "parcels": 32,
+      "calc_acres": 704.1,
+      "labeled": 3
+    },
+    "4": {
+      "parcels": 24,
+      "calc_acres": 616.2,
+      "labeled": 1
+    },
+    "5": {
+      "parcels": 67,
+      "calc_acres": 4293.3,
+      "labeled": 3
+    },
+    "6": {
+      "parcels": 9,
+      "calc_acres": 870.7,
+      "labeled": 0
+    },
+    "7": {
+      "parcels": 36,
+      "calc_acres": 528.6,
+      "labeled": 3
+    },
+    "8": {
+      "parcels": 21,
+      "calc_acres": 713.0,
+      "labeled": 2
+    },
+    "9": {
+      "parcels": 57,
+      "calc_acres": 3138.8,
+      "labeled": 0
+    },
+    "10": {
+      "parcels": 28,
+      "calc_acres": 2939.1,
+      "labeled": 0
+    },
+    "11": {
+      "parcels": 14,
+      "calc_acres": 576.3,
+      "labeled": 0
+    },
+    "12": {
+      "parcels": 44,
+      "calc_acres": 1576.3,
+      "labeled": 3
+    },
+    "13": {
+      "parcels": 13,
+      "calc_acres": 643.8,
+      "labeled": 0
+    },
+    "14": {
+      "parcels": 43,
+      "calc_acres": 3238.9,
+      "labeled": 0
+    },
+    "15": {
+      "parcels": 2,
+      "calc_acres": 1063.9,
+      "labeled": 1
+    },
+    "16": {
+      "parcels": 27,
+      "calc_acres": 806.9,
+      "labeled": 3
+    },
+    "17": {
+      "parcels": 14,
+      "calc_acres": 8233.2,
+      "labeled": 2
+    },
+    "18": {
+      "parcels": 5,
+      "calc_acres": 2953.4,
+      "labeled": 2
+    }
+  },
+  "caveats": [
+    "Only Byron2023-Index.pdf (full town vector linework, no lot numbers), Byron2023-Map18.pdf (2023), Byron-Map001.pdf (2012), Byron-Overall.pdf (2012), and a 2-page Map 8/18 excerpt on kerseyre.com are publicly downloadable.",
+    "Individual tax map sheets 2-7 and 9-17 and the Real Estate Tax Commitment Book are not published online.",
+    "Parcels outside Maps 1 and 18 carry crisp AutoCAD Index geometry with map sheet estimates and IDs of the form <map>-IDX-<nnn>, with null lot/owner/taxacres/assessed value."
+  ]
+}
