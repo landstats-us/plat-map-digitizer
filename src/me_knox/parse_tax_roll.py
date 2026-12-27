@@ -116,10 +116,14 @@ def parse_map_lot_token(s: str) -> tuple[list[dict], bool]:
         tok_lot = t
         if idx > 0:
             # Explicit new map prefix like '02-03-1', '04-27', '12-09', '12-17', '07-25-1', '06-14'
+            # Guard: in '09-12 & 12-1', '12' matches prev_raw_lot ('12'), so it is a sublot of 9-12, NOT Map 12 lot 1!
             mm = re.match(r"^(0[1-9]|1[0-2])-(.+)$", t)
-            if mm and (mm.group(1).startswith("0") or int(mm.group(1)) != int(cur_map)):
-                # Only treat '12-17' as new map when it isn't a continuation of e.g. '12-27-11'
-                # Wait: if cur_map == '12' and prev had '27-11', int(mm)==int(cur_map) skips here!
+            is_prev_sublot = bool(
+                mm and prev_raw_lot and int(mm.group(1)) != int(cur_map)
+                and not mm.group(1).startswith("0")
+                and prev_raw_lot.lstrip("0") == mm.group(1).lstrip("0")
+            )
+            if mm and not is_prev_sublot and (mm.group(1).startswith("0") or int(mm.group(1)) != int(cur_map)):
                 tok_map = str(int(mm.group(1)))
                 tok_lot = mm.group(2)
                 cur_map = tok_map

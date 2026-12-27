@@ -24,8 +24,84 @@ import geo_utils as G
 from georeference import transform_pts
 from parse_tax_roll import canonical_map_lot, loose_lot_key
 
-# Verified PDF-to-commitment-book label aliases (populate if subagents flag any typos)
-LOT_ALIASES: dict[tuple[str, str], tuple[str, str]] = {}
+# Verified PDF-to-commitment-book label aliases (proven by area + Overture address points)
+LOT_ALIASES: dict[tuple[str, str], tuple[str, str]] = {
+    ("8", "23"): ("8", "23-1"),  # acct 638 NEW BEAT FARM LLC, 23.0 ac vs 21.60 ac mapped
+}
+
+# Per-(sheet, polygon_id) overrides for duplicate printed labels on the same sheet
+POLY_ID_LOT_OVERRIDES: dict[tuple[str, int], str] = {
+    ("08", 111): "72-1",  # 1.87 ac parallelogram 7.2 m from 1283 BAILEY RD (acct 366 BILODEAU, 2.0 ac)
+    ("03", 40): "33-1",   # 29.22 ac NE parcel between 33 and 34 (acct 77 LAWLER, 20.0 ac)
+}
+
+
+# Verified gray adjacent-sheet P/O polygons that fill neatline-clipped gaps across Maps 01-11.
+# Each tuple: (pdf_sheet, target_pt_xy, ref_map, lot, notes)
+EXTRA_GRAY_PO: list[tuple[str, tuple[float, float], str, str, str]] = [
+    ("01", (1066.7, 759.8), "3", "25", "Gray P/O 3-25 on Map 01 (Frye Mountain WMA, unrolled state land)"),
+    ("03", (718.0, 524.8), "5", "48", "Gray P/O 5-48 on Map 03 (Frye Mountain WMA, unrolled state land)"),
+    ("03", (1563.9, 210.0), "6", "8", "Gray P/O 6-8 on Map 03 (completes clipped Map 06 lot 8)"),
+    ("05", (2275.2, 444.0), "6", "43", "Gray P/O 6-43 on Map 05 (completes clipped Map 06 lot 43)"),
+    ("06", (1595.6, 218.1), "9", "33", "Gray P/O 9-33 on Map 06 (completes clipped Map 09 lot 33)"),
+    ("06", (1917.4, 245.1), "9", "31-2", "Gray P/O 9-31-2 on Map 06 (completes clipped Map 09 lot 31-2)"),
+    ("06", (143.3, 746.9), "5", "50-1-1", "Gray P/O 5-50-1-1 on Map 06 (completes clipped Map 05 lot 50-1-1)"),
+    ("06", (144.1, 1221.2), "5", "51", "Gray P/O 5-51 on Map 06 (completes clipped Map 05 lot 51)"),
+    ("07", (1719.5, 262.1), "10", "26", "Gray P/O 10-26 on Map 07 (completes clipped Map 10 lot 26)"),
+    ("07", (2099.6, 268.6), "10", "38", "Gray P/O 10-38 on Map 07 (completes clipped Map 10 lot 38)"),
+]
+
+
+def _extract_gray_po_for_sheet(sheet: str) -> list[dict]:
+    """Extract visually verified gray P/O polygons from `sheet` PDF."""
+    targets = [t for t in EXTRA_GRAY_PO if t[0] == sheet]
+    if not targets:
+        return []
+    import pymupdf
+    from shapely.geometry import Point, box
+    from extract_sheet import _drawing_to_rings, _rings_to_geom, _is_color, NEATLINE
+
+    doc = pymupdf.open(C.pdf_path(sheet))
+    neat = box(*NEATLINE)
+    grays = []
+    for d in doc[0].get_drawings():
+        f = d.get("fill")
+        r = d["rect"]
+        if r.x0 >= NEATLINE[2] - 2 or r.width > 3000:
+            continue
+        if f and _is_color(f, (0.78, 0.78, 0.78), 0.08):
+            rings = _drawing_to_rings(d)
+            if not rings:
+                continue
+            gp = _rings_to_geom(rings)
+            if gp is None:
+                continue
+            gp = gp.intersection(neat)
+            if not gp.is_empty and gp.area > 2000:
+                grays.append(gp)
+
+    out = []
+    for idx, (_, (tx, ty), ref_map, lot, note) in enumerate(targets):
+        pt = Point(tx, ty)
+        hits = [g for g in grays if g.contains(pt)]
+        if not hits:
+            print(f"  WARN: gray P/O {ref_map}-{lot} not found at ({tx},{ty}) on sheet {sheet}")
+            continue
+        gp = min(hits, key=lambda g: g.area)
+        poly = max(gp.geoms, key=lambda g: g.area) if hasattr(gp, "geoms") else gp
+        out.append({
+            "id": 900 + idx,
+            "lot": lot,
+            "raw_label": f"P/O {ref_map}-{lot}",
+            "ref_map": ref_map,
+            "part_of": True,
+            "extra": True,
+            "split": False,
+            "confidence": "high",
+            "notes": note,
+            "rings": [list(poly.exterior.coords)] + [list(h.coords) for h in poly.interiors],
+        })
+    return out
 
 
 def _tx_ring(ring_pt, tr):
@@ -153,7 +229,8 @@ def run():
         data = json.load(open(os.path.join(C.WORK_DIR, f"map_{s}.polys.json")))
         tr = georef[s]
         mnum = data["map_num"]
-        for p in data["parcels"]:
+        sheet_polys = list(data["parcels"]) + _extract_gray_po_for_sheet(s)
+        for p in sheet_polys:
             ext = _tx_ring(p["rings"][0], tr)
             holes = [_tx_ring(hr, tr) for hr in p["rings"][1:]]
             try:
@@ -166,7 +243,8 @@ def run():
             g_clip = _clean_utm(g.intersection(cousub_utm), min_part_m2=15.0)
             if g_clip is None:
                 continue
-            lot = p.get("lot")
+            lot = POLY_ID_LOT_OVERRIDES.get((s, int(p.get("id", -1))), p.get("lot"))
+            override_note = " [override from duplicate PDF label]" if (s, int(p.get("id", -1))) in POLY_ID_LOT_OVERRIDES else ""
             owner_map = str(p["ref_map"]) if (p.get("part_of") and p.get("ref_map")) else mnum
             lot_clean = lot.upper() if (lot and lot.upper() in ("CEMETERY", "UNKNOWN")) else lot
             match_kind, _, alias_key = _lookup_roll(owner_map, lot_clean, exact_idx, loose_idx)
@@ -181,7 +259,7 @@ def run():
                 "split": bool(p.get("split")),
                 "confidence": p.get("confidence", "high"),
                 "raw_label": p.get("raw_label"),
-                "notes": p.get("notes") or "",
+                "notes": ((p.get("notes") or "") + override_note).strip(),
                 "prio": 0 if not p.get("part_of") else -1,
                 "is_matched": match_kind != "unmatched",
                 "match_kind": match_kind,

@@ -32,12 +32,19 @@ def to_geo(geom):
 
 
 def clean_wgs84(geom):
-    g = shapely.set_precision(geom, 1e-7)
+    g = geom
     if not g.is_valid:
         g = shapely.make_valid(g)
-    g = shapely.set_precision(g, 1e-7)
+    try:
+        g = shapely.set_precision(g, 1e-7)
+    except shapely.errors.GEOSException:
+        g = shapely.make_valid(g.buffer(0))
+        try:
+            g = shapely.set_precision(g, 1e-7)
+        except shapely.errors.GEOSException:
+            pass
     if not g.is_valid:
-        g = g.buffer(0)
+        g = shapely.make_valid(g).buffer(0)
     return g
 
 
