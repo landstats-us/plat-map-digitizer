@@ -62,10 +62,11 @@ def area_reconciliation(props):
 
 
 def overlaps(geoms):
-    """Report two bars: real overlaps (>50 m2) and ALL areal overlaps including the
-    sub-millimetre GEOS float-snap slivers the painter's-algorithm difference leaves."""
+    """Report real overlaps (>1 m2 and >50 m2) and ALL areal overlaps including
+    sub-millimetre GEOS float-snap slivers."""
     tree = STRtree(geoms)
-    pairs = 0; ov_m2 = 0.0
+    pairs_50 = 0; ov50_m2 = 0.0
+    pairs_1 = 0; ov1_m2 = 0.0
     sliver_pairs = 0; sliver_m2 = 0.0; worst = 0.0
     for i, g in enumerate(geoms):
         for j in tree.query(g):
@@ -79,17 +80,25 @@ def overlaps(geoms):
             if a <= 0:
                 continue
             sliver_pairs += 1; sliver_m2 += a; worst = max(worst, a)
+            if a > 1.0:
+                ov1_m2 += a; pairs_1 += 1
             if a > 50:
-                ov_m2 += a; pairs += 1
-    return {"overlapping_pairs": pairs, "overlap_acres": round(ov_m2 * G.ACRES_PER_M2, 1),
-            "any_overlap_pairs": sliver_pairs, "any_overlap_m2_total": round(sliver_m2, 1),
-            "any_overlap_m2_max": round(worst, 2),
-            "note": "any_overlap_* are GEOS float-snap slivers from difference(); negligible"}
+                ov50_m2 += a; pairs_50 += 1
+    return {
+        "overlapping_pairs": pairs_50,
+        "overlap_acres": round(ov50_m2 * G.ACRES_PER_M2, 2),
+        "overlaps_gt_1m2": pairs_1,
+        "overlaps_gt_1m2_m2_total": round(ov1_m2, 2),
+        "any_overlap_pairs": sliver_pairs,
+        "any_overlap_m2_total": round(sliver_m2, 2),
+        "any_overlap_m2_max": round(worst, 2),
+    }
 
 
 def georeferenced(geoms):
     cou = G.load_cousub_geo()
     cou_m2 = G.geodesic_area_m2(cou)
+    aland_acres = C.ALAND_M2 * G.ACRES_PER_M2
     inside = total = 0.0; mostly_out = 0
     for g in geoms:
         a = G.geodesic_area_m2(g); total += a
@@ -98,14 +107,17 @@ def georeferenced(geoms):
             mostly_out += 1
     clipped = unary_union([g.intersection(cou) for g in geoms])
     clip_m2 = G.geodesic_area_m2(clipped)
+    dig_acres = clip_m2 * G.ACRES_PER_M2
     return {"n_features": len(geoms), "area_method": "geodesic (GRS80 ellipsoid)",
             "containment_pct_inside_cousub": round(inside / total * 100, 2),
             "parcels_mostly_outside": mostly_out,
             "town_coverage_pct": round(clip_m2 / cou_m2 * 100, 1),
+            "acres_vs_aland_pct": round(dig_acres / aland_acres * 100, 2),
+            "cousub_aland_acres": round(aland_acres, 1),
             "cousub_geodesic_m2": round(cou_m2, 2),
             "cousub_geodesic_acres": round(cou_m2 * G.ACRES_PER_M2, 1),
             "cousub_ALAND_plus_AWATER_m2": C.ALAND_M2 + C.AWATER_M2,
-            "digitized_in_town_acres": round(clip_m2 * G.ACRES_PER_M2, 1)}
+            "digitized_in_town_acres": round(dig_acres, 1)}
 
 
 def main():
@@ -118,6 +130,30 @@ def main():
     print("B. Overlaps..."); report["overlaps"] = overlaps(geoms); print("  ", report["overlaps"])
     print("C-D. Containment / coverage..."); report["georeferenced"] = georeferenced(geoms)
     print("  ", report["georeferenced"])
+    roll_path = os.path.join(C.DATA_DIR, "tax_roll", "tax_roll_2026.json")
+    if os.path.exists(roll_path):
+        roll = json.load(open(roll_path))
+        tot_roll_accts = roll["summary"]["n_accounts"]
+        tot_roll_val = roll["summary"]["expected_final_totals"]["total"]
+        linked_accts = len({p["tax_account"] for p in props if p.get("tax_account") is not None})
+        linked_rows = sum(1 for p in props if p.get("tax_account") is not None)
+        linked_val = sum(int(p.get("total_value") or 0) for p in props if p.get("tax_account") is not None)
+        pids = [p["parcelid"] for p in props if p.get("parcelid")]
+        report["tax_roll_join"] = {
+            "tax_year": roll["summary"]["tax_year"],
+            "reconciled": roll["summary"]["reconciled"],
+            "roll_accounts": tot_roll_accts,
+            "roll_total_value": tot_roll_val,
+            "linked_parcel_rows": linked_rows,
+            "linked_distinct_accounts": linked_accts,
+            "linked_accounts_pct": round(linked_accts / tot_roll_accts * 100, 2) if tot_roll_accts else 0.0,
+            "linked_value": linked_val,
+            "linked_value_pct": round(linked_val / tot_roll_val * 100, 2) if tot_roll_val else 0.0,
+            "with_parcelid": len(pids),
+            "distinct_parcelid": len(set(pids)),
+            "duplicate_parcelid_rows": len(pids) - len(set(pids)),
+        }
+        print("E. Tax roll join...", report["tax_roll_join"])
     with open(os.path.join(C.QA_DIR, "validation_report.json"), "w") as f:
         json.dump(report, f, indent=2)
     print("\nWrote qa/newfield/validation_report.json + output/newfield/area_reconciliation.csv")

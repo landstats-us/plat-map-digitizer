@@ -57,7 +57,7 @@ PAGE_W_PT, PAGE_H_PT = 1224.0, 792.0  # all sheets (landscape, page /Rotate 270)
 
 # raster vectorization (watershed) thresholds
 MIN_PARCEL_FT2 = 4000.0               # ~0.09 acre: drop slivers / text speckle
-INK_THRESH = 160                      # grayscale < this = ink (linework/text)
+INK_THRESH = 215                      # grayscale < this = ink (linework/text; catches faint scans)
 # Road/sliver rejection: a real lot is not a long thin ribbon. Drop a watershed
 # basin that is a pure sliver, OR narrow AND elongated (a road corridor / road
 # casing strip). The dropped land is re-absorbed into the flanking lots by the

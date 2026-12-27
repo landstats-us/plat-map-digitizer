@@ -1,114 +1,74 @@
 # Newfield, ME — Plat Map Digitizer
 
-Turns the Town of Newfield, Maine **tax maps** (scanned/plotted PDFs) into
-**georeferenced parcel geometries** (newline-delimited GeoJSON), using the U.S.
-Census county subdivision (`cousubfp=48750`, Newfield town, York County) boundary
-as the georeferencing reference, and validates the result against the information
-printed on the plats. All real-world areas are measured **geodesically on the
-GRS80 ellipsoid**, never a flat projection.
+Turns the Town of Newfield, Maine **tax maps** (65 scanned PDFs: Maps 1–63 + Index + Overview)
+into **georeferenced, tax-roll-joined parcel geometries** (GeoJSONL + PostGIS `acquire.newfield_me`),
+using the U.S. Census county subdivision (`cousubfp=48750`, `geoid=2303148750`, York County) as the
+georeferencing reference and the official **2026 Real Estate Tax Commitment Book** (revaluation year,
+created August 12, 2026; mill rate `$7.630/$1,000`). All real-world areas are measured
+**geodesically on the GRS80 ellipsoid**, never a flat projection.
 
-Source: <https://newfieldme.org/tax_maps.php> (65 PDFs: Maps 1–63 + Index + Overview).
+## Sources
 
----
-
-## What the data actually is (and why the pipeline is shaped this way)
-
-The PDFs are **raster scans** of the John E. O'Donnell & Associates (Auburn ME,
-**1977**) photogrammetric property maps — the same surveyor lineage as the Windsor
-(1976) and Pittston (1975) layers in this repo, but unlike Pittston's modern vector
-GIS PDFs these are images. Inspection of all 65 (uniform):
-
-| Aspect | Finding | Consequence |
-|---|---|---|
-| Page content | a single **1584×2448 RGB image** per page (no vector paths, no text, no `/Measure`, no `/GEO`); page 1224×792 pt, `/Rotate 270` | parcels must be **vectorized by image processing** (like me_windsor) |
-| Effective resolution | the embedded image is ≈**144 dpi** for this 17×11 in page (a "compressed" web edition) | linework is coarse; small lots are marginal |
-| Scale | every sheet's printed **"SCALE IN FEET 0-200-400"** bar measures **269 ± 2 px** ⇒ **ft/px = 1.487** at 300 dpi, identical on all 63 sheets | one shared scale; the original paper scale (1"=200', per the Index legend) was photo-reduced into the page |
-| Orientation | all sheets are windows of one compilation, so they share orientation; the compilation is rotated **≈7.2°** from UTM grid north (recovered from the Index fit) | sheet assembly = pure translation + one global rotation |
-| Layout | 63 numbered detail sheets tile the town in an **irregular** arrangement shown on the **Index** sheet (cols A–F, rows 1–5); numbering is not spatial | per-sheet placement comes from the Index |
-| Georeferencing | **none embedded**; the only town-wide control is the Index/Overview town silhouette | fit that silhouette to the **Census cousub** |
-| Area | must be **geodesic** (ellipsoidal); UTM planar understates the town by ~19,000 m² | all real-world areas via `pyproj.Geod` on GRS80 |
-
-### Critical findings worth remembering
-
-1. **Raster, not vectors.** Every page is one flat RGB image — `get_drawings()` returns nothing. Everything is image processing (the Pittston vector path does not apply here).
-2. **The scale bar is the only scale source.** No `/Measure` dict (Windsor) or vector geometry (Pittston). The drawn bar (269 px = 400 ft) gives ft/px = 1.487 — uniform across all 63 sheets, so they share scale *and* orientation.
-3. **The Index is the layout key.** It's the one artifact showing the whole town *and* where each sheet sits. Its town silhouette fits the cousub (RMS ≈ 86 m, rotation ≈ 7.2°); each sheet's ground centre is read from its printed number on the Index.
-4. **OCR of the Index sheet numbers is unreliable** on this compressed scan (too much competing street-index text), so the sheet-centre table (`index.SHEET_CENTERS_FRAC`) is a **reviewed lookup**, verified with `python3 index.py overlay`.
-5. **Measure area on the ellipsoid.** Cousub geodesic area = **86,597,222 m² (21,398.6 ac)** — matches TIGER ALAND+AWATER (86,597,215 m²) to 7 m²; UTM planar = 86,578,258 m² (≈19,000 m² low).
-6. **A town parcel layer must be clipped to the municipal boundary** — every sheet draws past the town line into Parsonsfield / Limerick / Waterboro / Shapleigh / Acton / Wakefield NH for matchline context; those are not Newfield parcels.
+- **Tax maps** (checked live 2026-12-27; all 65 URLs/timestamps match `data/newfield/pdf_manifest.tsv`,
+  including Map 39 updated `2025-02-11`): <https://newfieldme.org/tax_maps.php>
+  - Raster scans of John E. O'Donnell & Associates (Auburn, ME, 1977) photogrammetric property maps
+    (1584×2448 RGB image per page, no vector paths, no embedded text, no `/VP` GeoPDF viewports).
+- **2026 Real Estate Tax Commitment Book (Map/Lot order, 316 pages, ActiveReports 11, created 2026-08-12)**:
+  <https://newfieldme.org/Document%20Center/Department/Tax%20Collector/2026/Real%20Estate%20Commitment%20Book%202026%20MapLot.pdf?t=202608201150460>
+  - Downloaded to `data/newfield/tax_roll/2026_re_commitment_maplot.pdf` (alongside account-number book,
+    2026 reval letter, and 2026 comparison spreadsheet).
+  - Reconciles **100% across all 316 pages** (`0` page mismatches, `1,768` unique accounts,
+    `0` missing map/lots including all 39 combined `MM-LLL & LLL` accounts):
+    - Land: `$294,245,700`
+    - Building: `$310,830,200`
+    - Exempt: `$10,496,000`
+    - Total Assessment: `$594,579,900`
+    - Tax: `$4,536,645.25`
+  - Note: Maps 37, 41, 55, and 56 have 0 standalone accounts in the 2026 commitment book (large
+    conservation/exempt/cross-sheet tracts assessed on neighboring sheets or exempt); Map 0 holds
+    1 utility account (`0-000`, Central Maine Power Co., `$4,303,300`).
 
 ## Pipeline (`src/me_newfield/`)
 
 ```
-download → render → calibrate → index → vectorize → ocr → georeference → clip → validate → build_app → qa_overlay
+download → render → calibrate → index → vectorize → ocr → parse_tax_roll → ocr_match → georeference → clip → validate → qa_final → load_db
 ```
 
-```bash
-pip install -r ../../requirements.txt     # + system: gdal, poppler, tesseract
-cd src/me_newfield
-python3 download.py                        # stage 0 (network): 65 PDFs + TIGER cousub
-python3 run_all.py                         # stages 1–9
-```
+Key modules:
 
 | Module | Role |
 |---|---|
-| `download.py` | fetch the 65 PDFs (Revize CDN, follows 302) + extract Newfield cousub (48750) → WGS84 + UTM19N |
-| `render.py` | render each page @300 dpi; detect the map-face **neatline** (consensus across sheets, excludes the bottom title strip) |
-| `calibrate.py` | measure the **scale bar** per sheet → ft/px |
-| `index.py` | fit the **Index town silhouette → cousub** (trimmed similarity ICP) ⇒ rotation/scale/offset; place each sheet's ground centre from its Index number |
-| `vectorize.py` | **watershed tiling**: seal gaps → distance-transform cores over the whole background → `cv2.watershed`, keeping basins that are real lots. Large rural parcels can't leak away (region-polygonization that "drops the largest background = road" lost them → ~44% coverage; watershed → ~95%). RETR_CCOMP holes keep nested parcels disjoint. **Road corridors / casing strips and slivers are rejected** (a basin that is a thin ribbon — narrow inscribed radius + low compactness — is not a lot); the dropped land is re-absorbed into the flanking lots by the gap-fill, so roads become part of adjacent lots, never standalone parcels. Label text stays inside its parcel (ink islands in the white region) so it never forms a parcel. |
-| `ocr.py` | OCR lot-number + acreage labels baked in the raster (acreage drives area reconciliation) |
-| `georeference.py` | place every sheet (Index centre + shared rotation + per-sheet scale) → UTM; clip each sheet to its **Voronoi cell** (exclusive footprint → no cross-sheet overlap); make each sheet internally disjoint (subtract nested parcels → clean holes); **gap-fill** (grow parcels by nearest-parcel assignment so the fabric covers the whole town); attach labels; → WGS84 GeoJSONL |
-| `clip.py` | clip the fabric to the cousub (drop neighbour-town content, clip straddlers) → boundary parcels match the town line exactly, 100% in-town |
-| `validate.py` | area reconciliation, overlaps, containment, coverage — **all areas geodesic on GRS80** |
-| `build_app.py` | thinned `parcels_view.geojsonl` + Leaflet `viewer.html` |
-| `geo_utils.py` | CRS transforms; geodesic area; similarity/ICP fit; GeoJSONL IO |
+| `download.py` | Fetch the 65 tax-map PDFs + TIGER cousub (`2303148750`) |
+| `render.py` | Render each page at 300 dpi and detect the map-face neatline |
+| `calibrate.py` | Measure each sheet's printed `"SCALE IN FEET 0-200-400"` bar (`ft/px ≈ 1.487`) |
+| `index.py` | Fit the Index town silhouette → cousub (`RMS = 86.2 m`, `rotation = 7.203°`); **63 verified `SHEET_CENTERS_FRAC`** corrected against the Index grid |
+| `vectorize.py` | Watershed tiling with **`INK_THRESH=215`, `k=7`, `dash=19`, `neck=6`** (+ automatic threshold escalation for faint scans such as Map 4), splitting previously merged rural lots (`4,366` pre-assembly polygons) |
+| `ocr.py` | Cached Tesseract `--psm 11` token extraction (`data/newfield/work/<sheet>.ocr.json`) |
+| `parse_tax_roll.py` | Parse `2026_re_commitment_maplot.pdf` into `data/newfield/tax_roll/tax_roll_2026.json` with exact page-by-page and grand-total reconciliation, expanding `MM-LLL & LLL` combined lots into `alias_parcelids` |
+| `ocr_match.py` | Two-stage per-parcel OCR + 2026 tax-roll matcher: Stage A reuses cached Tesseract tokens, Stage B calls local `glm-ocr` (`<= 3` concurrent workers, cached in `data/newfield/work/<sheet>.glm_labels.json`) on white-masked single-parcel crops, Stage C scores 1-to-1 lot assignments with acreage reconciliation + unique-acreage fallback (`1,456 / 1,806` matched pre-assembly, `80.6%`) |
+| `georeference.py` | Assemble polygons with pre-gap-fill OCR/tax-roll matches, keeping **matched tax-roll parcels whole** (clipped only to cousub, ahead of Voronoi-clipped blank neighbor margins), gap-fill at 3 m resolution, enforce strict disjointness (`0` overlaps `> 1 m²`), drop tiny interior-hole slivers (`< 20 m²`), and join 2026 roll attributes without double-counting `combined_alias` lots |
+| `clip.py` | Clip fabric to TIGER cousub (`100.00%` containment) |
+| `validate.py` | Geodesic area reconciliation, strict overlap checks (`> 1 m²`, `> 50 m²`, all), containment, coverage vs ALAND, and tax-roll join stats → `qa/newfield/validation_report.json` |
+| `qa_final.py` | Render `qa/newfield/final_parcels_vs_tiger.png` using `matplotlib` `PathPatch` + compound `Path([exterior, *interiors])` |
+| `load_db.py` | Load `output/newfield/parcels.geojsonl` into `acquire.newfield_me` (`id integer PRIMARY KEY`, valid EPSG:4326 `MultiPolygon`, GiST + attribute indexes) |
 
-## Outputs (`output/newfield/`)
+## Outputs & Final Results (2026-12-27)
 
-Parcels are **newline-delimited GeoJSON** (`.geojsonl`): one RFC-7946 `Feature` per
-line, coords rounded to 7 dp (~1 cm). Streamable, diff-friendly, read natively by
-GDAL's `GeoJSONSeq` driver / QGIS / BigQuery (`ogr2ogr out.gpkg parcels.geojsonl`).
+- **DB table**: `acquire.newfield_me` — **3,344 rows**, `id` `1..3344` (`integer PRIMARY KEY`), `0` invalid geometries, `0` empty geometries, `0` duplicate `parcelid`s, `0` boilerplate owner names
+- **Geometry & topology**:
+  - Overlaps `> 1 m²`: **0** (verified in both Shapely geodesic and PostGIS `geography`)
+  - Any areal overlap: **0** (`0.0 m²` max)
+  - TIGER containment: **100.00%**
+  - In-town geodesic area: **19,857.3 ac** (**96.15%** of TIGER ALAND `20,652.5 ac`; **92.8%** of total town `21,398.6 ac` including water)
+  - Area reconciliation (`n = 735` labeled parcels): median ratio **0.924**, mean ratio **0.976**, median abs. error **11.5%**, **66.4%** within ±25%
+- **2026 tax-roll join** (`taxyear = 2026`, `reconciled = true`):
+  - **1,379 / 1,768** distinct accounts linked (**78.00%**), plus **10** `combined_alias` lots linked to owner/situs without double-counting value (`1,389` distinct `parcelid`s)
+  - Linked assessed value: **$464,534,200 / $594,579,900** (**78.13%**)
+- **QA artifacts**: `qa/newfield/final_parcels_vs_tiger.png`, `qa/newfield/validation_report.json`, `output/newfield/area_reconciliation.csv`
 
-- `parcels.geojsonl` — **2,094 town-bounded parcels** (clipped to cousub), WGS84, with
-  `lot_id`, `acreage_label`, `area_acres_geom` (geodesic, placed/clipped),
-  `area_acres_scale` (map-scale, full parcel), `area_acres_full`, `sheet`, `clipped`, `edge_touch`
-- `parcels_unclipped.geojsonl` — the disjoint full-town fabric before the boundary clip
-- `parcels_Map_<N>.geojsonl` — per-sheet
-- `area_reconciliation.csv` — digitized vs labeled acreage, per labeled parcel
-- `viewer.html` + `parcels_view.geojsonl` — interactive Leaflet map
-- `newfield_boundary.geojson` — the cousub reference (a FeatureCollection)
+## Limitations
 
-```bash
-cd output/newfield && python3 -m http.server 8000   # open http://localhost:8000/viewer.html
-```
-
-## Results (measured, see `qa/newfield/validation_report.json`)
-
-- **Global georeference fit** of the Index town silhouette to the cousub: **RMS ≈ 86 m**
-  over a 13.4 km-wide town (~0.6%); compilation rotated **≈7.2°** from UTM grid north.
-- **No overlaps**: the fabric is **disjoint** — watershed basins partition each sheet, each sheet is
-  clipped to its exclusive Voronoi cell, and within-sheet nesting is resolved into clean holes — so
-  **0 overlapping pairs** (0 m² total, both bars in `validation_report.json`).
-- **Containment**: **99.99%** of digitized parcel area lies inside the cousub; boundary parcels are
-  clipped to the cousub line so they **match the town boundary exactly**.
-- **Town coverage**: **≈94.9%** of the town land area — watershed tiling + gap-fill grow parcels to
-  cover essentially the whole town (the remainder is the ~3 m carved seams between parcels + edge
-  rounding).
-- **Area reconciliation** (digitized map-scale area vs labeled acreage, n≈272): **median ratio 0.94**,
-  **median abs. error ≈13%**, **~58% within ±25%**. Independent of georeferencing; validates
-  vectorization + scale. Caveat: watershed parcels tile to road centrelines, so some areas run high.
-- **Geodesic area**: cousub = **86,597,222 m² (21,398.6 ac)**, matching TIGER to 7 m².
-
-## Honest limitations
-
-The maps carry **no ground control** (no coordinate ticks, no embedded CRS) and are a
-**low-resolution (~144 dpi) compressed** edition, so **absolute positional accuracy of individual
-parcels is approximate**: the global fit to cousub and the exact scale-bar scale are solid, but
-per-sheet placement is anchored at the Index sheet-number centres (≈hundreds of feet), so seams can
-be off. Because the watershed tiles each sheet to road centrelines and the gap-fill grows parcels to
-cover the town, **individual parcel boundaries follow the drawn lot lines but absorb adjacent road
-corridors / unmapped strips**, so a parcel's footprint and area can run larger than the surveyed lot.
-Treat the output as a high-fidelity digitized **approximation** for visualization and relative
-analysis, not a survey-grade cadastre. Natural next steps: manual ground-control points per sheet and
-overlap-based seam stitching to tighten absolute placement.
+- The 1977 tax maps are ~144 dpi raster scans without embedded coordinates; sheet placement relies on the fitted Index silhouette (`RMS = 86.2 m`) and uniform scale-bar calibration (`ft/px ≈ 1.487`).
+- Post-1977 subdivisions (e.g., `1-8-2`, `1-11-2`, `1-15-1-1`), cross-sheet giant tracts (Maps 37, 41, 55, 56), and non-parcel utility account `0-000` account for most unmatched roll accounts.
+- A small number of large rural/multi-sheet parcels (e.g., `36-1` Carroll Materials LLC, `46-5`) match a smaller corner or split polygon on one sheet whose `calcacres` is below `taxacres`.
+- Because `fill_gaps` grows parcels to cover inter-sheet seams and road corridors, individual parcel footprints are high-fidelity approximations rather than survey-grade cadastre.

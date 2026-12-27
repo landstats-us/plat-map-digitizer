@@ -3,7 +3,7 @@
     "scale_m_per_px": 3.4036453384839356,
     "R": [
       [
-        0.9921078640355844,
+        0.9921078640355845,
         -0.1253873443324757
       ],
       [
@@ -25,33 +25,67 @@
     "invalid_repaired": 0,
     "multipart": 0
   },
-  "n_parcels": 2094,
+  "n_parcels": 3344,
   "area_reconciliation": {
-    "n": 270,
-    "median_ratio": 0.946,
-    "mean_ratio": 3.753,
-    "median_abs_pct_err": 12.4,
-    "within_10pct": 122,
-    "within_25pct": 159,
-    "pct_within_25": 58.9
+    "n": 735,
+    "median_ratio": 0.924,
+    "mean_ratio": 0.976,
+    "median_abs_pct_err": 11.5,
+    "within_10pct": 345,
+    "within_25pct": 488,
+    "pct_within_25": 66.4
   },
   "overlaps": {
     "overlapping_pairs": 0,
     "overlap_acres": 0.0,
+    "overlaps_gt_1m2": 0,
+    "overlaps_gt_1m2_m2_total": 0.0,
     "any_overlap_pairs": 0,
     "any_overlap_m2_total": 0.0,
-    "any_overlap_m2_max": 0.0,
-    "note": "any_overlap_* are GEOS float-snap slivers from difference(); negligible"
+    "any_overlap_m2_max": 0.0
   },
   "georeferenced": {
-    "n_features": 2094,
+    "n_features": 3344,
     "area_method": "geodesic (GRS80 ellipsoid)",
-    "containment_pct_inside_cousub": 99.99,
+    "containment_pct_inside_cousub": 100.0,
     "parcels_mostly_outside": 0,
-    "town_coverage_pct": 94.9,
+    "town_coverage_pct": 92.8,
+    "acres_vs_aland_pct": 96.15,
+    "cousub_aland_acres": 20652.5,
     "cousub_geodesic_m2": 86597222.27,
     "cousub_geodesic_acres": 21398.6,
     "cousub_ALAND_plus_AWATER_m2": 86597215,
-    "digitized_in_town_acres": 20316.7
+    "digitized_in_town_acres": 19857.3
+  },
+  "tax_roll_join": {
+    "tax_year": 2026,
+    "reconciled": true,
+    "roll_accounts": 1768,
+    "roll_total_value": 594579900,
+    "linked_parcel_rows": 1379,
+    "linked_distinct_accounts": 1379,
+    "linked_accounts_pct": 78.0,
+    "linked_value": 464534200,
+    "linked_value_pct": 78.13,
+    "with_parcelid": 1389,
+    "distinct_parcelid": 1389,
+    "duplicate_parcelid_rows": 0
+  },
+  "db_load": {
+    "table": "acquire.newfield_me",
+    "rows": 3344,
+    "distinct_id": 3344,
+    "invalid_geoms": 0,
+    "empty_geoms": 0,
+    "overlaps_gt_1m2_postgis": 0,
+    "duplicate_parcelids": 0,
+    "boilerplate_owners": 0,
+    "tax_year": 2026,
+    "linked_distinct_accounts": 1379,
+    "combined_alias_rows": 10,
+    "with_owner": 1389,
+    "sum_total_value": 464534200,
+    "pct_of_roll_value": 78.13,
+    "sum_calcacres": 19863.8
   }
 }

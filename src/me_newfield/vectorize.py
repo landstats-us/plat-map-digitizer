@@ -33,6 +33,37 @@ def _meta(sheet):
     return ren, cal
 
 
+def _run_watershed(face, dpi, thresh):
+    H, W = face.shape
+    ink = (face < thresh).astype(np.uint8)
+    # clear tiny specks (text dots / noise) that fragment linework
+    n, lbl, stats, _ = cv2.connectedComponentsWithStats(ink, 8)
+    speck = max(4, int((dpi / 400) ** 2 * 6))
+    small = np.where(stats[1:, cv2.CC_STAT_AREA] < speck)[0] + 1
+    if len(small):
+        ink[np.isin(lbl, small)] = 0
+
+    # seal boundary gaps so the watershed walls are continuous
+    k = max(7, int(dpi / 45))
+    closed = cv2.morphologyEx(ink, cv2.MORPH_CLOSE,
+                              cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+    dash = max(19, int(dpi / 16))
+    hk = cv2.getStructuringElement(cv2.MORPH_RECT, (dash, 1))
+    vk = cv2.getStructuringElement(cv2.MORPH_RECT, (1, dash))
+    walls = closed | cv2.morphologyEx(closed, cv2.MORPH_CLOSE, hk) \
+                   | cv2.morphologyEx(closed, cv2.MORPH_CLOSE, vk)
+    bg = (walls == 0).astype(np.uint8)
+
+    # watershed: cores over the whole background -> markers -> tile the sheet
+    D = cv2.distanceTransform(bg, cv2.DIST_L2, 5)
+    neck = max(6, int(dpi / 50))
+    cores = (D > neck).astype(np.uint8)
+    ncores, cmark = cv2.connectedComponents(cores)
+    markers = cmark.astype(np.int32)
+    cv2.watershed(cv2.cvtColor(face, cv2.COLOR_GRAY2BGR), markers)
+    return ncores, markers
+
+
 def vectorize(sheet, dbg=False):
     ren, cal = _meta(sheet)
     dpi = ren["dpi"]
@@ -44,35 +75,23 @@ def vectorize(sheet, dbg=False):
     face = gray[oy:y1 - pad, ox:x1 - pad]
     H, W = face.shape
 
-    ink = (face < C.INK_THRESH).astype(np.uint8)
-    # clear tiny specks (text dots / noise) that fragment linework
-    n, lbl, stats, _ = cv2.connectedComponentsWithStats(ink, 8)
-    speck = max(4, int((dpi / 400) ** 2 * 6))
-    small = np.where(stats[1:, cv2.CC_STAT_AREA] < speck)[0] + 1
-    if len(small):
-        ink[np.isin(lbl, small)] = 0
-
-    # seal boundary gaps so the watershed walls are continuous
-    k = max(5, int(dpi / 90))
-    closed = cv2.morphologyEx(ink, cv2.MORPH_CLOSE,
-                              cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
-    dash = max(11, int(dpi / 26))
-    hk = cv2.getStructuringElement(cv2.MORPH_RECT, (dash, 1))
-    vk = cv2.getStructuringElement(cv2.MORPH_RECT, (1, dash))
-    walls = closed | cv2.morphologyEx(closed, cv2.MORPH_CLOSE, hk) \
-                   | cv2.morphologyEx(closed, cv2.MORPH_CLOSE, vk)
-    bg = (walls == 0).astype(np.uint8)
-
-    # watershed: cores over the whole background -> markers -> tile the sheet
-    D = cv2.distanceTransform(bg, cv2.DIST_L2, 5)
-    neck = max(4, int(dpi / 55))
-    cores = (D > neck).astype(np.uint8)
-    ncores, cmark = cv2.connectedComponents(cores)
-    markers = cmark.astype(np.int32)
-    cv2.watershed(cv2.cvtColor(face, cv2.COLOR_GRAY2BGR), markers)
+    thresh_used = C.INK_THRESH
+    ncores, markers = _run_watershed(face, dpi, thresh_used)
+    # Faint scans can leak almost the entire face into one giant basin
+    # that exceeds max_area. Automatically escalate the ink threshold if so.
+    max_area = int(0.95 * H * W)
+    for alt_th in (225, 232):
+        sizes = np.bincount(np.where(markers > 0, markers, 0).ravel())
+        top_frac = float(sizes[1:].max()) / (H * W) if len(sizes) > 1 else 1.0
+        if top_frac <= 0.85:
+            break
+        ncores2, markers2 = _run_watershed(face, dpi, alt_th)
+        sizes2 = np.bincount(np.where(markers2 > 0, markers2, 0).ravel())
+        top_frac2 = float(sizes2[1:].max()) / (H * W) if len(sizes2) > 1 else 1.0
+        if top_frac2 < top_frac:
+            ncores, markers, thresh_used = ncores2, markers2, alt_th
 
     min_area = max(120, int(C.MIN_PARCEL_FT2 / (ft_per_px ** 2)))
-    max_area = int(0.95 * H * W)
     min_inradius_px = (12.0 / 2.0) / ft_per_px
 
     polys = []
@@ -146,6 +165,7 @@ def vectorize(sheet, dbg=False):
 
     out = {"sheet": sheet, "dpi": dpi, "neatline_px": ren["neatline_px"],
            "face_origin_px": [ox, oy], "face_wh": [W, H], "ft_per_px": ft_per_px,
+           "ink_thresh": thresh_used,
            "n_parcels": len(polys),
            "total_acres": round(sum(p["area_acres_scale"] for p in polys), 1),
            "rejected": rej, "parcels": polys}
@@ -166,15 +186,20 @@ def vectorize(sheet, dbg=False):
 
 
 def main():
+    from concurrent.futures import ProcessPoolExecutor
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     dbg = "--dbg" in sys.argv
     sheets = args or C.PARCEL_SHEETS
     tot = 0
-    for s in sheets:
-        o = vectorize(s, dbg=dbg)
+    if len(sheets) > 4:
+        with ProcessPoolExecutor(max_workers=6) as ex:
+            results = list(ex.map(vectorize, sheets, [dbg] * len(sheets)))
+    else:
+        results = [vectorize(s, dbg=dbg) for s in sheets]
+    for o in results:
         tot += o["n_parcels"]
-        print(f"{s:9} {o['n_parcels']:4d} parcels  ~{o['total_acres']:8.1f} ac  "
-              f"ft/px={o['ft_per_px']:.4f}  rej={o['rejected']}")
+        print(f"{o['sheet']:9} {o['n_parcels']:4d} parcels  ~{o['total_acres']:8.1f} ac  "
+              f"th={o['ink_thresh']}  ft/px={o['ft_per_px']:.4f}  rej={o['rejected']}", flush=True)
     print(f"TOTAL parcels (pre-assembly): {tot}")
 
 
