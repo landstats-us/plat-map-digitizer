@@ -36,6 +36,7 @@ All towns are in Maine. Boundary reference is the Census 2024 TIGER cousub
 | **Morrill** | [`me_morrill`](src/me_morrill/README.md) | Waldo (47245) | CAI / ArcMap GeoPDF 2024 | Vector (GeoPDF) | 591 | 99.2%⁶ | 93.8%⁶ |
 | **Waldo** | `me_waldo` | Waldo (79480) | O'Donnell 1977 / upd. 2026 | Raster (grayscale scan) | 688 | 100% | 99.3%⁴ |
 | **Stockton Springs** | [`me_stocktonsprings`](src/me_stocktonsprings/README.md) | Waldo (74475) | ArcGIS GeoPDF 2025 | Vector (GeoPDF) | 1,535 | 99.86%⁷ | 95.4% land⁷ |
+| **Montville** | [`me_montville`](src/me_montville/README.md) | Waldo (46790) | Austin Engineering 2021 (`1"=200'`) | Raster (grayscale scan) | 1,153 | 98.95%⁸ | 91.3% land⁸ |
 
 ⁴ Belmont's 2026 ArcMap GeoPDFs carry embedded `/VP` `/Measure /Subtype /GEO`
 viewports (0.05–0.31 m residual, `1" = 500'`). Containment is 100% against the
@@ -91,6 +92,17 @@ EPSG:26919). Zero overlaps (`max = 0.00 m²`), `99.8570%` TIGER containment,
 `95.4%` of `ALAND` (`11,985.50 / 12,568.0 ac`), **1,635/1,642** 2026 commitment
 accounts linked (`99.57%`), and **`99.97%` of assessed value
 (`$288.08M / $288.16M`)**. Loaded into `acquire.stocktonsprings_me`.
+
+⁸ Montville's 53 scanned `1"=200'` sheets (`01`–`49`, `51`–`54`; no Map 50)
+are perspective-rectified to their neatlines, tiled onto the `7×13` Index Plan
+grid, and fitted to TIGER 2024 roads (452) + town boundary via inverse-Chamfer
+optimization (`15.2 m` median road error, `25.0 m` median boundary error,
+`sc_mul = 0.9852`, `theta = 6.289°`). Zero overlaps (`max = 0.00 m²`),
+`98.9538%` TIGER containment, `91.3%` of `ALAND` (`24,927.53 / 27,303.9 ac`,
+reflecting ~765 un-inked NE acres of Frye Mountain WMA `13-99`), **1,046/1,084**
+2026 commitment accounts linked (`96.5%`), and `94.75%` of total value
+(`97.7%` excluding the 4 town-wide `060-*` utility accounts). Loaded into
+`acquire.montville_me`.
 
 ---
 
