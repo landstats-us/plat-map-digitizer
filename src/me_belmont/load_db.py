@@ -14,7 +14,7 @@ create schema if not exists acquire;
 
 drop table if exists {C.DB_TABLE};
 create table {C.DB_TABLE} (
-    id serial primary key,
+    id integer primary key,
     parcelid text not null,
     map text not null,
     lot text,
@@ -59,7 +59,7 @@ def load(geojsonl_path: str = C.PARCELS_GEOJSONL):
         raise RuntimeError(f"No features found in {geojsonl_path}")
 
     rows = []
-    for ft in feats:
+    for idx, ft in enumerate(feats, 1):
         p = ft["properties"]
         g = ft["geometry"]
         if not g:
@@ -67,6 +67,7 @@ def load(geojsonl_path: str = C.PARCELS_GEOJSONL):
         sec = p.get("secondary_accounts")
         ex = p.get("exemptions")
         rows.append((
+            idx,
             p["parcelid"],
             str(p["map"]),
             p.get("lot"),
@@ -109,7 +110,7 @@ def load(geojsonl_path: str = C.PARCELS_GEOJSONL):
                 cur,
                 f"""
                 insert into {C.DB_TABLE}
-                    (parcelid, map, lot, taxacres, map_acres, calcacres, area_ratio,
+                    (id, parcelid, map, lot, taxacres, map_acres, calcacres, area_ratio,
                      tax_roll_match, tax_account, map_lot_raw,
                      owner, mailing_addr, situs_addr, land_value, building_value,
                      exempt_value, total_value, tax_amount, exemptions, deed_ref,
@@ -119,7 +120,7 @@ def load(geojsonl_path: str = C.PARCELS_GEOJSONL):
                 """,
                 rows,
                 template=(
-                    "(%s, %s, %s, %s, %s, %s, %s, "
+                    "(%s, %s, %s, %s, %s, %s, %s, %s, "
                     "%s, %s, %s, "
                     "%s, %s, %s, %s, %s, "
                     "%s, %s, %s, %s, %s, "

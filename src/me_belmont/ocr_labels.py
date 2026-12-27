@@ -101,9 +101,15 @@ def parse_ocr_response(text: str, hint_acres: float | None = None):
     if not raw_orig:
         return None, None, ""
 
+    # Skip non-text geometric descriptions emitted by glm-ocr for unlabeled/leader-line lots
+    if re.search(r"\b(square|pentagon|triangle|rectangle|trapezoid|polygon|blank|empty)\b", raw_orig, re.I) and not re.search(r"\d", raw_orig):
+        return None, None, raw_orig
+
     cleaned = _clean_ocr_markup(raw_orig)
     cleaned = re.sub(r"\bZ\s*(A\.?C\.?)\b", r"2 \1", cleaned)
     cleaned = cleaned.replace("\u2013", "-").replace("\u2014", "-")
+    # Belmont's bold sans-serif '0' is occasionally misread as trailing 'U'
+    cleaned = re.sub(r"(\d+-\d+)U\b", r"\g<1>0", cleaned)
 
     fused_lot, fused_acres = None, None
     for line in cleaned.splitlines():

@@ -26,17 +26,17 @@ from shapely.prepared import prep
 import config as C
 
 
-def extract_neutral_ink(bgr: np.ndarray, gray_thresh: int = 155) -> np.ndarray:
-    """Return binary mask of neutral dark ink (parcel lines, town lines, black text),
-    excluding blue swamp hatching, blue brooks/ponds, and light-gray masked sheets."""
+def extract_neutral_ink(bgr: np.ndarray, gray_thresh: int = 185) -> tuple[np.ndarray, np.ndarray]:
+    """Return (ink, is_blue) binary masks. Neutral dark ink captures thin
+    0.48 pt anti-aliased ArcMap parcel lines & town lines while excluding blue
+    swamp/streams and light-gray masked neighboring sheets (~228-235)."""
     b, g, r = cv2.split(bgr)
     b16, g16, r16 = b.astype(np.int16), g.astype(np.int16), r.astype(np.int16)
     sat = np.maximum(np.maximum(b16, g16), r16) - np.minimum(np.minimum(b16, g16), r16)
     gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
-    # Exclude blue/colored swamp & water pixels and light-gray background fills (~204-230)
     is_blue = (b16 - r16 > 18) & (sat > 20)
-    ink = (gray < gray_thresh) & (~is_blue) & (sat < 45)
-    return ink.astype(np.uint8)
+    ink = ((gray < gray_thresh) & (~is_blue) & (sat < 45)) | (gray < 50)
+    return ink.astype(np.uint8), is_blue.astype(np.uint8)
 
 
 def build_sheet_mask(shape_hw: tuple[int, int], exterior_px: list[list[float]], buffer_px: int = 55) -> np.ndarray:
@@ -75,8 +75,9 @@ def vectorize_sheet(sheet: str, dbg: bool = False) -> dict:
     sub_mask = sheet_mask[y0:y1, x0:x1]
     sH, sW = sub_mask.shape
 
-    ink = extract_neutral_ink(sub_bgr, gray_thresh=155)
+    ink, is_blue = extract_neutral_ink(sub_bgr, gray_thresh=185)
     ink = ink & sub_mask
+    is_blue = is_blue & sub_mask
 
     # Filter out isolated small text digits / specks while keeping parcel lines & dashes
     n, lbl, stats, _ = cv2.connectedComponentsWithStats(ink, 8)
@@ -95,6 +96,15 @@ def vectorize_sheet(sheet: str, dbg: bool = False) -> dict:
     ring_pts_sub = ring_pts - np.array([x0, y0])
     sheet_edge = np.zeros((sH, sW), dtype=np.uint8)
     cv2.polylines(sheet_edge, [ring_pts_sub], True, 1, thickness=4)
+
+    # ArcMap draws blue streams/swamp hatching ON TOP of black parcel lines, punching
+    # 2-15 px holes. Repair strictly where blue ink overlaps existing walls.
+    blue_bridge = (
+        cv2.morphologyEx(line_ink | sheet_edge, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
+        & cv2.dilate(is_blue, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
+        & cv2.dilate(line_ink | sheet_edge, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11)))
+    )
+    line_ink = line_ink | blue_bridge
 
     # Also detect blue Tilden Pond shoreline as a barrier? Actually wait: parcels on the
     # shore of Tilden Pond have black property lines AND the Index sheet_poly already
@@ -215,8 +225,15 @@ def vectorize_sheet(sheet: str, dbg: bool = False) -> dict:
         perim = sum(cv2.arcLength(np.array(r, np.int32), True) for r in rings)
         compact = float(4 * np.pi * px_area / (perim ** 2)) if perim > 0 else 0.0
         dmax_ft = dmax * ft_per_px
-        if dmax_ft < C.ROAD_SLIVER_HALFWIDTH_FT or (
-            dmax_ft < C.ROAD_NARROW_HALFWIDTH_FT and compact < C.ROAD_NARROW_COMPACT
+        # Reject connected road networks (wide at intersections, ultra-low compactness)
+        # and narrow road/easement strips, while preserving compact tiny lots.
+        is_compact_tiny = compact >= 0.35 and dmax_ft >= 12.0
+        if (compact < 0.025 and dmax_ft < 100.0) or (
+            not is_compact_tiny
+            and (
+                dmax_ft < C.ROAD_SLIVER_HALFWIDTH_FT
+                or (dmax_ft < C.ROAD_NARROW_HALFWIDTH_FT and compact < C.ROAD_NARROW_COMPACT)
+            )
         ):
             rej["road"] += 1
             continue

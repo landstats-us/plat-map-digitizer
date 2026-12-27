@@ -1,13 +1,16 @@
 """Stage 5: project all 5 digitized Belmont sheets to UTM 19N using exact Esri
-GeoPDF affine transforms, clip to each sheet's Index_2026 polygon (zero
-cross-sheet double-count) and TIGER cousub boundary, resolve any sliver
-overlaps (labeled-first, smallest-first planar partition), join 2026 Real
-Estate Tax Commitment attributes, compute GRS80 geodesic areas, and write
-output/belmont/parcels.geojsonl + per-sheet GeoJSONLs.
+GeoPDF affine transforms, clip to each sheet's official Index_2026 polygon
+(zero cross-sheet double-count; keeps NW corner parcels intact where Maine GIS
+differs slightly from TIGER 2024), resolve any sliver overlaps (labeled-first,
+smallest-first planar partition), dissolve genuine multi-part lots (Z-hook /
+road-split parcels sharing a lot label) into single MultiPolygon features,
+join 2026 Real Estate Tax Commitment attributes, compute GRS80 geodesic areas,
+and write output/belmont/parcels.geojsonl + per-sheet GeoJSONLs.
 """
 from __future__ import annotations
 import json
 import os
+import sys
 import numpy as np
 from shapely import STRtree
 from shapely.geometry import MultiPolygon, Polygon, mapping, shape
@@ -71,14 +74,14 @@ def _lookup_tax_roll(map_s: str, lot: str | None, exact_idx: dict, loose_idx: di
     return "unmatched", []
 
 
-def run(clip_to_cousub: bool = True):
+def run(clip_to_cousub: bool = False):
     C.ensure_dirs()
     georef = json.load(open(os.path.join(C.WORK_DIR, "georef.json")))
     sheet_polys = json.load(open(os.path.join(C.WORK_DIR, "sheet_polys.json")))
     tax_roll = json.load(open(TAX_ROLL_JSON))
     exact_idx, loose_idx = _build_tax_roll_index(tax_roll)
-    cousub_utm = G.load_cousub_utm()
-    cousub_geo = G.load_cousub_geo()
+    cousub_utm = G.load_cousub_utm() if clip_to_cousub else None
+    cousub_geo = G.load_cousub_geo() if clip_to_cousub else None
 
     raw_items = []
     for s in C.ALL_SHEETS:
@@ -123,7 +126,7 @@ def run(clip_to_cousub: bool = True):
                 "source_url": C.SHEETS[s]["url"],
             })
 
-    print(f"Pre-partition parcels: {len(raw_items)}", flush=True)
+    print(f"Pre-partition polygons: {len(raw_items)}", flush=True)
 
     # Disjoint partition: labeled-first, smallest-first
     raw_items.sort(key=lambda r: (0 if r["lot"] else 1, r["orig_area"]))
@@ -151,14 +154,85 @@ def run(clip_to_cousub: bool = True):
         kept.append(item)
         kept_geoms.append(g)
 
-    print(f"Post-partition disjoint parcels: {len(kept)}", flush=True)
+    print(f"Post-partition disjoint polygons: {len(kept)}", flush=True)
+
+    # Dissolve genuine multi-part lots sharing the same (sheet, lot) key into 1 MultiPolygon
+    grouped: dict[tuple[str, str], list[dict]] = {}
+    unlabeled_items: list[dict] = []
+    for item in kept:
+        if item["lot"]:
+            key = (item["sheet"], item["lot"])
+            grouped.setdefault(key, []).append(item)
+        else:
+            unlabeled_items.append(item)
+
+    merged_items: list[dict] = []
+    n_dissolved = 0
+    for (s, lot), items in grouped.items():
+        if len(items) > 1:
+            n_dissolved += 1
+            geom = _clean_utm_poly(unary_union([it["geom_utm"] for it in items]))
+            if geom is None:
+                continue
+            # Prefer a non-None map_acres from the largest piece
+            items_by_area = sorted(items, key=lambda x: -x["geom_utm"].area)
+            map_ac = next((it["map_acres"] for it in items_by_area if it["map_acres"] is not None), None)
+            merged_items.append({
+                "sheet": s,
+                "lot": lot,
+                "geom_utm": geom,
+                "map_acres": map_ac,
+                "label_raw": " | ".join(dict.fromkeys(it["label_raw"] for it in items_by_area if it["label_raw"])),
+                "label_verified": any(it["label_verified"] for it in items),
+                "n_parts": len(items),
+                "source_page": items_by_area[0]["source_page"],
+                "source_url": items_by_area[0]["source_url"],
+            })
+        else:
+            it = items[0]
+            merged_items.append({**it, "n_parts": 1})
+
+    for it in unlabeled_items:
+        merged_items.append({**it, "n_parts": 1})
+
+    print(f"After dissolving {n_dissolved} multi-part lots: {len(merged_items)} parcel features", flush=True)
+
+    # Remove spurious interior holes caused by closed text-digit counters ('0','6','8','9')
+    # or map symbols — keeping only holes that actually contain another parcel polygon.
+    all_u = [it["geom_utm"] for it in merged_items]
+    u_tree = STRtree(all_u)
+    holes_removed = 0
+    for idx, it in enumerate(merged_items):
+        g = it["geom_utm"]
+        new_parts = []
+        changed = False
+        for p in g.geoms:
+            if not p.interiors:
+                new_parts.append(p)
+                continue
+            keep_h = []
+            for h in p.interiors:
+                hp = Polygon(h)
+                has_parcel = any(
+                    j != idx and hp.buffer(-0.5).intersects(all_u[j])
+                    for j in u_tree.query(hp)
+                )
+                if has_parcel or hp.area >= 2000.0:
+                    keep_h.append(h)
+                else:
+                    holes_removed += 1
+                    changed = True
+            new_parts.append(Polygon(p.exterior, keep_h))
+        if changed:
+            it["geom_utm"] = _clean_utm_poly(MultiPolygon(new_parts)) or g
+    print(f"Removed {holes_removed} non-parcel interior holes (text counters/symbols)", flush=True)
 
     features = []
     unlabeled_seq: dict[str, int] = {}
     matched_accounts = set()
     by_sheet: dict[str, list[dict]] = {s: [] for s in C.ALL_SHEETS}
 
-    for item in kept:
+    for item in merged_items:
         s = item["sheet"]
         g_geo = G.clean_wgs84(G.to_geo(item["geom_utm"]))
         if clip_to_cousub:
@@ -254,4 +328,4 @@ def run(clip_to_cousub: bool = True):
 
 
 if __name__ == "__main__":
-    run(clip_to_cousub=True)
+    run(clip_to_cousub="--clip-cousub" in sys.argv)

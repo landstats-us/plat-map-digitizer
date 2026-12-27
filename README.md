@@ -38,6 +38,14 @@ All towns are in Maine. Boundary reference is the Census 2024 TIGER cousub
 | **Farmingdale** | [`me_farmingdale`](src/me_farmingdale/README.md) | Kennebec (24670) | 2024 (CivicPlus) | Vector | 784 | 100% | ~34% |
 | **Temple** | [`me_temple`](src/me_temple/README.md) | Franklin (75980) | Acme/Mitchell 1976→2005 | Raster (1-bit CCITT) | 705 | 100% | ~99.9%³ |
 | **Livermore** | [`me_livermore`](src/me_livermore/README.md) | Androscoggin (40665) | O'Donnell 2025 | Raster (mixed 1-bit/RGB) | 3,511 | 100% | 95.5% / ~100% land² |
+| **Belmont** | [`me_belmont`](src/me_belmont/README.md) | Waldo (04125) | ArcMap GeoPDF 2026 | Raster+GeoPDF (300 dpi color) | 639 | 100%⁴ | 95.5% land⁴ |
+
+⁴ Belmont's 2026 ArcMap GeoPDFs carry embedded `/VP` `/Measure /Subtype /GEO`
+viewports (0.05–0.31 m residual, `1" = 500'`). Containment is 100% against the
+official `Index_2026.pdf` sheet union (`98.90%` vs TIGER 2024, which shifts
+~70–100 m inward at the NW corner). 627/631 tax-roll lots (`99.37%`) and
+`99.87%` of assessed value (`$98.97M / $99.10M`) are linked to the reconciled
+2026 Real Estate Tax Commitment Book.
 | **Waldo** | `me_waldo` | Waldo (79480) | O'Donnell 1977 / upd. 2026 | Raster (grayscale scan) | 690 | 100% | 92.5%⁴ |
 
 ² Coverage is of **land** (cousub − water): Leeds is 7.7% water (Androscoggin Lake) and
