@@ -1,0 +1,128 @@
+{
+  "n_parcels": 840,
+  "duplicate_parcelids": 0,
+  "invalid": 0,
+  "overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.0,
+  "total_acres": 2117.89,
+  "cousub_acres": 15711.94,
+  "containment_tiger_pct": 99.8548,
+  "with_lot": 731,
+  "with_taxacres": 683,
+  "tax_roll_linked_parcels": 674,
+  "exact_matches": 672,
+  "loose_matches": 0,
+  "parent_split_matches": 2,
+  "exempt_card_matches": 3,
+  "primary_lots_linked": 686,
+  "all_lots_linked": 700,
+  "distinct_lots_total": 701,
+  "accounts_linked": 692,
+  "parcel_accounts": 693,
+  "total_accounts": 694,
+  "primary_value": 327032940,
+  "assessment_linked": 330471090,
+  "parcel_book_value": 330697740,
+  "total_book_value": 332469040,
+  "parcel_value_linked_pct": 99.93,
+  "total_book_value_linked_pct": 99.4,
+  "tax_linked": 3968958.12,
+  "parcel_book_tax": 3971680.19,
+  "total_book_tax": 3992953.5,
+  "area_ratio_median": 1.007,
+  "area_ratio_p10": 0.823,
+  "area_ratio_p90": 1.288,
+  "within_25_pct": 84.3,
+  "unlinked_count": 1,
+  "unlinked_accounts": [
+    {
+      "account": 263,
+      "map_lot_raw": "I03-053",
+      "taxacres": 0.14,
+      "total_value": 226650,
+      "owner": "ROBINSON EVERETT E; ROBINSON JOAN B"
+    }
+  ],
+  "by_sheet": {
+    "I01": {
+      "parcels": 116,
+      "calc_acres": 240.3,
+      "tax_linked_parcels": 98,
+      "primary_lots_linked": 99,
+      "all_lots_linked": 104,
+      "lots_total": 104
+    },
+    "I02": {
+      "parcels": 118,
+      "calc_acres": 288.2,
+      "tax_linked_parcels": 105,
+      "primary_lots_linked": 108,
+      "all_lots_linked": 109,
+      "lots_total": 109
+    },
+    "I03": {
+      "parcels": 167,
+      "calc_acres": 362.1,
+      "tax_linked_parcels": 154,
+      "primary_lots_linked": 157,
+      "all_lots_linked": 159,
+      "lots_total": 160
+    },
+    "I04": {
+      "parcels": 167,
+      "calc_acres": 228.1,
+      "tax_linked_parcels": 154,
+      "primary_lots_linked": 156,
+      "all_lots_linked": 158,
+      "lots_total": 158
+    },
+    "I05": {
+      "parcels": 49,
+      "calc_acres": 254.8,
+      "tax_linked_parcels": 43,
+      "primary_lots_linked": 44,
+      "all_lots_linked": 45,
+      "lots_total": 45
+    },
+    "I06": {
+      "parcels": 54,
+      "calc_acres": 272.7,
+      "tax_linked_parcels": 44,
+      "primary_lots_linked": 45,
+      "all_lots_linked": 46,
+      "lots_total": 46
+    },
+    "I07": {
+      "parcels": 73,
+      "calc_acres": 180.8,
+      "tax_linked_parcels": 62,
+      "primary_lots_linked": 63,
+      "all_lots_linked": 64,
+      "lots_total": 64
+    },
+    "I09": {
+      "parcels": 12,
+      "calc_acres": 118.4,
+      "tax_linked_parcels": 2,
+      "primary_lots_linked": 2,
+      "all_lots_linked": 3,
+      "lots_total": 3
+    },
+    "I10": {
+      "parcels": 73,
+      "calc_acres": 97.4,
+      "tax_linked_parcels": 12,
+      "primary_lots_linked": 12,
+      "all_lots_linked": 12,
+      "lots_total": 12
+    },
+    "I11": {
+      "parcels": 11,
+      "calc_acres": 75.0,
+      "tax_linked_parcels": 0,
+      "primary_lots_linked": 0,
+      "all_lots_linked": 0,
+      "lots_total": 0
+    }
+  }
+}
