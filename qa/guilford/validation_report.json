@@ -1,0 +1,130 @@
+{
+  "town": "Guilford",
+  "state": "ME",
+  "cosbidfp": "2302130095",
+  "tax_year": 2025,
+  "tiger_town_acres": 22832.9,
+  "n_parcels": 1703,
+  "n_invalid": 0,
+  "n_empty": 0,
+  "n_with_lot": 1111,
+  "n_linked_primary": 797,
+  "n_distinct_accounts_linked": 809,
+  "n_roll_accounts_with_maplot": 1113,
+  "account_coverage_pct": 72.69,
+  "value_coverage_pct": 73.29,
+  "tax_coverage_pct": 73.29,
+  "sum_calcacres": 20318.7,
+  "union_coverage_of_town_pct": 88.92,
+  "containment_in_tiger_pct": 100.0,
+  "area_ratio_n": 794,
+  "area_ratio_median": 0.956,
+  "area_ratio_within_0.5_2.0_pct": 83.1,
+  "overlap_pairs_gt_0.05m2": 0,
+  "sum_overlap_m2": 0.0,
+  "max_overlap_m2": 0.0,
+  "total_interior_holes": 341,
+  "sliver_holes_lt_150m2": 0,
+  "by_map": {
+    "1": {
+      "polys": 128,
+      "linked": 46,
+      "acres": 2088.2
+    },
+    "2": {
+      "polys": 217,
+      "linked": 82,
+      "acres": 2251.6
+    },
+    "3": {
+      "polys": 126,
+      "linked": 50,
+      "acres": 1462.6
+    },
+    "4": {
+      "polys": 151,
+      "linked": 51,
+      "acres": 5584.5
+    },
+    "5": {
+      "polys": 116,
+      "linked": 39,
+      "acres": 2633.7
+    },
+    "6": {
+      "polys": 84,
+      "linked": 36,
+      "acres": 1712.1
+    },
+    "7": {
+      "polys": 68,
+      "linked": 15,
+      "acres": 1798.2
+    },
+    "8": {
+      "polys": 23,
+      "linked": 5,
+      "acres": 1150.9
+    },
+    "9": {
+      "polys": 51,
+      "linked": 12,
+      "acres": 896.3
+    },
+    "10": {
+      "polys": 24,
+      "linked": 14,
+      "acres": 90.8
+    },
+    "11": {
+      "polys": 132,
+      "linked": 93,
+      "acres": 92.7
+    },
+    "12": {
+      "polys": 101,
+      "linked": 60,
+      "acres": 82.1
+    },
+    "13": {
+      "polys": 15,
+      "linked": 10,
+      "acres": 25.7
+    },
+    "14": {
+      "polys": 46,
+      "linked": 20,
+      "acres": 76.9
+    },
+    "15": {
+      "polys": 147,
+      "linked": 115,
+      "acres": 113.5
+    },
+    "16": {
+      "polys": 67,
+      "linked": 53,
+      "acres": 44.9
+    },
+    "17": {
+      "polys": 18,
+      "linked": 6,
+      "acres": 6.1
+    },
+    "18": {
+      "polys": 120,
+      "linked": 41,
+      "acres": 64.0
+    },
+    "19": {
+      "polys": 48,
+      "linked": 34,
+      "acres": 74.1
+    },
+    "20": {
+      "polys": 21,
+      "linked": 15,
+      "acres": 68.9
+    }
+  }
+}
