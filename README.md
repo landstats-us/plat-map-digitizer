@@ -39,6 +39,7 @@ All towns are in Maine. Boundary reference is the Census 2024 TIGER cousub
 | **Kenduskeag** | [`me_kenduskeag`](src/me_kenduskeag/README.md) | Penobscot (36325) | Sewall 1973 / upd. 2025 | Raster (300 dpi grayscale) | 692 | 100%⁸ | 96.0% ALAND⁸ |
 | **Montville** | [`me_montville`](src/me_montville/README.md) | Waldo (46790) | Austin Engineering 2021 (`1"=200'`) | Raster (grayscale scan) | 1,153 | 98.95%⁸ | 91.3% land⁸ |
 | **Newport** | [`me_newport`](src/me_newport/README.md) | Penobscot (49065) | QGIS Vector 2025 (`1"=500'/100'`) | Vector (outlined text) | 2,183 | 99.59%⁹ | 77.0%⁹ |
+| **Stetson** | `me_stetson` | Penobscot (74055) | O'Donnell 1976 / upd. 2014 (`1"=500'/100'`) | Raster (1-bit CCITT) | 1,024 | 100%¹⁰ | 97.7% land¹⁰ |
 
 ⁴ Belmont's 2026 ArcMap GeoPDFs carry embedded `/VP` `/Measure /Subtype /GEO`
 viewports (0.05–0.31 m residual, `1" = 500'`). Containment is 100% against the
@@ -74,6 +75,19 @@ dark-red glyph outlines via `glm-ocr`. `77.0%` total town area (`18,213.7 ac` /
 accounts (`99.91%`), `2,292/2,294` distinct lots (`99.91%` incl. campground/MHP
 and unsplit deed attachments), and `$448,031,880 / $448,031,980` (`100.00%`,
 only `$100` unlinked) with area ratio median `1.006` (`90.4%` within ±25%).
+
+¹⁰ Stetson's 17 1-bit CCITT sheets (`1`–`12` rural at `1"=500'`, `51`–`55`
+urban/lakefront insets at `1"=100'`, `stetsonmaine.net`) are georeferenced to
+TIGER boundary + roads + rail + Overture water shorelines (Pleasant Lake, Etna
+Pond, Mud Pond, Lost Pond excluded; island `54-1` preserved), manually audited
+across all 17 sheets, and rebuilt with the zero-leak `1.5 m/px` Euclidean
+Voronoi + Chaikin + endpoint-pinned shared-arc DP builder (`0` invalid, `0`
+overlaps, `47` spikes >135°, `97.5%` of E911 addresses inside). Loads
+`acquire.stetson_me` (`1,024` rows, `21,894.0 ac` / `22,407.7 ac` ALAND),
+linking `959/1,041` parcel accounts (`92.1%`, `$100.10M / $107.72M` = `92.93%`
+assessed value; remaining 82 are `-Z/-ON`/undivided-interest accounts,
+post-2014 splits, and a few tiny unextracted/merged lots) to the reconciled
+2026/2027 Real Estate Commitment Book (`maineassessment.com/stetson`).
 
 ² Coverage is of **land** (cousub − water): Leeds is 7.7% water (Androscoggin Lake) and
 Otisfield 9.75% (Thompson Lake + ponds), excluded via TIGER AREAWATER and not parcelled.

@@ -143,6 +143,8 @@ def _render_qa_sheet(sheet: str, polys: list[dict], labels: dict, roll_lut: dict
     for p in polys:
         pid = str(p["id"])
         lbl = labels.get(pid, {})
+        if lbl.get("drop"):
+            continue
         lot = lbl.get("lot")
         pts = np.round(np.asarray(p["rings"][0], np.float64) * sc).astype(np.int32)
         if p["area_acres_scale"] > (100.0 if C.SHEETS[sheet]["kind"] == "urban" else 520.0):

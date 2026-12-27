@@ -103,9 +103,9 @@ def _load_seed_parcels(georef: dict, priors: dict, cousub_utm, water_utm):
         tr = georef[s]
         max_ac = 100.0 if is_urban else 520.0
 
-        # Generous prior clip mask so misaligned Index edges never clip real parcels
-        prior_poly = Polygon(priors["sheets"][s]["polygon_epsg26919"])
-        sheet_mask = prior_poly.buffer(450.0 if is_urban else 250.0).intersection(cousub_utm)
+        # All 17 sheets are manually QA'd (margin/cutout polygons marked drop=true),
+        # so clip strictly to cousub_utm rather than tight Index priors (fixes map_7 19-7..14 & map_8 11!).
+        sheet_mask = cousub_utm
 
         # Build urban union once urban sheets are loaded
         urban_cut = unary_union(urban_hulls) if (not is_urban and urban_hulls) else None
@@ -137,33 +137,30 @@ def _load_seed_parcels(georef: dict, priors: dict, cousub_utm, water_utm):
             lbl = labels.get(str(p["id"]), {})
             if lbl.get("drop"):
                 continue
+            is_verified = bool(lbl.get("verified", False))
             lot = lbl.get("lot")
             map_ac = lbl.get("acres")
             raw_txt = (lbl.get("raw") or "").strip()
 
-            # Drop water-only polygons (e.g. Lost Pond / Mud Pond / Etna Pond swamp-ring polygons)
-            if water_utm is not None and not lot and map_ac is None:
-                wov = gc.intersection(water_utm).area
-                if wov > 0.50 * gc.area:
+            # Automatic junk filters apply ONLY to unverified polygons (never drop verified parcels
+            # such as map_54 30-35 or map_8 31-5 whose raw OCR mentions R/W or borders the lake!).
+            if not is_verified:
+                if water_utm is not None and not lot and map_ac is None:
+                    if gc.intersection(water_utm).area > 0.50 * gc.area:
+                        continue
+                if re.search(r"\b(PLEASANT\s+LAKE|ETNA\s+POND|MUD\s+POND|LOST\s+POND|NO\s+PARCEL|R/?W)\b", raw_txt, re.I) and map_ac is None:
                     continue
-            # Drop obvious non-parcel swamp/label/cutout noise
-            if re.search(r"\b(PLEASANT\s+LAKE|ETNA\s+POND|MUD\s+POND|LOST\s+POND|NO\s+PARCEL|R/?W)\b", raw_txt, re.I) and map_ac is None:
-                continue
-            # Drop rural cutout polygons that simply contain the urban sheet number (51, 52, 53, 54, 55)
-            if not is_urban and lot in ("51", "52", "53", "54", "55") and map_ac is None and urban_cut is not None:
-                if gc.intersection(urban_cut).area > 0.15 * gc.area:
+                if not is_urban and lot in ("51", "52", "53", "54", "55") and map_ac is None and urban_cut is not None:
+                    if gc.intersection(urban_cut).area > 0.15 * gc.area:
+                        continue
+                min_unlbl = 180.0 if is_urban else 485.0
+                if not lot and map_ac is None and gc.area < min_unlbl:
                     continue
-            # Drop tiny unlabeled fragments (marsh tuft rings / letter counters)
-            min_unlbl = 180.0 if is_urban else 485.0
-            if not lot and map_ac is None and gc.area < min_unlbl:
-                continue
-            # Also drop blank unlabeled white-margin wedges on rural sheets with no lot/acres
-            if not is_urban and not lot and map_ac is None and not raw_txt and gc.area < 2500.0:
-                continue
+                if not is_urban and not lot and map_ac is None and not raw_txt and gc.area < 2500.0:
+                    continue
 
             # Punch out areas already claimed by urban inset sheets 51-55!
             if not is_urban and urban_cut is not None and gc.intersects(urban_cut):
-                # If mostly inside an urban sheet, drop (it's the rural cutout placeholder!)
                 ov = gc.intersection(urban_cut).area
                 if ov > 0.55 * gc.area:
                     continue
@@ -172,19 +169,22 @@ def _load_seed_parcels(georef: dict, priors: dict, cousub_utm, water_utm):
                     continue
                 gc = g_sub
 
-            # Also trim minor lake overlap ONLY when it's an unlabeled shoreline marsh/pond polygon
-            if water_utm is not None and gc.intersects(water_utm):
-                # Keep labeled island parcel 54-1 intact!
-                if not (s == "54" and str(lot) == "1"):
-                    wov = gc.intersection(water_utm).area
-                    if wov > 0.85 * gc.area and map_ac is None:
-                        continue
+            # Subtract open water from shoreline seed map_8 lot 32 (peninsula + marsh border)
+            if s == "8" and str(lot) == "32" and water_utm is not None and gc.intersects(water_utm):
+                gc = G.to_multipolygon(make_valid(gc.difference(water_utm)))
+                if gc is None:
+                    continue
+
+            # Trim unverified water-only overlap (keeps all verified parcels including 54-1 & 54-30..35!)
+            if not is_verified and water_utm is not None and gc.intersects(water_utm):
+                if gc.intersection(water_utm).area > 0.85 * gc.area and map_ac is None:
+                    continue
 
             if is_urban:
                 sheet_geoms_for_hull.append(gc)
 
             raw_items.append({
-                "sheet": s,
+                "sheet": str(lbl.get("override_map") or s),
                 "src_id": p["id"],
                 "is_urban": is_urban,
                 "geom_utm": gc,
