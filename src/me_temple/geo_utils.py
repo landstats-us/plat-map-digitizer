@@ -100,16 +100,30 @@ def load_cousub_utm() -> Polygon:
 
 def load_water_utm():
     """In-town water (TIGER AREAWATER ∩ cousub), UTM 19N, as a (Multi)Polygon.
-    Returns an empty GeometryCollection if the water file is absent."""
-    import os
+    Unions all polygon parts across all features (fixes earlier bug that only loaded
+    features[0]). Returns an empty GeometryCollection if the water file is absent."""
     from shapely.geometry import GeometryCollection
+    from shapely.ops import unary_union
     if not os.path.exists(C.WATER_UTM):
         return GeometryCollection()
     g = json.load(open(C.WATER_UTM))
-    geom = shape(g["features"][0]["geometry"])
-    if not geom.is_valid:
-        geom = geom.buffer(0)
-    return geom
+    polys = []
+    for feat in g.get("features", []):
+        geom = shape(feat["geometry"])
+        if not geom.is_valid:
+            geom = geom.buffer(0)
+        if geom.geom_type in ("Polygon", "MultiPolygon"):
+            polys.append(geom)
+        elif geom.geom_type == "GeometryCollection":
+            for part in geom.geoms:
+                if part.geom_type in ("Polygon", "MultiPolygon"):
+                    polys.append(part)
+    if not polys:
+        return GeometryCollection()
+    u = unary_union(polys)
+    if not u.is_valid:
+        u = u.buffer(0)
+    return u
 
 
 def resample_ring(coords, n=600):

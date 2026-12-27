@@ -1,44 +1,149 @@
 {
+  "town": "Temple, ME",
+  "geoid": "2300775980",
+  "cousubfp": "75980",
+  "maps_source": "Town of Temple 2005 Tax Maps (13 sheets: R1..R9, U1, U2, U4, U6; townoftemple.org behind sg-captcha, local cached PDFs reused)",
+  "roll_source": "John E. O'Donnell & Associates live 2026 CAMA (https://jeodonnell.com/cama/temple/), committed 2026-10-08, rate 0.010000, ratio 1.00",
+  "tax_year": 2026,
   "validity": {
-    "invalid_repaired": 17,
-    "multipart": 0,
-    "n_parcels": 705,
-    "with_lot_id": 286,
-    "with_acreage": 194
-  },
-  "global_fit": {
-    "phi_deg": 21.0,
-    "inside_labelled": 277,
-    "total_labelled": 283
+    "n_parcels": 879,
+    "invalid_geoms": 0,
+    "empty_geoms": 0,
+    "hole_slivers_lt_2000m2_nonwater": 2,
+    "duplicate_parcelids": 0,
+    "owner_boilerplate_scrubbed": 0
   },
   "overlaps": {
-    "overlapping_pairs": 0,
-    "overlap_acres": 0.0
+    "overlapping_pairs_gt_1m2": 0,
+    "overlap_m2_gt_1m2": 0.0,
+    "max_overlap_m2": 0.0
   },
   "containment_coverage": {
-    "n_features": 705,
     "area_method": "geodesic (GRS80 ellipsoid)",
-    "containment_pct_inside_cousub": 100.0,
-    "parcels_mostly_outside": 0,
-    "coverage_pct_of_land": 99.9,
-    "coverage_pct_of_cousub": 99.9,
+    "total_calcacres": 22702.8,
     "cousub_geodesic_acres": 22883.0,
     "land_ALAND_acres": 22735.3,
-    "water_AWATER_acres": 147.7,
-    "digitized_in_town_acres": 22841.4
+    "water_AWATER_acres": 147.6,
+    "acres_vs_aland_pct": 99.86,
+    "containment_pct_inside_cousub": 100.0,
+    "parcels_mostly_outside": 0,
+    "coverage_pct_of_land": 99.86,
+    "coverage_pct_of_cousub": 99.21
+  },
+  "mosaic_fit": {
+    "method": "jigsaw_mosaic_rigid",
+    "theta0_deg": 21.5,
+    "exact_coverage_pct_pre_fill": 98.84,
+    "exact_outside_acres_pre_fill": 85.1,
+    "exact_overlap_acres_pre_fill": 66.8,
+    "urban_iou": {
+      "U1": 0.9061,
+      "U2": 0.9732,
+      "U4": 0.9096,
+      "U6": 0.9426
+    }
+  },
+  "cama_reconciliation": {
+    "accounts_total": 703,
+    "total_real_value": 101177633,
+    "total_net_taxable_value": 95179163,
+    "total_last_committed_tax": 949737.77,
+    "expected_tax_at_10mills": 951791.63,
+    "tax_exact_matches": 702,
+    "total_taxacres": 22656.08,
+    "reval_2025_xlsx": {
+      "rows": 718,
+      "total_value": 103708672,
+      "net_value": 97737106
+    }
+  },
+  "linkage": {
+    "match_counts": {
+      "unmatched": 409,
+      "exact_glm": 370,
+      "split_secondary": 73,
+      "exact_tess": 27
+    },
+    "primary_accounts_linked": 397,
+    "secondary_accounts_attached": 165,
+    "total_accounts_linked": 562,
+    "accounts_linked_pct": 79.9,
+    "primary_value_linked": 64712644,
+    "total_value_linked": 77567217,
+    "value_linked_pct": 76.7,
+    "total_tax_linked": 727933.98
   },
   "area_reconciliation": {
-    "n": 194,
-    "median_ratio": 0.867,
-    "mean_ratio": 2.38,
-    "within_25pct": 88,
-    "pct_within_25": 45.4,
-    "median_label_ac": 34.0
+    "n": 368,
+    "median_ratio": 0.941,
+    "within_25pct": 193,
+    "pct_within_25": 52.4
   },
-  "dimension_reconciliation": {
-    "n": 79,
-    "median_ratio": 0.955,
-    "mean_ratio": 0.91,
-    "pct_within_15": 59.5
+  "by_sheet": {
+    "U4": {
+      "parcels": 20,
+      "linked": 14,
+      "calcacres": 49.8
+    },
+    "U1": {
+      "parcels": 40,
+      "linked": 30,
+      "calcacres": 94.6
+    },
+    "U6": {
+      "parcels": 16,
+      "linked": 14,
+      "calcacres": 28.5
+    },
+    "U2": {
+      "parcels": 11,
+      "linked": 7,
+      "calcacres": 41.9
+    },
+    "R6": {
+      "parcels": 185,
+      "linked": 95,
+      "calcacres": 1902.3
+    },
+    "R9": {
+      "parcels": 186,
+      "linked": 90,
+      "calcacres": 1867.2
+    },
+    "R8": {
+      "parcels": 90,
+      "linked": 24,
+      "calcacres": 3012.0
+    },
+    "R5": {
+      "parcels": 143,
+      "linked": 43,
+      "calcacres": 3620.5
+    },
+    "R7": {
+      "parcels": 36,
+      "linked": 15,
+      "calcacres": 2182.8
+    },
+    "R4": {
+      "parcels": 21,
+      "linked": 4,
+      "calcacres": 3061.0
+    },
+    "R1": {
+      "parcels": 12,
+      "linked": 4,
+      "calcacres": 1997.0
+    },
+    "R2": {
+      "parcels": 54,
+      "linked": 23,
+      "calcacres": 3187.1
+    },
+    "R3": {
+      "parcels": 65,
+      "linked": 34,
+      "calcacres": 1658.6
+    }
   }
 }
