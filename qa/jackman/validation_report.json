@@ -1,0 +1,243 @@
+{
+  "town": "Jackman",
+  "cosbidfp": "2302535345",
+  "parcels": 1254,
+  "duplicate_parcelids": 0,
+  "invalid_geoms": 0,
+  "empty_geoms": 0,
+  "pairwise_overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.453,
+  "top_overlaps": [],
+  "interior_holes_total": 48,
+  "small_hole_slivers_lt_50m2": 0,
+  "union_interior_holes": 121,
+  "total_calc_acres": 24046.91,
+  "tiger_town_acres": 27150.43,
+  "pct_of_tiger_town": 88.57,
+  "containment_pct": 99.7051,
+  "with_lot_label": 603,
+  "linked_parcels": 552,
+  "linked_accounts": 600,
+  "roll_total_accounts": 1008,
+  "roll_with_map_lot": 1007,
+  "pct_ml_accounts_linked": 59.58,
+  "linked_value": 113150400,
+  "roll_non_utility_value": 170325600,
+  "roll_total_value": 172809700,
+  "pct_non_utility_value_linked": 66.43,
+  "pct_total_value_linked": 65.48,
+  "linked_tax": 1422300.75,
+  "roll_non_utility_tax": 2140993.2,
+  "roll_total_tax": 2172218.34,
+  "pct_non_utility_tax_linked": 66.43,
+  "area_ratio_stats": {
+    "n": 552,
+    "median": 0.923,
+    "p10": 0.557,
+    "p90": 1.418,
+    "pct_within_25": 67.9
+  },
+  "unlinked_count": 408,
+  "unlinked_sample": [
+    {
+      "account": 901,
+      "parcelid": null,
+      "map_lot_raw": null,
+      "owner": "CENTRAL MAINE POWER; COMPANY",
+      "taxacres": null,
+      "total_value": 2484100
+    },
+    {
+      "account": 734,
+      "parcelid": "4-5-1",
+      "map_lot_raw": "004-005-001&002",
+      "owner": "CENTRAL MAINE & QUEBEC; RAILWAY, USA INC.; CANADIAN PACIFIC (CP); MACKENZIE SHAW",
+      "taxacres": 6.99,
+      "total_value": 1113000
+    },
+    {
+      "account": 941,
+      "parcelid": "3-36-5",
+      "map_lot_raw": "003-036-005",
+      "owner": "HAMILTON LAND, LLC",
+      "taxacres": 5.66,
+      "total_value": 784200
+    },
+    {
+      "account": 78,
+      "parcelid": "3-36-1",
+      "map_lot_raw": "003-036-001",
+      "owner": "HAMILTON LAND, LLC",
+      "taxacres": 30.46,
+      "total_value": 647500
+    },
+    {
+      "account": 675,
+      "parcelid": "3-64",
+      "map_lot_raw": "003-064",
+      "owner": "DUNNING, SHAWN; DUNNING, VANESSA",
+      "taxacres": 44.29,
+      "total_value": 641000
+    },
+    {
+      "account": 341,
+      "parcelid": "14-9-25",
+      "map_lot_raw": "014-009-025",
+      "owner": "OUELLETTE, CAROLANN",
+      "taxacres": 1.0,
+      "total_value": 611600
+    },
+    {
+      "account": 117,
+      "parcelid": "11-91",
+      "map_lot_raw": "011-091",
+      "owner": "BENT REAL ESTATE LLC",
+      "taxacres": 0.41,
+      "total_value": 519900
+    },
+    {
+      "account": 454,
+      "parcelid": "3-45-4",
+      "map_lot_raw": "003-045-004",
+      "owner": "HAMILTON, RONALD; HAMILTON, LYNDA VL",
+      "taxacres": 2.3,
+      "total_value": 489700
+    },
+    {
+      "account": 361,
+      "parcelid": "3-79",
+      "map_lot_raw": "003-079",
+      "owner": "LEVESQUE, RAYMOND J; SMITH, SCOTT V",
+      "taxacres": 1.05,
+      "total_value": 480900
+    },
+    {
+      "account": 552,
+      "parcelid": "5-10-9",
+      "map_lot_raw": "005-010-009",
+      "owner": "SMOOTH SAILING LLC",
+      "taxacres": 11.46,
+      "total_value": 478900
+    },
+    {
+      "account": 306,
+      "parcelid": "9-11",
+      "map_lot_raw": "009-011",
+      "owner": "GOURDE, PRENTISS; GOURDE, LISA",
+      "taxacres": 0.4,
+      "total_value": 449200
+    },
+    {
+      "account": 106,
+      "parcelid": "5-10-6",
+      "map_lot_raw": "005-010-006",
+      "owner": "ST LAURENT, RAYMOND E; (TTEE); ST LAURENT LIVING TRUST",
+      "taxacres": 10.6,
+      "total_value": 446800
+    },
+    {
+      "account": 370,
+      "parcelid": "6-52-6",
+      "map_lot_raw": "006-052-006",
+      "owner": "FRIGON, MICHAEL A; FRIGON, ANNA M",
+      "taxacres": 1.0,
+      "total_value": 435400
+    },
+    {
+      "account": 465,
+      "parcelid": "5-10-13",
+      "map_lot_raw": "005-010-013",
+      "owner": "GREGOIRE, SARAH D; GREGOIRE, GERRY W",
+      "taxacres": 14.0,
+      "total_value": 434600
+    },
+    {
+      "account": 700,
+      "parcelid": "13-11",
+      "map_lot_raw": "013-011",
+      "owner": "MTS REALTY &; DEVELOPMENT LLC",
+      "taxacres": 0.57,
+      "total_value": 430800
+    },
+    {
+      "account": 641,
+      "parcelid": "3-63-21",
+      "map_lot_raw": "003-063-021",
+      "owner": "MICHAUD, ADAM",
+      "taxacres": 1.21,
+      "total_value": 414500
+    },
+    {
+      "account": 373,
+      "parcelid": "9-14",
+      "map_lot_raw": "009-014",
+      "owner": "HOLDEN, CONSTANCE",
+      "taxacres": 0.43,
+      "total_value": 413100
+    },
+    {
+      "account": 912,
+      "parcelid": "3-31-4",
+      "map_lot_raw": "003-031-004",
+      "owner": "YOROSHKO, DAVID",
+      "taxacres": 1.6,
+      "total_value": 409700
+    },
+    {
+      "account": 1062,
+      "parcelid": "3-21-12",
+      "map_lot_raw": "003-021-012",
+      "owner": "AUBE, EARL L; AUBE, CINDY L",
+      "taxacres": 3.5,
+      "total_value": 402800
+    },
+    {
+      "account": 739,
+      "parcelid": "13-9-1",
+      "map_lot_raw": "013-009-001",
+      "owner": "GERARD, GARRETT C; GERARD, LAURIE J",
+      "taxacres": 0.2,
+      "total_value": 393200
+    },
+    {
+      "account": 917,
+      "parcelid": "3-31-9",
+      "map_lot_raw": "003-031-009",
+      "owner": "GREGOIRE, GERRY; GREGOIRE, SARAH",
+      "taxacres": 2.19,
+      "total_value": 392800
+    },
+    {
+      "account": 1060,
+      "parcelid": "3-21-15",
+      "map_lot_raw": "003-021-015",
+      "owner": "ROSS, STEVEN J; ROSS, JULIE A",
+      "taxacres": 4.25,
+      "total_value": 391900
+    },
+    {
+      "account": 472,
+      "parcelid": "12-20",
+      "map_lot_raw": "012-020",
+      "owner": "ALLEN, MICHAEL S; BAILEY, AMY",
+      "taxacres": 0.28,
+      "total_value": 383800
+    },
+    {
+      "account": 149,
+      "parcelid": "6-53-1",
+      "map_lot_raw": "006-053-001",
+      "owner": "CHAMPAGNE, ALLAN R; CHAMPAGNE, ALOMA B",
+      "taxacres": 1.35,
+      "total_value": 379700
+    },
+    {
+      "account": 1058,
+      "parcelid": "3-21-14",
+      "map_lot_raw": "003-021-014",
+      "owner": "ZABLOWSKY, TIMOTHY &; CAROL, TRUSTEES",
+      "taxacres": 5.14,
+      "total_value": 372700
+    }
+  ]
+}
