@@ -17,17 +17,17 @@ import config as C
 # Map/Lot formats in Winterport TRIO books:
 #   R01-001, R03-038-003, R11-047, R12-001-ON, U06-087A, U03-273, R06-156-1, R01-069-002
 MAP_LOT_RE = re.compile(
-    r"^([RU])\s*0?(\d{1,2})\s*-\s*([A-Z0-9]+(?:-[A-Z0-9]+)*)$",
+    r"^([RU])\s*0?(\d{1,2})\s*-\s*([A-Z0-9]+(?:[.-][A-Z0-9]+)*)$",
     re.I,
 )
 # Also catch slightly noisy map-lot strings without dash padding or with trailing letters
 MAP_LOT_INLINE_RE = re.compile(
-    r"([RU]0?\d{1,2}-\d{1,4}[A-Z]?(?:-[A-Z0-9]+)*)",
+    r"\b([RU]0?\d{1,2}-\d{1,4}[A-Z]?(?:[.-][A-Z0-9]+)*)(?:\s*,\s*(?:[RU]0?\d{1,2}-)?\d{1,4}[A-Z]?(?:[.-][A-Z0-9]+)*)*\b",
     re.I,
 )
 DEED_RE = re.compile(r"\b(B\d+P\d+(?:\s+\d{2}/\d{2}/\d{4})?)\b", re.I)
 SALE_DATE_RE = re.compile(r"\b(\d{2}/\d{2}/\d{4})\b")
-CITY_ST_ZIP_RE = re.compile(r"^(.+?)\s+([A-Z]{2})\s+(\d{5}(?:-\d{4})?)$")
+CITY_ST_ZIP_RE = re.compile(r"^(.+?)\s+([A-Za-z]{2})\s+(\d{5}(?:-\d{4})?)$")
 MONEY_INT_RE = re.compile(r"^-?[\d,]+$")
 MONEY_DEC_RE = re.compile(r"^-?[\d,]+\.\d{2}$")
 EXEMPTION_LINE_RE = re.compile(r"^(\d{1,2})\s+([A-Z][A-Z0-9 &/.-]+)$")
@@ -57,9 +57,10 @@ def parse_map_lot(raw: str) -> dict | None:
     mnum = int(mnum_s)
     map_code = f"{prefix}{mnum:02d}"
     map_label = f"{prefix}-{mnum}"
-    # Separate lot vs sublot/unit suffixes
-    segs = rest.split("-")
-    lot_norm = normalize_lot_id(rest)
+    # Normalize dot sublot to dash in parcelid while keeping dot_lot for map matching
+    rest_norm = rest.replace(".", "-")
+    segs = rest_norm.split("-")
+    lot_norm = normalize_lot_id(rest_norm)
     base_lot = normalize_lot_id(segs[0])
     # Decimal-style sublots on map: R01-171-001 or R01-171-1 often printed as "171.1"
     dot_lot = None
@@ -335,9 +336,8 @@ def _parse_account_block(block: list, acct: int, page: int, start_y: float) -> d
     remaining = []
     for ly, txt in left_lines:
         # Check standalone map-lot line (maybe glued to tax amount like "2564.52R11-047")
-        m_glued = re.search(r"([RU]0?\d{1,2}-[A-Z0-9]+(?:-[A-Z0-9]+)*)$", txt.replace(" ", ""), re.I)
+        m_glued = re.search(r"([RU]0?\d{1,2}-[A-Z0-9]+(?:[.-][A-Z0-9]+)*)$", txt.replace(" ", ""), re.I)
         if m_glued and (parse_map_lot(m_glued.group(1)) is not None):
-            # Ensure it's not a street address ending in "-1"
             cand = m_glued.group(1)
             if re.match(r"^[RU]0?\d{1,2}-\d", cand, re.I) and (
                 len(txt) <= len(cand) + 12 and not re.search(r"\b(RD|ST|AVE|LN|DR|WAY|BLVD|CT|PL)\b", txt, re.I)
@@ -345,6 +345,19 @@ def _parse_account_block(block: list, acct: int, page: int, start_y: float) -> d
                 if map_lot is None:
                     map_lot_raw = cand
                     map_lot = parse_map_lot(cand)
+                continue
+        # Also catch inline map-lot at end of street line (common in 2023 book: "583 STREAM RD R01-197.1")
+        m_inline = re.search(r"\s+([RU]0?\d{1,2}-\d{1,4}[A-Z]?(?:[.-][A-Z0-9]+)*(?:\s*,\s*(?:[RU]0?\d{1,2}-)?\d{1,4}[A-Z]?(?:[.-][A-Z0-9]+)*)*)$", txt, re.I)
+        if m_inline and map_lot is None:
+            cand_full = m_inline.group(1).strip()
+            first_cand = re.split(r"\s*,\s*", cand_full)[0].strip()
+            ml_parsed = parse_map_lot(first_cand)
+            if ml_parsed is not None:
+                map_lot_raw = cand_full
+                map_lot = ml_parsed
+                stripped = txt[: m_inline.start()].strip()
+                if stripped:
+                    remaining.append((ly, stripped))
                 continue
         # Deed / sale line
         if DEED_RE.search(txt):
@@ -359,13 +372,13 @@ def _parse_account_block(block: list, acct: int, page: int, start_y: float) -> d
     owner_city = owner_state = owner_zip = None
     for i, (_, txt) in enumerate(remaining):
         m = CITY_ST_ZIP_RE.match(txt)
-        if m and m.group(2) in {
+        if m and m.group(2).upper() in {
             "AL","AK","AZ","AR","CA","CO","CT","DE","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD",
             "MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC",
             "SD","TN","TX","UT","VT","VA","WA","WV","WI","WY","DC","PR",
         }:
             csz_idx = i
-            owner_city, owner_state, owner_zip = m.group(1).strip(), m.group(2), m.group(3)
+            owner_city, owner_state, owner_zip = m.group(1).strip(), m.group(2).upper(), m.group(3)
             break
 
     owner_lines = [owner1] if owner1 and owner1 != "," else []
