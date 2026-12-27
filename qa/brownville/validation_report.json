@@ -1,0 +1,50 @@
+{
+  "town": "Brownville",
+  "county_geoid": "23021",
+  "cosbidfp": "2302108325",
+  "source_url": "https://www.brownville.org/tax-information",
+  "commitment_url": "https://www.brownville.org/_files/ugd/78f5a4_530349c06a084ccb9964a51757442bb2.pdf",
+  "maps_count": 22,
+  "feature_count": 1314,
+  "exact_primary_matches": 1247,
+  "loose_primary_matches": 0,
+  "unmatched_labeled": 11,
+  "unlabeled_faces": 56,
+  "tax_roll_records": 1292,
+  "tax_roll_reconciled_exact": true,
+  "tax_accounts_linked": 1290,
+  "tax_accounts_linked_pct": 99.85,
+  "missing_tax_accounts": [
+    "10-14-2-3",
+    "1-86-2"
+  ],
+  "tiger_area_ac": 28374.49,
+  "parcel_union_ac": 27411.62,
+  "sum_calcacres": 27433.56,
+  "tax_roll_total_acres": 27505.76,
+  "iou_vs_tiger": 0.95115,
+  "tiger_covered_pct": 95.84,
+  "invalid_geoms": 0,
+  "empty_geoms": 0,
+  "overlap_pairs_gt_0_5m2": 0,
+  "overlaps_sample": [],
+  "interior_holes_gt_10m2": [
+    {
+      "parcelid": "2-75",
+      "hole_m2": 92211.4,
+      "hole_ac": 22.79
+    },
+    {
+      "parcelid": "6-14",
+      "hole_m2": 95549.1,
+      "hole_ac": 23.61
+    }
+  ],
+  "area_ratio_tax_ge_0_5ac": {
+    "n": 828,
+    "median": 1.0027,
+    "within_10pct": 61.1,
+    "within_20pct": 80.8,
+    "within_35pct": 90.6
+  }
+}
