@@ -1,0 +1,206 @@
+{
+  "town": "Otis",
+  "county_geoid": "23009",
+  "cosbidfp": "2300955890",
+  "source_url": "https://townofotis.com/",
+  "featureserver_url": "https://services6.arcgis.com/sUTGVJQpZEsbqdVy/arcgis/rest/services/otis_parcel_2025_Final/FeatureServer/0",
+  "arcgis_item_id": "638a0e8e95f54364b2843f800a83742b",
+  "commitment_url": "https://townofotis.com/wp-content/uploads/2026/10/2027-Commitment-Map-Lot.pdf",
+  "commitment_year": 2027,
+  "commitment_reconciled": true,
+  "n_parcels": 1041,
+  "duplicate_parcelids": 0,
+  "invalid_4326": 0,
+  "invalid_26919": 0,
+  "overlaps_gt_001m2": 4,
+  "overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.0216,
+  "tiny_holes_parcel_lt_25m2": 0,
+  "tiny_holes_union_lt_25m2": 64,
+  "total_acres": 16429.95,
+  "cousub_acres": 18290.44,
+  "total_pct_of_cousub": 89.83,
+  "containment_tiger_pct": 99.3815,
+  "match_breakdown": {
+    "exact": 1020,
+    "exempt_gis_only": 14,
+    "map_bk_lot_reassigned": 3,
+    "unmatched": 4
+  },
+  "secondary_accounts_attached": 17,
+  "accounts_linked": 1040,
+  "total_accounts": 1040,
+  "accounts_linked_pct": 100.0,
+  "primary_value": 220516340,
+  "assessment_linked": 220930340,
+  "total_book_value": 220930340,
+  "value_linked_pct": 100.0,
+  "tax_linked": 2341861.54,
+  "total_book_tax": 2341861.54,
+  "tax_linked_pct": 100.0,
+  "exempt_gis_only_count": 14,
+  "exempt_gis_only_gross_value": 6717700,
+  "area_ratio_n": 1013,
+  "area_ratio_median": 1.01,
+  "area_ratio_p10": 0.78,
+  "area_ratio_p90": 1.356,
+  "within_25_pct": 81.0,
+  "unlinked_count": 0,
+  "unlinked_accounts": [],
+  "by_sheet": {
+    "R01": {
+      "parcels": 1,
+      "calc_acres": 25.5,
+      "tax_linked_parcels": 1,
+      "accounts_linked": 1,
+      "accounts_total": 1
+    },
+    "R02": {
+      "parcels": 5,
+      "calc_acres": 1527.2,
+      "tax_linked_parcels": 5,
+      "accounts_linked": 5,
+      "accounts_total": 5
+    },
+    "R03": {
+      "parcels": 13,
+      "calc_acres": 1104.4,
+      "tax_linked_parcels": 12,
+      "accounts_linked": 12,
+      "accounts_total": 12
+    },
+    "R04": {
+      "parcels": 16,
+      "calc_acres": 747.7,
+      "tax_linked_parcels": 15,
+      "accounts_linked": 15,
+      "accounts_total": 15
+    },
+    "R05": {
+      "parcels": 38,
+      "calc_acres": 892.4,
+      "tax_linked_parcels": 36,
+      "accounts_linked": 36,
+      "accounts_total": 36
+    },
+    "R06": {
+      "parcels": 31,
+      "calc_acres": 818.1,
+      "tax_linked_parcels": 31,
+      "accounts_linked": 32,
+      "accounts_total": 32
+    },
+    "R07": {
+      "parcels": 28,
+      "calc_acres": 1502.8,
+      "tax_linked_parcels": 28,
+      "accounts_linked": 28,
+      "accounts_total": 28
+    },
+    "R08": {
+      "parcels": 9,
+      "calc_acres": 348.3,
+      "tax_linked_parcels": 9,
+      "accounts_linked": 9,
+      "accounts_total": 9
+    },
+    "R09": {
+      "parcels": 9,
+      "calc_acres": 299.0,
+      "tax_linked_parcels": 9,
+      "accounts_linked": 9,
+      "accounts_total": 9
+    },
+    "R10": {
+      "parcels": 81,
+      "calc_acres": 971.1,
+      "tax_linked_parcels": 78,
+      "accounts_linked": 80,
+      "accounts_total": 80
+    },
+    "R11": {
+      "parcels": 12,
+      "calc_acres": 1717.9,
+      "tax_linked_parcels": 12,
+      "accounts_linked": 14,
+      "accounts_total": 14
+    },
+    "R12": {
+      "parcels": 48,
+      "calc_acres": 604.6,
+      "tax_linked_parcels": 48,
+      "accounts_linked": 48,
+      "accounts_total": 48
+    },
+    "R13": {
+      "parcels": 1,
+      "calc_acres": 2991.5,
+      "tax_linked_parcels": 1,
+      "accounts_linked": 1,
+      "accounts_total": 1
+    },
+    "U01": {
+      "parcels": 43,
+      "calc_acres": 1359.8,
+      "tax_linked_parcels": 39,
+      "accounts_linked": 43,
+      "accounts_total": 43
+    },
+    "U02": {
+      "parcels": 76,
+      "calc_acres": 177.5,
+      "tax_linked_parcels": 75,
+      "accounts_linked": 80,
+      "accounts_total": 80
+    },
+    "U03": {
+      "parcels": 99,
+      "calc_acres": 192.8,
+      "tax_linked_parcels": 98,
+      "accounts_linked": 100,
+      "accounts_total": 100
+    },
+    "U04": {
+      "parcels": 38,
+      "calc_acres": 29.6,
+      "tax_linked_parcels": 38,
+      "accounts_linked": 38,
+      "accounts_total": 38
+    },
+    "U05": {
+      "parcels": 50,
+      "calc_acres": 337.7,
+      "tax_linked_parcels": 47,
+      "accounts_linked": 48,
+      "accounts_total": 48
+    },
+    "U06": {
+      "parcels": 130,
+      "calc_acres": 282.5,
+      "tax_linked_parcels": 130,
+      "accounts_linked": 130,
+      "accounts_total": 130
+    },
+    "U07": {
+      "parcels": 59,
+      "calc_acres": 175.4,
+      "tax_linked_parcels": 58,
+      "accounts_linked": 58,
+      "accounts_total": 58
+    },
+    "U08": {
+      "parcels": 123,
+      "calc_acres": 131.9,
+      "tax_linked_parcels": 123,
+      "accounts_linked": 123,
+      "accounts_total": 123
+    },
+    "U09": {
+      "parcels": 131,
+      "calc_acres": 192.2,
+      "tax_linked_parcels": 130,
+      "accounts_linked": 130,
+      "accounts_total": 130
+    }
+  }
+}
