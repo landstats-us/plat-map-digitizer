@@ -1,0 +1,383 @@
+{
+  "n_parcels": 936,
+  "duplicate_parcelids": 0,
+  "invalid": 0,
+  "overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.0,
+  "tiny_holes_lt_1m2": 0,
+  "total_acres": 12614.23,
+  "cousub_acres": 15845.51,
+  "containment_tiger_pct": 98.7687,
+  "with_lot": 936,
+  "with_taxacres": 927,
+  "tax_roll_linked_parcels": 920,
+  "exact_matches": 913,
+  "loose_matches": 7,
+  "primary_lots_linked": 914,
+  "all_lots_linked": 961,
+  "distinct_lots_total": 987,
+  "accounts_linked": 970,
+  "parcel_accounts": 997,
+  "total_accounts": 998,
+  "primary_value": 161051390,
+  "assessment_linked": 167520590,
+  "parcel_book_value": 170646650,
+  "total_book_value": 172709650,
+  "parcel_value_linked_pct": 98.17,
+  "total_book_value_linked_pct": 97.0,
+  "tax_linked": 2638450.61,
+  "parcel_book_tax": 2687686.09,
+  "total_book_tax": 2720178.34,
+  "area_ratio_median": 1.023,
+  "area_ratio_p10": 0.803,
+  "area_ratio_p90": 1.422,
+  "within_25_pct": 79.3,
+  "unlinked_count": 27,
+  "unlinked_accounts": [
+    {
+      "account": 1098,
+      "map_lot_raw": "001-005-01",
+      "taxacres": 81.9,
+      "total_value": 362790,
+      "owner": "WARREN, TIMOTHY E"
+    },
+    {
+      "account": 1102,
+      "map_lot_raw": "001-012-B",
+      "taxacres": 34.84,
+      "total_value": 365600,
+      "owner": "MOSHER, JOEY D; MOSHER, LYNNE M"
+    },
+    {
+      "account": 816,
+      "map_lot_raw": "001-014A",
+      "taxacres": 35.6,
+      "total_value": 7300,
+      "owner": "WILDE, JOSHUA"
+    },
+    {
+      "account": 1106,
+      "map_lot_raw": "001-014B",
+      "taxacres": 36.5,
+      "total_value": 165150,
+      "owner": "KEAY, DANIELLE; KEAY, LELAND"
+    },
+    {
+      "account": 1007,
+      "map_lot_raw": "001-016-A-2",
+      "taxacres": 2.0,
+      "total_value": 71550,
+      "owner": "MARDEN, JAMES A III"
+    },
+    {
+      "account": 1109,
+      "map_lot_raw": "001-027H",
+      "taxacres": 3.83,
+      "total_value": 288550,
+      "owner": "GARNEAU, GREGORY J; TORRES, STEVEN M"
+    },
+    {
+      "account": 1122,
+      "map_lot_raw": "001-027H-ON",
+      "taxacres": null,
+      "total_value": 0,
+      "owner": "GARNEAU, GREGORY J; TORRES, STEVEN M"
+    },
+    {
+      "account": 1123,
+      "map_lot_raw": "001-032-01-A",
+      "taxacres": 5.0,
+      "total_value": 130700,
+      "owner": "JOY, JOSHUA C; EMBREY, BRIELLE E"
+    },
+    {
+      "account": 1115,
+      "map_lot_raw": "001-036-C-02",
+      "taxacres": 2.37,
+      "total_value": 90800,
+      "owner": "WARREN, DEVIN J"
+    },
+    {
+      "account": 437,
+      "map_lot_raw": "002-003-A",
+      "taxacres": 61.19,
+      "total_value": 231900,
+      "owner": "SOMERSET REALTY, LLC"
+    },
+    {
+      "account": 1040,
+      "map_lot_raw": "003-013A",
+      "taxacres": 0.26,
+      "total_value": 0,
+      "owner": "SMITHFIELD, TOWN OF"
+    },
+    {
+      "account": 1104,
+      "map_lot_raw": "003-013-B",
+      "taxacres": 1.43,
+      "total_value": 24000,
+      "owner": "SALLEY, MEARL A; LAURA SALLEY"
+    },
+    {
+      "account": 1119,
+      "map_lot_raw": "003-028-K-01",
+      "taxacres": 2.43,
+      "total_value": 25100,
+      "owner": "CHADBOURNE, AMY L; DILLINGHAM, CODY"
+    },
+    {
+      "account": 1096,
+      "map_lot_raw": "003-037-001",
+      "taxacres": 5.74,
+      "total_value": 28500,
+      "owner": "BULMER, NORMA"
+    },
+    {
+      "account": 1116,
+      "map_lot_raw": "007-005-2A",
+      "taxacres": 2.35,
+      "total_value": 25000,
+      "owner": "POOLER, CRAIG; POOLER, DARLA"
+    },
+    {
+      "account": 1117,
+      "map_lot_raw": "007-005-2B",
+      "taxacres": 2.35,
+      "total_value": 120250,
+      "owner": "POOLER, CRAIG; POOLER, DARLA"
+    },
+    {
+      "account": 1095,
+      "map_lot_raw": "007-006-01",
+      "taxacres": 3.67,
+      "total_value": 127350,
+      "owner": "WEEKS, WARREN A; WEEKS, LINDA F"
+    },
+    {
+      "account": 1107,
+      "map_lot_raw": "007-012-B-1",
+      "taxacres": 2.05,
+      "total_value": 171600,
+      "owner": "CARTER, TREVY M; CARTER, HOLLY R"
+    },
+    {
+      "account": 1118,
+      "map_lot_raw": "007-026",
+      "taxacres": 32.0,
+      "total_value": 51800,
+      "owner": "FURBUSH, WESTLEY O III"
+    },
+    {
+      "account": 1114,
+      "map_lot_raw": "009-036-D",
+      "taxacres": 43.11,
+      "total_value": 61600,
+      "owner": "BULMER, BRIAN L; BULMER, NORMA"
+    },
+    {
+      "account": 1125,
+      "map_lot_raw": "010-009-A",
+      "taxacres": 4.0,
+      "total_value": 90100,
+      "owner": "TAYLOR, MELANIE A; NELSON, JAMES R"
+    },
+    {
+      "account": 1126,
+      "map_lot_raw": "011-001-A",
+      "taxacres": 1.6,
+      "total_value": 0,
+      "owner": "STATE OF MAINE"
+    },
+    {
+      "account": 1097,
+      "map_lot_raw": "014-004-001",
+      "taxacres": 0.11,
+      "total_value": 23300,
+      "owner": "PENN FINISHING SYSTEMS"
+    },
+    {
+      "account": 1091,
+      "map_lot_raw": "014-054",
+      "taxacres": 1.89,
+      "total_value": 213570,
+      "owner": "YOUNG, KAY L"
+    },
+    {
+      "account": 1105,
+      "map_lot_raw": "018-002-B",
+      "taxacres": 6.18,
+      "total_value": 373850,
+      "owner": "WOOD, DALTON H; WOOD, JORDYN P"
+    },
+    {
+      "account": 1103,
+      "map_lot_raw": "019-003-02",
+      "taxacres": 2.19,
+      "total_value": 47300,
+      "owner": "WATERHOUSE, CHRISTINE S; ROBBINS, CALVIN W"
+    },
+    {
+      "account": 1124,
+      "map_lot_raw": "019-005-D",
+      "taxacres": 5.6,
+      "total_value": 28400,
+      "owner": "SMITH, ANNETTE"
+    }
+  ],
+  "by_sheet": {
+    "01": {
+      "parcels": 83,
+      "calc_acres": 1516.3,
+      "primary_lots_linked": 82,
+      "all_lots_linked": 83,
+      "lots_total": 91
+    },
+    "02": {
+      "parcels": 23,
+      "calc_acres": 546.8,
+      "primary_lots_linked": 20,
+      "all_lots_linked": 20,
+      "lots_total": 21
+    },
+    "03": {
+      "parcels": 68,
+      "calc_acres": 848.2,
+      "primary_lots_linked": 63,
+      "all_lots_linked": 63,
+      "lots_total": 67
+    },
+    "04": {
+      "parcels": 69,
+      "calc_acres": 679.9,
+      "primary_lots_linked": 69,
+      "all_lots_linked": 84,
+      "lots_total": 84
+    },
+    "05": {
+      "parcels": 24,
+      "calc_acres": 478.4,
+      "primary_lots_linked": 23,
+      "all_lots_linked": 23,
+      "lots_total": 23
+    },
+    "06": {
+      "parcels": 32,
+      "calc_acres": 2092.5,
+      "primary_lots_linked": 32,
+      "all_lots_linked": 34,
+      "lots_total": 34
+    },
+    "07": {
+      "parcels": 60,
+      "calc_acres": 1568.2,
+      "primary_lots_linked": 60,
+      "all_lots_linked": 61,
+      "lots_total": 66
+    },
+    "08": {
+      "parcels": 160,
+      "calc_acres": 2369.0,
+      "primary_lots_linked": 156,
+      "all_lots_linked": 160,
+      "lots_total": 160
+    },
+    "09": {
+      "parcels": 62,
+      "calc_acres": 1304.7,
+      "primary_lots_linked": 60,
+      "all_lots_linked": 61,
+      "lots_total": 62
+    },
+    "10": {
+      "parcels": 22,
+      "calc_acres": 822.7,
+      "primary_lots_linked": 22,
+      "all_lots_linked": 25,
+      "lots_total": 26
+    },
+    "11": {
+      "parcels": 2,
+      "calc_acres": 20.8,
+      "primary_lots_linked": 1,
+      "all_lots_linked": 1,
+      "lots_total": 2
+    },
+    "12": {
+      "parcels": 47,
+      "calc_acres": 36.5,
+      "primary_lots_linked": 47,
+      "all_lots_linked": 47,
+      "lots_total": 47
+    },
+    "13": {
+      "parcels": 36,
+      "calc_acres": 35.4,
+      "primary_lots_linked": 36,
+      "all_lots_linked": 36,
+      "lots_total": 36
+    },
+    "14": {
+      "parcels": 50,
+      "calc_acres": 20.7,
+      "primary_lots_linked": 49,
+      "all_lots_linked": 49,
+      "lots_total": 51
+    },
+    "15": {
+      "parcels": 22,
+      "calc_acres": 28.0,
+      "primary_lots_linked": 21,
+      "all_lots_linked": 21,
+      "lots_total": 21
+    },
+    "16": {
+      "parcels": 40,
+      "calc_acres": 62.9,
+      "primary_lots_linked": 40,
+      "all_lots_linked": 60,
+      "lots_total": 60
+    },
+    "17": {
+      "parcels": 23,
+      "calc_acres": 10.9,
+      "primary_lots_linked": 23,
+      "all_lots_linked": 23,
+      "lots_total": 23
+    },
+    "18": {
+      "parcels": 25,
+      "calc_acres": 43.8,
+      "primary_lots_linked": 25,
+      "all_lots_linked": 25,
+      "lots_total": 26
+    },
+    "19": {
+      "parcels": 26,
+      "calc_acres": 50.2,
+      "primary_lots_linked": 26,
+      "all_lots_linked": 26,
+      "lots_total": 28
+    },
+    "20": {
+      "parcels": 19,
+      "calc_acres": 27.3,
+      "primary_lots_linked": 19,
+      "all_lots_linked": 19,
+      "lots_total": 19
+    },
+    "21": {
+      "parcels": 24,
+      "calc_acres": 14.9,
+      "primary_lots_linked": 21,
+      "all_lots_linked": 21,
+      "lots_total": 21
+    },
+    "22": {
+      "parcels": 19,
+      "calc_acres": 36.2,
+      "primary_lots_linked": 19,
+      "all_lots_linked": 19,
+      "lots_total": 19
+    }
+  }
+}
