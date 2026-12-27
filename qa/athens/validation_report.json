@@ -1,0 +1,243 @@
+{
+  "town": "Athens",
+  "cosbidfp": "2302501885",
+  "parcels": 1562,
+  "duplicate_parcelids": 0,
+  "invalid_geoms": 0,
+  "empty_geoms": 0,
+  "pairwise_overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.514,
+  "top_overlaps": [],
+  "interior_holes_total": 74,
+  "small_hole_slivers_lt_50m2": 0,
+  "union_interior_holes": 106,
+  "total_calc_acres": 25052.82,
+  "tiger_town_acres": 27907.64,
+  "pct_of_tiger_town": 89.77,
+  "containment_pct": 99.8911,
+  "with_lot_label": 691,
+  "linked_parcels": 613,
+  "linked_accounts": 638,
+  "roll_total_accounts": 962,
+  "roll_with_map_lot": 961,
+  "pct_ml_accounts_linked": 66.39,
+  "linked_value": 49930855,
+  "roll_non_utility_value": 73309687,
+  "roll_total_value": 88599466,
+  "pct_non_utility_value_linked": 68.11,
+  "pct_total_value_linked": 56.36,
+  "linked_tax": 948686.51,
+  "roll_non_utility_tax": 1392884.38,
+  "roll_total_tax": 1683390.18,
+  "pct_non_utility_tax_linked": 68.11,
+  "area_ratio_stats": {
+    "n": 594,
+    "median": 0.922,
+    "p10": 0.388,
+    "p90": 1.702,
+    "pct_within_25": 57.1
+  },
+  "unlinked_count": 324,
+  "unlinked_sample": [
+    {
+      "account": 928,
+      "parcelid": "999-999",
+      "map_lot_raw": "999-999",
+      "owner": "CENTRAL MAINE POWER",
+      "taxacres": null,
+      "total_value": 15289779
+    },
+    {
+      "account": 63,
+      "parcelid": "5-9-1",
+      "map_lot_raw": "005-009-1",
+      "owner": "LLC, 12-14 GARFIELD ST",
+      "taxacres": 109.0,
+      "total_value": 808670
+    },
+    {
+      "account": 314,
+      "parcelid": "11-3",
+      "map_lot_raw": "011-003",
+      "owner": "EBERHARDT, FAMILY TRUST",
+      "taxacres": 322.0,
+      "total_value": 449375
+    },
+    {
+      "account": 53,
+      "parcelid": "11-13-5",
+      "map_lot_raw": "011-013-5",
+      "owner": "EDWARDS, JASON A; EDWARDS, CHASTITY S D",
+      "taxacres": 31.6,
+      "total_value": 357743
+    },
+    {
+      "account": 389,
+      "parcelid": "5-12-8",
+      "map_lot_raw": "005-012-8",
+      "owner": "REBAR, VIRGINIA",
+      "taxacres": 1.6,
+      "total_value": 350220
+    },
+    {
+      "account": 861,
+      "parcelid": "5-9-1",
+      "map_lot_raw": "005-009-1*",
+      "owner": "LLC, 12-14 GARFIELD ST",
+      "taxacres": null,
+      "total_value": 277423
+    },
+    {
+      "account": 470,
+      "parcelid": "5-12-10",
+      "map_lot_raw": "005-012-10",
+      "owner": "TESTA, RICHARD G.; ELIZABETH A.",
+      "taxacres": 1.4,
+      "total_value": 246716
+    },
+    {
+      "account": 269,
+      "parcelid": "5-12-4",
+      "map_lot_raw": "005-012-4",
+      "owner": "FOLEY, JOHN J",
+      "taxacres": 0.6,
+      "total_value": 243493
+    },
+    {
+      "account": 514,
+      "parcelid": "5-12-13",
+      "map_lot_raw": "005-012-13",
+      "owner": "NOONAN, JUDITH LINDA; BOUCHER,; KAREN, DALE BOUCHER",
+      "taxacres": 1.5,
+      "total_value": 235499
+    },
+    {
+      "account": 284,
+      "parcelid": "4-11",
+      "map_lot_raw": "004-011",
+      "owner": "LUCE, JAMES",
+      "taxacres": 6.9,
+      "total_value": 223836
+    },
+    {
+      "account": 711,
+      "parcelid": "5-12-14",
+      "map_lot_raw": "005-012-14",
+      "owner": "LITCHFIELD, CHERYL L",
+      "taxacres": 1.9,
+      "total_value": 219703
+    },
+    {
+      "account": 559,
+      "parcelid": "3-27",
+      "map_lot_raw": "003-027",
+      "owner": "DRIGGS, BETHANY A",
+      "taxacres": 2.0,
+      "total_value": 216377
+    },
+    {
+      "account": 809,
+      "parcelid": "10-4-2",
+      "map_lot_raw": "010-004-2",
+      "owner": "DWYER, KASSANDRE B; DWYER, JOSEPH K",
+      "taxacres": 1.5,
+      "total_value": 207785
+    },
+    {
+      "account": 892,
+      "parcelid": "7-38",
+      "map_lot_raw": "007-038",
+      "owner": "LINKLETTER ANDREW J.; HEATHER L.",
+      "taxacres": 153.0,
+      "total_value": 204096
+    },
+    {
+      "account": 638,
+      "parcelid": "17-5-1",
+      "map_lot_raw": "017-005-1",
+      "owner": "LONG, MICHAEL; LONG, BONNIE",
+      "taxacres": 2.9,
+      "total_value": 202631
+    },
+    {
+      "account": 368,
+      "parcelid": "5-12-17",
+      "map_lot_raw": "005-012-17",
+      "owner": "CRYER, TYSON S. CRYER,; MARTHA A.",
+      "taxacres": null,
+      "total_value": 199383
+    },
+    {
+      "account": 970,
+      "parcelid": "6-27-1",
+      "map_lot_raw": "006-027-1",
+      "owner": "STROUT, BRETT E",
+      "taxacres": 4.11,
+      "total_value": 191855
+    },
+    {
+      "account": 722,
+      "parcelid": "5-12-3",
+      "map_lot_raw": "005-012-3",
+      "owner": "MOULTON, CHRISTOPHER F.",
+      "taxacres": 1.0,
+      "total_value": 191402
+    },
+    {
+      "account": 119,
+      "parcelid": "7-7-1",
+      "map_lot_raw": "007-007-001",
+      "owner": "CIPRIANO, MICHAEL A.; LINDA S.",
+      "taxacres": 0.7,
+      "total_value": 189400
+    },
+    {
+      "account": 94,
+      "parcelid": "8-3-1",
+      "map_lot_raw": "008-003-1",
+      "owner": "HAY, GENE; HAY, APRIL",
+      "taxacres": 7.64,
+      "total_value": 188930
+    },
+    {
+      "account": 1109,
+      "parcelid": "10-20-3",
+      "map_lot_raw": "010-020-3",
+      "owner": "STASIOWSKI, STEPHEN A",
+      "taxacres": 1.0,
+      "total_value": 185728
+    },
+    {
+      "account": 1090,
+      "parcelid": "10-2-2",
+      "map_lot_raw": "010-002-2",
+      "owner": "HARRINGTON, DEAN E; HARRINGTON, BARBARA A",
+      "taxacres": 89.0,
+      "total_value": 183110
+    },
+    {
+      "account": 633,
+      "parcelid": "3-26-1",
+      "map_lot_raw": "003-026-1",
+      "owner": "SAFEGUARD PROPERTIES; MANAGEMENT, LLC; DOVENMUEHL MORTGAGE,; INC.",
+      "taxacres": 1.0,
+      "total_value": 181116
+    },
+    {
+      "account": 358,
+      "parcelid": "17-6",
+      "map_lot_raw": "017-006",
+      "owner": "OLIVA, FRANK; OLIVIA, SHERI",
+      "taxacres": 0.5,
+      "total_value": 175083
+    },
+    {
+      "account": 458,
+      "parcelid": "2-18-4",
+      "map_lot_raw": "002-018-4",
+      "owner": "WARREN, ASHLEY; GILL, MARK S",
+      "taxacres": 4.0,
+      "total_value": 167479
+    }
+  ]
+}
