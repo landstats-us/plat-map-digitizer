@@ -209,6 +209,39 @@ def run():
 
     print(f"After dissolving {n_dissolved} multi-part / cross-sheet lots: {len(merged)} features", flush=True)
 
+    # Remove cross-sheet match-line seam slivers (either < 200 m2 or long/thin compact < 0.25,
+    # when not containing another parcel) while keeping every real nested parcel hole
+    # (e.g. 3-12B cemetery = 171 m2, compact=0.77) and every pond (compact >= 0.54).
+    m_geoms = [it["geom_utm"] for it in merged]
+    m_tree = STRtree(m_geoms)
+    slivers_removed = 0
+    for idx, it in enumerate(merged):
+        g = it["geom_utm"]
+        new_parts = []
+        changed = False
+        for p in g.geoms:
+            if not p.interiors:
+                new_parts.append(p)
+                continue
+            keep_h = []
+            for h in p.interiors:
+                hp = Polygon(h)
+                has_parcel = any(
+                    j != idx and hp.buffer(-0.2).intersects(m_geoms[j])
+                    for j in m_tree.query(hp)
+                )
+                h_compact = (4.0 * 3.141592653589793 * hp.area) / max(1e-6, hp.length ** 2)
+                if has_parcel or (hp.area >= 200.0 and h_compact >= 0.25):
+                    keep_h.append(h)
+                else:
+                    slivers_removed += 1
+                    changed = True
+            new_parts.append(Polygon(p.exterior, keep_h))
+        if changed:
+            it["geom_utm"] = _clean_utm_poly(MultiPolygon(new_parts)) or g
+    if slivers_removed:
+        print(f"Removed {slivers_removed} cross-sheet seam-sliver interior holes", flush=True)
+
     # Disjoint planar partition (labeled-first, smallest-first) removes any tiny cross-sheet seam slivers
     merged.sort(key=lambda r: (0 if r["canonical_key"] else 1, r["orig_area"]))
     kept = []

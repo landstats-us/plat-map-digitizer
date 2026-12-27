@@ -4,7 +4,7 @@
   "invalid": 0,
   "overlaps_gt_1m2": 0,
   "max_overlap_m2": 0.0,
-  "total_acres": 10239.21,
+  "total_acres": 10240.04,
   "cousub_acres": 10916.24,
   "containment_tiger_pct": 99.2235,
   "with_lot": 589,
@@ -35,7 +35,7 @@
   "by_sheet": {
     "1": {
       "parcels": 92,
-      "calc_acres": 1294.1,
+      "calc_acres": 1294.9,
       "primary_lots_linked": 90,
       "all_lots_linked": 90,
       "lots_total": 90
