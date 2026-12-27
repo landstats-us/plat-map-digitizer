@@ -136,7 +136,8 @@ def _snap_parcels_utm(items: list[dict], cousub_utm, close_r: float = 4.5, snap_
     pts = [g.representative_point() for g in geoms]
     pt_tree = STRtree(pts)
 
-    # Step 1: drop fake interior holes + self-close notches
+    # Step 1: drop fake interior holes (keep ONLY real enclaves containing another parcel)
+    # + self-close notches to erase rasterized arrow/dash slots.
     cleaned = []
     for i, g in enumerate(geoms):
         parts = []
@@ -145,7 +146,7 @@ def _snap_parcels_utm(items: list[dict], cousub_utm, close_r: float = 4.5, snap_
             for h in p.interiors:
                 hp = Polygon(h)
                 has_other = any(j != i and hp.contains(pts[j]) for j in pt_tree.query(hp))
-                if has_other or hp.area >= 4000.0:
+                if has_other:
                     keep_h.append(h)
             parts.append(Polygon(p.exterior, keep_h))
         g2 = _mp_prec(union_all(parts, grid_size=grid), grid)
@@ -205,7 +206,8 @@ def _snap_parcels_utm(items: list[dict], cousub_utm, close_r: float = 4.5, snap_
             flush=True,
         )
 
-    # Step 3: drop tiny residual pinholes (< 250 m2) and enforce strict zero overlap
+    # Step 3: drop ALL fake residual interior holes (keep ONLY real enclaves)
+    # and enforce strict zero overlap
     pts2 = [g.representative_point() for g in cur]
     pt_tree2 = STRtree(pts2)
     final_order = sorted(range(n), key=lambda i: (0 if items[i]["lot"] else 1, cur[i].area))
@@ -213,14 +215,14 @@ def _snap_parcels_utm(items: list[dict], cousub_utm, close_r: float = 4.5, snap_
     placed = []
     for idx in final_order:
         g = cur[idx]
-        # Clean microscopic pinholes that don't enclose another parcel
+        # Keep only interior rings that genuinely enclose another parcel
         parts = []
         for p in g.geoms:
             keep_h = []
             for h in p.interiors:
                 hp = Polygon(h)
                 has_other = any(j != idx and hp.contains(pts2[j]) for j in pt_tree2.query(hp))
-                if has_other or hp.area >= 250.0:
+                if has_other:
                     keep_h.append(h)
             parts.append(Polygon(p.exterior, keep_h))
         g = _mp_prec(union_all(parts, grid_size=grid), grid) or g
