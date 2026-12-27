@@ -1,0 +1,76 @@
+{
+  "town": "Edinburg",
+  "county_geoid": "23019",
+  "cosbidfp": "2301922710",
+  "n_parcels": 146,
+  "duplicate_parcelids": 0,
+  "invalid": 0,
+  "overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.0,
+  "total_acres": 21995.64,
+  "cousub_acres": 22405.88,
+  "containment_tiger_pct": 99.9999,
+  "with_lot": 146,
+  "with_taxacres": 143,
+  "tax_roll_linked_parcels": 143,
+  "primary_accounts_linked": 143,
+  "accounts_linked": 159,
+  "total_accounts": 161,
+  "land_accounts_linked": 158,
+  "land_accounts_total": 158,
+  "primary_value": 18311346,
+  "assessment_linked": 19236006,
+  "total_book_value": 19597346,
+  "total_book_value_linked_pct": 98.16,
+  "tax_linked": 256451.06,
+  "total_book_tax": 261654.36,
+  "total_book_tax_linked_pct": 98.01,
+  "area_ratio_median": 0.944,
+  "area_ratio_p10": 0.529,
+  "area_ratio_p90": 1.267,
+  "within_25_pct": 68.5,
+  "unlinked_count": 2,
+  "unlinked_accounts": [
+    {
+      "account": 37,
+      "map_lot_raw": "99-99-01-00",
+      "owner": "FEENEY, KERN",
+      "total_value": 4000,
+      "acres": null
+    },
+    {
+      "account": 152,
+      "map_lot_raw": "01-99-00-00",
+      "owner": "VERSANT POWER",
+      "total_value": 357340,
+      "acres": 0.0
+    }
+  ],
+  "by_sheet": {
+    "1": {
+      "parcels": 18,
+      "calc_acres": 19753.27,
+      "tax_linked": 17
+    },
+    "2": {
+      "parcels": 1,
+      "calc_acres": 261.18,
+      "tax_linked": 1
+    },
+    "3": {
+      "parcels": 25,
+      "calc_acres": 280.67,
+      "tax_linked": 25
+    },
+    "4": {
+      "parcels": 48,
+      "calc_acres": 790.4,
+      "tax_linked": 47
+    },
+    "5": {
+      "parcels": 54,
+      "calc_acres": 910.07,
+      "tax_linked": 53
+    }
+  }
+}
