@@ -9,9 +9,9 @@ import json
 import os
 import re
 import numpy as np
-from shapely import STRtree, difference, intersection, make_valid, set_precision, union_all
+from shapely import STRtree, coverage_is_valid, coverage_simplify, difference, intersection, make_valid, set_precision, union_all
 from shapely.geometry import Polygon, MultiPolygon, mapping
-from shapely.ops import unary_union
+from shapely.ops import polygonize, unary_union
 import config as C
 import geo_utils as G
 from parse_tax_roll import TAX_ROLL_JSON, canonical_map_lot, loose_lot_key
@@ -297,8 +297,10 @@ def _snap_parcels_utm(items: list[dict], cousub_utm, close_r: float = 4.5, snap_
             flush=True,
         )
 
-    # Step 4: drop ALL fake residual interior holes (keep ONLY real enclaves)
-    # and enforce strict zero overlap
+    # Step 4: drop ALL fake residual interior holes (keep ONLY real enclaves),
+    # node into a strictly valid planar coverage, and run coverage_simplify so
+    # EVERY shared and outer edge becomes crisp CAD-straight segments with zero
+    # stair-stepping and zero new gaps or overlaps.
     pts2 = [g.representative_point() for g in cur]
     pt_tree2 = STRtree(pts2)
     final_order = sorted(range(n), key=lambda i: (0 if items[i]["lot"] else 1, cur[i].area))
@@ -329,6 +331,43 @@ def _snap_parcels_utm(items: list[dict], cousub_utm, close_r: float = 4.5, snap_
         final_geoms[idx] = g
         placed.append(g)
 
+    # Re-node ALL boundaries into a strictly valid planar coverage, map faces back
+    # to owning parcels, simplify shared edges simultaneously via coverage_simplify!
+    try:
+        noded_lines = union_all([g.boundary for g in final_geoms], grid_size=grid)
+        faces = [f for f in polygonize(noded_lines) if f.area >= 1.0]
+        owner_tree = STRtree(final_geoms)
+        by_owner: dict[int, list] = {i: [] for i in range(n)}
+        for fc in faces:
+            rp = fc.representative_point()
+            hit = None
+            best_a = 0.0
+            for j in owner_tree.query(rp):
+                if final_geoms[j].contains(rp):
+                    hit = j
+                    break
+            if hit is not None:
+                by_owner[hit].append(fc)
+        cov_geoms = []
+        for i in range(n):
+            if by_owner[i]:
+                cov_geoms.append(G.to_multipolygon(union_all(by_owner[i], grid_size=grid)) or final_geoms[i])
+            else:
+                cov_geoms.append(final_geoms[i])
+        is_val = coverage_is_valid(cov_geoms)
+        before_v = sum(len(p.exterior.coords) for g in cov_geoms for p in g.geoms)
+        simp_geoms = list(coverage_simplify(cov_geoms, tolerance=2.0))
+        after_v = sum(len(p.exterior.coords) for g in simp_geoms for p in (g.geoms if hasattr(g, "geoms") else [g]))
+        # Use simplified coverage ONLY if every parcel remains valid & non-empty
+        if all(g is not None and not g.is_empty and g.is_valid for g in simp_geoms):
+            final_geoms = [G.to_multipolygon(g) or final_geoms[i] for i, g in enumerate(simp_geoms)]
+            print(
+                f"  coverage_simplify(2.0m): valid={is_val} verts {before_v:,} -> {after_v:,}",
+                flush=True,
+            )
+    except Exception as exc:
+        print(f"  coverage_simplify skipped: {exc}", flush=True)
+
     out = []
     for it, g in zip(items, final_geoms):
         out.append({**it, "geom_utm": g, "orig_area": g.area})
@@ -357,6 +396,9 @@ def run():
             holes = [_tx_ring(hr, tr) for hr in p["rings"][1:]]
             try:
                 g = Polygon(ext, holes)
+                # Remove raw contour pixel stair-stepping (e.g. manually traced 6-11, 6-67-2-1)
+                # BEFORE snapping so jagged vertices never propagate to neighbors.
+                g = g.simplify(1.8, preserve_topology=True)
             except Exception:
                 continue
             g = _clean_utm_poly(g)
