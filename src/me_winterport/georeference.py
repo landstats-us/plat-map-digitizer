@@ -338,9 +338,12 @@ def georef_rural_sheet(sheet_data: dict, ctx) -> dict:
     }
 
 
-def georef_urban_sheet(sheet_data: dict, host_data_list: list[dict], host_transforms: dict, ctx) -> dict:
+def georef_urban_sheet(sheet_data: dict, host_data_list: list[dict], host_transforms: dict, ctx,
+                       masked_hulls: list | None = None,
+                       ty_bounds: tuple[float, float] | None = None) -> tuple[dict, Polygon]:
     """Align urban sheet (U01..U06) directly to the GRAY vector ghost footprint embedded
-    in its already-georeferenced host rural sheet(s) (sub-meter accuracy!)."""
+    in its already-georeferenced host rural sheet(s) (sub-meter accuracy!).
+    `masked_hulls` prevents a sheet from re-matching an already-claimed urban cutout."""
     bdy, roads, edges, water, _ = ctx
     sheet = sheet_data["sheet"]
     m_per_pt = float(sheet_data["m_per_pt"])
@@ -357,7 +360,7 @@ def georef_urban_sheet(sheet_data: dict, host_data_list: list[dict], host_transf
             if len(wc) >= 2:
                 host_gray_ls.append(LineString(wc))
 
-    # Build tight bbox around host gray lines (with 200 m margin)
+    # Build tight bbox around host gray lines (with 250 m margin)
     gu = unary_union(host_gray_ls)
     minx, miny, maxx, maxy = gu.bounds
     pad = 250.0
@@ -368,7 +371,6 @@ def georef_urban_sheet(sheet_data: dict, host_data_list: list[dict], host_transf
     for p in sheet_data["parcels"]:
         u_lines.append(p["rings"][0])
     u_pts_pdf = _sample_lines(u_lines, step_pt=5.0)
-    # Also road-only points for cleaner refinement
     u_road_pdf = _sample_lines(sheet_data["road_lines"], step_pt=4.0)
 
     def _pts_local(pts_pdf, theta_rad):
@@ -377,45 +379,104 @@ def georef_urban_sheet(sheet_data: dict, host_data_list: list[dict], host_transf
         ca, sa = math.cos(theta_rad), math.sin(theta_rad)
         return np.column_stack([lx * ca - ly * sa, lx * sa + ly * ca])
 
-    # FFT at 4 m/px against host rural gray footprint!
+    # Build host gray mask at 4 m/px, zeroing out previously matched urban cutouts!
     cell_c = 4.0
     g_mask = _rasterize_lines_utm(host_gray_ls, minx, miny, maxx, maxy, cell_c, thickness=1)
+    if masked_hulls:
+        for hull in masked_hulls:
+            if hull is None or hull.is_empty:
+                continue
+            pts_px = np.array([
+                [(x - minx) / cell_c, (maxy - y) / cell_c]
+                for x, y in hull.exterior.coords
+            ], dtype=np.int32)
+            cv2.fillPoly(g_mask, [pts_px], 0)
     g_blur = cv2.GaussianBlur((g_mask > 0).astype(np.float32), (0, 0), 1.4)
+
+    # Optionally restrict search y-range (UTM northing) for FFT peak
+    def _fft_with_ybounds(target_img, tmpl_pts_local):
+        H, W = target_img.shape
+        t_ix = np.round(tmpl_pts_local[:, 0] / cell_c).astype(np.int32)
+        t_iy = np.round(-tmpl_pts_local[:, 1] / cell_c).astype(np.int32)
+        x0, x1 = int(t_ix.min()), int(t_ix.max())
+        y0, y1 = int(t_iy.min()), int(t_iy.max())
+        tw, th_px = max(1, x1 - x0 + 1), max(1, y1 - y0 + 1)
+        tmpl = np.zeros((th_px, tw), dtype=np.float32)
+        tmpl[t_iy - y0, t_ix - x0] = 1.0
+        FH = 1 << (H + th_px - 1).bit_length()
+        FW = 1 << (W + tw - 1).bit_length()
+        corr = np.fft.irfft2(
+            np.fft.rfft2(target_img, s=(FH, FW)) * np.fft.rfft2(tmpl[::-1, ::-1], s=(FH, FW)),
+            s=(FH, FW),
+        )
+        # Only inspect valid overlap shifts
+        best_val = -1.0
+        best_xy = (minx + W * cell_c / 2, maxy - H * cell_c / 2)
+        if ty_bounds is None:
+            py, px = np.unravel_index(np.argmax(corr), corr.shape)
+            ox, oy = px - (tw - 1), py - (th_px - 1)
+            return (float(minx + (ox - x0) * cell_c), float(maxy - (oy - y0) * cell_c), float(corr[py, px]))
+        lo_y, hi_y = ty_bounds
+        # Vectorized check over rows whose resulting ty is in [lo_y, hi_y]
+        for py in range(FH):
+            oy = py - (th_px - 1)
+            ty_c = maxy - (oy - y0) * cell_c
+            if lo_y <= ty_c <= hi_y:
+                row = corr[py, :W + tw]
+                px = int(np.argmax(row))
+                val = float(row[px])
+                if val > best_val:
+                    best_val = val
+                    ox = px - (tw - 1)
+                    best_xy = (float(minx + (ox - x0) * cell_c), float(ty_c))
+        return (best_xy[0], best_xy[1], best_val)
 
     best_fft = None
     for ddeg in (-2.0, -1.0, 0.0, 1.0, 2.0):
         th_deg = north_cw + ddeg
         pts_l = _pts_local(u_pts_pdf, math.radians(th_deg))
-        tx, ty, sc = _fft_best_shift(g_blur, pts_l, minx, maxy, cell_c)
+        tx, ty, sc = _fft_with_ybounds(g_blur, pts_l)
         if best_fft is None or sc > best_fft[0]:
             best_fft = (sc, th_deg, tx, ty)
 
     _, th0_deg, tx0, ty0 = best_fft
 
-    # Fine chamfer refinement at 2 m/px against host gray lines + TIGER roads
+    # Fine chamfer refinement at 2 m/px against unmasked host gray lines + TIGER roads
     cell_f = 2.0
     cap_f = 40.0
-    g_dt = _make_dt(_rasterize_lines_utm(host_gray_ls, minx, miny, maxx, maxy, cell_f), cell_f, cap_f)
+    g_mask_f = _rasterize_lines_utm(host_gray_ls, minx, miny, maxx, maxy, cell_f)
+    if masked_hulls:
+        for hull in masked_hulls:
+            if hull is None or hull.is_empty:
+                continue
+            pts_px = np.array([
+                [(x - minx) / cell_f, (maxy - y) / cell_f]
+                for x, y in hull.exterior.coords
+            ], dtype=np.int32)
+            cv2.fillPoly(g_mask_f, [pts_px], 0)
+    g_dt = _make_dt(g_mask_f, cell_f, cap_f)
     r_dt = _make_dt(_rasterize_lines_utm(roads, minx, miny, maxx, maxy, cell_f), cell_f, cap_f)
     pts_s = u_pts_pdf[::max(1, len(u_pts_pdf) // 800)]
     r_s = u_road_pdf[::max(1, len(u_road_pdf) // 400)] if len(u_road_pdf) else u_road_pdf
 
     def _loss(params):
         tx, ty, ddeg = params
+        if ty_bounds is not None and not (ty_bounds[0] <= ty <= ty_bounds[1]):
+            return 1e6
         th_rad = math.radians(th0_deg + ddeg)
         pts = _pts_local(pts_s, th_rad) + np.array([tx, ty])
         sc = _chamfer_score(pts, g_dt, minx, maxy, cell_f, cap_f)
         if len(r_s):
             rp = _pts_local(r_s, th_rad) + np.array([tx, ty])
-            sc = 0.75 * sc + 0.25 * _chamfer_score(rp, r_dt, minx, maxy, cell_f, cap_f)
-        return sc + 0.2 * ((th0_deg + ddeg - north_cw) ** 2)
+            sc = 0.70 * sc + 0.30 * _chamfer_score(rp, r_dt, minx, maxy, cell_f, cap_f)
+        return sc + 0.25 * ((th0_deg + ddeg - north_cw) ** 2)
 
     res = minimize(_loss, [tx0, ty0, 0.0], method="Powell", options={"xtol": 0.2, "ftol": 0.02, "maxiter": 60})
     tx, ty, ddeg = float(res.x[0]), float(res.x[1]), float(res.x[2])
     th_deg = th0_deg + ddeg
     th_rad = math.radians(th_deg)
 
-    # Median fit error against host gray lines
+    # Median fit error against host gray lines + matched parcel hull (to mask for next sheet)
     pts_w = _pts_local(pts_s, th_rad) + np.array([tx, ty])
     H, W = g_dt.shape
     ix = np.round((pts_w[:, 0] - minx) / cell_f).astype(np.int32)
@@ -423,12 +484,18 @@ def georef_urban_sheet(sheet_data: dict, host_data_list: list[dict], host_transf
     valid = (ix >= 0) & (ix < W) & (iy >= 0) & (iy < H)
     gray_med = round(float(np.median(g_dt[iy[valid], ix[valid]])), 2) if valid.any() else None
 
+    parcel_u = unary_union([
+        Polygon([_apply_rigid(x, y, cx, cy, m_per_pt, th_rad, tx, ty) for x, y in p["rings"][0]])
+        for p in sheet_data["parcels"]
+    ])
+    hull = parcel_u.convex_hull.buffer(-8.0)
+
     print(
         f"{sheet}: theta={th_deg:6.2f}° (north={north_cw:6.2f}°) "
         f"tx={tx:9.1f} ty={ty:10.1f} "
         f"gray_footprint_med_err={gray_med}m hosts={[h['sheet'] for h in host_data_list]}"
     )
-    return {
+    info = {
         "sheet": sheet,
         "kind": "urban",
         "method": "fft_chamfer_host_gray",
@@ -442,6 +509,7 @@ def georef_urban_sheet(sheet_data: dict, host_data_list: list[dict], host_transf
         "ty": round(ty, 2),
         "gray_med_m": gray_med,
     }
+    return info, hull
 
 
 def render_overview(all_sheets_data: dict, transforms: dict, ctx):
@@ -507,17 +575,49 @@ def main():
     ctx = _build_tiger_context()
     all_data = {}
     for s in C.ALL_SHEETS:
-        p = os.path.join(C.WORK_DIR, f"{s}.labeled.json")
-        if not os.path.exists(p):
-            p = os.path.join(C.WORK_DIR, f"{s}.raw_polys.json")
-        all_data[s] = json.load(open(p))
+        for suf in (".verified.json", ".labeled.json", ".raw_polys.json"):
+            p = os.path.join(C.WORK_DIR, f"{s}{suf}")
+            if os.path.exists(p):
+                all_data[s] = json.load(open(p))
+                break
 
     transforms = {}
     for s in C.RURAL_SHEETS:
         transforms[s] = georef_rural_sheet(all_data[s], ctx)
-    for s in C.URBAN_SHEETS:
+
+    # Sequential masked urban matching so U02/U04 snap cleanly to their own gray cutouts
+    # (instead of piling onto U03's denser Main Street block):
+    claimed_hulls = []
+    for s in ("U01", "U05", "U03"):
         hosts = [all_data[h] for h in URBAN_HOST[s]]
-        transforms[s] = georef_urban_sheet(all_data[s], hosts, transforms, ctx)
+        tf, hull = georef_urban_sheet(all_data[s], hosts, transforms, ctx, masked_hulls=claimed_hulls)
+        transforms[s] = tf
+        claimed_hulls.append(hull)
+
+    # U02 sits between U01 and U03; U04 sits north of U03
+    u1_ty = transforms["U01"]["ty"]
+    u3_ty = transforms["U03"]["ty"]
+    tf2, h2 = georef_urban_sheet(
+        all_data["U02"], [all_data[h] for h in URBAN_HOST["U02"]],
+        transforms, ctx, masked_hulls=claimed_hulls,
+        ty_bounds=(u1_ty + 150.0, u3_ty - 120.0),
+    )
+    transforms["U02"] = tf2
+    claimed_hulls.append(h2)
+
+    tf4, h4 = georef_urban_sheet(
+        all_data["U04"], [all_data[h] for h in URBAN_HOST["U04"]],
+        transforms, ctx, masked_hulls=claimed_hulls,
+        ty_bounds=(u3_ty + 120.0, u3_ty + 900.0),
+    )
+    transforms["U04"] = tf4
+    claimed_hulls.append(h4)
+
+    tf6, _ = georef_urban_sheet(
+        all_data["U06"], [all_data[h] for h in URBAN_HOST["U06"]],
+        transforms, ctx,
+    )
+    transforms["U06"] = tf6
 
     out_path = os.path.join(C.WORK_DIR, "transforms.json")
     with open(out_path, "w") as f:
