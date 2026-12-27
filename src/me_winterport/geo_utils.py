@@ -63,7 +63,12 @@ def clean_polygonal(geom):
 def round_geo_geom(geom, nd: int = 7):
     if geom is None or geom.is_empty:
         return None
-    g = set_precision(geom, 10 ** (-nd))
+    if not geom.is_valid:
+        geom = make_valid(geom)
+    try:
+        g = set_precision(geom, 10 ** (-nd))
+    except Exception:
+        g = set_precision(geom, 10 ** (-nd), mode="pointwise")
     return clean_polygonal(g)
 
 

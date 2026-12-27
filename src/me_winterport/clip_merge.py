@@ -188,19 +188,24 @@ def main():
     # Sort: Urban first, then Rural, then labeled before unlabeled, then smaller area first
     grouped.sort(key=lambda x: (0 if x["kind"] == "urban" else 1, 0 if x["lot_canon"] else 1, x["geom"].area))
 
-    # Remove overlaps cleanly (first-in wins; subtract accepted union)
+    # Remove overlaps cleanly (first-in wins; subtract accepted union).
+    # Check both the periodic STRtree AND the unindexed tail so overlaps = 0!
     accepted_geoms = []
     accepted_items = []
     tree_rebuild_every = 200
     tree = None
+    tree_len = 0
     for idx, it in enumerate(grouped):
         g = it["geom"]
         if accepted_geoms:
-            if tree is None or idx % tree_rebuild_every == 0:
+            if tree is None or (len(accepted_geoms) - tree_len) >= tree_rebuild_every:
                 tree = STRtree(accepted_geoms)
-            hits = list(tree.query(g))
-            if hits:
-                cand_u = unary_union([accepted_geoms[int(h)] for h in hits if accepted_geoms[int(h)].intersects(g)])
+                tree_len = len(accepted_geoms)
+            hit_idxs = [int(h) for h in tree.query(g)]
+            hit_idxs.extend(range(tree_len, len(accepted_geoms)))
+            overlappers = [accepted_geoms[h] for h in hit_idxs if accepted_geoms[h].intersects(g)]
+            if overlappers:
+                cand_u = unary_union(overlappers)
                 if not cand_u.is_empty:
                     g = G.clean_polygonal(g.difference(cand_u))
             if g is None or g.area < 20.0:
