@@ -1,46 +1,79 @@
 {
-  "global_fit": {
-    "R": [
-      [
-        0.9999323859076495,
-        0.011628568830063964
-      ],
-      [
-        -0.01162856883006395,
-        0.9999323859076494
-      ]
-    ],
-    "t": [
-      460909.1530589522,
-      4904000.589285845
-    ],
-    "scale_m_per_ft": 0.3048,
-    "rms_m": 137.9,
-    "median_m": 143.1,
-    "rotation_deg": -0.666,
-    "n_townline_pts": 454
+  "town": "Somerville, ME",
+  "geoid": "2301569645",
+  "maps_vintage": "April 1, 2024 (Northern Geomantics, Inc., Esri ArcMap 10.4.1 GeoPDF)",
+  "tax_roll_vintage": "2026-2027 Real Estate Tax Commitment Book (09/30/2026, mil rate 14.450)",
+  "tax_year": 2026,
+  "georef": {
+    "method": "Esri ArcMap GeoPDF embedded /VP /BBox /Measure (/LPTS, /GPTS) -> EPSG:26919",
+    "n_sheets": 16,
+    "n_townline_pts": 324,
+    "townline_vs_tiger_median_m": 0.68,
+    "townline_vs_tiger_p75_m": 27.21,
+    "townline_vs_tiger_p95_m": 65.65,
+    "townline_vs_tiger_max_m": 328.81
   },
   "validity": {
-    "invalid_repaired": 0,
-    "multipart": 1
-  },
-  "area_reconciliation": {
-    "n": 0,
-    "note": "no acreage labels printed on the plats"
+    "n_features": 541,
+    "invalid_geoms": 0,
+    "duplicate_parcelids": 0,
+    "duplicate_parcelid_detail": {},
+    "multipart_parcels": 14,
+    "polygons_with_holes": 13,
+    "total_interior_holes": 18
   },
   "overlaps": {
-    "overlapping_pairs": 37,
-    "overlap_acres": 84.4
+    "overlaps_gt_1m2": 0,
+    "overlaps_gt_50m2": 0,
+    "overlap_total_m2": 0.0,
+    "overlap_samples": []
   },
   "georeferenced": {
-    "n_features": 407,
     "area_method": "geodesic (GRS80 ellipsoid)",
-    "containment_pct_inside_cousub": 100.0,
-    "parcels_mostly_outside": 0,
-    "town_coverage_pct": 69.7,
+    "total_parcel_acres": 13752.2,
+    "union_parcel_acres": 13752.2,
+    "digitized_in_town_acres": 13663.0,
     "cousub_geodesic_m2": 59079207.99,
     "cousub_geodesic_acres": 14598.8,
     "cousub_ALAND_m2": 56817709,
-    "digitized_in_town_acres": 10176.9
+    "cousub_ALAND_acres": 14040.0,
+    "acres_vs_aland_pct": 98.0,
+    "in_town_vs_cousub_pct": 93.6,
+    "containment_pct_inside_cousub": 99.35,
+    "parcels_mostly_outside": 1
+  },
+  "area_reconciliation_vs_taxacres": {
+    "n": 533,
+    "median_ratio": 1.0,
+    "p10_ratio": 0.781,
+    "p90_ratio": 1.417,
+    "pct_within_10pct": 62.5,
+    "pct_within_25pct": 75.8,
+    "sum_calcacres_linked": 13654.9,
+    "sum_taxacres_all_roll": 12914.87
+  },
+  "tax_roll": {
+    "reconciled_exact": true,
+    "bad_page_totals": 0,
+    "total_accounts": 556,
+    "accounts_with_map_lot": 554,
+    "unique_map_lots": 553,
+    "linked_parcels": 534,
+    "linked_accounts": 535,
+    "linked_accounts_pct": 96.6,
+    "total_assessed_value": 97172900,
+    "linked_assessed_value": 87122600,
+    "linked_value_pct": 89.7,
+    "linear_utility_value_unmapped": 8724900,
+    "linked_value_excl_utilities_pct": 98.5,
+    "unlinked_accounts": 19,
+    "unlinked_value": 10050300,
+    "final_totals": {
+      "land_value": 51182100,
+      "building_value": 57326800,
+      "exempt_value": 11336000,
+      "total_value": 97172900,
+      "tax_amount": 1404149.03
+    }
   }
 }

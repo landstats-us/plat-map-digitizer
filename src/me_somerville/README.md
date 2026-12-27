@@ -1,115 +1,95 @@
-# Somerville, ME — Plat Map Digitizer
+# Somerville, ME — Plat Map Digitizer & Tax Roll Loader
 
-Turns the Town of Somerville, Maine **2024 "Property Maps"** (vector PDFs) into
-**georeferenced parcel geometries** (newline-delimited GeoJSON), using the U.S.
-Census county subdivision (`cousubfp=69645`, Somerville town, Lincoln County) as the
-georeferencing reference, and validates the result.
+Digitizes the Town of Somerville, Maine **2024 Property Maps** (16 Esri ArcMap 10.4.1
+**Geospatial PDFs** + Index, April 1, 2024, Northern Geomantics, Inc.) directly into
+NAD83 / UTM zone 19N (`EPSG:26919`) using each PDF's embedded `/VP` `/BBox` `/Measure`
+(`/LPTS`, `/GPTS`) transform and Optional Content Groups (OCGs), joins the **2026-2027
+Real Estate Tax Commitment Book** (dated `09/30/2026`, mil rate `14.450`), validates
+topology and geodesic areas, and loads `acquire.somerville_me` (`EPSG:4326`).
 
-Source: <https://www.somervillemaine.org/home/services/addressing-officer-tax-assessment>
-— 16 map sheets + an index, hosted on Google Drive, made by **Northern Geomantics,
-Inc.** (Bradford NH), April 2024.
+Sources:
+- Town page: <https://www.somervillemaine.org/home/services/addressing-officer-tax-assessment>
+- Tax maps: `Map01.pdf`–`Map16.pdf` + `Map_Index.pdf` (April 1, 2024, Northern Geomantics, Inc.; verified byte-identical to Google Drive links on the town page)
+  - Maps 1–10: `1″ = 400′` (main town grid)
+  - Maps 11–16: `1″ = 100′` (Long Pond lakefront insets)
+- Tax roll: **2026-2027 Real Estate Tax Commitment Book** (`commitment_2026_2027_re.pdf`, 103 pages, created `09/30/2026`, mil rate `14.450`, Drive ID `1dWJivjEk37yZ4Zaasksg0YGLeiOhi6pC`)
 
 ---
 
-## What the data is (and how it differs from the Pittston maps)
+## Key upgrades over the initial prototype
 
-Somerville's sheets are vector PDFs, but the parcel representation is different from
-Pittston's, so the extractor is different:
+The initial version ignored the embedded GeoPDF projection metadata and treated the
+16 sheets as axis-aligned north-up images placed from the Index label centers — leaving
+**~143 m** town-line error, giant inter-sheet gaps (**69.7 %** coverage), **37 overlap
+pairs (84.4 ac)**, only **407** parcels, and no tax-roll join.
 
-| Aspect | Finding | Consequence |
-|---|---|---|
-| Parcel linework | a shared-edge **boundary line NETWORK** (not per-parcel closed strokes); parcels are the **faces** of that network | **polygonize** the network and keep the faces |
-| Which faces are parcels | each parcel carries a vector **lot-number label**; roads/water faces do not | keep faces that contain a lot label (and tag it) |
-| Labels | Somerville PDFs **do carry extractable vector text** (lot numbers ~10 pt) | no OCR needed |
-| Scale | printed per sheet: **Maps 1–10 = 1″=400′**, inset **Maps 11–16 = 1″=100′** | per-sheet scale (insets detail dense/lakefront areas inside Map 5) |
-| Cross-sheet ties | neighbours are shown as blank **"Adjacent Maps"** shading — **sheets do NOT share parcels** | the Pittston shared-parcel stitch does **not** apply |
-| Layout control | no coordinate grid/ticks; the **Index** carries a vector "Map N" label at each sheet's box centre | place sheets from the **Index label positions** |
-| Town line | a heavy line (`width>1.5`, gray `0.2`) on perimeter sheets | the only georeferencing control → fit to the cousub |
-| Area | **geodesic** (GRS80 ellipsoid) | `pyproj.Geod`, never planar |
+Inspection revealed that every Somerville PDF is a rotated (`-12.0°`) Esri ArcMap
+**Geospatial PDF** carrying:
+1. Exact NAD83 / UTM zone 19N (`/VP` `/BBox` `/Measure` `/LPTS` `/GPTS`) georeferencing
+   matching GDAL's PDF driver GeoTransform to **≤ 0.0003 m** (`Map01`–`Map16`).
+2. Clean PDF **Optional Content Groups (OCGs)**:
+   - `Parcels_a` — pure parcel, ROW-edge, and townline strokes (zero stipple/legend noise)
+   - `ROW` — public road right-of-way polygons
+   - `Lakes, ponds, rivers` — filled lake/pond/river polygons
+   - `ME_HYD24_A` — single-line streams/brooks (kept separate so streams don't slice through parcels; applied only when surgically splitting a multi-rolled face such as `003-63` / `003-65`)
+   - `Lots_48h` / `Lots_12h` — extractable vector lot-number labels (no OCR needed)
+   - `Other ROWs` — easements/utility corridors (excluded from polygonization)
 
-### Key findings
-
-1. **Parcels are faces of a line network.** Boundary segments are gathered (parcel,
-   ROW, shoreline, town line) and snapped to a sub-pixel grid (`set_precision`,
-   0.75 pt) to close tiny gaps, then `polygonize`d. **Fill-region rings (water,
-   wetland, "Adjacent Maps" shading) are added as closing edges** so lakefront lots,
-   whose lake side is the shoreline rather than a parcel stroke, close into faces.
-2. **Hatch vs boundary.** The dominant short strokes (median 2–5 pt) are wetland /
-   adjacent stipple, not boundaries — but they don't break polygonization, so the
-   network is taken whole and only **lot-labelled faces** are kept as parcels.
-3. **The sheets don't overlap in content**, so they can't be stitched by shared
-   parcels (as Pittston was). They are placed by the **Index**: the vector "Map N"
-   label at each box centre gives the sheet's relative world centre; one global
-   "feet-per-index-point" scale is solved so the assembled town line best matches the
-   cousub shape.
-4. **Insets 11–16 (1″=100′) detail areas inside Map 5** and so overlap it; those
-   duplicate copies are de-duplicated by polygon overlap.
+Because all 16 sheets are exported from one ArcMap town-wide parcel fabric in exact
+UTM 19N coordinates, bridging per-sheet ArcMap dashed lines + straight perimeter townline
+gaps and running **one global planar polygonization** produces a seamless, disjoint
+fabric with **0 overlaps > 1 m²**, **0 invalid geometries**, and full interior-hole
+preservation.
 
 ## Pipeline (`src/me_somerville/`)
 
 ```
-download → extract → assemble → georeference → validate → build_app
+download → parse_tax_roll → extract → build_fabric → validate → load_db
 ```
 
 ```bash
-pip install -r ../../requirements.txt          # + system: gdal, poppler
 cd src/me_somerville
-python3 download.py        # stage 0 (network): 16 PDFs + index + cousub 69645
-python3 run_all.py         # stages 1-5
+python3 download.py   # optional (PDFs already present in data/somerville/pdfs/)
+python3 run_all.py    # runs parse_tax_roll .. load_db
 ```
 
 | Module | Role |
 |---|---|
-| `config.py` | paths, sheet lists, per-sheet scales, vector palette, Census FIPS, CRS |
-| `download.py` | fetch the Google-Drive PDFs + extract the Somerville cousub |
-| `extract.py` | polygonize the boundary network (gap-snapped, fill-rings closed), keep lot-labelled faces, town line, water; vector lot labels |
-| `assemble.py` | place sheets from the Index "Map N" label centres; solve the index→feet scale against the cousub |
-| `georeference.py` | trimmed-ICP town-line→cousub fit, greedy coverage dedup (inset↔main), **clip to cousub boundary**, → WGS84 GeoJSONL |
-| `geo_utils.py` | CRS transforms, **geodesic area**, similarity/ICP, GeoJSONL IO |
-| `validate.py` | overlaps, containment, coverage (geodesic) |
-| `build_app.py` | Leaflet `viewer.html` + thinned `parcels_view.geojsonl` + boundary |
-| `qa_overlay.py` | render a sheet with extracted parcels overlaid (extraction QA) |
+| `config.py` | paths, sheet lists, Drive IDs, vintages, CRS, DB table |
+| `geo_utils.py` | embedded GeoPDF `/VP` `/Measure` affine extraction, CRS transforms, GRS80 geodesic area, GeoJSONL IO |
+| `parse_tax_roll.py` | parses the 103-page 2026-2027 RE Commitment Book PDF with exact page-by-page + grand-total reconciliation |
+| `extract.py` | in-memory OCG content-stream isolation (`Parcels_a`, `ROW`, `Lakes, ponds, rivers`, `ME_HYD24_A`, `Hooks`, `Lots_*`) projected to exact UTM 19N |
+| `build_fabric.py` | per-sheet dash/T-junction bridging, perimeter townline gap closure (`≤ 5 m` off TIGER), global planar `polygonize`, surgical `ME_HYD24_A` split for multi-rolled faces, Kinney Island (`015-14`) assignment, multi-part merge, 2026 tax-roll join |
+| `validate.py` | topology/overlap/hole/duplicate checks, geodesic area & containment vs TIGER 2024 `cousub` (`2301569645`), `PathPatch` + `Path([exterior, *interiors])` QA plot, `validation_report.json` |
+| `load_db.py` | loads `acquire.somerville_me` (`id integer PRIMARY KEY`, valid `geometry(MultiPolygon, 4326)`, indexes matching `acquire.etna_me` / `acquire.belmont_me`) |
 
-## Outputs (`output/somerville/`)
+## Results (`qa/somerville/validation_report.json`)
 
-- `parcels.geojsonl` — **407 unique parcels** (clipped to the town boundary), WGS84,
-  with `lot_id`, `area_acres_geom` (geodesic, clipped), `area_acres_scale`,
-  `area_acres_full` (pre-clip), `sheet` (home), `origin`, `clipped`, `n_sheets`
-- `parcels_<SHEET>.geojsonl` — per home sheet
-- `viewer.html` + `somerville_boundary.geojson`
+- **Parcels loaded (`acquire.somerville_me`)**: **541** unique `parcelid`s (`uniq_id=541`, `invalid=0`, `empty=0`, `bad_srid=0`, `overlaps_gt_1m2=0`)
+- **Labels matched**: **565 / 565** (`0` unmatched)
+- **Georeference**: townline vs TIGER 2024 median **0.68 m** (p75 `27.2 m`, p95 `65.7 m`, max `328.8 m` — real surveyed townline differences vs generalized TIGER along the eastern/SW borders; unclipped)
+- **Geodesic area**: **13,752.2 ac** total (**98.0 %** of TIGER `ALAND` `14,040.0 ac`; `13,663.0 ac` inside TIGER cousub = **93.6 %** of total cousub area `14,598.8 ac`)
+- **Containment**: **99.35 %** inside TIGER 2024 cousub (`1` parcel mostly outside: `015-14` Kinney Island, marked `(Windsor)` on `Map15` but taxed by Somerville)
+- **Interior holes**: `13` polygons preserving `18` genuine interior holes (e.g., `001-39` around `001-40` and pond/cove)
+- **Area vs `taxacres`**: median ratio **`1.000`** (`p10 = 0.781`, `p90 = 1.417`; `62.5 %` within 10 %, `75.8 %` within 25 %)
+- **Tax-roll reconciliation (exact to the penny, `0` bad page totals)**:
+  - `556` total accounts (`554` with map-lot / non-zero; `2` blank `$0` placeholders: `626`, `1789`)
+  - Land `$51,182,100` + Building `$57,326,800` − Exemptions `$11,336,000` = Total **`$97,172,900`**; Tax **`$1,404,149.03`**
+- **Tax-roll linkage**:
+  - **535 / 554** accounts (**96.6 %**) across **534 / 541** polygons (**98.7 %** of loaded parcels have `taxyear=2026`, owner, and value)
+  - **`$87,122,600` / `$97,172,900`** (**89.7 %** of total roll value; **`98.5 %`** excluding the 3 unmapped linear utility accounts `$8,724,900`)
+  - Primary values sum in DB: `$87,076,200` (+ `$46,400` secondary account `600` stored in `secondary_accounts` JSONB on `001-30-1`)
 
-```bash
-cd output/somerville && python3 -m http.server 8000   # → http://localhost:8000/viewer.html
-```
+## Notes & documented edge cases
 
-## Results (measured — see `qa/somerville/validation_report.json`)
+- **3 unmapped linear utilities (`$8,724,900`)**: `001-51` (CMP, `$4,583,000`), `001-52` (Maine Electric Power Co., `$1,942,600`), `003-87` (Maritimes & Northeast Pipeline, `$2,199,300`).
+- **16 other unlinked 2026 accounts (`$1,325,400`)**: mostly post-April-2024 lot splits recorded after the map vintage (e.g., `001-44-1`, `003-69-1`, `003-70-1`, `004-38-2`, `006-3`, `008-1-1`, `008-4-1A`, `008-21-2`, `010-22-1`) plus `001-52-MEP`, `002-43`, `006-26-1`, `008-13-1`, `008-52`, `009-5-1`, `009-11`. Full list in `output/somerville/unlinked_tax_accounts.json`.
+- **7 map-only / unrolled lots**: `002-7-1`, `003-82`, `003-84`, `004-21-1`, `009-7-2`, `010-10`, `010-46` (drawn and labeled on the 2024 maps; absent from the 2026 commitment book — likely tax-exempt, merged, or retired).
+- **Duplicate normalized map-lot in commitment book (`001-30-1`)**: Account `613` (`001-030-1`, `5.60 ac`, `11 South Colby Rd`, `$37,900`) matches the mapped `001-30-1` polygon (`6.58 ac`) on South Colby Rd; Account `600` (`001-030-001`, `8.00 ac`, `3365 Turner Ridge Rd`, `$46,400`, sold `02/10/2026`) is stored in `secondary_accounts` JSONB and flagged in `note`.
+- **`015-14` (Kinney Island)**: `Map15` labels the island `Kinney Island / (Windsor)` with no numeric lot label; assigned to Account `229` (`015-14`, `KINNEY ISLAND`, `3.13 ac`, `$115,500`; mapped island face `1.81 ac`).
+- **Multi-label face `001-39` / `001-41`**: `001-41` is absent from the 2026 roll and shares the `89.21 ac` face with `001-39` (`90.23 ac` taxed); kept as `001-39` (`89.68 ac` total including adjacent small strip) with `001-41` noted.
 
-- **Per-sheet extraction is strong**: nearly every lot-labelled parcel is recovered
-  as a clean polygon (e.g. Map 3: 77 parcels; the lakefront strips on the inset
-  sheets close correctly against the shoreline).
-- **Georeference**: town-line→cousub median **≈143 m**, rotation ≈ −0.7° off UTM grid
-  north. This is coarser than Pittston (17 m) **by the nature of the source data** —
-  see the limitation below.
-- **407 unique parcels**; **containment 100 %** — the fabric is **clipped to the
-  cousub boundary**, so boundary parcels follow the town line exactly; **coverage
-  ≈70 %** of the town area (seam gaps from the approximate index placement).
-- **Overlaps**: 37 pairs / ~84 acres — thin inset↔main seam slivers (greedy coverage
-  de-duplication removes the substantial duplicates).
-- **No area reconciliation**: these plats print **no acreage** on parcels, so there is
-  no labeled area to reconcile against (Pittston printed acreage; Somerville does not).
-- **Geodesic area**: cousub = **59,079,208 m² (14,599 ac)** (Census ALAND 56,817,709
-  + AWATER 2,261,495); all parcel areas measured on the GRS80 ellipsoid.
+## QA artifacts
 
-## Honest limitations
-
-Somerville's source data is **fundamentally weaker for georeferencing than Pittston's**:
-the sheets share no parcels (neighbours are blank "Adjacent Maps" shading), there is
-no coordinate grid, and the index is a raster image with only vector label points. So
-sheets are placed by their Index label centres at one global scale — accurate to
-roughly a map-sheet fraction, which leaves **visible seam gaps/overlaps (~70 %
-coverage)** and a **~143 m** boundary fit. Individual parcel **shape and size are
-exact-scale** (read straight from the vectors at the printed 1″=400′ / 1″=100′), and
-the per-sheet topology is clean. Treat the output as a digitized approximation for
-visualization and relative analysis, not a survey-grade cadastre. The clear path to
-improvement is per-sheet ground control (e.g. align each perimeter sheet's town line,
-or a few road-intersection GCPs, to a reference layer).
+- `qa/somerville/final_parcels_vs_tiger.png` — full-town fabric + Long Pond insets + `001-39` interior-hole zoom rendered via `PathPatch` + `Path([exterior, *interiors])`
+- `qa/somerville/validation_report.json` — full validation & reconciliation metrics
