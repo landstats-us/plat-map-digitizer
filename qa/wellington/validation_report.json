@@ -1,0 +1,98 @@
+{
+  "town": "Wellington, ME",
+  "cosbidfp": "2302181405",
+  "county_geoid": "23021",
+  "n_parcels": 602,
+  "dup_parcelids": 0,
+  "n_invalid": 0,
+  "n_empty": 0,
+  "n_holes": 37,
+  "n_sliver_holes": 0,
+  "overlap_pairs_gt_1m2": 0,
+  "max_overlap_m2": 0.0,
+  "total_calcacres": 23034.52,
+  "tiger_town_acres": 25555.19,
+  "coverage_pct": 90.14,
+  "containment_pct": 100.0,
+  "n_labeled": 407,
+  "n_roll_linked_polys": 388,
+  "n_roll_real_estate": 503,
+  "n_roll_parcelable": 502,
+  "n_matched_real_estate": 398,
+  "pct_matched_real_estate": 79.13,
+  "pct_matched_parcelable": 79.28,
+  "value_roll_real_estate": 23772778.0,
+  "value_roll_parcelable": 22639382.0,
+  "value_matched_real_estate": 19643590.0,
+  "pct_value_matched": 82.63,
+  "pct_value_matched_parcelable": 86.77,
+  "tg_ratio_n": 43,
+  "tg_ratio_median": 0.944,
+  "by_map": {
+    "1": {
+      "parcels": 76,
+      "acres": 1818.34,
+      "linked": 49
+    },
+    "2": {
+      "parcels": 44,
+      "acres": 3186.13,
+      "linked": 28
+    },
+    "3": {
+      "parcels": 34,
+      "acres": 696.86,
+      "linked": 28
+    },
+    "4": {
+      "parcels": 136,
+      "acres": 2120.55,
+      "linked": 89
+    },
+    "5": {
+      "parcels": 33,
+      "acres": 2047.29,
+      "linked": 25
+    },
+    "6": {
+      "parcels": 38,
+      "acres": 954.71,
+      "linked": 12
+    },
+    "7": {
+      "parcels": 72,
+      "acres": 2382.36,
+      "linked": 52
+    },
+    "8": {
+      "parcels": 14,
+      "acres": 1414.73,
+      "linked": 8
+    },
+    "9": {
+      "parcels": 29,
+      "acres": 2792.61,
+      "linked": 15
+    },
+    "10": {
+      "parcels": 46,
+      "acres": 4093.04,
+      "linked": 25
+    },
+    "11": {
+      "parcels": 9,
+      "acres": 321.67,
+      "linked": 7
+    },
+    "12": {
+      "parcels": 47,
+      "acres": 1186.86,
+      "linked": 26
+    },
+    "13": {
+      "parcels": 24,
+      "acres": 19.37,
+      "linked": 24
+    }
+  }
+}
