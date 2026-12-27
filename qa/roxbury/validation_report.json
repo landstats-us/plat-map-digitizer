@@ -1,0 +1,88 @@
+{
+  "town": "Roxbury",
+  "state": "ME",
+  "county_geoid": "23017",
+  "cosbidfp": "2301764185",
+  "source_url": "https://roxburymaine.com/residents___visitors/real_estate__taxes/tax_maps.php",
+  "commitment_url": null,
+  "tax_roll_status": "unavailable_online",
+  "n_parcels": 1028,
+  "duplicate_parcelids": 0,
+  "invalid": 0,
+  "overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.0,
+  "tiny_sliver_holes": 1,
+  "total_acres": 26000.27,
+  "cousub_acres": 28241.48,
+  "pct_of_tiger_town": 92.06,
+  "containment_tiger_pct": 100.0,
+  "with_lot": 399,
+  "with_lot_pct": 38.8,
+  "by_sheet": {
+    "1": {
+      "parcels": 95,
+      "calc_acres": 11288.26,
+      "with_lot": 15
+    },
+    "2": {
+      "parcels": 147,
+      "calc_acres": 3297.39,
+      "with_lot": 34
+    },
+    "3": {
+      "parcels": 161,
+      "calc_acres": 8564.93,
+      "with_lot": 36
+    },
+    "4": {
+      "parcels": 97,
+      "calc_acres": 1630.71,
+      "with_lot": 14
+    },
+    "5": {
+      "parcels": 21,
+      "calc_acres": 22.74,
+      "with_lot": 18
+    },
+    "6": {
+      "parcels": 34,
+      "calc_acres": 24.61,
+      "with_lot": 30
+    },
+    "7": {
+      "parcels": 54,
+      "calc_acres": 12.49,
+      "with_lot": 46
+    },
+    "8": {
+      "parcels": 90,
+      "calc_acres": 25.84,
+      "with_lot": 53
+    },
+    "9": {
+      "parcels": 43,
+      "calc_acres": 26.3,
+      "with_lot": 23
+    },
+    "10": {
+      "parcels": 102,
+      "calc_acres": 53.79,
+      "with_lot": 56
+    },
+    "11": {
+      "parcels": 32,
+      "calc_acres": 35.06,
+      "with_lot": 19
+    },
+    "12": {
+      "parcels": 107,
+      "calc_acres": 984.61,
+      "with_lot": 25
+    },
+    "13": {
+      "parcels": 45,
+      "calc_acres": 33.56,
+      "with_lot": 30
+    }
+  }
+}
