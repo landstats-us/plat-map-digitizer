@@ -34,7 +34,7 @@ All towns are in Maine. Boundary reference is the Census 2024 TIGER cousub
 | **Belmont** | [`me_belmont`](src/me_belmont/README.md) | Waldo (04125) | ArcMap GeoPDF 2026 | Raster+GeoPDF (300 dpi color) | 639 | 100%⁴ | 95.5% land⁴ |
 | **Prospect** | [`me_prospect`](src/me_prospect/README.md) | Waldo (61210) | ArcGIS Pro 2026 GeoPDF | Vector (GeoPDF) | 603 | 99.89%⁵ | 99.6% land⁵ |
 | **Morrill** | [`me_morrill`](src/me_morrill/README.md) | Waldo (47245) | CAI / ArcMap GeoPDF 2024 | Vector (GeoPDF) | 591 | 99.2%⁶ | 93.8%⁶ |
-| **Waldo** | `me_waldo` | Waldo (79480) | O'Donnell 1977 / upd. 2026 | Raster (grayscale scan) | 688 | 100% | 97.5%⁴ |
+| **Waldo** | `me_waldo` | Waldo (79480) | O'Donnell 1977 / upd. 2026 | Raster (grayscale scan) | 688 | 100% | 99.3%⁴ |
 | **Stockton Springs** | [`me_stocktonsprings`](src/me_stocktonsprings/README.md) | Waldo (74475) | ArcGIS GeoPDF 2025 | Vector (GeoPDF) | 1,535 | 99.86%⁷ | 95.4% land⁷ |
 
 ⁴ Belmont's 2026 ArcMap GeoPDFs carry embedded `/VP` `/Measure /Subtype /GEO`
@@ -75,13 +75,14 @@ and are vectorized but not merged (no boundary control). See its README.
 
 ⁴ Waldo's 6 sheets (2026 PDFs `1.pdf`–`6.pdf`) are georeferenced at fixed scale
 to TIGER boundary + roads + Belfast & Moosehead RR (2.0–5.7 m median boundary error;
-100% of 338 Waldo E911 addresses within 30 m, 98.2% within 15 m), dissolved to 688
-unique parcels, snapped cleanly across shared lot lines (4.5 m notch close + 4 m
-midline growth + non-road gap/sliver partition, 12,049.1 ac / 97.5% coverage,
-0 overlaps, 0 invalid, roads/rail kept open), and linked to the reconciled 2026
-commitment book (586 / 589 parcel accounts = 99.5%; median single-lot area ratio
-1.030, 87.7% within ±25%). Loaded into `acquire.waldo_me` and squashed/enriched/published
-in county `23027`.
+100% of 338 Waldo E911 addresses within 30 m, 98.2% within 15 m), rebuilt via
+`build_topology.py` (zero-leak 1.5 m/px Euclidean Voronoi, `d_max = 18 m`, + Chaikin
+smoothing + endpoint-pinned shared-arc DP `tol = 2.2 m`: **688** unique parcels,
+**12,263.6 ac / 99.3%** coverage, **12,752** vertices, **8** sharp spikes town-wide,
+**0** overlaps, **0** invalid; parcels meet at the road centerline while leaving the
+wide Maine Electric corridor open), and linked to the reconciled 2026 commitment book
+(586 / 589 parcel accounts = 99.5%; median single-lot area ratio 1.058, 86.1% within
+±25%). Loaded into `acquire.waldo_me` and squashed/enriched/published in county `23027`.
 
 ⁷ Stockton Springs' 15 ArcGIS GeoPDFs (`R1`–`R7`, `U1`, `U2`, `U34`, `U5`–`U9`,
 issued `4/1/2025`) carry embedded `/VP` indirect `/Measure /Subtype /GEO`
