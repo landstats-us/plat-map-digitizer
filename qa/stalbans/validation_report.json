@@ -1,0 +1,228 @@
+{
+  "n_parcels": 2125,
+  "duplicate_parcelids": 0,
+  "invalid": 0,
+  "overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.0,
+  "hole_slivers": 0,
+  "total_acres": 28299.98,
+  "cousub_acres": 30143.73,
+  "tiger_containment_pct": 100.0,
+  "with_lot": 1842,
+  "with_taxacres": 1566,
+  "tax_roll_linked_parcels": 1566,
+  "exact_matches": 1566,
+  "multi_lot_part": 15,
+  "lots_linked": 1581,
+  "lots_total": 1919,
+  "accounts_linked": 1657,
+  "parcel_accounts": 1916,
+  "total_accounts": 1917,
+  "primary_value": 228851370,
+  "assessment_linked": 242102920,
+  "parcel_book_value": 274453500,
+  "total_book_value": 274453500,
+  "total_book_value_linked_pct": 88.21,
+  "tax_linked": 3123129.69,
+  "parcel_book_tax": 3540452.38,
+  "total_book_tax": 3540452.38,
+  "area_ratio_median": 1.003,
+  "area_ratio_p10": 0.727,
+  "area_ratio_p90": 1.267,
+  "within_25_pct": 80.7,
+  "unlinked_count": 259,
+  "by_sheet": {
+    "01": {
+      "parcels": 52,
+      "calc_acres": 463.3,
+      "lots_linked": 36,
+      "lots_total": 43
+    },
+    "02": {
+      "parcels": 81,
+      "calc_acres": 1754.8,
+      "lots_linked": 63,
+      "lots_total": 72
+    },
+    "03": {
+      "parcels": 32,
+      "calc_acres": 1183.5,
+      "lots_linked": 26,
+      "lots_total": 29
+    },
+    "04": {
+      "parcels": 36,
+      "calc_acres": 954.6,
+      "lots_linked": 29,
+      "lots_total": 31
+    },
+    "05": {
+      "parcels": 59,
+      "calc_acres": 1380.6,
+      "lots_linked": 47,
+      "lots_total": 52
+    },
+    "06": {
+      "parcels": 94,
+      "calc_acres": 1471.6,
+      "lots_linked": 43,
+      "lots_total": 68
+    },
+    "07": {
+      "parcels": 162,
+      "calc_acres": 2287.4,
+      "lots_linked": 125,
+      "lots_total": 149
+    },
+    "08": {
+      "parcels": 61,
+      "calc_acres": 2321.5,
+      "lots_linked": 53,
+      "lots_total": 60
+    },
+    "09": {
+      "parcels": 22,
+      "calc_acres": 1235.0,
+      "lots_linked": 18,
+      "lots_total": 28
+    },
+    "10": {
+      "parcels": 116,
+      "calc_acres": 1322.1,
+      "lots_linked": 91,
+      "lots_total": 111
+    },
+    "11": {
+      "parcels": 54,
+      "calc_acres": 477.0,
+      "lots_linked": 43,
+      "lots_total": 49
+    },
+    "12": {
+      "parcels": 24,
+      "calc_acres": 969.6,
+      "lots_linked": 20,
+      "lots_total": 22
+    },
+    "13": {
+      "parcels": 26,
+      "calc_acres": 1498.2,
+      "lots_linked": 20,
+      "lots_total": 21
+    },
+    "14": {
+      "parcels": 95,
+      "calc_acres": 1210.0,
+      "lots_linked": 71,
+      "lots_total": 116
+    },
+    "15": {
+      "parcels": 98,
+      "calc_acres": 1641.9,
+      "lots_linked": 65,
+      "lots_total": 75
+    },
+    "16": {
+      "parcels": 65,
+      "calc_acres": 949.0,
+      "lots_linked": 43,
+      "lots_total": 50
+    },
+    "17": {
+      "parcels": 24,
+      "calc_acres": 1719.4,
+      "lots_linked": 20,
+      "lots_total": 22
+    },
+    "18": {
+      "parcels": 58,
+      "calc_acres": 968.7,
+      "lots_linked": 49,
+      "lots_total": 53
+    },
+    "19": {
+      "parcels": 130,
+      "calc_acres": 1541.0,
+      "lots_linked": 90,
+      "lots_total": 105
+    },
+    "20": {
+      "parcels": 33,
+      "calc_acres": 840.8,
+      "lots_linked": 30,
+      "lots_total": 33
+    },
+    "21": {
+      "parcels": 49,
+      "calc_acres": 220.6,
+      "lots_linked": 42,
+      "lots_total": 47
+    },
+    "22": {
+      "parcels": 121,
+      "calc_acres": 346.2,
+      "lots_linked": 90,
+      "lots_total": 99
+    },
+    "23": {
+      "parcels": 88,
+      "calc_acres": 169.0,
+      "lots_linked": 65,
+      "lots_total": 101
+    },
+    "24": {
+      "parcels": 136,
+      "calc_acres": 173.6,
+      "lots_linked": 90,
+      "lots_total": 114
+    },
+    "25": {
+      "parcels": 72,
+      "calc_acres": 149.3,
+      "lots_linked": 52,
+      "lots_total": 62
+    },
+    "26": {
+      "parcels": 91,
+      "calc_acres": 202.8,
+      "lots_linked": 61,
+      "lots_total": 77
+    },
+    "27": {
+      "parcels": 53,
+      "calc_acres": 136.3,
+      "lots_linked": 37,
+      "lots_total": 40
+    },
+    "28": {
+      "parcels": 83,
+      "calc_acres": 312.0,
+      "lots_linked": 73,
+      "lots_total": 78
+    },
+    "29": {
+      "parcels": 26,
+      "calc_acres": 181.6,
+      "lots_linked": 20,
+      "lots_total": 23
+    },
+    "30A": {
+      "parcels": 28,
+      "calc_acres": 89.7,
+      "lots_linked": 20,
+      "lots_total": 22
+    },
+    "30B": {
+      "parcels": 22,
+      "calc_acres": 49.7,
+      "lots_linked": 21,
+      "lots_total": 33
+    },
+    "30C": {
+      "parcels": 34,
+      "calc_acres": 79.0,
+      "lots_linked": 28,
+      "lots_total": 34
+    }
+  }
+}
