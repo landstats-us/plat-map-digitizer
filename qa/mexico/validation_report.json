@@ -1,0 +1,202 @@
+{
+  "town": "Mexico, ME",
+  "cosbidfp": "2301745285",
+  "county_geoid": "23017",
+  "source_url": "https://mexicomaine.net/wp-content/uploads/2024/08/TAX-MAPS.pdf",
+  "commitment_url": "https://mexicomaine.net/wp-content/uploads/2024/08/CommitmentBook.pdf",
+  "total_parcels": 2094,
+  "duplicate_parcelids": 0,
+  "invalid_geoms": 0,
+  "empty_geoms": 0,
+  "overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.906,
+  "top_overlaps": [],
+  "town_ac_tiger": 15088.38,
+  "total_calc_ac": 10948.77,
+  "coverage_pct_of_tiger": 72.56,
+  "containment_pct_in_tiger": 99.7781,
+  "tax_roll_total_accounts": 1558,
+  "tax_roll_nonutil_accounts": 1556,
+  "tax_roll_distinct_nonutil_lots": 1554,
+  "linked_parcels": 1083,
+  "linked_distinct_lots_incl_sec": 1190,
+  "linked_nonutil_accounts": 1203,
+  "linked_nonutil_pct": 77.31,
+  "linked_value_usd": 87760636,
+  "nonutil_value_usd": 104866141,
+  "linked_value_pct": 83.69,
+  "linked_tax_usd": 2562610.57,
+  "nonutil_tax_usd": 3062091.31,
+  "linked_tax_pct": 83.69,
+  "area_ratio": {
+    "n": 19,
+    "median": 0.867,
+    "p10": 0.207,
+    "p90": 1.004,
+    "pct_within_25pct": 63.2
+  },
+  "by_sheet": {
+    "1": {
+      "parcels": 21,
+      "linked_primary": 9,
+      "roll_accounts": 32,
+      "area_ac": 428.6
+    },
+    "2": {
+      "parcels": 50,
+      "linked_primary": 12,
+      "roll_accounts": 25,
+      "area_ac": 511.4
+    },
+    "3": {
+      "parcels": 14,
+      "linked_primary": 6,
+      "roll_accounts": 6,
+      "area_ac": 697.6
+    },
+    "4": {
+      "parcels": 82,
+      "linked_primary": 8,
+      "roll_accounts": 12,
+      "area_ac": 2745.9
+    },
+    "5": {
+      "parcels": 252,
+      "linked_primary": 17,
+      "roll_accounts": 81,
+      "area_ac": 2657.6
+    },
+    "6": {
+      "parcels": 108,
+      "linked_primary": 7,
+      "roll_accounts": 19,
+      "area_ac": 1094.8
+    },
+    "7": {
+      "parcels": 141,
+      "linked_primary": 12,
+      "roll_accounts": 52,
+      "area_ac": 913.9
+    },
+    "8": {
+      "parcels": 2,
+      "linked_primary": 1,
+      "roll_accounts": 1,
+      "area_ac": 120.6
+    },
+    "9": {
+      "parcels": 202,
+      "linked_primary": 13,
+      "roll_accounts": 40,
+      "area_ac": 690.1
+    },
+    "10": {
+      "parcels": 47,
+      "linked_primary": 28,
+      "roll_accounts": 39,
+      "area_ac": 151.8
+    },
+    "11": {
+      "parcels": 6,
+      "linked_primary": 3,
+      "roll_accounts": 3,
+      "area_ac": 35.3
+    },
+    "12": {
+      "parcels": 34,
+      "linked_primary": 30,
+      "roll_accounts": 47,
+      "area_ac": 30.1
+    },
+    "13": {
+      "parcels": 24,
+      "linked_primary": 23,
+      "roll_accounts": 24,
+      "area_ac": 49.8
+    },
+    "14": {
+      "parcels": 44,
+      "linked_primary": 34,
+      "roll_accounts": 43,
+      "area_ac": 33.7
+    },
+    "15": {
+      "parcels": 9,
+      "linked_primary": 8,
+      "roll_accounts": 10,
+      "area_ac": 31.1
+    },
+    "16": {
+      "parcels": 94,
+      "linked_primary": 79,
+      "roll_accounts": 132,
+      "area_ac": 45.8
+    },
+    "17": {
+      "parcels": 20,
+      "linked_primary": 15,
+      "roll_accounts": 16,
+      "area_ac": 9.9
+    },
+    "18": {
+      "parcels": 149,
+      "linked_primary": 103,
+      "roll_accounts": 140,
+      "area_ac": 49.6
+    },
+    "19": {
+      "parcels": 10,
+      "linked_primary": 7,
+      "roll_accounts": 14,
+      "area_ac": 7.5
+    },
+    "20": {
+      "parcels": 228,
+      "linked_primary": 178,
+      "roll_accounts": 228,
+      "area_ac": 64.4
+    },
+    "21": {
+      "parcels": 44,
+      "linked_primary": 40,
+      "roll_accounts": 44,
+      "area_ac": 65.1
+    },
+    "22": {
+      "parcels": 203,
+      "linked_primary": 185,
+      "roll_accounts": 212,
+      "area_ac": 73.2
+    },
+    "23": {
+      "parcels": 159,
+      "linked_primary": 144,
+      "roll_accounts": 189,
+      "area_ac": 71.3
+    },
+    "24": {
+      "parcels": 51,
+      "linked_primary": 40,
+      "roll_accounts": 51,
+      "area_ac": 31.7
+    },
+    "25": {
+      "parcels": 13,
+      "linked_primary": 12,
+      "roll_accounts": 13,
+      "area_ac": 11.6
+    },
+    "26": {
+      "parcels": 34,
+      "linked_primary": 29,
+      "roll_accounts": 33,
+      "area_ac": 161.1
+    },
+    "27": {
+      "parcels": 53,
+      "linked_primary": 40,
+      "roll_accounts": 50,
+      "area_ac": 165.4
+    }
+  }
+}
