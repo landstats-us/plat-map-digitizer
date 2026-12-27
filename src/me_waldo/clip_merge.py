@@ -1,7 +1,8 @@
-"""Stage 5: clip all 6 georeferenced Waldo sheets to their index match-line
+"""Stage 5: clip all 6 georeferenced 2026 Waldo sheets to their index match-line
 polygons (zero cross-sheet double-count) and Waldo's TIGER cousub boundary,
-remove remaining overlaps (smallest-first planar partition), attach OCR labels,
-compute GRS80 geodesic areas, and write output/waldo/parcels.geojsonl.
+remove remaining overlaps (smallest-first planar partition), attach verified
+OCR labels + 2026 tax-commitment-book attributes, compute GRS80 geodesic areas,
+and write output/waldo/parcels.geojsonl.
 """
 from __future__ import annotations
 import json
@@ -12,6 +13,7 @@ from shapely.geometry import Polygon, MultiPolygon, mapping, shape
 from shapely.ops import unary_union
 import config as C
 import geo_utils as G
+from parse_tax_roll import TAX_ROLL_JSON, canonical_map_lot, loose_lot_key
 
 
 def _tx_ring(ring_px, tr):
@@ -40,14 +42,55 @@ def _clean_utm_poly(g):
     return MultiPolygon(parts)
 
 
+def _build_tax_roll_index(tax_roll: dict):
+    """Build exact and loose lookup tables from canonical/loose map-lot keys to
+    sorted lists of commitment-book records (primary land account first)."""
+    exact_idx: dict[str, list[dict]] = {}
+    loose_idx: dict[str, list[dict]] = {}
+    for rec in tax_roll["records"]:
+        for ml in rec.get("map_lots", []):
+            ck = ml["canonical_key"]
+            lk = ml["loose_key"]
+            entry = {**rec, "_unit": ml.get("unit")}
+            exact_idx.setdefault(ck, []).append(entry)
+            loose_idx.setdefault(lk, []).append(entry)
+
+    def sort_key(r):
+        # Prefer land/base parcel over unit-only (MH/NL) or building-only accounts
+        is_unit = 1 if r.get("_unit") else 0
+        has_land = 0 if (r.get("land_value") or 0) > 0 else 1
+        has_ac = 0 if r.get("taxacres") is not None else 1
+        return (is_unit, has_land, has_ac, -(r.get("total_value") or 0), r["account"])
+
+    for d in (exact_idx, loose_idx):
+        for k in d:
+            d[k].sort(key=sort_key)
+    return exact_idx, loose_idx
+
+
+def _lookup_tax_roll(map_s: str, lot: str | None, exact_idx: dict, loose_idx: dict):
+    """Match (map, lot) against exact then loose normalized keys. Returns (match_kind, records)."""
+    if not lot:
+        return "unmatched", []
+    ck = canonical_map_lot(map_s, lot)
+    if ck and ck in exact_idx:
+        return "exact", exact_idx[ck]
+    lk = loose_lot_key(map_s, lot)
+    if lk and lk in loose_idx:
+        return "loose", loose_idx[lk]
+    return "unmatched", []
+
+
 def run():
     C.ensure_dirs()
     georef = json.load(open(os.path.join(C.WORK_DIR, "georef.json")))
     priors = json.load(open(os.path.join(C.WORK_DIR, "index_priors.json")))
+    tax_roll = json.load(open(TAX_ROLL_JSON))
+    exact_idx, loose_idx = _build_tax_roll_index(tax_roll)
     cousub_utm = G.load_cousub_utm()
     cousub_geo = G.load_cousub_geo()
 
-    # Load all georeferenced parcels, clipped to (sheet_prior_poly buffered 40m) & cousub
+    # Load all georeferenced parcels, clipped to (sheet_prior_poly buffered 45m) & cousub
     raw_items = []
     for s in C.ALL_SHEETS:
         data = json.load(open(os.path.join(C.WORK_DIR, f"map_{s}.polys.json")))
@@ -69,14 +112,13 @@ def run():
             g_clip = _clean_utm_poly(g.intersection(sheet_mask))
             if g_clip is None:
                 continue
-            # Keep only if at least 20% of the polygon lies inside the sheet mask & town
             if g_clip.area < 0.20 * g.area and g_clip.area < 1000.0:
                 continue
             lbl = labels.get(str(p["id"]), {})
             lot = lbl.get("lot")
-            raw_ac = lbl.get("acres")
+            map_ac = lbl.get("acres")
             # Drop clear utility/noise unlabeled slivers (< 0.12 ac)
-            if not lot and raw_ac is None and g_clip.area < 485.0:
+            if not lot and map_ac is None and g_clip.area < 485.0:
                 continue
             raw_items.append({
                 "sheet": s,
@@ -84,16 +126,17 @@ def run():
                 "geom_utm": g_clip,
                 "orig_area": g_clip.area,
                 "lot": lot,
-                "taxacres": raw_ac,
+                "map_acres": map_ac,
                 "label_raw": lbl.get("raw", ""),
+                "label_verified": bool(lbl.get("verified", False)),
                 "source_page": C.SHEETS[s]["page"],
                 "source_url": C.SHEETS[s]["url"],
             })
 
     print(f"Pre-partition parcels (clipped to sheet+town): {len(raw_items)}", flush=True)
 
-    # First-wins planar partition (smallest-first so nested lots/cemeteries aren't swallowed
-    # by a larger neighbor; guarantees ZERO overlaps across seams and within sheets!).
+    # First-wins planar partition (smallest-first, labeled-first so nested lots/cemeteries
+    # aren't swallowed by a larger neighbor; guarantees ZERO overlaps!).
     raw_items.sort(key=lambda r: (0 if r["lot"] else 1, r["orig_area"]))
     kept = []
     kept_geoms = []
@@ -105,7 +148,6 @@ def run():
                 tree = STRtree(kept_geoms)
             cand_idx = list(tree.query(g))
             hits = [kept_geoms[i] for i in cand_idx if kept_geoms[i].intersects(g)]
-            # Also check any newly appended geometries since last tree rebuild
             rebuilt_len = (len(kept_geoms) // 50) * 50
             for i in range(rebuilt_len, len(kept_geoms)):
                 if kept_geoms[i].intersects(g):
@@ -122,9 +164,10 @@ def run():
 
     print(f"Post-partition disjoint parcels: {len(kept)}", flush=True)
 
-    # Convert to WGS84, snap to 7 dp, clip strictly inside cousub_geo, compute geodesic areas
+    # Convert to WGS84, snap to 7 dp, clip strictly inside cousub_geo, attach tax roll
     features = []
     unlabeled_seq = {}
+    matched_accounts = set()
     for item in kept:
         s = item["sheet"]
         g_geo = G.to_geo(item["geom_utm"])
@@ -138,28 +181,72 @@ def run():
         if calc_ac < 0.04:
             continue
         lot = item["lot"]
-        tax_ac = item["taxacres"]
-        # Drop suspicious OCR acreage outliers (e.g. a 10x error from a digit misread) from ratio only
+        map_ac = item["map_acres"]
+
+        match_kind, recs = _lookup_tax_roll(s, lot, exact_idx, loose_idx)
+        primary = recs[0] if recs else None
+        secondary = []
+        for r in recs[1:]:
+            secondary.append({
+                "account": r["account"],
+                "owner": r["owner"],
+                "map_lot_raw": r["map_lot_raw"],
+                "unit": r.get("_unit"),
+                "land_value": r["land_value"],
+                "building_value": r["building_value"],
+                "exempt_value": r["exempt_value"],
+                "total_value": r["total_value"],
+                "tax_amount": r["tax_amount"],
+                "taxacres": r["taxacres"],
+                "deed_ref": r["deed_ref"],
+            })
+        for r in recs:
+            matched_accounts.add(r["account"])
+
+        # Authoritative taxacres: 2026 commitment book when matched (non-multi-lot,
+        # or always store book_acres separately too), else map OCR acreage
+        book_ac = primary["taxacres"] if primary else None
+        tax_ac = book_ac if book_ac is not None else map_ac
         ratio = round(calc_ac / tax_ac, 4) if (tax_ac is not None and tax_ac > 0) else None
+
         if lot:
             parcelid = f"{s}-{lot}"
         else:
             unlabeled_seq[s] = unlabeled_seq.get(s, 0) + 1
             parcelid = f"{s}-U{unlabeled_seq[s]}"
 
+        props = {
+            "parcelid": parcelid,
+            "map": s,
+            "lot": lot,
+            "taxacres": tax_ac,
+            "map_acres": map_ac,
+            "calcacres": round(calc_ac, 3),
+            "area_ratio": ratio,
+            "tax_roll_match": match_kind,
+            "tax_account": primary["account"] if primary else None,
+            "map_lot_raw": primary["map_lot_raw"] if primary else None,
+            "is_multi_lot": bool(primary["is_multi_lot"]) if primary else False,
+            "owner": primary["owner"] if primary else None,
+            "mailing_addr": primary["mailing_addr"] if primary else None,
+            "situs_addr": primary["situs_addr"] if primary else None,
+            "land_value": primary["land_value"] if primary else None,
+            "building_value": primary["building_value"] if primary else None,
+            "exempt_value": primary["exempt_value"] if primary else None,
+            "total_value": primary["total_value"] if primary else None,
+            "tax_amount": primary["tax_amount"] if primary else None,
+            "exemptions": primary["exemptions"] if primary else None,
+            "deed_ref": primary["deed_ref"] if primary else None,
+            "secondary_accounts": secondary if secondary else None,
+            "label_raw": item["label_raw"],
+            "label_verified": item["label_verified"],
+            "source_page": item["source_page"],
+            "source_url": item["source_url"],
+            "tax_roll_url": tax_roll["source_url"],
+        }
         features.append({
             "type": "Feature",
-            "properties": {
-                "parcelid": parcelid,
-                "map": s,
-                "lot": lot,
-                "taxacres": tax_ac,
-                "calcacres": round(calc_ac, 3),
-                "area_ratio": ratio,
-                "label_raw": item["label_raw"],
-                "source_page": item["source_page"],
-                "source_url": item["source_url"],
-            },
+            "properties": props,
             "geometry": mapping(mp),
         })
 
@@ -167,7 +254,12 @@ def run():
     features.sort(key=lambda f: (int(f["properties"]["map"]), f["properties"]["parcelid"]))
     G.write_geojsonl(features, C.PARCELS_GEOJSONL)
     tot_ac = sum(f["properties"]["calcacres"] for f in features)
-    print(f"Wrote {len(features)} features ({tot_ac:.1f} ac) -> {C.PARCELS_GEOJSONL}", flush=True)
+    n_linked = sum(1 for f in features if f["properties"]["tax_account"] is not None)
+    print(
+        f"Wrote {len(features)} features ({tot_ac:.1f} ac) -> {C.PARCELS_GEOJSONL} | "
+        f"tax-roll linked: {n_linked} parcels, {len(matched_accounts)}/{tax_roll['n_accounts']} accounts",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":
