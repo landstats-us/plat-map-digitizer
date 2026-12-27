@@ -30,13 +30,13 @@ MAP_CLIP = (120, 100, 4370, 3200)
 
 
 def _measure_scale_bar(arr_rgb: np.ndarray, sheet: str) -> tuple[float, float]:
-    """Measure exact horizontal pixel span of the 4-segment scale bar in the right sidebar."""
-    crop = arr_rgb[2450:2750, 4400:4950]
+    """Measure exact horizontal pixel span of the 4-segment scale bar, excluding the right page border (~x=4934)."""
+    crop = arr_rgb[2450:2750, 4420:4910]
     gray = cv2.cvtColor(crop, cv2.COLOR_RGB2GRAY)
     row_dark = (gray < 100).sum(axis=1)
     best_r = int(np.argmax(row_dark))
     xs = np.where(gray[best_r] < 100)[0]
-    span_px = float(xs[-1] - xs[0]) if len(xs) >= 2 and 400 < (xs[-1] - xs[0]) < 530 else 467.5
+    span_px = float(xs[-1] - xs[0]) if len(xs) >= 2 and 360 < (xs[-1] - xs[0]) < 430 else 399.0
     total_ft = 1500.0 if C.SHEETS[sheet]["kind"] == "rural" else 300.0
     return span_px, span_px / total_ft
 

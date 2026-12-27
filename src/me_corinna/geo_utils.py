@@ -68,7 +68,7 @@ def to_multipolygon(geom):
 
 def load_cousub_geo() -> Polygon:
     fc = json.load(open(C.COUSUB_GEO))
-    geom = shape(fc["features"][0]["geometry"])
+    geom = shape(fc["features"][0]["geometry"] if "features" in fc else fc)
     if isinstance(geom, MultiPolygon):
         geom = max(geom.geoms, key=lambda g: g.area)
     return geom

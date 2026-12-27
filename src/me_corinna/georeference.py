@@ -364,10 +364,22 @@ def main():
         gcps = match_sheet_gcps(s, data, roll_ex, roll_lo, addr_ex, addr_st)
         pts = np.array([p["rep_pt"] for p in data["parcels"]], dtype=np.float64)
         cx, cy = float(np.mean(pts[:, 0])), float(np.mean(pts[:, 1]))
-        init_sc = C.M_PER_FT / float(data["scale_px_per_ft"])
+        # True 300-dpi scale bar is ~399 px (excluding right page border at x~4934):
+        # rural 1500 ft -> ~0.266 px/ft, village 300 ft -> ~1.330 px/ft.
+        true_px_per_ft = 0.266 if C.SHEETS[s]["kind"] == "rural" else 1.330
+        init_sc = C.M_PER_FT / true_px_per_ft
         init_th = float(data.get("north_arrow_cw_deg") or 0.0)
         if len(gcps) >= 5:
-            tr = fit_rigid_ransac(gcps, cx, cy, init_sc, init_th, allow_theta_delta=8.0, allow_scale_frac=0.04, theta_search=(-15.0, 20.0, 0.5))
+            # Sparse village sheets (M15, M16, M19 with <16 GCPs) should stay tightly locked
+            # to the townwide needle+0.7 deg consensus instead of twisting on 5 points.
+            dth_lim = 2.0 if len(gcps) < 16 else 4.0
+            sc_lim = 0.03 if len(gcps) < 16 else 0.05
+            th_seed = init_th + 0.7 if init_th > 5.0 else 0.7
+            tr = fit_rigid_ransac(
+                gcps, cx, cy, init_sc, th_seed,
+                allow_theta_delta=dth_lim, allow_scale_frac=sc_lim,
+                theta_search=(th_seed - dth_lim, th_seed + dth_lim, 0.25),
+            )
             print(f"map {s}: gcps={tr['n_gcps']:3d} inl={tr['n_tight_inliers']:3d} med={tr['median_res_m']:5.1f}m th={tr['theta_ccw_deg']:+6.2f} deg sc={tr['scale_ratio_vs_calib']:.4f}")
         else:
             print(f"map {s}: only {len(gcps)} GCPs -> chamfer matching!")

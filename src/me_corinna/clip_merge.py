@@ -18,7 +18,10 @@ from parse_tax_roll import canonical_map_lot, loose_lot_key
 
 SHEET_PRIORITY = {f"{i:02d}": (50 if i <= 12 else 100) for i in range(1, 23)}
 LOT_ALIASES: dict[tuple[str, str], tuple[str, str]] = {}
-POLY_ID_LOT_OVERRIDES: dict[tuple[str, int], str] = {}
+POLY_ID_LOT_OVERRIDES: dict[tuple[str, int], str] = {
+    ("12", 3): "16-A",  # 93.25 ac OFF AIRPORT ROAD (acct 1850, 96.0 ac; PDF prints 16)
+    ("12", 58): "16",   # 1.11 ac 4.2 m from 553 AIRPORT RD (acct 1117, 2.5 ac; PDF prints 16A)
+}
 
 
 def _tx_ring(ring_pt, tr):
