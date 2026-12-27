@@ -1,0 +1,68 @@
+{
+  "status": "PARTIAL",
+  "town": "Moose River",
+  "county_geoid": "23025",
+  "cosbidfp": "2302547140",
+  "tiger_area_acres": 25937.72,
+  "db_table": "acquire.mooseriver_me",
+  "db_loaded": false,
+  "reason": "Both tax map PDFs hosted on http://hamlinassociatesinc.com/MooseRiver/Maps/ (uploaded 2025-10-01) are server-truncated mid-stream (missing endstream, Width/Height/Length objects, xref, trailer, %%EOF, and EOFB). Raw CCITT Group 4 streams were partially recovered via TIFF-wrapped libtiff Fax4Decode, yielding only the upper portions of both sheets and slicing mid-parcel at the bottom cutoff.",
+  "sources_checked": {
+    "hamlin_portal": "http://hamlinassociatesinc.com/MooseRiver/ListFilesvb.aspx",
+    "hamlin_maps": [
+      {
+        "url": "http://hamlinassociatesinc.com/MooseRiver/Maps/Mooseriver%20Map%201.PDF",
+        "server_content_length": 2563204,
+        "last_modified": "2025-10-01T17:09:38Z",
+        "has_endstream": false,
+        "has_trailer": false,
+        "has_eof": false,
+        "recovered_width_px": 21600,
+        "recovered_height_px": 13511,
+        "scale": "1 in = 300 ft @ 600 dpi (36 in wide, 22.5 in recovered)",
+        "coverage_note": "Northern Main St (700s), Tamarack Ln, Sky Lodge Dr, northern Sandy Stream Rd, northern edge of Golf Course. Cuts off mid-parcel at y=13510; missing 600s Main St (28 accts), Pleasant St (48 accts), Old Mill Ln (11), Heald Stream Rd (13), Talpey Rd (10), Buckhorn Rd (5), Shingle St, Colby Ln, Giroux St, Moose River Rd (~85% of Map 1 accounts)."
+      },
+      {
+        "url": "http://hamlinassociatesinc.com/MooseRiver/Maps/Mooseriver%20Map%202.PDF",
+        "server_content_length": 1073720,
+        "last_modified": "2025-10-01T17:09:38Z",
+        "has_endstream": false,
+        "has_trailer": false,
+        "has_eof": false,
+        "recovered_width_px": 14400,
+        "recovered_height_px": 10171,
+        "scale": "24 in wide @ 600 dpi, 17.0 in recovered (likely truncated from 24x36)",
+        "coverage_note": "Northern rural strip along Heald Pond Rd / Dennistown / Old Canada Rd (lots 5, 10, 12, 13, 15, 19, 20, 27, 939, 940). Cuts off mid-parcel at y=10170; missing Daymond Rd, Supply Rd, Weyerhaeuser 02-110 ($3.34M), Christian Camps 02-200, E.J. Carrier Coburn Pond Rd 02-201, Town Public Lots 02-500."
+      }
+    ],
+    "hamlin_net_mirror": "http://hamlinassociates.net/MooseRiver/ListFilesvb.html links to 4,638-byte HTML error pages at /Maps/Mooseriver Map *.PDF",
+    "official_town_domains_checked": ["www.mooserivermaine.org", "mooseriverme.org", "mooseriver.maine.gov"],
+    "official_town_domains_result": "None resolve (NXDOMAIN)",
+    "maine_geolibrary_organized_towns_fs10": "count=0 (not listed in Somerset County values)",
+    "kvcog_services7_8reqIUumvYktzomD": "0 Moose River services",
+    "arcgis_online_search": "0 Moose River parcel FeatureServers",
+    "wayback_machine": "Temporarily Offline at time of check"
+  },
+  "valuation_book": {
+    "url": "http://hamlinassociatesinc.com/MooseRiver/Docs/ValuationBook.PDF",
+    "status": "COMPLETE",
+    "date": "2026-08-19",
+    "pages": 31,
+    "bytes": 356116,
+    "total_accounts": 249,
+    "real_estate_accounts": 237,
+    "map_1_accounts": 212,
+    "map_2_accounts": 25,
+    "map_3_personal_property_accounts": 12,
+    "with_taxacres": 236,
+    "sum_taxacres": 25861.88,
+    "diffs_vs_pdf_grand_totals": {
+      "land_value": 0,
+      "building_value": 0,
+      "total_value": 0,
+      "exempt_value": 0,
+      "net_value": 0,
+      "tax_amount": 0.33
+    }
+  }
+}
