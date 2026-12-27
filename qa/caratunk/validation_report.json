@@ -1,0 +1,172 @@
+{
+  "town": "Caratunk",
+  "state": "ME",
+  "county": "Somerset",
+  "county_geoid": "23025",
+  "cosbidfp": "2302510495",
+  "source_kind": "official_kmz_plus_commitment_xls",
+  "kmz_url": "https://4a1b1e2a-906f-4969-8e26-d6a9ca3c78df.filesusr.com/ugd/85f57f_a92f364d3b764b67b2c1d7b81b5b617a.kmz?dn=CaratunkParcels.kmz",
+  "kmz_kml_date": "2026-05-11",
+  "commitment_url": "https://www.maineassessment.com/_files/ugd/85f57f_d1264dc9200246f1bac8f39c0b60972b.xls?dn=Caratunk%202025%20Committment.xls",
+  "commitment_formula_mismatches_gt1": 0,
+  "parcels_total": 323,
+  "dissolved_split_parcels": 4,
+  "duplicate_parcelids": 0,
+  "invalid_geoms": 0,
+  "empty_geoms": 0,
+  "tiny_parcel_holes_lt5m2": 0,
+  "pairwise_overlaps_gt0_01m2": 0,
+  "pairwise_overlaps_gt1m2": 0,
+  "pairwise_overlaps_gt5m2": 0,
+  "max_overlap_m2": 0.0,
+  "tiger_boundary_ac": 35345.4,
+  "ref_town_ac": 35368.7,
+  "parcel_sum_ac": 33301.98,
+  "parcel_union_ac": 33301.98,
+  "parcels_inside_tiger_ac": 33298.8,
+  "parcels_inside_tiger_pct": 94.21,
+  "parcels_outside_tiger_ac": 3.18,
+  "all_layers_inside_tiger_ac": 35258.65,
+  "all_layers_inside_tiger_pct": 99.75,
+  "uncovered_tiger_edge_ac": 86.75,
+  "roll_accounts_total": 272,
+  "roll_accounts_matched": 249,
+  "roll_matched_parcels": 297,
+  "roll_matched_mls": 295,
+  "filled_from_roll_mbl": 2,
+  "roll_only_accounts_count": 23,
+  "roll_only_accounts": [
+    {
+      "mls": "1 / 3 / ON1",
+      "owner": "Isaiah Bean",
+      "net_assess": 40678
+    },
+    {
+      "mls": "1 / 3 / ON2",
+      "owner": "Nicole Breton",
+      "net_assess": 1800
+    },
+    {
+      "mls": "1 / 3 / ON3",
+      "owner": "Brian Leighton",
+      "net_assess": 46939
+    },
+    {
+      "mls": "3 / 2 / 4",
+      "owner": "Chris Nielson",
+      "net_assess": 115956
+    },
+    {
+      "mls": "3/25/3ON",
+      "owner": "Vertical Bridge REIT LLC",
+      "net_assess": 300002
+    },
+    {
+      "mls": "3 / 25 / 9-2",
+      "owner": "Tammy L Scott",
+      "net_assess": 52824
+    },
+    {
+      "mls": "4 / 2ON",
+      "owner": "Bayla Beane",
+      "net_assess": 16915
+    },
+    {
+      "mls": "4 / 4 / ON1",
+      "owner": "Derek Dawson",
+      "net_assess": 24029
+    },
+    {
+      "mls": "4 / 4 / ON2",
+      "owner": "Wayne Knott",
+      "net_assess": 11856
+    },
+    {
+      "mls": "4 / 4 / ON3",
+      "owner": "Paul Vigue",
+      "net_assess": 15461
+    },
+    {
+      "mls": "4 / 4 / ON4",
+      "owner": "Robert Timmins Jr.",
+      "net_assess": 12219
+    },
+    {
+      "mls": "4 / 4 / ON5",
+      "owner": "Jed Eben Colby",
+      "net_assess": 9624
+    },
+    {
+      "mls": "4 / 4 / ON6",
+      "owner": "Jed Eben Colby",
+      "net_assess": 10623
+    },
+    {
+      "mls": "4 / 4 / ON7",
+      "owner": "Carl Brickett",
+      "net_assess": 8871
+    },
+    {
+      "mls": "4 / 5 / ON1",
+      "owner": "Jessica Coffren",
+      "net_assess": 20410
+    },
+    {
+      "mls": "4 / 5 / ON2",
+      "owner": "Richard/Cindy Pease",
+      "net_assess": 16894
+    },
+    {
+      "mls": "4 / 5 / ON3",
+      "owner": "Chris Cota",
+      "net_assess": 18604
+    },
+    {
+      "mls": "99 / 3",
+      "owner": "Central Maine Power",
+      "net_assess": 2172711
+    },
+    {
+      "mls": "99/3/1",
+      "owner": "NECEC LLC",
+      "net_assess": 2965214
+    },
+    {
+      "mls": "99 / 4",
+      "owner": "Direct TV LLC",
+      "net_assess": 1000
+    },
+    {
+      "mls": "99 / 5",
+      "owner": "Dish Network LLC",
+      "net_assess": 1500
+    },
+    {
+      "mls": "99 / 6",
+      "owner": "Grayhawk Leasing, LLC",
+      "net_assess": 3000
+    },
+    {
+      "mls": "99/7",
+      "owner": "Coca-Cola Company",
+      "net_assess": 2500
+    }
+  ],
+  "owned_kmz_only": 3,
+  "unowned_or_special": 23,
+  "with_owner": 300,
+  "with_co_owner": 151,
+  "with_mailing_addr": 297,
+  "with_situs_addr": 232,
+  "with_total_value": 300,
+  "with_net_assess": 297,
+  "with_tax_2025": 297,
+  "with_book": 273,
+  "with_taxacres": 46,
+  "dedup_matched_net_assess": 50178866,
+  "roll_only_net_assess": 5869630,
+  "commitment_total_net_assess": 56048495,
+  "commitment_total_tax_2025": 571694.65,
+  "implied_mill_rate": 10.2,
+  "qa_plot": "/mnt/big2/home/tjwebb/workspace/landstats/plat-map-digitizer/qa/caratunk/final_parcels_vs_tiger.png"
+}
