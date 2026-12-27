@@ -1,0 +1,85 @@
+{
+  "town": "Shirley",
+  "county_geoid": "23021",
+  "cosbidfp": "2302168140",
+  "tax_year": 2025,
+  "final_parcels": 259,
+  "duplicate_parcelids": [],
+  "invalid_geometries": 0,
+  "empty_geometries": 0,
+  "pairwise_overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.0,
+  "sample_overlaps": [],
+  "interior_hole_slivers_lt_50m2": 0,
+  "sample_slivers": [],
+  "total_digitized_acres": 34651.63,
+  "tiger_town_acres": 34650.15,
+  "coverage_pct": 100.0,
+  "containment_pct": 99.9956,
+  "labeled_parcels": 196,
+  "linked_parcels": 190,
+  "exact_linked_parcels": 190,
+  "roll_total_accounts": 398,
+  "roll_linked_accounts": 189,
+  "roll_linked_pct": 47.49,
+  "roll_total_value": 45662000,
+  "roll_linked_value": 27832000,
+  "roll_linked_value_pct": 60.95,
+  "area_ratio_n": 189,
+  "area_ratio_median": 0.873,
+  "area_ratio_p10": 0.518,
+  "area_ratio_p90": 1.879,
+  "area_ratio_within_25pct": 43.4,
+  "by_map": {
+    "2": {
+      "parcels": 6,
+      "acres": 243.99,
+      "linked": 6
+    },
+    "3": {
+      "parcels": 6,
+      "acres": 23455.35,
+      "linked": 6
+    },
+    "4": {
+      "parcels": 2,
+      "acres": 8460.47,
+      "linked": 2
+    },
+    "5": {
+      "parcels": 52,
+      "acres": 741.7,
+      "linked": 33
+    },
+    "6": {
+      "parcels": 62,
+      "acres": 605.95,
+      "linked": 35
+    },
+    "7": {
+      "parcels": 40,
+      "acres": 715.13,
+      "linked": 31
+    },
+    "8": {
+      "parcels": 3,
+      "acres": 43.79,
+      "linked": 3
+    },
+    "9": {
+      "parcels": 51,
+      "acres": 345.74,
+      "linked": 42
+    },
+    "10": {
+      "parcels": 23,
+      "acres": 20.92,
+      "linked": 20
+    },
+    "11": {
+      "parcels": 14,
+      "acres": 18.58,
+      "linked": 12
+    }
+  }
+}
