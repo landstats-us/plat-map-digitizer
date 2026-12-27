@@ -7,10 +7,10 @@ Digitizer for the **Town of Newport, Maine** (Penobscot County, TIGER cousub
 
 ## Sources
 
-- Tax Maps page: `https://newportme.org/taxmaps` (`Index_Map.pdf`, `Map_1.pdf`–`Map_32.pdf`)
+- Tax Maps page: `https://newportme.org/taxmaps` (`Index_Map.pdf`, `Map_1.pdf`–`Map_32.pdf`; page labeled "Updated January 2026", PDF `CreationDate` Jan 15–16, 2026, HTTP `Last-Modified` Jan 22, 2026; title block prints "Digitally updated thru April 1, 2025 by Eastern Mapping Services")
   - QGIS Qt 5.15.2 vector PDFs (no embedded GeoPDF, outlined vector text), `1" = 500'` (`Map_1`–`Map_12`) and `1" = 100'` (`Map_13`–`Map_32`)
 - 2026–2027 Real Estate Tax Commitment Book (from `https://newportme.org/assessor`):
-  `CommitmentBook_26-27.pdf` (415 pages, ActiveReports 11)
+  `CommitmentBook_26-27.pdf` (415 pages, ActiveReports 11, PDF `CreationDate` Aug 12, 2026, HTTP `Last-Modified` Aug 17, 2026)
 
 ## Key findings & pipeline design
 
@@ -61,6 +61,9 @@ Digitizer for the **Town of Newport, Maine** (Penobscot County, TIGER cousub
    `1"=100'` `25-39` (`acct=664`, `025-039,007-072`), maps `acct=2674`
    (unparsed `map_lot_raw`, `214.0 ac` Palmer Rd) to `3-15` (`214.87 ac`),
    attaches 20 verified unsplit deed/post-map splits under `secondary_accounts`,
+   uses exact canonical map-lot matching only (removing hyphen-stripping loose
+   collisions that previously let `12-1-1` steal `acct=947` from `12-11` and
+   attached unrelated `secondary_accounts` to `5-83`, `21-4`, and `23-5`),
    and enforces WGS84 7-dp zero-overlap (**0 overlaps**, `max = 0.00 m²`).
 
 ## 2026–2027 Tax Commitment reconciliation (`parse_tax_roll.py`)
@@ -86,12 +89,12 @@ Exact dollar-for-dollar, penny-for-penny match against PDF `Final Totals`:
 | Total area | **18,213.72 ac** (`76.97%` of 23,663.10 ac TIGER town; Sebasticook Lake excluded) |
 | TIGER 2024 containment | **99.5882%** (authoritative `Index_Map.pdf` frame preserved) |
 | With lot label | **2,168 / 2,183 (99.3%)** |
-| Tax-roll linked parcels | **2,139 / 2,183** (`2,148` exact, `4` loose) |
+| Tax-roll linked parcels | **2,139 / 2,183** (`2,148` exact, `0` loose) |
 | Distinct lots linked | **2,149 / 2,294 (93.68%)** primary / **2,292 / 2,294 (99.91%)** incl. secondary (`30/32` sheets at 100%) |
 | Accounts linked | **2,306 / 2,308 (99.91%)** |
 | Assessed value linked | **$448,031,880 / $448,031,980 (100.00%)** (`$431,642,490` primary; only `$100` unlinked) |
 | Tax linked | **$7,661,348.89 / $7,661,350.60 (100.00%)** (only `$1.71` unlinked) |
-| Area ratio (`calc_ac / book_ac`, n=2,136) | **med = 1.006**, p10 = 0.836, p90 = 1.210 (`90.4%` within ±25%) |
+| Area ratio (`calc_ac / book_ac`, n=2,136) | **med = 1.006**, p10 = 0.837, p90 = 1.212 (`90.4%` within ±25%) |
 
 ### Unlinked accounts (2 / 2,308, totaling $100)
 

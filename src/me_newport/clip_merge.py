@@ -143,13 +143,15 @@ def _build_tax_roll_index(tax_roll: dict):
 
 
 def _lookup_tax_roll(ck: str | None, exact_idx: dict, loose_idx: dict):
+    """Exact canonical map-lot lookup only.
+
+    Hyphen-stripping loose matching caused cross-lot collisions in Newport
+    (e.g., 12-1-1 stealing 12-11, 5-83 -> 5-8-3, 21-4 -> 2-14, 23-5 -> 2-35).
+    """
     if not ck:
         return "unmatched", []
     if ck in exact_idx:
         return "exact", exact_idx[ck]
-    lk = ck.replace("-", "").replace("(", "").replace(")", "")
-    if lk in loose_idx:
-        return "loose", loose_idx[lk]
     return "unmatched", []
 
 
