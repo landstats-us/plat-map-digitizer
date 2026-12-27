@@ -1,0 +1,250 @@
+{
+  "town": "Van Buren town",
+  "cosbidfp": "2300378570",
+  "source_maps_url": "https://www.vanburenmaine.com/government/assessor_s_office.php",
+  "commitment_url": "https://www.vanburenmaine.com/Assessor/Commitments/VB_2023-24_RE_Tax%20Commitment.pdf",
+  "parcel_count": 1757,
+  "unique_parcelids": 1757,
+  "tax_roll_accounts": 1347,
+  "tax_roll_mapped_accounts": 1345,
+  "tax_roll_unique_pids": 1345,
+  "matched_exact": 1070,
+  "matched_pct_of_roll_pids": 79.55,
+  "matched_pct_of_value": 81.84,
+  "unmatched_polys": 687,
+  "missing_roll_pids_count": 275,
+  "missing_roll_pids_sample": [
+    "1-16",
+    "10-14",
+    "10-15B",
+    "10-18",
+    "10-6",
+    "10-8A",
+    "11-10C",
+    "11-3B",
+    "11-5A",
+    "11-7A",
+    "13-15",
+    "13-16",
+    "13-18",
+    "13-22",
+    "13-24",
+    "13-24B-T1",
+    "13-25-T1",
+    "13-25A",
+    "13-32",
+    "14-1",
+    "14-106",
+    "14-12A",
+    "14-12C",
+    "14-13",
+    "14-130",
+    "14-139A",
+    "14-140",
+    "14-16",
+    "14-18",
+    "14-2",
+    "14-25",
+    "14-3",
+    "14-35B",
+    "14-46",
+    "14-47A",
+    "14-71C",
+    "14-77",
+    "14-94A",
+    "15-101",
+    "15-103"
+  ],
+  "invalid_geom_count": 0,
+  "empty_geom_count": 0,
+  "overlap_pairs_gt_1sqm": 0,
+  "overlap_total_m2": 0.0,
+  "overlap_max_m2": 0.0,
+  "interior_holes_count": 569,
+  "interior_sliver_holes_count": 325,
+  "outside_boundary_ac": 0.0,
+  "total_calc_acres": 18788.2,
+  "tiger_town_acres": 22365.1,
+  "town_coverage_pct": 84.0,
+  "tax_roll_acres": 19765.5,
+  "parcel_vs_roll_acres_pct": 95.1,
+  "area_ratio_median": 0.924,
+  "area_ratio_within_20pct": 67.1,
+  "area_ratio_within_50pct": 83.4,
+  "by_map": {
+    "1": {
+      "polys": 46,
+      "matched": 14,
+      "calc_ac": 2553.2,
+      "tax_roll": 15
+    },
+    "10": {
+      "polys": 24,
+      "matched": 11,
+      "calc_ac": 134.66,
+      "tax_roll": 16
+    },
+    "11": {
+      "polys": 29,
+      "matched": 10,
+      "calc_ac": 667.86,
+      "tax_roll": 14
+    },
+    "12A": {
+      "polys": 52,
+      "matched": 39,
+      "calc_ac": 52.98,
+      "tax_roll": 39
+    },
+    "12B": {
+      "polys": 13,
+      "matched": 9,
+      "calc_ac": 10.94,
+      "tax_roll": 9
+    },
+    "13": {
+      "polys": 40,
+      "matched": 29,
+      "calc_ac": 34.61,
+      "tax_roll": 38
+    },
+    "14": {
+      "polys": 124,
+      "matched": 112,
+      "calc_ac": 44.94,
+      "tax_roll": 131
+    },
+    "15": {
+      "polys": 45,
+      "matched": 41,
+      "calc_ac": 9.21,
+      "tax_roll": 60
+    },
+    "16": {
+      "polys": 82,
+      "matched": 74,
+      "calc_ac": 38.75,
+      "tax_roll": 81
+    },
+    "17": {
+      "polys": 71,
+      "matched": 54,
+      "calc_ac": 50.63,
+      "tax_roll": 63
+    },
+    "18": {
+      "polys": 127,
+      "matched": 116,
+      "calc_ac": 53.82,
+      "tax_roll": 133
+    },
+    "18B": {
+      "polys": 26,
+      "matched": 8,
+      "calc_ac": 14.84,
+      "tax_roll": 8
+    },
+    "18C": {
+      "polys": 24,
+      "matched": 21,
+      "calc_ac": 23.2,
+      "tax_roll": 21
+    },
+    "19": {
+      "polys": 77,
+      "matched": 64,
+      "calc_ac": 49.5,
+      "tax_roll": 74
+    },
+    "2": {
+      "polys": 98,
+      "matched": 50,
+      "calc_ac": 2042.56,
+      "tax_roll": 85
+    },
+    "20": {
+      "polys": 83,
+      "matched": 66,
+      "calc_ac": 39.18,
+      "tax_roll": 93
+    },
+    "21": {
+      "polys": 45,
+      "matched": 35,
+      "calc_ac": 37.37,
+      "tax_roll": 40
+    },
+    "22": {
+      "polys": 17,
+      "matched": 15,
+      "calc_ac": 4.43,
+      "tax_roll": 18
+    },
+    "23": {
+      "polys": 87,
+      "matched": 74,
+      "calc_ac": 40.41,
+      "tax_roll": 92
+    },
+    "24": {
+      "polys": 20,
+      "matched": 12,
+      "calc_ac": 56.24,
+      "tax_roll": 17
+    },
+    "25": {
+      "polys": 15,
+      "matched": 10,
+      "calc_ac": 16.5,
+      "tax_roll": 13
+    },
+    "3": {
+      "polys": 150,
+      "matched": 32,
+      "calc_ac": 1580.46,
+      "tax_roll": 42
+    },
+    "3A": {
+      "polys": 16,
+      "matched": 4,
+      "calc_ac": 9.53,
+      "tax_roll": 7
+    },
+    "4": {
+      "polys": 36,
+      "matched": 16,
+      "calc_ac": 2644.3,
+      "tax_roll": 17
+    },
+    "5": {
+      "polys": 91,
+      "matched": 30,
+      "calc_ac": 1493.51,
+      "tax_roll": 43
+    },
+    "6": {
+      "polys": 95,
+      "matched": 22,
+      "calc_ac": 921.84,
+      "tax_roll": 34
+    },
+    "7": {
+      "polys": 37,
+      "matched": 24,
+      "calc_ac": 1965.35,
+      "tax_roll": 26
+    },
+    "8": {
+      "polys": 111,
+      "matched": 40,
+      "calc_ac": 1992.95,
+      "tax_roll": 72
+    },
+    "9": {
+      "polys": 76,
+      "matched": 38,
+      "calc_ac": 2204.45,
+      "tax_roll": 44
+    }
+  }
+}
