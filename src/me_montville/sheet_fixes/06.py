@@ -73,7 +73,7 @@ PARCEL_SEEDS = [
     (789, 716, "06", "25", "25", False, "Roll 6-25 = 1.0 ac"),
 
     # --- Unlabeled drawn parcels / exempt state land / cemetery ---
-    (3386, 1254, "06", None, None, False, "Frye Mountain State Game Management Area (unlabeled state land)"),
+    (3386, 1254, "13", "99", "Frye Mountain WMA", True, "Frye Mountain State Game Management Area (confirmed by MDIFW surveyed WMA layer IFW_ID 0333001; dissolves into 13-99)"),
     (2556, 1147, "06", None, None, False, "Cemetery (†) in NW corner of 6-19-2-1 (95.6'x78.59'x121.75')"),
 
     # --- Cross-sheet matchline partials ---

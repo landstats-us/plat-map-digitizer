@@ -96,7 +96,7 @@ RULES = [
     (2952.2, 2273.0, "38", "9", "38-9", True, "Cross-sheet partial owned by sheet 38 lot 9."),
 
     # --- Ledge Pond 'UNKNOWN' parcels & dashed 31 strip (4) ---
-    (285.2, 666.0, "32", None, "UNKNOWN", False, "Labeled 'UNKNOWN' SW of lot 56 (0.83 ac); candidate for unlocated roll lot 32-55 (Fuller, Loren & Terri A., 1.4 ac, adjacent to Fuller's 056TO059)."),
+    (285.2, 666.0, "32", "55", "UNKNOWN (32-55)", False, "Labeled 'UNKNOWN' SW of lot 56 (0.84 ac); matches roll acct 373 (32-55, Fuller, Loren & Terri A., 1.4 ac, deed B1708P126 shared with adjacent 056TO059 and 032-015 & 016)."),
     (736.4, 154.0, "32", None, "UNKNOWN", False, "Labeled 'UNKNOWN' between lots 74 and 83 (1.22 ac); Z-hooked across Ledge Pond Rd to unlabeled shore strip (1.29 ac)."),
     (824.4, 204.5, "32", None, "UNKNOWN (shore)", False, "Unlabeled shore strip (1.29 ac) east of Ledge Pond Rd; Z-hooked to 'UNKNOWN' (#24) and dashed/Z-hooked toward lot 39 (roll 32-39 = 0.15 ac)."),
     (783.6, 166.0, "32", "31", "p/o 31 (dashed)", True, "Small strip NE of lot 31 separated by dashed line with Z-hook to lot 31."),
@@ -128,8 +128,8 @@ RULES = [
     # --- Ledge Pond lots 12..31 (east/pond side, SW -> NE) ---
     (399.5, 660.5, "32", "12-13", "12 & 13", True, "Z-hook merged lots 12 & 13; matches unparsed 2026 roll record (MARTIN, AARON, 0.28 ac, 'Ledge Pond 032-012 & 013')."),
     (444.0, 645.5, "32", "12-13", "p/o 13", True, "SE corner of lot 13 split by Z-hook line."),
-    (444.0, 613.5, "32", "14-15", "14 & 15", False, "Lots 14 & 15 merged by Z-hook/digit; note lot 15 & 16 share unparsed roll record (Fuller, 0.18 ac)."),
-    (473.4, 594.0, "32", "16", "16", False, "Ledge Pond lot 16; shares unparsed roll record (Fuller, 0.18 ac, 'Ledge Pond Rd. 032-015 & 016')."),
+    (452.0, 616.0, "32", "15-16", "15 & 16", True, "Z-hook merged lots 15 & 16 (lot 15; previously mislabeled '14 & 15' while lot 14 was dropped by digit ink); matches 2026 roll acct 323 (Fuller, Loren & Terri A., 0.18 ac, B1708P126, 'Ledge Pond Rd. 032-015 & 016')."),
+    (473.4, 594.0, "32", "15-16", "15 & 16", True, "Z-hook merged lots 15 & 16 (lot 16); matches 2026 roll acct 323 (Fuller, Loren & Terri A., 0.18 ac, B1708P126, 'Ledge Pond Rd. 032-015 & 016')."),
     (490.2, 574.0, "32", "17", "17", False, "2026 roll match 32-17 (MARTIN, RICHARD, 0.10 ac)."),
     (511.1, 553.5, "32", "18", "18", False, "Ledge Pond camp lot 18 (not separate in 2026 roll)."),
     (539.4, 529.5, "32", "19", "19", False, "2026 roll match 32-19 (Hood, Charlene, 0.23 ac)."),
@@ -161,8 +161,8 @@ RULES = [
     (1006.5, 75.0, "32", "42", "42", False, "Ledge Pond lot 42 (not separate in 2026 roll)."),
     (1021.4, 58.5, "32", "43", "43", False, "2026 roll match 32-43 (Blessing, Carolyn, 1.5 ac; lot polygon is ~0.18 ac, -88% — roll likely includes back/adjacent acreage)."),
     (1051.0, 47.5, "32", "44", "44", False, "Ledge Pond lot 44 (not separate in 2026 roll)."),
-    (1111.4, 41.5, "32", "45-46", "45 & 46", False, "Z-hook merged lots 45 & 46 (not separate in 2026 roll)."),
-    (1157.8, 26.0, "32", "47", "47", False, "Ledge Pond lot 47; shares unparsed roll record (Blessing, Carolyn, 0.46 ac, 'Ledge Pond 032-047 & 048')."),
+    (1111.4, 41.5, "32", "45-46", "45 & 46", True, "Z-hook merged lots 45 & 46; matches 2026 roll acct 129 (BLESSING REAL ESTATE & TRUST, 0.75 ac, '29 Blessing Drive 032-045 & 046')."),
+    (1157.8, 26.0, "26", "47", "47", True, "Cross-sheet south corner of lot 26-47 (arrow points north to sheet 26); dissolves into 26-47; roll acct 127 (Blessing, Carolyn, 'Ledge Pond 032-047 & 048')."),
 
     # --- Ledge Pond lots 56..74 (west/inland side, SW -> NE) ---
     (385.5, 568.5, "32", "056TO059", "56-59", False, "Z-hook merged lots 56-59; exact 2026 roll match 32-056TO059 (Fuller, Loren & Terri A., 0.8 ac vs ~0.53 ac drawn)."),
@@ -389,6 +389,36 @@ def main() -> None:
     unused = [(i, RULES[i][4]) for i in range(len(RULES)) if i not in used_rules]
     if unused:
         raise RuntimeError(f"Sheet {SHEET} unused rules: {unused}")
+
+    # Recover lot 14 (dropped below MIN_FACE_PX by bold digit '14' ink; exact corners
+    # verified visually against 5x crop of rectified/32.png). Subtract from any
+    # overlapping neighbor so internal overlaps remain strictly 0.
+    lot14_poly = Polygon([(413.0, 621.0), (427.0, 607.0), (452.0, 637.0), (452.0, 661.0), (413.0, 621.0)])
+    for p in parcels:
+        pg = Polygon(p["rings"][0], p["rings"][1:])
+        if pg.intersects(lot14_poly):
+            diff = make_valid(pg.difference(lot14_poly))
+            parts = _iter_polys(diff)
+            if parts:
+                best = max(parts, key=lambda z: z.area)
+                p["rings"] = _poly_rings(best)
+                rp = best.representative_point()
+                p["rep_pt"] = [round(rp.x, 1), round(rp.y, 1)]
+                p["calc_acres_utm"] = round(_utm_acres(best, tf), 3)
+    rp14 = lot14_poly.representative_point()
+    parcels.append({
+        "id": 0,
+        "owner_sheet": SHEET,
+        "lot_canon": "14",
+        "lot_raw": "14",
+        "map_acres": None,
+        "calc_acres_utm": round(_utm_acres(lot14_poly, tf), 3),
+        "is_partial": False,
+        "in_roll_2026": False,
+        "rep_pt": [round(rp14.x, 1), round(rp14.y, 1)],
+        "note": "Recovered Ledge Pond lot 14 from exact scan corners (dropped by bold digit '14' ink; no Z-hook; not separate in 2026 roll).",
+        "rings": _poly_rings(lot14_poly),
+    })
 
     parcels.sort(key=_sort_key)
     for i, p in enumerate(parcels):

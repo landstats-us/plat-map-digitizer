@@ -26,11 +26,54 @@ import geo_utils as G
 
 DEED_BP_RE = re.compile(r"\bB(\d+)P(\d+)\b", re.I)
 
-# Verified improvement-only / glued-suffix sub-accounts sharing a mapped parent lot
+# Verified improvement-only / glued-suffix / unsplit sub-accounts sharing a mapped parent lot
 EXTRA_PARENT_LINKS = {
     "9-5-1-1-1ON": "9-5-1-1-1",  # glued 'ON' building-only sub-account
     "21-5": "21-5-2",            # 0-ac historical parent stub on same deed B4424P114
+    "4-3-A": "4-3",              # same owner Patricia S Ashland (14.6 + 72.9 = 87.5 ac vs 94.74 ac drawn 4-3)
 }
+
+# Verified explicit links for (a) unparsed multi-lot accounts citing map/lot in situs_addr,
+# (b) Beach 110 N Trotting Park (consecutive deed B3757P168 w/ adjacent 48-45-3 B3757P167),
+# and (c) verified map-vs-roll numbering/split matches.
+# Values: (account, match_role) where multi_lot_secondary carries owner/deed/acct WITHOUT
+# duplicating land/building/exempt/total/tax values (prevents double-counting in sums).
+EXTRA_PID_TO_ACCT = {
+    "21-9": (744, "multi_lot_primary"),         # 'Howard Road 021-009, 10 & 11' (182.0 ac, $87,800)
+    "21-11": (744, "multi_lot_secondary"),
+    "21-10": (744, "multi_lot_secondary"),
+    "26-92": (130, "multi_lot_primary"),        # 'Blessing Dr. lots 026-091, 92 & 93' (0.6 ac, $9,600)
+    "26-91": (130, "multi_lot_secondary"),
+    "26-93": (130, "multi_lot_secondary"),
+    "26-47": (127, "multi_lot_primary"),        # 'Ledge Pond 032-047 & 048' (0.46 ac, $10,400)
+    "26-48": (127, "multi_lot_secondary"),
+    "32-12-13": (761, "situs_alias"),           # 'Ledge Pond 032-012 & 013' (0.28 ac, $7,500)
+    "32-15-16": (323, "situs_alias"),           # 'Ledge Pond Rd. 032-015 & 016' (0.18 ac, $5,900, B1708P126)
+    "32-45-46": (129, "situs_alias"),           # '29 Blessing Drive 032-045 & 046' (0.75 ac, $59,800)
+    "47-17-1": (733, "deed_situs_match"),       # '110 N TROTTING PARK' (15.0 ac, $181,100, Beach, B3757P168)
+    "25-10-1": (655, "multi_lot_primary"),      # 025-010 (12.0 ac, $94,800, 32 DARCI LANE, Lamont)
+    "25-10-2": (655, "multi_lot_secondary"),
+    "25-4-1-2-1-3": (184, "roll_renumber"),     # 025-004-1-2-1-1 (9.0 ac, $17,600, Thompson)
+    "44-5": (1170, "roll_renumber"),            # 044-005-2-2 (13.0 ac, $33,900, Eccleston, B5095P306)
+}
+
+FRYE_WMA_GEO = os.path.join(C.REF_DIR, "frye_wma_mdifw.geojson")
+MIN_HOLE_SLIVER_M2 = 25.0
+
+
+def _drop_tiny_holes(geom, min_area_m2: float = MIN_HOLE_SLIVER_M2):
+    if geom is None or geom.is_empty:
+        return geom
+    polys = geom.geoms if hasattr(geom, "geoms") else [geom]
+    kept = []
+    for p in polys:
+        if not isinstance(p, Polygon) or p.area <= 0:
+            continue
+        holes = [r.coords for r in p.interiors if Polygon(r).area >= min_area_m2]
+        kept.append(Polygon(p.exterior.coords, holes))
+    if not kept:
+        return None
+    return G.clean_polygonal(unary_union(kept) if len(kept) > 1 else kept[0])
 
 
 def _index_roll(roll_json: dict):
@@ -225,9 +268,38 @@ def main():
                     g = G.clean_polygonal(g.difference(cu))
             if g is None or g.area < 20.0:
                 continue
-        it["geom"] = g
-        accepted_geoms.append(g)
+        it["geom"] = _drop_tiny_holes(g)
+        if it["geom"] is None or it["geom"].area < 20.0:
+            continue
+        accepted_geoms.append(it["geom"])
         accepted_items.append(it)
+
+    # Fill the unmapped NE interior of Gene Letourneau (Frye Mountain) WMA (13-99)
+    # using the official MDIFW surveyed WMA boundary (IFW_ID 0333001) where Austin
+    # Engineering drew no tax-map sheets. Exact difference guarantees 0 overlap.
+    if os.path.exists(FRYE_WMA_GEO):
+        wma_raw = G.to_work(G.load_geojson_geom(FRYE_WMA_GEO)).intersection(town_bdy)
+        all_u = unary_union(accepted_geoms)
+        wma_gap = G.clean_polygonal(wma_raw.difference(all_u))
+        wma_parts = [
+            p for p in (wma_gap.geoms if hasattr(wma_gap, "geoms") else ([wma_gap] if wma_gap else []))
+            if isinstance(p, Polygon) and p.area > 100.0 * 4046.8564224
+        ]
+        if wma_parts:
+            wma_fill = _drop_tiny_holes(G.clean_polygonal(unary_union(wma_parts)))
+            idx_1399 = next(
+                (i for i, it in enumerate(accepted_items) if it["owner_sheet"] == "13" and it["lot_canon"] == "99"),
+                None,
+            )
+            if idx_1399 is not None and wma_fill is not None:
+                merged = _drop_tiny_holes(G.clean_polygonal(unary_union([accepted_items[idx_1399]["geom"], wma_fill])))
+                accepted_items[idx_1399]["geom"] = merged
+                accepted_geoms[idx_1399] = merged
+                prev_note = accepted_items[idx_1399].get("note") or ""
+                accepted_items[idx_1399]["note"] = (
+                    prev_note + f"; includes {wma_fill.area/4046.8564224:.1f} ac unmapped NE interior from MDIFW surveyed WMA boundary (IFW_ID 0333001)"
+                ).strip("; ")
+                print(f"Filled {wma_fill.area/4046.8564224:.2f} ac unmapped NE Frye Mountain WMA interior into 13-99")
 
     unlab_seq = Counter()
     final_features = []
@@ -243,9 +315,17 @@ def main():
             unlab_seq[mnum] += 1
             pid = f"{mnum}-UNK-{unlab_seq[mnum]:03d}"
 
-        recs = list(by_pid.get(pid.upper(), []))
+        pid_up = pid.upper()
+        recs = list(by_pid.get(pid_up, []))
         match_kind = "exact" if recs else "unmatched"
-        sub_recs = list(by_parent.get(pid.upper(), []))
+        is_multi_secondary = False
+        if not recs and pid_up in EXTRA_PID_TO_ACCT:
+            acct_id, role = EXTRA_PID_TO_ACCT[pid_up]
+            if acct_id in by_acct:
+                recs = [by_acct[acct_id]]
+                match_kind = role
+                is_multi_secondary = (role == "multi_lot_secondary")
+        sub_recs = list(by_parent.get(pid_up, []))
         all_recs = list({r["account"]: r for r in recs + sub_recs}.values())
 
         g_geo = G.round_geo_geom(G.to_geo(it["geom"]), nd=7)
@@ -261,8 +341,15 @@ def main():
                 linked_accts.add(srec["account"])
 
         book, page = _parse_book_page(primary["deed_ref"] if primary else None)
-        tac = primary["taxacres"] if (primary and primary.get("taxacres") is not None) else it.get("map_acres")
+        tac = None if is_multi_secondary else (
+            primary["taxacres"] if (primary and primary.get("taxacres") is not None) else it.get("map_acres")
+        )
         area_ratio = round(calc_ac / tac, 3) if (tac and tac > 0) else None
+        note_str = it.get("note") or ""
+        if is_multi_secondary and primary:
+            note_str = (note_str + f" [shared roll acct {primary['account']}; assessed value carried on primary lot to prevent double-counting]").strip()
+        elif match_kind == "multi_lot_primary" and primary:
+            note_str = (note_str + f" [primary parcel for multi-lot roll acct {primary['account']}]").strip()
 
         props = {
             "parcelid": pid,
@@ -284,11 +371,11 @@ def main():
             "owner_state": primary["owner_state"] if primary else None,
             "owner_zip": primary["owner_zip"] if primary else None,
             "situs_addr": primary["situs_addr"] if primary else None,
-            "land_value": primary["land_value"] if primary else None,
-            "building_value": primary["building_value"] if primary else None,
-            "exempt_value": primary["exempt_value"] if primary else None,
-            "total_value": primary["total_value"] if primary else None,
-            "tax_amount": primary["tax_amount"] if primary else None,
+            "land_value": None if is_multi_secondary else (primary["land_value"] if primary else None),
+            "building_value": None if is_multi_secondary else (primary["building_value"] if primary else None),
+            "exempt_value": None if is_multi_secondary else (primary["exempt_value"] if primary else None),
+            "total_value": None if is_multi_secondary else (primary["total_value"] if primary else None),
+            "tax_amount": None if is_multi_secondary else (primary["tax_amount"] if primary else None),
             "exemptions": primary["exemptions"] if primary else None,
             "deed_ref": primary["deed_ref"] if primary else None,
             "book": book,
@@ -301,7 +388,7 @@ def main():
             "source_sheet": it["sheet"],
             "source_url": C.MAPS_URL,
             "tax_roll_url": C.COMMITMENT_URL,
-            "note": it.get("note") or None,
+            "note": note_str or None,
         }
         ft = {"type": "Feature", "properties": props, "geometry": mapping(g_geo)}
         final_features.append(ft)
@@ -314,10 +401,16 @@ def main():
     _render_overview(final_features, town_bdy, roads, waters)
 
     ml_accts = [r for r in roll["records"] if r.get("map_lot")]
-    unlinked = [
+    linked_ml = {r["account"] for r in ml_accts if r["account"] in linked_accts}
+    unlinked_ml = [
         {"account": r["account"], "map_lot_raw": r["map_lot_raw"], "parcelid": r["parcelid"],
          "owner": r["owner"], "taxacres": r["taxacres"], "total_value": r["total_value"]}
         for r in ml_accts if r["account"] not in linked_accts
+    ]
+    unlinked_no_ml = [
+        {"account": r["account"], "situs_addr": r["situs_addr"],
+         "owner": r["owner"], "taxacres": r["taxacres"], "total_value": r["total_value"]}
+        for r in roll["records"] if not r.get("map_lot") and r["account"] not in linked_accts
     ]
     val_linked = sum(by_acct[a]["total_value"] for a in linked_accts if a in by_acct)
     val_total = roll["final_totals"]["total"]
@@ -325,22 +418,26 @@ def main():
         "total_parcels": len(final_features),
         "with_lot_label": sum(1 for f in final_features if f["properties"]["lot"]),
         "linked_parcels": sum(1 for f in final_features if f["properties"]["tax_account"] is not None),
-        "linked_accounts": len(linked_accts),
+        "has_owner_parcels": sum(1 for f in final_features if f["properties"]["owner"]),
+        "has_value_parcels": sum(1 for f in final_features if f["properties"]["total_value"] is not None),
+        "linked_ml_accounts": len(linked_ml),
+        "linked_all_accounts": len(linked_accts),
         "roll_with_ml_accounts": len(ml_accts),
         "roll_total_accounts": roll["record_count"],
         "roll_value_linked": val_linked,
         "roll_value_total": val_total,
         "roll_value_pct": round(100.0 * val_linked / max(1, val_total), 2),
-        "unlinked_ml_accounts": unlinked,
+        "unlinked_ml_accounts": unlinked_ml,
+        "unlinked_no_ml_accounts": unlinked_no_ml,
     }
     with open(os.path.join(C.OUTPUT_DIR, "reconciliation_2026.json"), "w") as f:
         json.dump(recon, f, indent=2)
 
     print(
         f"Wrote {len(final_features)} parcels to {C.PARCELS_GEOJSONL}\n"
-        f"  2026 roll: {len(linked_accts)}/{len(ml_accts)} ml-accts "
+        f"  2026 roll: {len(linked_ml)}/{len(ml_accts)} ml-accts | {len(linked_accts)}/{roll['record_count']} all accts "
         f"(${val_linked:,} / ${val_total:,} = {recon['roll_value_pct']:.2f}%)\n"
-        f"  unlinked ml-accts: {len(unlinked)}"
+        f"  unlinked ml-accts: {len(unlinked_ml)} | unlinked no-ml-accts: {len(unlinked_no_ml)}"
     )
 
 

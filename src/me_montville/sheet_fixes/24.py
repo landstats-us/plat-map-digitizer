@@ -77,8 +77,8 @@ LABELS = [
     # Frye Mt. State Game Management Area -> roll 13-99 (2,725 ac)
     (489, 512, "13", "99", "State Frye Mt.", True, "Frye Mt. State Game Management Area; roll 13-99"),
     (1570, 18, "13", "99", "State", True, "Small north tip of State land beside Cem. north of Pierce Hill Rd"),
-    # Unnumbered exempt State & Cemetery parcels
-    (1050, 1000, "24", None, "State", False, "State of Maine land south of Morrill Rd (unnumbered; exempt)"),
+    (1050, 1000, "13", "99", "State", True, "State of Maine land south of Morrill Rd (confirmed inside MDIFW Frye Mountain WMA IFW_ID 0333001; dissolves into 13-99)"),
+    # Unnumbered exempt Cemetery parcel
     (1681, 48, "24", None, "Cem.", False, "Cemetery north of Pierce Hill Rd (exempt, unnumbered)"),
     # Sheet 24 own lots
     (2746, 248, "24", "2-1-1-1", "2.1.1.1", True, "Continues onto map 18 as '24-2.1.1'"),
