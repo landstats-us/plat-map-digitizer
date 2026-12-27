@@ -47,6 +47,8 @@ SURGICAL_BRIDGES: list[tuple[tuple[float, float], tuple[float, float], str]] = [
     ((519.1, 157.9), (519.3, 161.1), "lot 152/150 SW corner"),
     ((779.8, 78.1), (779.6, 89.3), "lot 142 north-east corner"),
     ((865.5, 81.1), (856.8, 82.6), "lot 230 north-west edge"),
+    ((1032.80, 608.00), (1036.52, 609.92), "Meadow Brook P/L gap between lot 196 and 200"),
+    ((445.04, 566.12), (440.84, 566.12), "lot 94 south-east corner gap above lot 46.1"),
 ]
 
 # Exact PDF dividing line splits: (point_inside_merged_face, polyline_pts, extend_pt, description)
@@ -55,14 +57,18 @@ EXACT_PDF_SPLITS: list[tuple[tuple[float, float], list[tuple[float, float]], flo
     ((1007.0, 586.0), [(1067.0, 565.16), (1019.48, 624.8)], 50.0, "198/8 SCHOOL HOUSE ROAD"),
     # 196 / 198: exact w=0.48 line
     ((1006.0, 596.0), [(1006.76, 605.24), (1024.76, 618.08)], 40.0, "196/198 divider"),
-    # 116 / 118: L-shaped boundary
-    ((681.0, 450.0), [(691.28, 429.8), (714.2, 441.2)], 6.0, "116/118 divider"),
+    # 116 / 118: exact w=0.48 L-shaped boundary extended onto lot 114/116 east line
+    ((681.0, 450.0), [(698.2, 415.5), (691.28, 429.8), (714.2, 441.2)], 12.0, "116/118 divider"),
+    # 170 / 172-1: exact w=0.48 vertical divider
+    ((709.7, 407.6), [(716.2, 416.2), (716.1, 394.0)], 8.0, "170/172-1 divider"),
     # 4 / 1: exact w=0.48 line extended across pipeline strip
     ((1099.0, 567.0), [(1156.88, 502.04), (1126.64, 524.12)], 120.0, "4/1 divider"),
     # 24 / 23: exact w=0.48 line
     ((941.0, 618.0), [(928.52, 581.84), (942.8, 595.28)], 6.0, "24/23 divider"),
-    # 189 / 190: exact w=0.48 line
-    ((860.0, 488.0), [(851.12, 471.68), (875.36, 488.72)], 6.0, "189/190 divider"),
+    # 189 / 190: exact L-shaped w=0.48 lot 190 boundary extended to Lebanon Rd & lot 188
+    ((860.0, 488.0), [(851.12, 471.68), (875.36, 488.72), (866.00, 503.48)], 12.0, "189/190 divider"),
+    # 94 / 100: exact w=0.48 west boundary of lots 105/104/98 lane extended to north/south edges
+    ((383.3, 513.7), [(448.04, 467.36), (445.76, 498.20), (443.84, 525.44), (441.20, 562.04)], 10.0, "94/100 divider"),
 ]
 
 # Land-hook (<-|->) brook/dashed split pairs to union into single real parcels
@@ -89,11 +95,10 @@ MANUAL_LOT_OVERRIDES: list[tuple[float, float, str, str, bool, str]] = [
     (777.6, 439.9, "174",   "174",   False, "rotated vertical label; OCR read 74"),
     # OCR / multi-label fixes verified on zoomed crops
     (821.5, 582.4, "38-2", "382", False, "OCR dropped hyphen in 38-2"),
-    (411.6, 183.3, "134", "134", False, "visually verified 54 ac parcel; OCR picked 136"),
-    (411.6, 112.3, "136", "136", False, "visually verified 0.5 ac corner lot"),
+    (411.6, 183.3, "134", "134", False, "visually verified 54 ac parcel (roll 54.0 ac); lot 136 is tiny 0.5 ac triangle north of 144/134"),
     (658.9, 314.1, "164", "164", False, "visually verified 117 ac parcel; OCR picked 172-6"),
     (590.4, 209.9, "160", "160", False, "visually verified; OCR picked 152"),
-    (707.3, 430.3, "116", "116", False, "visually verified split from 118"),
+    (707.3, 424.0, "116", "116", False, "visually verified split from 118"),
     (680.6, 447.8, "118", "118", False, "visually verified split from 116"),
     (942.0, 576.8, "24", "24", False, "visually verified split from 23"),
     (937.5, 610.5, "23", "23", False, "visually verified split from 24"),
@@ -103,7 +108,11 @@ MANUAL_LOT_OVERRIDES: list[tuple[float, float, str, str, bool, str]] = [
     (1041.0, 632.9, "8", "8", False, "visually verified 4.3 ac parcel"),
     (1092.8, 593.9, "1", "1", False, "CMP corridor 9.15 ac (in 2023 roll)"),
     (1137.8, 504.8, "4", "4", False, "visually verified parcel east of pipeline"),
-    (860.0, 487.9, "190", "190", False, "visually verified split from 189"),
+    (860.0, 487.9, "190", "190", False, "visually verified 1.83 ac corner lot split from 189"),
+    (895.0, 435.0, "189", "189", False, "visually verified parcel north/east of Meadow Brook"),
+    (200.0, 550.0, "46", "46", False, "Winterport Airport / Transfer Station (457 ac)"),
+    (383.3, 513.7, "94", "94", False, "visually verified 35.48 ac rectangle west of lots 105/104/98"),
+    (560.0, 520.0, "100", "100", False, "visually verified 8.7+ ac lot east of lot 96/106"),
     (178.8, 267.0, "54", "54", False, "visually verified 0.58 ac lot"),
     (184.8, 263.9, "56", "56", False, "visually verified 0.41 ac lot"),
     (468.2, 485.7, "105", "105", False, "real 3.2 ac lot on map; not in 2023 roll"),
@@ -269,7 +278,9 @@ def _extract_layers(doc, pg):
         ck = ES._color_kind(d.get("color"))
         w = round(float(d.get("width") or 0.0), 2)
         r = d["rect"] * rot
-        if ES._in_margin_or_title(r, pw, ph):
+        if ck == "black" and w >= 0.35 and r.x0 >= 18.0 and r.x1 <= pw - 18.0 and r.y0 >= 18.0 and r.y1 <= ph - 2.0 and not (r.y0 > 700 and r.x0 > 560):
+            pass
+        elif ES._in_margin_or_title(r, pw, ph):
             continue
         if north is not None:
             nb = north["bbox"]
@@ -336,6 +347,24 @@ def _extract_layers(doc, pg):
     noded = ES._node_and_snap(cur, snap_tol=0.8, drop_isolated_len=8.0, max_iters=2, bridge_dashes=False)
     faces = [p for p in polygonize(noded) if p.area >= 12.0]
     faces = _apply_exact_splits(faces)
+    # Split lot 196 / 200 along Meadow Brook P/L (blue vector centerline extended 8 pt at both ends)
+    from shapely.ops import linemerge
+    split_200 = []
+    for f in faces:
+        if f.contains(Point(1006.0, 596.0)) and f.contains(Point(1003.9, 551.1)):
+            mb = [ls for ls in water_lines if f.buffer(6.0).intersects(ls)]
+            if mb:
+                merged = linemerge(unary_union(mb + [LineString([(1032.80, 608.00), (1036.52, 609.92)])]))
+                parts_m = [merged] if merged.geom_type == "LineString" else list(merged.geoms)
+                main_mb = max(parts_m, key=lambda g: g.length)
+                cutter = _extend_line(list(main_mb.coords), 10.0)
+                res = shp_split(f, cutter)
+                pts_f = [g for g in res.geoms if isinstance(g, Polygon) and g.area >= 4.0]
+                if len(pts_f) >= 2:
+                    split_200.extend(pts_f)
+                    continue
+        split_200.append(f)
+    faces = split_200
 
     return {
         "ft_per_pt": round(ft_per_pt, 6),

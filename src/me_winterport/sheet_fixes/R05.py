@@ -63,6 +63,8 @@ EXTRA_LINES = [
     LineString([(1046.00, 388.04), (1052.72, 398.48)]),
     LineString([(1052.72, 398.48), (1073.60, 431.36)]),
     LineString([(1073.60, 431.36), (1075.6, 429.1)]),
+    # Close Old Meadow Ridge Rd mouth at SE corner of lot 190.1 (169 SW corner -> 1026.20' line)
+    LineString([(1075.6, 429.1), (1077.9, 439.6)]),
     # Lot 125 south edge along R-6 match line (123/125 SE corner -> 134/? SW corner)
     LineString([(850.3, 679.8), (909.4, 707.8)]),
     # Dash-to-vertex closures along west side of lots 127/129/131/133/134 & 135/137/167
@@ -105,6 +107,7 @@ MANUAL_LOT_BY_POINT = [
     {"pt": (1162.5, 248.0), "lot_canon": "187", "lot_raw": "187", "note": "tiny corner lot with leader line from red 187"},
     {"pt": (1144.1, 112.2), "lot_canon": "190-3", "lot_raw": "190.3", "note": "printed 190.3 (7.75 AC); not in 2023 roll"},
     {"pt": (1140.0, 180.0), "lot_canon": "190-2", "lot_raw": "190.2", "note": "printed 190.2 (25.8 AC); roll lists R05-190-010 (25.81 ac)"},
+    {"pt": (1045.0, 290.0), "lot_canon": "190-1", "lot_raw": "190.1", "note": "printed 190.1 (40.9 AC) incl. hooked Old Meadow Ridge Rd lots"},
     {"pt": (101.7, 244.0), "lot_canon": "29-1", "lot_raw": "29.1", "note": "printed 29.1 (33.25 AC); not in 2023 roll"},
     {"pt": (1008.9, 653.4), "lot_canon": "141", "lot_raw": "141", "note": "printed 141 (1.5 AC); not in 2023 roll"},
     {"pt": (680.2, 616.1), "lot_canon": "122", "lot_raw": "122", "note": "printed 122; not in 2023 roll"},

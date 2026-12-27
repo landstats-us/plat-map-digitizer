@@ -323,6 +323,11 @@ def build():
     # Surgical bridges for genuine PDF gaps:
     # 1) Lot 19 NE riverfront corner: black line ends at (1059.56, 414.08), blue river starts at (1059.44, 418.04)
     bdy_lines.append(LineString([(1059.56, 414.08), (1059.44, 418.04)]))
+    bdy_lines.append(LineString([(1048.4, 401.4), (1059.56, 414.08)]))
+    #    Lot 19 / 21 / Penobscot River gap & U-1 / 23 / 19 corner gap
+    bdy_lines.append(LineString([(1008.7, 461.5), (1010.5, 458.2)]))
+    bdy_lines.append(LineString([(1008.7, 461.5), (1007.72, 462.8)]))
+    bdy_lines.append(LineString([(1027.9, 392.8), (1037.3, 392.7)]))
     # 2) Lot 19 / U-1 South Main St curve & thick black border gaps
     bdy_lines.append(LineString([(1037.40, 392.20), (1048.40, 401.36)]))
     bdy_lines.append(LineString([(1048.40, 401.36), (1044.44, 396.68)]))
@@ -340,6 +345,10 @@ def build():
     # 6) Lot 1 NE corner & Marsh Stream SE tip connecting to Frankfort town line
     bdy_lines.append(LineString([(597.32, 17.96), (599.2, 15.0)]))
     bdy_lines.append(LineString([(580.76, 8.12), (583.28, 4.88)]))
+    bdy_lines.append(LineString([(573.8, 111.4), (573.44, 110.48)]))
+    bdy_lines.append(LineString([(606.0, 297.7), (609.20, 300.44)]))
+    bdy_lines.append(LineString([(607.6, 310.2), (603.08, 306.68)]))
+    bdy_lines.append(LineString([(606.0, 297.7), (607.6, 310.2)]))
     # 7) Lot 9 triangle divider exact line from Wint-13.pdf (splits lot 9 from lot 15 hooked SW strip)
     bdy_lines.append(LineString([(814.0, 237.7), (826.4, 259.6)]))
 
@@ -501,6 +510,37 @@ def build():
             kept_polys.append(p33)
             assigned[ni] = {"lot_norm": "33", "ocr_raw": "33", "conf": 95.0, "in_roll": True, "via_exact_vertices": True}
             print(f"Carved exact R13 lot 33 triangle ({(p33.area * ft_per_pt**2)/43560:.2f} ac vs 1.28 taxacres)")
+
+    # Exact vector recovery for R13 lot 19 (9.0 ac in 2023 / 1.5 ac in 2027, $554k/$507k):
+    # sealed by Wint-13.pdf black/blue vectors at 0.05 pt tolerance (sub-pixel CAD corner gap).
+    if not any(l["lot_norm"] == "19" for l in assigned.values()):
+        segs19 = []
+        for d in pg.get_drawings():
+            ck = ES._color_kind(d.get("color"))
+            w = round(float(d.get("width") or 0), 2)
+            r = d["rect"] * rot
+            if ck in ("black", "blue") and (ck == "blue" or w >= 0.35):
+                if r.x1 >= 960 and r.x0 <= 1070 and r.y1 >= 385 and r.y0 <= 470:
+                    for a, b in ES._extract_items_as_segs(d.get("items") or [], rot):
+                        segs19.append(LineString([a, b]))
+        segs19.extend([
+            LineString([(1059.56, 414.08), (1059.44, 418.04)]),
+            LineString([(1048.40, 401.36), (1059.56, 414.08)]),
+            LineString([(1037.40, 392.20), (1048.40, 401.36)]),
+        ])
+        wall19 = unary_union([s.buffer(0.05) for s in segs19])
+        comp19 = Point(1025.0, 422.5).buffer(60.0).difference(wall19)
+        parts19 = list(comp19.geoms) if hasattr(comp19, "geoms") else [comp19]
+        hits19 = [g for g in parts19 if isinstance(g, Polygon) and g.contains(Point(1025.0, 422.5))]
+        if hits19 and not hits19[0].intersects(Point(1070.0, 460.0)):
+            p19 = hits19[0].buffer(0.05, join_style=2)
+            if not p19.is_valid:
+                p19 = p19.buffer(0)
+            if isinstance(p19, Polygon):
+                ni = len(kept_polys)
+                kept_polys.append(p19)
+                assigned[ni] = {"lot_norm": "19", "ocr_raw": "19", "conf": 95.0, "in_roll": True, "via_exact_vertices": True}
+                print(f"Recovered exact R13 lot 19 vector polygon ({(p19.area * ft_per_pt**2)/43560:.2f} ac vs 9.0 taxacres 2023)")
 
     # Fallback recovery for R13 lot 39 (1.42 ac vs 1.40 taxacres) from exact PDF-vector face
     # in R13.raw_polys.json (lost here only due to Frankfort dash/Alley Rd intersection clip).

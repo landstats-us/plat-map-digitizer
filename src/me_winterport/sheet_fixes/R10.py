@@ -99,8 +99,11 @@ EXTRA_CLOSURES: list[tuple[tuple[float, float], tuple[float, float]]] = [
     ((503.2, 112.8), (503.2, 147.6)),
     ((503.2, 147.6), (510.9, 161.1)),
     ((512.0, 168.6), (498.4, 156.2)),
-    # Ensure 250-1 / 250-2 dividing line meets pipeline easement on east side
+    # Ensure 250-1 / 250-2 dividing line meets pipeline easement on east side (0.8 pt gap at 550.0,141.7..142.5)
     ((548.5, 141.6), (552.0, 141.9)),
+    ((550.0, 141.7), (550.0, 142.5)),
+    ((501.0, 137.0), (504.0, 137.3)),
+    ((503.2, 137.2), (550.0, 141.7)),
     # 11. Lot 18 (0.5 AC corner strip) inside 20-1
     ((436.6, 685.3), (489.0, 672.1)),
 ]

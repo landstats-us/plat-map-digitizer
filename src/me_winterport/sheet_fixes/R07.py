@@ -42,6 +42,8 @@ SURGICAL_BRIDGES: list[tuple[tuple[float, float], tuple[float, float], str]] = [
     ((925.5, 445.9), (934.4, 434.1), "lot 183 NW 180ft line"),
     ((1044.2, 513.9), (1038.6, 528.6), "lot 183 SE 188ft line"),
     ((942.8, 423.0), (934.4, 434.1), "lot 183/U-5 NW R/W"),
+    # Lot 55 / 115 collinear 800'+512±' boundary gap (splits 43.5 ac lot 55 from 53 ac lot 115)
+    ((665.72, 301.64), (702.08, 329.00), "lot 55 / 111 / 115 collinear boundary gap"),
 ]
 
 # Exact PDF dividing line splits: (point_inside_merged_face, polyline_pts, extend_pt, description)
@@ -95,6 +97,7 @@ MANUAL_LOT_OVERRIDES: list[tuple[float, float, str, str, bool, str]] = [
     (253.2, 155.1, "87", "87", False, "visually verified subdivision lot 87"),
     (953.9, 163.0, "118", "118", False, "real parcel on map; not in 2023 roll"),
     (830.2, 151.8, "117", "117", False, "real parcel on map (in 2025 roll as 26.58 ac)"),
+    (610.0, 320.0, "55", "55", False, "visually verified 43.5 ac parcel SW of pipeline / lots 101-115"),
     (772.9, 613.1, "34", "34", False, "real 1.25 ac parcel on map; not in 2023 roll"),
     (683.6, 470.4, "47", "47", False, "real parcel on map; not in 2023 roll"),
 ]

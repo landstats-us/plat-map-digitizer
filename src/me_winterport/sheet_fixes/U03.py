@@ -159,6 +159,11 @@ def _extract_vectors(sheet: str):
                 for p1, p2 in segs:
                     bdy_lines.append(LineString([p1, p2]))
 
+    # Close west sheet-edge clip of lot 49.1 (printed 49.1 / 2.18 AC; Lebanon Rd to Whig St)
+    bdy_lines.append(LineString([(29.4, 272.2), (29.4, 358.2)]))
+    bdy_lines.append(LineString([(29.4, 272.2), (47.0, 272.5)]))
+    bdy_lines.append(LineString([(29.4, 358.2), (32.4, 360.2)]))
+
     # Clean town_lines
     noded_town = ES._node_and_snap(
         town_lines, snap_tol=0.8, drop_isolated_len=8.0, max_iters=1, bridge_dashes=True, max_gap=7.5
@@ -418,6 +423,7 @@ def build():
         (271.5, 426.6, "49-3", "49.3", "Drawn lot 49.3 (5.46 ac printed) on map; absent from 2023 roll (appears in 2025-2026 roll)"),
         (1053.7, 297.4, "207", "207", "Drawn lot 207 on map; absent from 2023 roll"),
         (862.3, 663.5, "317", "317", "Drawn lot 317 on map; absent from 2023 roll"),
+        (75.0, 320.0, "49-1", "49.1", "Printed 49.1 (2.18 AC) on Wint-u3.pdf; west edge clipped at sheet border (roll 3.18 ac)"),
     ]
     override_by_id: dict[int, tuple[str, str, str]] = {}
     for ax, ay, canon, raw_lbl, note in label_overrides:
@@ -435,6 +441,8 @@ def build():
             raw_lbl = raw_ocr_str[i]
             note = None
         is_partial = False
+        if canon == "49-1":
+            is_partial = True
         if canon == "319":
             note = "PDF shoreline/match extent is 0.63 ac vs 2.3 ac in roll (extends/includes riverfront/U-2)"
             is_partial = True

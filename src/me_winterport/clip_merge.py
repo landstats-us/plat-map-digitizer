@@ -22,6 +22,41 @@ import geo_utils as G
 
 DEED_BP_RE = re.compile(r"\bB(\d+)P(\d+)\b", re.I)
 
+# Verified map-to-roll lot aliases (confirmed by exact street address, acreage, & lot sequence)
+VERIFIED_ROLL_ALIASES: dict[str, str] = {
+    "R01-21": "R01-17",       # 586 Stream Rd (21.32 ac vs 23.93 ac; R01-19 is 588, R01-23 is 604)
+    "U01-87": "U01-89",       # 126 Holmes St (1.26 ac vs 1.24 ac; no '89' printed on map)
+    "R06-126-1": "R06-126",   # 479 Stream Rd (73.71 + 18.88 ac vs 109.5 ac; between 124=493 and 128=443)
+}
+
+# Verified cross-map P/O & hook-arrow sub-polygons (double-confirmed via calcacres+add ~= taxacres)
+VERIFIED_DISSOLVE_NOTE_RULES: list[tuple[str, str, str, str]] = [
+    ("R05", "printed Part of Map R4 Lot 74", "R04", "74"),              # 137.68 + 43.54 = 181.22 vs 175.0
+    ("R05", "printed Part of Map R2 Lot 72", "R02", "72"),              # 152.26 + 4.70 = 156.96 vs 159.66
+    ("R05", "Part of Map R6 Lot 128", "R06", "128"),                    # 99.37 + 33.35 = 132.72 vs 186.0
+    ("R05", "sub-part of lot 36 across Clements Brook", "R05", "36"),   # 7.72 + 3.73 = 11.45 vs 11.50
+    ("R05", "sub-part of lot 165 across stream", "R05", "165"),         # 21.65 + 1.76 = 23.41 vs 25.00
+    ("R06", "sub-part of lot 94 north of Marsh Stream", "R06", "94"),   # 16.97 + 11.98 = 28.95 vs 26.50
+    ("R06", "sub-part of lot 78 across stream", "R06", "78"),           # 18.53 + 9.34 = 27.87 vs 28.10
+    ("R06", "sub-part of lot 135 across brook", "R06", "135"),          # 93.82 + 7.78 = 101.60 vs 101.21
+    ("R06", "sub-part of lot 126.1 east of Clements Brook", "R06", "126-1"),  # 73.71 + 18.88 = 92.59 vs 109.5
+]
+
+# Secondary trailer / building-only / leased / combined sub-account suffix pattern
+SUBACCT_RE = re.compile(r"^([RU]\d{2}-\d+(?:-\d+)?)(?:-?T|-?TA|-?ON|CON|-?[A-F]|-\d+)$", re.I)
+
+
+def _strip_sliver_holes(geom, min_hole_m2: float = 5.0):
+    if geom is None or geom.is_empty:
+        return None
+    if isinstance(geom, Polygon):
+        holes = [h for h in geom.interiors if Polygon(h).area >= min_hole_m2]
+        return Polygon(geom.exterior, holes)
+    if isinstance(geom, MultiPolygon):
+        polys = [Polygon(p.exterior, [h for h in p.interiors if Polygon(h).area >= min_hole_m2]) for p in geom.geoms]
+        return polys[0] if len(polys) == 1 else MultiPolygon(polys)
+    return geom
+
 
 def _apply_rigid(x: float, y: float, tf: dict) -> tuple[float, float]:
     th = math.radians(tf["theta_ccw_deg"])
@@ -71,9 +106,13 @@ def _lookup_roll(map_code: str, lot_canon: str | None, by_pid: dict, by_alt: dic
     pid = f"{map_code}-{lc}"
     if pid in by_pid:
         return by_pid[pid], "exact"
+    if pid in VERIFIED_ROLL_ALIASES and VERIFIED_ROLL_ALIASES[pid] in by_pid:
+        return by_pid[VERIFIED_ROLL_ALIASES[pid]], "alias"
     dash = f"{map_code}-{lc.replace('.', '-')}"
     if dash in by_pid:
         return by_pid[dash], "exact"
+    if dash in VERIFIED_ROLL_ALIASES and VERIFIED_ROLL_ALIASES[dash] in by_pid:
+        return by_pid[VERIFIED_ROLL_ALIASES[dash]], "alias"
     if pid in by_alt:
         return by_alt[pid], "alt"
     if dash in by_alt:
@@ -149,14 +188,27 @@ def main():
             clipped = G.clean_polygonal(poly.intersection(town_bdy))
             if clipped is None or clipped.area < 20.0:
                 continue
+            clipped = _strip_sliver_holes(clipped, min_hole_m2=5.0)
+            lc = p.get("lot_canon")
+            mcode = sd["map_code"]
+            note = p.get("note") or ""
+            # Apply verified cross-map P/O & hook-arrow dissolutions (double-confirmed vs taxacres)
+            if not lc and note:
+                for src_s, substr, tgt_map, tgt_lot in VERIFIED_DISSOLVE_NOTE_RULES:
+                    if s == src_s and substr in note:
+                        mcode = tgt_map
+                        lc = tgt_lot
+                        note = f"dissolved {src_s} {note}"
+                        break
             raw_items.append({
                 "sheet": s,
-                "map_code": sd["map_code"],
+                "map_code": mcode,
+                "orig_sheet": s,
                 "kind": sd["kind"],
-                "lot_canon": p.get("lot_canon"),
+                "lot_canon": lc,
                 "lot_raw": p.get("lot_raw"),
                 "is_partial": bool(p.get("is_partial", False)),
-                "note": p.get("note", ""),
+                "note": note,
                 "geom": clipped,
             })
 
@@ -176,9 +228,11 @@ def main():
         # Prefer urban over rural if same parcelid appears in both (rare)
         urban = [x for x in items if x["kind"] == "urban"]
         use = urban if urban else items
+        # Prefer the item originating on the target sheet (so sheet/source_url stay on the primary sheet)
+        use.sort(key=lambda x: (0 if x["orig_sheet"] == mcode else 1, -x["geom"].area))
         base = dict(use[0])
         if len(use) > 1:
-            base["geom"] = G.clean_polygonal(unary_union([x["geom"] for x in use]))
+            base["geom"] = _strip_sliver_holes(G.clean_polygonal(unary_union([x["geom"] for x in use])), min_hole_m2=5.0)
             base["is_partial"] = False
             base["note"] = "; ".join(sorted({x["note"] for x in use if x["note"]}))
         if base["geom"] is not None:
@@ -214,14 +268,50 @@ def main():
         accepted_geoms.append(g)
         accepted_items.append(it)
 
-    # Assign unique parcelids & join 2023-2024 + 2027 commitment books
+    # Convert to EPSG:4326, round to 7 decimals, and eliminate ANY WGS84 rounding overlaps > 0.5 m²
+    geo_geoms = []
+    valid_items = []
+    for it in accepted_items:
+        gg = G.round_geo_geom(G.to_geo(it["geom"]), nd=7)
+        gg = G.ensure_multipolygon(gg)
+        if gg is None or gg.is_empty:
+            continue
+        geo_geoms.append(gg)
+        valid_items.append(it)
+    accepted_items = valid_items
+
+    for _pass in range(3):
+        tree4326 = STRtree(geo_geoms)
+        n_fixed = 0
+        for i in range(len(geo_geoms)):
+            gi = geo_geoms[i]
+            for j in tree4326.query(gi):
+                j = int(j)
+                if j <= i:
+                    continue
+                gj = geo_geoms[j]
+                if not gi.intersects(gj):
+                    continue
+                inter = gi.intersection(gj)
+                if inter.is_empty:
+                    continue
+                if G.geodesic_area_m2(inter) > 0.5:
+                    # Subtract overlap from lower-priority item (later index j; already sorted urban>rural, labeled>unlabeled, smaller>larger)
+                    new_j = G.ensure_multipolygon(G.round_geo_geom(gj.difference(gi), nd=7))
+                    if new_j is not None and not new_j.is_empty:
+                        geo_geoms[j] = new_j
+                        n_fixed += 1
+        if n_fixed == 0:
+            break
+
+    # Assign unique parcelids & join 2023-2024 + 2027 commitment books (two-pass + secondary sub-accounts)
     unlab_seq = Counter()
-    final_features = []
-    per_sheet_feats = defaultdict(list)
+    staged = []
     linked_accts_23 = set()
     linked_accts_27 = set()
 
-    for it in accepted_items:
+    # Pass 1: exact / alias / alt / norm map-lot matches
+    for it, g_geo in zip(accepted_items, geo_geoms):
         mcode = it["map_code"]
         lc = it["lot_canon"]
         if lc:
@@ -232,17 +322,8 @@ def main():
 
         recs23, match23 = _lookup_roll(mcode, lc, by_pid23, by_alt23)
         recs27, match27 = _lookup_roll(mcode, lc, by_pid27, by_alt27)
-
-        # GeoJSON WGS84 geometry (re-snapped and re-validated in 4326!)
-        g_geo = G.round_geo_geom(G.to_geo(it["geom"]), nd=7)
-        g_geo = G.ensure_multipolygon(g_geo)
-        if g_geo is None or g_geo.is_empty:
-            continue
-        calc_ac = round(G.geodesic_acres(g_geo), 4)
-
         p23, sec23 = _pick_primary(recs23) if recs23 else (None, [])
         p27, sec27 = _pick_primary(recs27) if recs27 else (None, [])
-
         if p23:
             linked_accts_23.add(p23["account"])
             for srec in sec23:
@@ -251,9 +332,68 @@ def main():
             linked_accts_27.add(p27["account"])
             for srec in sec27:
                 linked_accts_27.add(srec["account"])
+        staged.append({
+            "it": it, "pid": pid, "mcode": mcode, "lc": lc, "g_geo": g_geo,
+            "p23": p23, "sec23": list(sec23), "match23": match23,
+            "p27": p27, "sec27": list(sec27), "match27": match27,
+        })
+
+    # Pass 2: account-stable 2023->2027 rename fallback (e.g. TG/FM suffixes, R09-131->R09-1315, R04-144)
+    for row in staged:
+        p23, p27 = row["p23"], row["p27"]
+        if p23 and not p27:
+            acct = p23["account"]
+            if acct in by_acct27 and acct not in linked_accts_27:
+                row["p27"] = by_acct27[acct]
+                row["match27"] = "acct_rename"
+                linked_accts_27.add(acct)
+        elif p27 and not p23:
+            acct = p27["account"]
+            if acct in by_acct23 and acct not in linked_accts_23:
+                row["p23"] = by_acct23[acct]
+                row["match23"] = "acct_rename"
+                linked_accts_23.add(acct)
+
+    # Pass 3: attach remaining verified trailer/leased/building-only sub-accounts to parent parcel's secondary_accounts
+    # (NEVER changes parent owner, tax_account, or total_value!)
+    row_by_pid = {row["pid"]: row for row in staged if row["lc"]}
+    for yr_key, roll_recs, linked_set, sec_key in [
+        ("23", roll23["records"], linked_accts_23, "sec23"),
+        ("27", roll27["records"], linked_accts_27, "sec27"),
+    ]:
+        for rec in roll_recs:
+            if rec["account"] in linked_set or not rec.get("map_lot"):
+                continue
+            rpid = rec["parcelid"].upper()
+            m_sub = SUBACCT_RE.match(rpid)
+            if not m_sub:
+                continue
+            # Only attach if taxacres is None OR it is a trailer/leased/tower/combined suffix (not a real split sub-lot!)
+            is_suffix_bldg = bool(re.search(r"(-?T|-?TA|-?ON|CON|-?[A-F])$", rpid, re.I))
+            if rec.get("taxacres") is not None and not is_suffix_bldg:
+                continue
+            parent_pid = m_sub.group(1).upper()
+            if parent_pid in row_by_pid and parent_pid != rpid:
+                row_by_pid[parent_pid][sec_key].append({**rec, "_link_type": "parent_subacct"})
+                linked_set.add(rec["account"])
+
+    final_features = []
+    per_sheet_feats = defaultdict(list)
+    for row in staged:
+        it = row["it"]
+        pid = row["pid"]
+        mcode = row["mcode"]
+        lc = row["lc"]
+        g_geo = row["g_geo"]
+        p23, sec23, match23 = row["p23"], row["sec23"], row["match23"]
+        p27, sec27, match27 = row["p27"], row["sec27"], row["match27"]
+
+        calc_ac = round(G.geodesic_acres(g_geo), 4)
 
         # Prefer 2027 (07/16/2026) roll values for current fields, keeping 2023-2024 verbatim for audit!
+        # Fall back to p23 owner if 2027 PDF left owner blank (e.g., R03-19 account 756).
         cur_rec = p27 or p23
+        cur_owner = (cur_rec.get("owner") or (p23.get("owner") if p23 else None)) if cur_rec else None
         cur_taxyear = 2026 if p27 else (2023 if p23 else None)
         book, page = _parse_book_page(cur_rec["deed_ref"] if cur_rec else None)
 
@@ -280,7 +420,7 @@ def main():
             "map_lot_raw_2027": p27["map_lot_raw"] if p27 else None,
             "taxyear": cur_taxyear,
             # Current best owner/address/assessment/deed
-            "owner": cur_rec["owner"] if cur_rec else None,
+            "owner": cur_owner,
             "mailing_addr": cur_rec["mailing_addr"] if cur_rec else None,
             "owner_city": cur_rec["owner_city"] if cur_rec else None,
             "owner_state": cur_rec["owner_state"] if cur_rec else None,
@@ -304,11 +444,23 @@ def main():
             "total_value_2023": p23["total_value"] if p23 else None,
             "tax_amount_2023": p23["tax_amount"] if p23 else None,
             "secondary_accounts_2023": [
-                {"account": r["account"], "map_lot_raw": r["map_lot_raw"], "owner": r["owner"], "total_value": r["total_value"]}
+                {
+                    "account": r["account"],
+                    "map_lot_raw": r["map_lot_raw"],
+                    "owner": r["owner"],
+                    "total_value": r["total_value"],
+                    **({"link_type": r["_link_type"]} if "_link_type" in r else {}),
+                }
                 for r in sec23
             ] if sec23 else None,
             "secondary_accounts_2027": [
-                {"account": r["account"], "map_lot_raw": r["map_lot_raw"], "owner": r["owner"], "total_value": r["total_value"]}
+                {
+                    "account": r["account"],
+                    "map_lot_raw": r["map_lot_raw"],
+                    "owner": r["owner"],
+                    "total_value": r["total_value"],
+                    **({"link_type": r["_link_type"]} if "_link_type" in r else {}),
+                }
                 for r in sec27
             ] if sec27 else None,
             "source_sheet": it["sheet"],

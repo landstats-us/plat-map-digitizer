@@ -356,13 +356,14 @@ def build():
     bdy_lines.append(LineString([(665.24, 368.84), (664.98, 365.90)]))
     # 3) Lot 38/40 divider near Nason Bean hatched pond (8.59 pt gap)
     bdy_lines.append(LineString([(517.16, 488.36), (509.96, 483.68)]))
-    # 4) Lot 110 NE border (runs along U-5 / R-7 match line) -> check exact line from Wint-12.pdf
+    # 4) Lot 110 NE/SE border (runs along U-5 / R-7 match line & Park Dr / Whig St)
     #    SW boundary is (102.68, 436.04) -> (212.72, 515.96) -> (325.76, 599.24) -> (305.24, 626.96)
-    bdy_lines.append(LineString([(305.24, 626.96), (311.0, 631.2)]))
+    bdy_lines.append(LineString([(305.24, 626.96), (322.76, 628.52)]))
     bdy_lines.append(LineString([(322.76, 628.52), (325.16, 625.28)]))
     bdy_lines.append(LineString([(102.68, 436.04), (111.1, 424.9)]))
     bdy_lines.append(LineString([(111.1, 424.9), (220.9, 500.5)]))
     bdy_lines.append(LineString([(220.9, 500.5), (305.24, 541.4)]))
+    bdy_lines.append(LineString([(305.24, 541.4), (325.9, 554.2)]))
 
     noded_town = ES._node_and_snap(town_lines, snap_tol=0.8, drop_isolated_len=8.0, max_iters=1, bridge_dashes=True, max_gap=7.5)
     town_lines = [ls for ls in noded_town if ls.length >= 12.0]

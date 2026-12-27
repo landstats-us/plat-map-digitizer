@@ -63,10 +63,18 @@ EXTRA_LINES = [
     LineString([(991.4, 152.5), (991.7, 171.9)]),
     LineString([(907.4, 60.8), (959.2, 82.4)]),
     LineString([(959.2, 82.4), (1031.1, 88.9)]),
-    # Pine View Lane east/west curb connections at lot 48/52/6/10/14/38/40
+    # Pine View Lane east/west curb connections at lot 48/52/6/8/10/14/34/36/38/40
     LineString([(1105.4, 252.1), (1107.2, 253.4)]),
     LineString([(1104.9, 254.7), (1104.1, 258.8)]),
     LineString([(1085.0, 252.6), (1086.3, 251.1)]),
+    # Lot 8 (2.2 ac) west edge along Pine View Lane dashed w=0.24
+    LineString([(1106.7, 255.6), (1102.4, 276.7)]),
+    LineString([(1106.7, 255.6), (1113.7, 256.8)]),
+    # Lot 10 (2.16 ac) west edge along Pine View Lane (bounds [1102.4..1139.8, 276.4..302.0])
+    LineString([(1102.4, 276.4), (1105.9, 302.0)]),
+    # Lot 36 (0.58-0.89 ac) east edge along Pine View Lane & 34/36 divider
+    LineString([(1087.3, 294.1), (1090.3, 310.5)]),
+    LineString([(1090.3, 310.5), (1078.5, 324.3)]),
 ]
 
 DROP_POINTS = [
@@ -87,6 +95,9 @@ MANUAL_LOT_BY_POINT = [
     {"pt": (850.6, 326.6), "lot_canon": "78", "lot_raw": "78", "note": "visually verified 78 (TG)"},
     {"pt": (281.6, 266.1), "lot_canon": "126-1", "lot_raw": "126.1", "is_partial": True, "note": "printed 126.1; roll combines with 126 (109.5 ac)"},
     {"pt": (703.9, 303.3), "lot_canon": "92", "lot_raw": "92", "note": "printed 92; not in 2023 roll"},
+    {"pt": (1119.0, 270.8), "lot_canon": "8", "lot_raw": "8", "note": "visually verified lot 8 (2.15 ac vs 2.20 roll) on Pine View Ln"},
+    {"pt": (1120.0, 292.0), "lot_canon": "10", "lot_raw": "10", "note": "visually verified lot 10 (2.16 ac) on Pine View Ln"},
+    {"pt": (1096.6, 303.0), "lot_canon": "36", "lot_raw": "36", "note": "visually verified lot 36 (0.58-0.89 ac) on Pine View Ln"},
     {"pt": (749.5, 382.3), "lot_canon": None, "lot_raw": None, "note": "sub-part of lot 94 north of Marsh Stream (hook arrow)"},
     {"pt": (805.8, 389.8), "lot_canon": None, "lot_raw": None, "note": "sub-part of lot 96/78 across stream (hook arrow)"},
     {"pt": (855.1, 378.0), "lot_canon": None, "lot_raw": None, "note": "sub-part of lot 78 across stream (hook arrow)"},
