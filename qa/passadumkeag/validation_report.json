@@ -1,0 +1,100 @@
+{
+  "n_parcels": 352,
+  "duplicate_parcelids": 0,
+  "invalid": 0,
+  "overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.0,
+  "interior_holes": 6,
+  "small_holes_lt_200m2": 0,
+  "total_acres": 13963.05,
+  "cousub_acres": 14761.67,
+  "book_acres": 13825.99,
+  "containment_tiger_pct": 99.8009,
+  "with_lot": 352,
+  "with_taxacres": 351,
+  "tax_roll_linked_parcels": 351,
+  "exact_matches": 351,
+  "loose_matches": 0,
+  "primary_lots_linked": 351,
+  "all_lots_linked": 358,
+  "distinct_lots_total": 358,
+  "accounts_linked": 358,
+  "re_accounts": 358,
+  "total_accounts": 364,
+  "primary_value": 27527539.78,
+  "assessment_linked": 27856013.53,
+  "re_book_value": 27856013.53,
+  "re_value_linked_pct": 100.0,
+  "tax_linked": 574723.45,
+  "re_book_tax": 574723.45,
+  "area_ratio_median": 1.014,
+  "area_ratio_p10": 0.578,
+  "area_ratio_p90": 1.735,
+  "within_25_pct": 64.1,
+  "unlinked_count": 0,
+  "by_sheet": {
+    "1": {
+      "parcels": 39,
+      "calc_acres": 2022.5,
+      "primary_lots_linked": 39,
+      "all_lots_linked": 41,
+      "lots_total": 41
+    },
+    "2": {
+      "parcels": 37,
+      "calc_acres": 2144.4,
+      "primary_lots_linked": 37,
+      "all_lots_linked": 39,
+      "lots_total": 39
+    },
+    "3": {
+      "parcels": 67,
+      "calc_acres": 1898.9,
+      "primary_lots_linked": 67,
+      "all_lots_linked": 69,
+      "lots_total": 69
+    },
+    "4": {
+      "parcels": 36,
+      "calc_acres": 4209.0,
+      "primary_lots_linked": 36,
+      "all_lots_linked": 36,
+      "lots_total": 36
+    },
+    "5": {
+      "parcels": 54,
+      "calc_acres": 1500.0,
+      "primary_lots_linked": 54,
+      "all_lots_linked": 54,
+      "lots_total": 54
+    },
+    "6": {
+      "parcels": 20,
+      "calc_acres": 230.5,
+      "primary_lots_linked": 20,
+      "all_lots_linked": 20,
+      "lots_total": 20
+    },
+    "7": {
+      "parcels": 18,
+      "calc_acres": 835.6,
+      "primary_lots_linked": 18,
+      "all_lots_linked": 18,
+      "lots_total": 18
+    },
+    "8": {
+      "parcels": 17,
+      "calc_acres": 1078.8,
+      "primary_lots_linked": 16,
+      "all_lots_linked": 17,
+      "lots_total": 17
+    },
+    "9": {
+      "parcels": 64,
+      "calc_acres": 43.4,
+      "primary_lots_linked": 64,
+      "all_lots_linked": 64,
+      "lots_total": 64
+    }
+  }
+}
