@@ -1,0 +1,240 @@
+{
+  "town": "Burnham",
+  "cosbidfp": "2302709270",
+  "parcels": 1413,
+  "duplicate_parcelids": 0,
+  "invalid_geoms": 0,
+  "empty_geoms": 0,
+  "pairwise_overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.277,
+  "top_overlaps": [],
+  "interior_holes_total": 164,
+  "small_hole_slivers_lt_50m2": 0,
+  "union_interior_holes": 345,
+  "total_calc_acres": 20366.92,
+  "tiger_town_acres": 26383.68,
+  "pct_of_tiger_town": 77.2,
+  "containment_pct": 97.703,
+  "with_lot_label": 798,
+  "linked_parcels": 776,
+  "linked_accounts": 776,
+  "roll_total_accounts": 1156,
+  "roll_with_map_lot": 1154,
+  "pct_ml_accounts_linked": 67.24,
+  "linked_value": 88854200,
+  "roll_total_value": 124427500,
+  "pct_value_linked": 71.41,
+  "linked_tax": 1781528.71,
+  "roll_total_tax": 2494774.29,
+  "pct_tax_linked": 71.41,
+  "area_ratio_stats": {
+    "n": 776,
+    "median": 0.867,
+    "p10": 0.357,
+    "p90": 2.172,
+    "pct_within_25": 48.3
+  },
+  "unlinked_count": 380,
+  "unlinked_sample": [
+    {
+      "account": 168,
+      "parcelid": "1-AA",
+      "map_lot_raw": "01-AA",
+      "owner": "CENTRAL MAINE POWER & COMPANY",
+      "taxacres": null,
+      "total_value": 3133500
+    },
+    {
+      "account": 698,
+      "parcelid": "11-4",
+      "map_lot_raw": "11-04",
+      "owner": "KEI (Maine) POWER MGMNT & (II) LLC",
+      "taxacres": 10.0,
+      "total_value": 421500
+    },
+    {
+      "account": 1295,
+      "parcelid": "9-22-1A",
+      "map_lot_raw": "09-22-1A",
+      "owner": "TRASK, JOSHUA",
+      "taxacres": 35.0,
+      "total_value": 420000
+    },
+    {
+      "account": 62,
+      "parcelid": "8-35A",
+      "map_lot_raw": "08-35A",
+      "owner": "KRUCZEK, PHILIP L & KRUCZEK, LORI M",
+      "taxacres": 10.73,
+      "total_value": 368400
+    },
+    {
+      "account": 1213,
+      "parcelid": "11-9D",
+      "map_lot_raw": "11-09D",
+      "owner": "HAPWORTH, KRISTY M & HAPWORTH, PATRICK K",
+      "taxacres": 30.05,
+      "total_value": 323100
+    },
+    {
+      "account": 1297,
+      "parcelid": "3-8-A",
+      "map_lot_raw": "03-08-A",
+      "owner": "O'BRIEN, JASON J & O'BRIEN, BETHANY",
+      "taxacres": 20.0,
+      "total_value": 306200
+    },
+    {
+      "account": 617,
+      "parcelid": "18-59",
+      "map_lot_raw": "18-59",
+      "owner": "LEE, KENNETH & WISE, RHONA",
+      "taxacres": 0.24,
+      "total_value": 294700
+    },
+    {
+      "account": 188,
+      "parcelid": "21-26",
+      "map_lot_raw": "21-26",
+      "owner": "POULIN, SHAWN & POULIN, LISA & BURNHAM MAINE 04922 & 38 LESTER LN",
+      "taxacres": 0.3,
+      "total_value": 283300
+    },
+    {
+      "account": 581,
+      "parcelid": "21-20",
+      "map_lot_raw": "21-20",
+      "owner": "MCCORRISON, JR STANLEY & MCCORRISON, FLORA",
+      "taxacres": 0.2,
+      "total_value": 267900
+    },
+    {
+      "account": 1053,
+      "parcelid": "7-11D-1",
+      "map_lot_raw": "07-11D-1",
+      "owner": "LINCOLN LOG, LLC",
+      "taxacres": 1.24,
+      "total_value": 260300
+    },
+    {
+      "account": 1044,
+      "parcelid": "8-27A",
+      "map_lot_raw": "08-27A",
+      "owner": "CHAMBERS, DONALD & CHAMBERS, LISA",
+      "taxacres": 43.8,
+      "total_value": 257700
+    },
+    {
+      "account": 1240,
+      "parcelid": "7-11D-4",
+      "map_lot_raw": "07-11D-4",
+      "owner": "BILODEAU, ANDREW D",
+      "taxacres": 1.81,
+      "total_value": 251400
+    },
+    {
+      "account": 262,
+      "parcelid": "20-20",
+      "map_lot_raw": "20-20",
+      "owner": "DEROSBY, JOHN Trustee & DEROSBY, ELAINE Trustee & Derosby Family Trust",
+      "taxacres": 0.26,
+      "total_value": 251300
+    },
+    {
+      "account": 1238,
+      "parcelid": "7-11D-2",
+      "map_lot_raw": "07-11D-2",
+      "owner": "CASEY, JESSICA",
+      "taxacres": 1.02,
+      "total_value": 250800
+    },
+    {
+      "account": 355,
+      "parcelid": "11-8",
+      "map_lot_raw": "11-08",
+      "owner": "GOODRIDGE, GEORGE W JR",
+      "taxacres": 1.14,
+      "total_value": 245200
+    },
+    {
+      "account": 760,
+      "parcelid": "6-44",
+      "map_lot_raw": "06-44",
+      "owner": "SALAOUTIS, ANDREW P",
+      "taxacres": 80.0,
+      "total_value": 242200
+    },
+    {
+      "account": 402,
+      "parcelid": "7-7",
+      "map_lot_raw": "07-07",
+      "owner": "COTE, MELISSA M & VEINOTE, KYLE R",
+      "taxacres": 10.0,
+      "total_value": 238400
+    },
+    {
+      "account": 877,
+      "parcelid": "21-1A",
+      "map_lot_raw": "21-01A",
+      "owner": "HEUERMAN, WILLIAM D & & SUE A. TRUSTEES & WILLIAM DAVID HEUERMAN & & SUE ANN HUSEMAN TRUST",
+      "taxacres": 1.3,
+      "total_value": 236300
+    },
+    {
+      "account": 751,
+      "parcelid": "20-6",
+      "map_lot_raw": "20-06",
+      "owner": "STANLEY, WALTER L. & & STANLEY-MCKENNA, LINDA",
+      "taxacres": 0.75,
+      "total_value": 235800
+    },
+    {
+      "account": 1316,
+      "parcelid": "4-38A",
+      "map_lot_raw": "04-38A",
+      "owner": "THIES, BRADY M",
+      "taxacres": 3.85,
+      "total_value": 234600
+    },
+    {
+      "account": 509,
+      "parcelid": "9-5",
+      "map_lot_raw": "09-05",
+      "owner": "CLAYTON, JANE M Estate",
+      "taxacres": 8.0,
+      "total_value": 232700
+    },
+    {
+      "account": 756,
+      "parcelid": "3-26A",
+      "map_lot_raw": "03-26A",
+      "owner": "NAVOR, MICHAEL Z & NAVOR, LAURA A",
+      "taxacres": 5.0,
+      "total_value": 217100
+    },
+    {
+      "account": 1280,
+      "parcelid": "5-35A-1",
+      "map_lot_raw": "05-35A-01",
+      "owner": "BROWN, PAULA JEAN & BROWN, DONALD N SR",
+      "taxacres": 0.74,
+      "total_value": 215500
+    },
+    {
+      "account": 979,
+      "parcelid": "11-2A",
+      "map_lot_raw": "11-02A",
+      "owner": "HUFF, SCOTT & BURNHAM MAINE 04922 & 158 MOUNT RD",
+      "taxacres": 1.5,
+      "total_value": 211000
+    },
+    {
+      "account": 345,
+      "parcelid": "18-11",
+      "map_lot_raw": "18-11",
+      "owner": "KEIKES, JOANNE L & KEIKES, WILLIAM III",
+      "taxacres": 0.18,
+      "total_value": 207600
+    }
+  ]
+}
