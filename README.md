@@ -36,6 +36,7 @@ All towns are in Maine. Boundary reference is the Census 2024 TIGER cousub
 | **Morrill** | [`me_morrill`](src/me_morrill/README.md) | Waldo (47245) | CAI / ArcMap GeoPDF 2024 | Vector (GeoPDF) | 591 | 99.2%⁶ | 93.8%⁶ |
 | **Waldo** | `me_waldo` | Waldo (79480) | O'Donnell 1977 / upd. 2026 | Raster (grayscale scan) | 688 | 100% | 99.3%⁴ |
 | **Stockton Springs** | [`me_stocktonsprings`](src/me_stocktonsprings/README.md) | Waldo (74475) | ArcGIS GeoPDF 2025 | Vector (GeoPDF) | 1,535 | 99.86%⁷ | 95.4% land⁷ |
+| **Kenduskeag** | [`me_kenduskeag`](src/me_kenduskeag/README.md) | Penobscot (36325) | Sewall 1973 / upd. 2025 | Raster (300 dpi grayscale) | 692 | 100%⁸ | 96.0% ALAND⁸ |
 | **Montville** | [`me_montville`](src/me_montville/README.md) | Waldo (46790) | Austin Engineering 2021 (`1"=200'`) | Raster (grayscale scan) | 1,153 | 98.95%⁸ | 91.3% land⁸ |
 | **Newport** | [`me_newport`](src/me_newport/README.md) | Penobscot (49065) | QGIS Vector 2025 (`1"=500'/100'`) | Vector (outlined text) | 2,183 | 99.59%⁹ | 77.0%⁹ |
 
@@ -104,6 +105,18 @@ EPSG:26919). Zero overlaps (`max = 0.00 m²`), `99.8570%` TIGER containment,
 `95.4%` of `ALAND` (`11,985.50 / 12,568.0 ac`), **1,635/1,642** 2026 commitment
 accounts linked (`99.57%`), and **`99.97%` of assessed value
 (`$288.08M / $288.16M`)**. Loaded into `acquire.stocktonsprings_me`.
+
+⁸ Kenduskeag's 11-page `Full-Set-2.pdf` (Index + Maps `1`–`9` at `1"=400'` +
+village inset Map `10` at `1"=100'`, James W. Sewall Co.) is rigidly
+georeferenced at fixed 300 dpi scale to TIGER boundary + roads + Kenduskeag
+Stream (`0.00–5.81 m` median boundary residual; Map `5`'s mis-pasted `+44.75°`
+north arrow corrected to `+10.35°`), rebuilt via `1.0 m/px` Euclidean Voronoi
+(`d_max = 3.5 m`) + Chaikin + shared-arc DP (**692** parcels, **0** overlaps,
+**0** invalid, **10,291.34 / 10,722.32 ac `ALAND` = 95.98%**, **100.0000%**
+containment, `median calc/taxacres = 1.029`, `76.6%` within ±25%). Linked to
+the reconciled 2026 Real Estate Tax Commitment Book (**820/855** real-estate
+accounts = `95.91%`, **`$132.51M / $137.53M` = `96.35%`** excl. blank `#953`
+and Map `11` utilities). Loaded into `acquire.kenduskeag_me`.
 
 ⁸ Montville's 53 scanned `1"=200'` sheets (`01`–`49`, `51`–`54`; no Map 50)
 are perspective-rectified to their neatlines, tiled onto the `7×13` Index Plan
