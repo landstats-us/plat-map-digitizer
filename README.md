@@ -37,6 +37,7 @@ All towns are in Maine. Boundary reference is the Census 2024 TIGER cousub
 | **Waldo** | `me_waldo` | Waldo (79480) | O'Donnell 1977 / upd. 2026 | Raster (grayscale scan) | 688 | 100% | 99.3%⁴ |
 | **Stockton Springs** | [`me_stocktonsprings`](src/me_stocktonsprings/README.md) | Waldo (74475) | ArcGIS GeoPDF 2025 | Vector (GeoPDF) | 1,535 | 99.86%⁷ | 95.4% land⁷ |
 | **Montville** | [`me_montville`](src/me_montville/README.md) | Waldo (46790) | Austin Engineering 2021 (`1"=200'`) | Raster (grayscale scan) | 1,153 | 98.95%⁸ | 91.3% land⁸ |
+| **Newport** | [`me_newport`](src/me_newport/README.md) | Penobscot (49065) | QGIS Vector 2025 (`1"=500'/100'`) | Vector (outlined text) | 2,183 | 99.59%⁹ | 77.0%⁹ |
 
 ⁴ Belmont's 2026 ArcMap GeoPDFs carry embedded `/VP` `/Measure /Subtype /GEO`
 viewports (0.05–0.31 m residual, `1" = 500'`). Containment is 100% against the
@@ -61,6 +62,17 @@ vector PDFs with `0.03–0.28 m` affine residuals (`1" = 400'`, village inset
 `596/601` distinct lots (`99.17%` incl. secondary/post-2024 splits; `578/601`
 primary) and `99.97%` of non-utility parcel value (`$90.52M / $90.55M`) are
 linked to the reconciled 2026 Real Estate Tax Commitment Book.
+
+⁹ Newport's 32 QGIS Qt 5.15.2 vector PDFs (updated April 1, 2025; no embedded
+GeoPDF) lock to `Index_Map.pdf` (`IoU = 0.98238` vs TIGER `2301949065`) at
+`0.13–0.37 m` (`1" = 100'` sheets, incl. rotated Sebasticook Lake cutouts
+`Map_25`–`Map_29` solved via rigid 2D pair matching) and `1.06–1.47 m`
+(`1" = 500'` rural sheets), extracting PDF `qu` quads and OCRing isolated
+dark-red glyph outlines via `glm-ocr`. `77.0%` total town area (`18,213.7 ac` /
+`23,663.1 ac`) reflects Sebasticook Lake (excluded). Links `2,306/2,308`
+accounts (`99.91%`), `2,292/2,294` distinct lots (`99.91%` incl. campground/MHP
+and unsplit deed attachments), and `$448,031,880 / $448,031,980` (`100.00%`,
+only `$100` unlinked) with area ratio median `1.006` (`90.4%` within ±25%).
 
 ² Coverage is of **land** (cousub − water): Leeds is 7.7% water (Androscoggin Lake) and
 Otisfield 9.75% (Thompson Lake + ponds), excluded via TIGER AREAWATER and not parcelled.
