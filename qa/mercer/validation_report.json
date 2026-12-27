@@ -1,0 +1,170 @@
+{
+  "town": "Mercer, ME",
+  "county_geoid": "23025",
+  "cosbidfp": "2302545110",
+  "source_url": "https://www.mercermaine.com/assessing/",
+  "index_pdf_url": "https://storage.googleapis.com/juniper-media-library/456/2025/10/TOWN-OF-MERCER-INDEX.pdf",
+  "tax_roll_url": "https://storage.googleapis.com/juniper-media-library/456/2026/07/Real%20Estate%20Map%20Lot%20CommitmentBook.pdf",
+  "tax_roll_year": 2026,
+  "printed_date": "07/16/2026",
+  "mil_rate": 10.1,
+  "tax_roll_reconciled": true,
+  "n_parcels": 857,
+  "duplicate_parcelids": 0,
+  "invalid": 0,
+  "overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.0,
+  "interior_holes_le_25m2": 31,
+  "interior_holes_gt_25m2": 140,
+  "interior_holes_gt_25m2_top10_acres": [
+    11.428,
+    7.509,
+    2.089,
+    1.54,
+    1.48,
+    1.031,
+    0.922,
+    0.691,
+    0.437,
+    0.338
+  ],
+  "total_acres": 15702.85,
+  "cousub_acres": 17508.04,
+  "containment_tiger_pct": 100.0,
+  "with_lot": 691,
+  "with_taxacres": 624,
+  "tax_roll_linked_parcels": 624,
+  "match_breakdown": {
+    "exact": 620,
+    "loose": 4,
+    "unmatched": 233
+  },
+  "primary_lots_linked": 624,
+  "all_lots_linked": 624,
+  "distinct_lots_total": 678,
+  "accounts_linked": 628,
+  "parcel_accounts": 682,
+  "total_accounts": 683,
+  "primary_value": 116687900,
+  "assessment_linked": 116836900,
+  "parcel_book_value": 123089400,
+  "total_book_value": 125413300,
+  "parcel_value_linked_pct": 94.92,
+  "total_book_value_linked_pct": 93.16,
+  "tax_linked": 1180052.69,
+  "parcel_book_tax": 1243202.94,
+  "total_book_tax": 1266674.33,
+  "area_ratio_median": 0.976,
+  "area_ratio_p10": 0.677,
+  "area_ratio_p90": 1.171,
+  "within_10_pct": 55.9,
+  "within_25_pct": 80.3,
+  "unlinked_non_utility_count": 54,
+  "by_map": {
+    "1": {
+      "parcels": 45,
+      "calc_acres": 1275.8,
+      "tax_linked": 29,
+      "all_lots_linked": 29,
+      "lots_total": 33
+    },
+    "2": {
+      "parcels": 60,
+      "calc_acres": 1282.3,
+      "tax_linked": 40,
+      "all_lots_linked": 40,
+      "lots_total": 46
+    },
+    "3": {
+      "parcels": 49,
+      "calc_acres": 1372.6,
+      "tax_linked": 31,
+      "all_lots_linked": 31,
+      "lots_total": 31
+    },
+    "4": {
+      "parcels": 49,
+      "calc_acres": 903.3,
+      "tax_linked": 36,
+      "all_lots_linked": 36,
+      "lots_total": 41
+    },
+    "5": {
+      "parcels": 50,
+      "calc_acres": 1261.4,
+      "tax_linked": 41,
+      "all_lots_linked": 41,
+      "lots_total": 42
+    },
+    "6": {
+      "parcels": 84,
+      "calc_acres": 2281.6,
+      "tax_linked": 62,
+      "all_lots_linked": 62,
+      "lots_total": 67
+    },
+    "7": {
+      "parcels": 128,
+      "calc_acres": 1960.9,
+      "tax_linked": 104,
+      "all_lots_linked": 104,
+      "lots_total": 114
+    },
+    "8": {
+      "parcels": 108,
+      "calc_acres": 2028.4,
+      "tax_linked": 71,
+      "all_lots_linked": 71,
+      "lots_total": 81
+    },
+    "9": {
+      "parcels": 61,
+      "calc_acres": 1542.3,
+      "tax_linked": 48,
+      "all_lots_linked": 48,
+      "lots_total": 53
+    },
+    "10": {
+      "parcels": 83,
+      "calc_acres": 1683.1,
+      "tax_linked": 50,
+      "all_lots_linked": 50,
+      "lots_total": 55
+    },
+    "11": {
+      "parcels": 32,
+      "calc_acres": 54.8,
+      "tax_linked": 24,
+      "all_lots_linked": 24,
+      "lots_total": 25
+    },
+    "12": {
+      "parcels": 4,
+      "calc_acres": 10.8,
+      "tax_linked": 4,
+      "all_lots_linked": 4,
+      "lots_total": 4
+    },
+    "13": {
+      "parcels": 38,
+      "calc_acres": 15.8,
+      "tax_linked": 37,
+      "all_lots_linked": 37,
+      "lots_total": 39
+    },
+    "14": {
+      "parcels": 24,
+      "calc_acres": 8.8,
+      "tax_linked": 22,
+      "all_lots_linked": 22,
+      "lots_total": 22
+    },
+    "15": {
+      "parcels": 42,
+      "calc_acres": 20.9,
+      "tax_linked": 25,
+      "all_lots_linked": 25,
+      "lots_total": 25
+    }
+  }
+}
