@@ -1,0 +1,268 @@
+{
+  "town": "Monson, ME",
+  "county_geoid": "23021",
+  "cosbidfp": "2302146580",
+  "source_url": "https://services6.arcgis.com/hMnIyCeAplgVPOoe/arcgis/rest/services/Parcels2024/FeatureServer/1",
+  "tax_roll_url": "https://www.monsonmaine.org/s/2025-RE-Commitment-Alpha.pdf",
+  "tax_roll_year": 2025,
+  "mil_rate": 25.12,
+  "tax_roll_reconciled": true,
+  "n_parcels": 1098,
+  "duplicate_parcelids": 0,
+  "invalid": 0,
+  "overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.0,
+  "interior_holes_le_25m2": 70,
+  "interior_holes_gt_25m2": 18,
+  "interior_holes_gt_25m2_top10_acres": [
+    351.425,
+    51.152,
+    25.942,
+    20.454,
+    19.847,
+    18.466,
+    17.563,
+    17.362,
+    13.921,
+    13.398
+  ],
+  "total_acres": 29596.79,
+  "cousub_acres": 31425.5,
+  "containment_tiger_pct": 99.9885,
+  "with_lot": 1098,
+  "with_taxacres": 1084,
+  "tax_roll_linked_parcels": 1041,
+  "match_breakdown": {
+    "exact": 1041,
+    "gis_only_exempt": 47,
+    "gis_only_unmatched": 4,
+    "gis_only_unattributed": 6
+  },
+  "primary_lots_linked": 1041,
+  "all_lots_linked": 1041,
+  "distinct_lots_total": 1047,
+  "accounts_linked": 1057,
+  "parcel_accounts": 1063,
+  "total_accounts": 1064,
+  "primary_value": 76432673,
+  "assessment_linked": 76840083,
+  "parcel_book_value": 77001963,
+  "total_book_value": 80306763,
+  "parcel_value_linked_pct": 99.79,
+  "total_book_value_linked_pct": 95.68,
+  "tax_linked": 1930222.92,
+  "parcel_book_tax": 1934289.36,
+  "total_book_tax": 2017305.94,
+  "area_ratio_median": 1.004,
+  "area_ratio_p10": 0.831,
+  "area_ratio_p90": 1.25,
+  "within_10_pct": 60.5,
+  "within_25_pct": 86.7,
+  "unlinked_total_count": 7,
+  "unlinked_non_utility_count": 6,
+  "by_map": {
+    "1": {
+      "parcels": 11,
+      "calc_acres": 2338.2,
+      "tax_linked": 11,
+      "all_lots_linked": 11,
+      "lots_total": 11
+    },
+    "2": {
+      "parcels": 38,
+      "calc_acres": 1339.5,
+      "tax_linked": 38,
+      "all_lots_linked": 38,
+      "lots_total": 38
+    },
+    "3": {
+      "parcels": 59,
+      "calc_acres": 1787.8,
+      "tax_linked": 59,
+      "all_lots_linked": 59,
+      "lots_total": 59
+    },
+    "4": {
+      "parcels": 68,
+      "calc_acres": 1791.3,
+      "tax_linked": 66,
+      "all_lots_linked": 66,
+      "lots_total": 66
+    },
+    "5": {
+      "parcels": 119,
+      "calc_acres": 2604.7,
+      "tax_linked": 118,
+      "all_lots_linked": 118,
+      "lots_total": 118
+    },
+    "6": {
+      "parcels": 63,
+      "calc_acres": 2385.8,
+      "tax_linked": 63,
+      "all_lots_linked": 63,
+      "lots_total": 63
+    },
+    "7": {
+      "parcels": 57,
+      "calc_acres": 1997.3,
+      "tax_linked": 44,
+      "all_lots_linked": 44,
+      "lots_total": 44
+    },
+    "8": {
+      "parcels": 105,
+      "calc_acres": 2418.8,
+      "tax_linked": 99,
+      "all_lots_linked": 99,
+      "lots_total": 100
+    },
+    "9": {
+      "parcels": 41,
+      "calc_acres": 2148.1,
+      "tax_linked": 39,
+      "all_lots_linked": 39,
+      "lots_total": 39
+    },
+    "10": {
+      "parcels": 18,
+      "calc_acres": 550.1,
+      "tax_linked": 14,
+      "all_lots_linked": 14,
+      "lots_total": 16
+    },
+    "11": {
+      "parcels": 62,
+      "calc_acres": 2190.5,
+      "tax_linked": 59,
+      "all_lots_linked": 59,
+      "lots_total": 60
+    },
+    "12": {
+      "parcels": 20,
+      "calc_acres": 879.1,
+      "tax_linked": 20,
+      "all_lots_linked": 20,
+      "lots_total": 20
+    },
+    "13": {
+      "parcels": 12,
+      "calc_acres": 2995.9,
+      "tax_linked": 5,
+      "all_lots_linked": 5,
+      "lots_total": 5
+    },
+    "14": {
+      "parcels": 11,
+      "calc_acres": 1192.3,
+      "tax_linked": 10,
+      "all_lots_linked": 10,
+      "lots_total": 10
+    },
+    "15": {
+      "parcels": 15,
+      "calc_acres": 2419.8,
+      "tax_linked": 15,
+      "all_lots_linked": 15,
+      "lots_total": 15
+    },
+    "16": {
+      "parcels": 8,
+      "calc_acres": 12.7,
+      "tax_linked": 8,
+      "all_lots_linked": 8,
+      "lots_total": 8
+    },
+    "17": {
+      "parcels": 10,
+      "calc_acres": 24.3,
+      "tax_linked": 10,
+      "all_lots_linked": 10,
+      "lots_total": 10
+    },
+    "18": {
+      "parcels": 18,
+      "calc_acres": 56.8,
+      "tax_linked": 18,
+      "all_lots_linked": 18,
+      "lots_total": 19
+    },
+    "19": {
+      "parcels": 14,
+      "calc_acres": 45.1,
+      "tax_linked": 13,
+      "all_lots_linked": 13,
+      "lots_total": 13
+    },
+    "20": {
+      "parcels": 49,
+      "calc_acres": 80.4,
+      "tax_linked": 49,
+      "all_lots_linked": 49,
+      "lots_total": 49
+    },
+    "21": {
+      "parcels": 103,
+      "calc_acres": 135.2,
+      "tax_linked": 91,
+      "all_lots_linked": 91,
+      "lots_total": 91
+    },
+    "22": {
+      "parcels": 14,
+      "calc_acres": 13.0,
+      "tax_linked": 14,
+      "all_lots_linked": 14,
+      "lots_total": 14
+    },
+    "23": {
+      "parcels": 14,
+      "calc_acres": 16.8,
+      "tax_linked": 14,
+      "all_lots_linked": 14,
+      "lots_total": 14
+    },
+    "24": {
+      "parcels": 45,
+      "calc_acres": 32.8,
+      "tax_linked": 43,
+      "all_lots_linked": 43,
+      "lots_total": 43
+    },
+    "25": {
+      "parcels": 24,
+      "calc_acres": 17.4,
+      "tax_linked": 24,
+      "all_lots_linked": 24,
+      "lots_total": 25
+    },
+    "26": {
+      "parcels": 51,
+      "calc_acres": 48.4,
+      "tax_linked": 49,
+      "all_lots_linked": 49,
+      "lots_total": 49
+    },
+    "27": {
+      "parcels": 27,
+      "calc_acres": 37.9,
+      "tax_linked": 26,
+      "all_lots_linked": 26,
+      "lots_total": 26
+    },
+    "28": {
+      "parcels": 13,
+      "calc_acres": 15.8,
+      "tax_linked": 13,
+      "all_lots_linked": 13,
+      "lots_total": 13
+    },
+    "29": {
+      "parcels": 9,
+      "calc_acres": 21.0,
+      "tax_linked": 9,
+      "all_lots_linked": 9,
+      "lots_total": 9
+    }
+  }
+}
