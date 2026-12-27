@@ -1,26 +1,28 @@
-"""Geo utilities: load the cousub reference, CRS transforms, and 2D point-set
-alignment (similarity / affine fit + ICP refinement) used for georeferencing."""
+"""Geo utilities: load the cousub reference, CRS transforms, geodesic area,
+newline-delimited GeoJSON I/O, and similarity/ICP alignment."""
 from __future__ import annotations
-import json, os
+import json
+import os
+import sys
 import numpy as np
 from pyproj import Transformer, Geod
-from shapely.geometry import shape, Polygon, MultiPolygon
-from shapely.ops import transform as shp_transform
-import src.me_windsor.config as C
+from shapely.geometry import shape, Polygon, MultiPolygon, GeometryCollection
+from shapely.ops import transform as shp_transform, unary_union
+from shapely.validation import make_valid
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import config as C
 
 _to_utm = Transformer.from_crs(C.CRS_GEO, C.CRS_WORK, always_xy=True)
 _to_geo = Transformer.from_crs(C.CRS_WORK, C.CRS_GEO, always_xy=True)
 
-# Geodesic (ellipsoidal) area on the GRS80 ellipsoid (= NAD83; WGS84 is identical
-# to <1e-6). ALWAYS measure real-world areas this way, never on a flat projection
-# (UTM understates Windsor's area by ~69,000 m^2 / ~0.07%).
 ACRES_PER_M2 = 1.0 / 4046.8564224
 _geod = Geod(ellps="GRS80")
 
 
 def geodesic_area_m2(geom_lonlat) -> float:
-    """Geodesic area in m^2 of a lon/lat (EPSG:4326/4269) Polygon or MultiPolygon.
-    Handles holes and multipart geometry via the signed-area algorithm."""
+    if geom_lonlat is None or geom_lonlat.is_empty:
+        return 0.0
     a, _ = _geod.geometry_area_perimeter(geom_lonlat)
     return abs(a)
 
@@ -29,7 +31,73 @@ def geodesic_area_acres(geom_lonlat) -> float:
     return geodesic_area_m2(geom_lonlat) * ACRES_PER_M2
 
 
-# ---- newline-delimited GeoJSON (GeoJSONL / RFC-7946 features, one per line) ----
+def only_polygons(geom):
+    """Extract only Polygon/MultiPolygon parts from any geometry (after make_valid/diff)."""
+    if geom is None or geom.is_empty:
+        return None
+    if isinstance(geom, Polygon):
+        return geom if geom.area > 0 else None
+    if isinstance(geom, MultiPolygon):
+        parts = [g for g in geom.geoms if g.area > 0]
+        if not parts:
+            return None
+        return parts[0] if len(parts) == 1 else MultiPolygon(parts)
+    if isinstance(geom, GeometryCollection):
+        parts = []
+        for g in geom.geoms:
+            p = only_polygons(g)
+            if p is None:
+                continue
+            if isinstance(p, Polygon):
+                parts.append(p)
+            elif isinstance(p, MultiPolygon):
+                parts.extend(p.geoms)
+        if not parts:
+            return None
+        return parts[0] if len(parts) == 1 else MultiPolygon(parts)
+    return None
+
+
+def clean_polygon(geom, min_hole_m2: float = 10.0):
+    """Make valid, extract polygonal parts, drop tiny interior-hole slivers (< min_hole_m2 in UTM)."""
+    if geom is None or geom.is_empty:
+        return None
+    if not geom.is_valid:
+        geom = make_valid(geom)
+    p = only_polygons(geom)
+    if p is None or p.is_empty:
+        return None
+    polys = [p] if isinstance(p, Polygon) else list(p.geoms)
+    cleaned = []
+    for pg in polys:
+        if pg.area <= 0:
+            continue
+        interiors = []
+        for ring in pg.interiors:
+            if Polygon(ring).area >= min_hole_m2:
+                interiors.append(ring)
+        cpg = Polygon(pg.exterior, interiors)
+        if not cpg.is_valid:
+            cpg = make_valid(cpg)
+            cpg = only_polygons(cpg)
+        if cpg is None:
+            continue
+        if isinstance(cpg, Polygon) and cpg.area > 0:
+            cleaned.append(cpg)
+        elif isinstance(cpg, MultiPolygon):
+            cleaned.extend([x for x in cpg.geoms if x.area > 0])
+    if not cleaned:
+        return None
+    return cleaned[0] if len(cleaned) == 1 else MultiPolygon(cleaned)
+
+
+def to_multipolygon(geom) -> MultiPolygon | None:
+    p = only_polygons(geom)
+    if p is None:
+        return None
+    return MultiPolygon([p]) if isinstance(p, Polygon) else p
+
+
 def _round_coords(c, nd):
     if isinstance(c[0], (int, float)):
         return [round(c[0], nd), round(c[1], nd)]
@@ -37,9 +105,7 @@ def _round_coords(c, nd):
 
 
 def write_geojsonl(features, path, ndigits=7):
-    """Write features as newline-delimited GeoJSON: one complete Feature per line,
-    with readable spacing and coordinates rounded to `ndigits` (~1 cm at 7).
-    Streamable + diff-friendly; read by GDAL's GeoJSONSeq driver / QGIS / BigQuery."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
         for ft in features:
             geom = ft.get("geometry")
@@ -52,7 +118,6 @@ def write_geojsonl(features, path, ndigits=7):
 
 
 def read_geojsonl(path):
-    """Read newline-delimited GeoJSON into a list of Feature dicts."""
     feats = []
     with open(path) as f:
         for line in f:
@@ -71,8 +136,7 @@ def to_geo(geom):
 
 
 def load_cousub_utm() -> Polygon:
-    p = os.path.join(C.REF_DIR, "windsor_utm19n.geojson")
-    g = json.load(open(p))
+    g = json.load(open(C.COUSUB_UTM))
     geom = shape(g["features"][0]["geometry"])
     if isinstance(geom, MultiPolygon):
         geom = max(geom.geoms, key=lambda gg: gg.area)
@@ -80,8 +144,7 @@ def load_cousub_utm() -> Polygon:
 
 
 def load_cousub_geo() -> Polygon:
-    p = os.path.join(C.REF_DIR, "windsor_4326.geojson")
-    g = json.load(open(p))
+    g = json.load(open(C.COUSUB_GEO))
     geom = shape(g["features"][0]["geometry"])
     if isinstance(geom, MultiPolygon):
         geom = max(geom.geoms, key=lambda gg: gg.area)
@@ -89,7 +152,6 @@ def load_cousub_geo() -> Polygon:
 
 
 def resample_ring(coords, n=400):
-    """Evenly resample a closed ring (Nx2) to n points by arc length."""
     pts = np.asarray(coords, float)
     if not np.allclose(pts[0], pts[-1]):
         pts = np.vstack([pts, pts[0]])
@@ -108,65 +170,38 @@ def resample_ring(coords, n=400):
 
 
 def similarity_fit(src, dst):
-    """Least-squares similarity (uniform scale + rotation + translation) mapping
-    src->dst for paired Nx2 arrays. Returns (s, R(2x2), t(2,)) and RMS residual."""
-    src = np.asarray(src, float); dst = np.asarray(dst, float)
+    """Least-squares similarity (uniform scale + rotation + translation) src->dst."""
+    src = np.asarray(src, float)
+    dst = np.asarray(dst, float)
     mu_s, mu_d = src.mean(0), dst.mean(0)
     s0, d0 = src - mu_s, dst - mu_d
     H = s0.T @ d0
     U, S, Vt = np.linalg.svd(H)
-    R = (Vt.T @ U.T)
+    R = Vt.T @ U.T
     if np.linalg.det(R) < 0:
         Vt[-1] *= -1
         R = Vt.T @ U.T
     var_s = (s0 ** 2).sum()
-    scale = S.sum() / var_s
+    scale = S.sum() / var_s if var_s > 0 else 1.0
     t = mu_d - scale * (R @ mu_s)
     pred = (scale * (R @ src.T).T) + t
     rms = float(np.sqrt(((pred - dst) ** 2).sum(1).mean()))
-    return scale, R, t, rms
+    return float(scale), R, t, rms
 
 
-def apply_sim(pts, scale, R, t):
-    pts = np.asarray(pts, float)
-    return (scale * (R @ pts.T).T) + t
-
-
-def icp(src, dst_tree_pts, scale, R, t, iters=25):
-    """Refine a similarity transform by iterative closest point.
-    src: Nx2 source points (page space). dst_tree_pts: Mx2 target boundary points."""
-    from scipy.spatial import cKDTree
-    tree = cKDTree(dst_tree_pts)
-    cur_s, cur_R, cur_t = scale, R, t
-    rms = None
-    for _ in range(iters):
-        moved = apply_sim(src, cur_s, cur_R, cur_t)
-        _, idx = tree.query(moved)
-        target = dst_tree_pts[idx]
-        cur_s, cur_R, cur_t, rms = similarity_fit(src, target)
-    return cur_s, cur_R, cur_t, rms
-
-
-def best_rotation_alignment(src, dst, n_angles=72):
-    """Try coarse rotations to avoid ICP local minima, return best (s,R,t,rms)
-    using ordered correspondence after centroid+orientation normalization."""
-    best = None
-    src_pts = np.asarray(src, float)
-    dst_pts = np.asarray(dst, float)
-    mu_s = src_pts.mean(0); mu_d = dst_pts.mean(0)
-    for k in range(n_angles):
-        ang = 2 * np.pi * k / n_angles
-        c, s = np.cos(ang), np.sin(ang)
-        Rk = np.array([[c, -s], [s, c]])
-        rotated = (Rk @ (src_pts - mu_s).T).T + mu_d
-        sc, R, t, rms = similarity_fit(src_pts, _nn_targets(rotated, dst_pts))
-        if best is None or rms < best[-1]:
-            best = (sc, R, t, rms)
-    return best
-
-
-def _nn_targets(moved, dst_pts):
-    from scipy.spatial import cKDTree
-    tree = cKDTree(dst_pts)
-    _, idx = tree.query(moved)
-    return dst_pts[idx]
+def rigid_fit(src, dst):
+    """Least-squares rigid transform (rotation + translation, scale=1) src->dst."""
+    src = np.asarray(src, float)
+    dst = np.asarray(dst, float)
+    mu_s, mu_d = src.mean(0), dst.mean(0)
+    s0, d0 = src - mu_s, dst - mu_d
+    H = s0.T @ d0
+    U, S, Vt = np.linalg.svd(H)
+    R = Vt.T @ U.T
+    if np.linalg.det(R) < 0:
+        Vt[-1] *= -1
+        R = Vt.T @ U.T
+    t = mu_d - (R @ mu_s)
+    pred = (R @ src.T).T + t
+    rms = float(np.sqrt(((pred - dst) ** 2).sum(1).mean()))
+    return R, t, rms
