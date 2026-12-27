@@ -1,0 +1,156 @@
+{
+  "town": "Weston",
+  "county_geoid": "23003",
+  "cosbidfp": "2300383785",
+  "n_parcels": 690,
+  "invalid": 0,
+  "empty": 0,
+  "total_vertices": 51203,
+  "interior_holes": 53,
+  "overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.0,
+  "total_acres": 16310.55,
+  "town_acres": 25940.96,
+  "roll_acres": 17289.47,
+  "coverage_pct": 62.88,
+  "coverage_vs_roll_acres_pct": 94.34,
+  "containment_pct": 100.0,
+  "with_lot": 602,
+  "with_taxacres": 464,
+  "linked_parcels": 536,
+  "linked_accounts": 549,
+  "total_real_accounts": 661,
+  "pct_accounts_linked": 83.06,
+  "linked_value": 90987400,
+  "total_roll_value": 104122500,
+  "pct_value_linked": 87.38,
+  "area_ratio_stats": {
+    "n": 464,
+    "median": 0.9971,
+    "p10": 0.4608,
+    "p90": 1.5665,
+    "within_25pct": 58.62
+  },
+  "by_sheet": {
+    "1": {
+      "parcels": 40,
+      "acres": 964.29,
+      "labeled": 40,
+      "linked": 37
+    },
+    "2": {
+      "parcels": 14,
+      "acres": 1431.04,
+      "labeled": 8,
+      "linked": 8
+    },
+    "3": {
+      "parcels": 61,
+      "acres": 2319.78,
+      "labeled": 49,
+      "linked": 42
+    },
+    "4": {
+      "parcels": 19,
+      "acres": 414.38,
+      "labeled": 18,
+      "linked": 17
+    },
+    "5": {
+      "parcels": 14,
+      "acres": 887.75,
+      "labeled": 13,
+      "linked": 13
+    },
+    "6": {
+      "parcels": 19,
+      "acres": 1016.3,
+      "labeled": 13,
+      "linked": 10
+    },
+    "7": {
+      "parcels": 66,
+      "acres": 804.95,
+      "labeled": 50,
+      "linked": 40
+    },
+    "8": {
+      "parcels": 2,
+      "acres": 11.43,
+      "labeled": 0,
+      "linked": 0
+    },
+    "9": {
+      "parcels": 11,
+      "acres": 570.81,
+      "labeled": 7,
+      "linked": 5
+    },
+    "10": {
+      "parcels": 79,
+      "acres": 1112.85,
+      "labeled": 70,
+      "linked": 65
+    },
+    "11": {
+      "parcels": 28,
+      "acres": 2487.73,
+      "labeled": 25,
+      "linked": 24
+    },
+    "12": {
+      "parcels": 30,
+      "acres": 722.43,
+      "labeled": 22,
+      "linked": 17
+    },
+    "13": {
+      "parcels": 64,
+      "acres": 987.2,
+      "labeled": 56,
+      "linked": 50
+    },
+    "13A": {
+      "parcels": 21,
+      "acres": 181.46,
+      "labeled": 21,
+      "linked": 21
+    },
+    "14": {
+      "parcels": 11,
+      "acres": 8.69,
+      "labeled": 11,
+      "linked": 11
+    },
+    "15": {
+      "parcels": 59,
+      "acres": 2226.92,
+      "labeled": 50,
+      "linked": 43
+    },
+    "16": {
+      "parcels": 5,
+      "acres": 31.14,
+      "labeled": 3,
+      "linked": 2
+    },
+    "17": {
+      "parcels": 53,
+      "acres": 61.88,
+      "labeled": 52,
+      "linked": 50
+    },
+    "18": {
+      "parcels": 57,
+      "acres": 17.3,
+      "labeled": 57,
+      "linked": 51
+    },
+    "19": {
+      "parcels": 37,
+      "acres": 52.27,
+      "labeled": 37,
+      "linked": 30
+    }
+  }
+}
