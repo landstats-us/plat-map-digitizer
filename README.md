@@ -47,7 +47,7 @@ official `Index_2026.pdf` sheet union (`98.90%` vs TIGER 2024, which shifts
 ~70–100 m inward at the NW corner). 627/631 tax-roll lots (`99.37%`) and
 `99.87%` of assessed value (`$98.97M / $99.10M`) are linked to the reconciled
 2026 Real Estate Tax Commitment Book.
-| **Waldo** | `me_waldo` | Waldo (79480) | O'Donnell 1977 / upd. 2026 | Raster (grayscale scan) | 690 | 100% | 92.5%⁴ |
+| **Waldo** | `me_waldo` | Waldo (79480) | O'Donnell 1977 / upd. 2026 | Raster (grayscale scan) | 690 | 100% | 96.6%⁴ |
 
 ² Coverage is of **land** (cousub − water): Leeds is 7.7% water (Androscoggin Lake) and
 Otisfield 9.75% (Thompson Lake + ponds), excluded via TIGER AREAWATER and not parcelled.
@@ -64,9 +64,11 @@ and are vectorized but not merged (no boundary control). See its README.
 ⁴ Waldo's 6 sheets (2026 PDFs `1.pdf`–`6.pdf`) are georeferenced at fixed scale
 to TIGER boundary + roads + Belfast & Moosehead RR (2.0–5.7 m median boundary error;
 100% of 338 Waldo E911 addresses within 30 m, 98.2% within 15 m), dissolved to 690
-unique parcels (0 overlaps, 0 invalid), and linked to the reconciled 2026 commitment
-book (586 / 589 parcel accounts = 99.5%; median single-lot area ratio 0.951).
-Loaded into `acquire.waldo_me` and squashed/enriched/published in county `23027`.
+unique parcels, snapped cleanly across shared lot lines (4 m progressive midline
+expansion + 4.5 m notch close, 11,930.1 ac / 96.6% coverage, 0 invalid, roads kept open),
+and linked to the reconciled 2026 commitment book (586 / 589 parcel accounts = 99.5%;
+median single-lot area ratio 1.020, 88.2% within ±25%). Loaded into `acquire.waldo_me`
+and squashed/enriched/published in county `23027`.
 
 ---
 

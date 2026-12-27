@@ -9,8 +9,8 @@ import json
 import os
 import re
 import numpy as np
-from shapely import STRtree
-from shapely.geometry import Polygon, MultiPolygon, mapping, shape
+from shapely import STRtree, difference, intersection, make_valid, set_precision, union_all
+from shapely.geometry import Polygon, MultiPolygon, mapping
 from shapely.ops import unary_union
 import config as C
 import geo_utils as G
@@ -104,6 +104,142 @@ def _lookup_tax_roll(map_s: str, lot: str | None, exact_idx: dict, loose_idx: di
     if lk and lk in loose_idx:
         return "loose", loose_idx[lk]
     return "unmatched", []
+
+
+def _mp_prec(g, grid_size: float = 0.05):
+    """Extract valid polygonal parts snapped to a fixed UTM precision grid."""
+    if g is None or g.is_empty:
+        return None
+    m = G.to_multipolygon(make_valid(g))
+    if m is None:
+        return None
+    return G.to_multipolygon(make_valid(set_precision(m, grid_size)))
+
+
+def _snap_parcels_utm(items: list[dict], cousub_utm, close_r: float = 4.5, snap_m: int = 6, grid: float = 0.05):
+    """Close fake internal arrow/stream notches and snap adjacent parcels cleanly
+    to their shared midline without closing real double-line road corridors.
+
+    1. Drop fake interior holes (< 4000 m2 unless enclosing another parcel) and
+       self-close (+close_r / -close_r, mitered) to erase rasterized arrow/dash slots.
+    2. Expand every parcel outward in alternating 1.0 m steps up to snap_m meters
+       (closes wall-thickness & seam gaps up to ~2*snap_m wide while keeping
+       ~18-24 m road corridors and the ~55 m utility corridor open).
+    3. Drop tiny residual pinholes (< 250 m2) and enforce strict zero overlap on
+       the fixed 5 cm UTM precision grid.
+    """
+    n = len(items)
+    if n == 0:
+        return items
+    town = _mp_prec(cousub_utm, grid)
+    geoms = [_mp_prec(it["geom_utm"], grid) for it in items]
+    pts = [g.representative_point() for g in geoms]
+    pt_tree = STRtree(pts)
+
+    # Step 1: drop fake interior holes + self-close notches
+    cleaned = []
+    for i, g in enumerate(geoms):
+        parts = []
+        for p in g.geoms:
+            keep_h = []
+            for h in p.interiors:
+                hp = Polygon(h)
+                has_other = any(j != i and hp.contains(pts[j]) for j in pt_tree.query(hp))
+                if has_other or hp.area >= 4000.0:
+                    keep_h.append(h)
+            parts.append(Polygon(p.exterior, keep_h))
+        g2 = _mp_prec(union_all(parts, grid_size=grid), grid)
+        g2 = _mp_prec(
+            g2.buffer(close_r, join_style=2, mitre_limit=1.6).buffer(-close_r, join_style=2, mitre_limit=1.6),
+            grid,
+        )
+        g2 = _mp_prec(intersection(g2, town, grid_size=grid), grid) if g2 else g
+        cleaned.append(g2 or g)
+
+    # Resolve any overlaps created by self-close (labeled-first, smallest-first)
+    order = sorted(range(n), key=lambda i: (0 if items[i]["lot"] else 1, cleaned[i].area))
+    cur = [None] * n
+    claimed = []
+    for idx in order:
+        g = cleaned[idx]
+        if claimed:
+            ct = STRtree(claimed)
+            hits = [claimed[k] for k in ct.query(g) if claimed[k].intersects(g)]
+            if hits:
+                uh = _mp_prec(union_all(hits, grid_size=grid), grid)
+                if uh is not None:
+                    g = _mp_prec(difference(g, uh, grid_size=grid), grid)
+        if g is None or g.is_empty:
+            g = geoms[idx]
+        cur[idx] = g
+        claimed.append(g)
+
+    # Step 2: progressive alternating 1.0 m midline growth up to snap_m meters
+    for si in range(snap_m):
+        idxs = list(range(n)) if si % 2 == 0 else list(range(n - 1, -1, -1))
+        ct = STRtree(cur)
+        for idx in idxs:
+            g = cur[idx]
+            cand = _mp_prec(
+                intersection(g.buffer(1.0, join_style=2, mitre_limit=1.5), town, grid_size=grid),
+                grid,
+            )
+            if cand is None:
+                continue
+            neighbors = [cur[j] for j in ct.query(cand) if j != idx]
+            # Also check immediately-adjacent updated polygons in the current pass
+            if neighbors:
+                un = _mp_prec(union_all(neighbors, grid_size=grid), grid)
+                strip = _mp_prec(difference(cand, un, grid_size=grid), grid) if un is not None else cand
+            else:
+                strip = cand
+            if strip is not None and not strip.is_empty:
+                extra = _mp_prec(difference(strip, g, grid_size=grid), grid)
+                if extra is not None and not extra.is_empty:
+                    merged = _mp_prec(union_all([g, extra], grid_size=grid), grid)
+                    if merged is not None:
+                        cur[idx] = merged
+        print(
+            f"  snap step {si + 1}/{snap_m} (+{si + 1}m): "
+            f"union={union_all(cur, grid_size=grid).area / 4046.8564224:.1f} ac",
+            flush=True,
+        )
+
+    # Step 3: drop tiny residual pinholes (< 250 m2) and enforce strict zero overlap
+    pts2 = [g.representative_point() for g in cur]
+    pt_tree2 = STRtree(pts2)
+    final_order = sorted(range(n), key=lambda i: (0 if items[i]["lot"] else 1, cur[i].area))
+    final_geoms = [None] * n
+    placed = []
+    for idx in final_order:
+        g = cur[idx]
+        # Clean microscopic pinholes that don't enclose another parcel
+        parts = []
+        for p in g.geoms:
+            keep_h = []
+            for h in p.interiors:
+                hp = Polygon(h)
+                has_other = any(j != idx and hp.contains(pts2[j]) for j in pt_tree2.query(hp))
+                if has_other or hp.area >= 250.0:
+                    keep_h.append(h)
+            parts.append(Polygon(p.exterior, keep_h))
+        g = _mp_prec(union_all(parts, grid_size=grid), grid) or g
+        if placed:
+            pt = STRtree(placed)
+            hits = [placed[k] for k in pt.query(g) if placed[k].intersects(g)]
+            if hits:
+                uh = _mp_prec(union_all(hits, grid_size=grid), grid)
+                if uh is not None:
+                    g2 = _mp_prec(difference(g, uh, grid_size=grid), grid)
+                    if g2 is not None and not g2.is_empty:
+                        g = g2
+        final_geoms[idx] = g
+        placed.append(g)
+
+    out = []
+    for it, g in zip(items, final_geoms):
+        out.append({**it, "geom_utm": g, "orig_area": g.area})
+    return out
 
 
 def run():
@@ -218,12 +354,13 @@ def run():
 
     print(f"Post-dissolve unique parcels: {len(dissolved)}", flush=True)
 
-    # Convert to WGS84, snap to 7 dp, clip strictly inside cousub_geo, attach tax roll
-    features = []
-    unlabeled_seq = {}
-    matched_accounts = set()
+    # Close fake internal arrow/stream notches and snap shared parcel edges tightly together
+    dissolved = _snap_parcels_utm(dissolved, cousub_utm, close_r=4.5, snap_m=4, grid=0.05)
+
+    # Convert to WGS84, snap to 7 dp, clip strictly inside cousub_geo, and enforce
+    # strict zero overlap AFTER WGS84 quantization so output GeoJSONL has 0 overlaps.
+    wgs_items = []
     for item in dissolved:
-        s = item["sheet"]
         g_geo = G.to_geo(item["geom_utm"])
         g_geo = G.clean_wgs84(g_geo)
         g_geo = g_geo.intersection(cousub_geo)
@@ -231,6 +368,31 @@ def run():
         mp = G.to_multipolygon(g_geo)
         if mp is None:
             continue
+        wgs_items.append((item, mp))
+
+    # Resolve any tiny sliver overlaps introduced by 7-dp quantization (smallest-first wins)
+    wgs_order = sorted(range(len(wgs_items)), key=lambda i: (0 if wgs_items[i][0]["lot"] else 1, wgs_items[i][1].area))
+    wgs_placed = []
+    wgs_final = [None] * len(wgs_items)
+    for idx in wgs_order:
+        g = wgs_items[idx][1]
+        if wgs_placed:
+            wt = STRtree(wgs_placed)
+            hits = [wgs_placed[k] for k in wt.query(g) if wgs_placed[k].intersects(g)]
+            if hits:
+                uh = G.to_multipolygon(make_valid(set_precision(union_all(hits, grid_size=1e-7), 1e-7)))
+                if uh is not None:
+                    g2 = G.to_multipolygon(G.clean_wgs84(difference(g, uh, grid_size=1e-7)))
+                    if g2 is not None and not g2.is_empty:
+                        g = g2
+        wgs_final[idx] = g
+        wgs_placed.append(g)
+
+    features = []
+    unlabeled_seq = {}
+    matched_accounts = set()
+    for (item, _), mp in zip(wgs_items, wgs_final):
+        s = item["sheet"]
         calc_ac = G.geodesic_area_acres(mp)
         if calc_ac < 0.04:
             continue
