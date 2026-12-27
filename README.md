@@ -38,6 +38,7 @@ All towns are in Maine. Boundary reference is the Census 2024 TIGER cousub
 | **Farmingdale** | [`me_farmingdale`](src/me_farmingdale/README.md) | Kennebec (24670) | 2024 (CivicPlus) | Vector | 784 | 100% | ~34% |
 | **Temple** | [`me_temple`](src/me_temple/README.md) | Franklin (75980) | Acme/Mitchell 1976→2005 | Raster (1-bit CCITT) | 705 | 100% | ~99.9%³ |
 | **Livermore** | [`me_livermore`](src/me_livermore/README.md) | Androscoggin (40665) | O'Donnell 2025 | Raster (mixed 1-bit/RGB) | 3,511 | 100% | 95.5% / ~100% land² |
+| **Waldo** | `me_waldo` | Waldo (79480) | O'Donnell 1977 / upd. 2026 | Raster (grayscale scan) | 690 | 100% | 92.5%⁴ |
 
 ² Coverage is of **land** (cousub − water): Leeds is 7.7% water (Androscoggin Lake) and
 Otisfield 9.75% (Thompson Lake + ponds), excluded via TIGER AREAWATER and not parcelled.
@@ -50,6 +51,13 @@ than tile, and the town (and its match-line grid) is tilted ~21° from UTM north
 sheets are placed by a **true-scale 3×3 grid in the town's oriented frame** and clipped
 at the seams. Coverage is of land. The four urban (U) sheets are village blow-ups of R9
 and are vectorized but not merged (no boundary control). See its README.
+
+⁴ Waldo's 6 sheets (2026 PDFs `1.pdf`–`6.pdf`) are georeferenced at fixed scale
+to TIGER boundary + roads + Belfast & Moosehead RR (2.0–5.7 m median boundary error;
+100% of 338 Waldo E911 addresses within 30 m, 98.2% within 15 m), dissolved to 690
+unique parcels (0 overlaps, 0 invalid), and linked to the reconciled 2026 commitment
+book (586 / 589 parcel accounts = 99.5%; median single-lot area ratio 0.951).
+Loaded into `acquire.waldo_me` and squashed/enriched/published in county `23027`.
 
 ---
 

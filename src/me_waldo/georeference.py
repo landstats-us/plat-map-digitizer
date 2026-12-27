@@ -25,7 +25,7 @@ def _transform_pts(xy_px: np.ndarray, cx_px: float, cy_px: float, scale_m: float
     th = np.radians(theta_deg)
     ct, st = np.cos(th), np.sin(th)
     xr = (xy_px[:, 0] - cx_px) * scale_m
-    yr = (cy_px[:, 1] - cy_px) * scale_m  # y-up
+    yr = (cy_px - xy_px[:, 1]) * scale_m  # y-up
     e = ct * xr - st * yr + e0
     n = st * xr + ct * yr + n0
     return e, n
@@ -147,8 +147,8 @@ def _refine_sheet(
     parcels = poly_data["parcels"]
     neatline = poly_data["neatline_px"]
     scale_m = (1.0 / poly_data["px_per_ft"]) * C.M_PER_FT
-    theta0 = float(prior["north_arrow"]["angle_cw_deg"])
-    sheet_poly_utm = shape(prior["geometry_utm"])
+    theta0 = float(prior["north_arrow"]["rotate_ccw_deg_to_north_up"])
+    sheet_poly_utm = Polygon(prior["polygon_epsg26919"])
     prior_e, prior_n = sheet_poly_utm.centroid.x, sheet_poly_utm.centroid.y
 
     c_pts, c_wts = _parcel_centroids_px(parcels)
@@ -280,11 +280,13 @@ def render_qa_overlay(georef: dict, out_path: str):
 
     # Draw TIGER roads (blue) and rail (dark orange)
     for _, line in G.load_edges_utm("road"):
-        if hasattr(line, "coords"):
-            cv2.polylines(canvas, [to_px(line.coords)], False, (220, 60, 20), 2)
+        parts = line.geoms if hasattr(line, "geoms") else [line]
+        for part in parts:
+            cv2.polylines(canvas, [to_px(part.coords)], False, (220, 60, 20), 2)
     for _, line in G.load_edges_utm("rail"):
-        if hasattr(line, "coords"):
-            cv2.polylines(canvas, [to_px(line.coords)], False, (0, 90, 200), 3)
+        parts = line.geoms if hasattr(line, "geoms") else [line]
+        for part in parts:
+            cv2.polylines(canvas, [to_px(part.coords)], False, (0, 90, 200), 3)
 
     # Draw TIGER addresses (tiny black dots with white halo)
     for _, pt in G.load_addresses_utm():

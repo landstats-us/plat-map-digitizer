@@ -7,6 +7,7 @@ and write output/waldo/parcels.geojsonl.
 from __future__ import annotations
 import json
 import os
+import re
 import numpy as np
 from shapely import STRtree
 from shapely.geometry import Polygon, MultiPolygon, mapping, shape
@@ -42,29 +43,53 @@ def _clean_utm_poly(g):
     return MultiPolygon(parts)
 
 
+def _parent_lot_key(ck: str | None) -> str | None:
+    """Strip non-land/building/mobile-home suffixes (-NL, -NL1, -NL2, -NL-2, -MH1)
+    to link sub-accounts onto their parent land parcel."""
+    if not ck:
+        return None
+    m = re.match(r"^(\d+-[0-9A-Za-z.]+?)(?:-NL(?:-\d+|\d+)?|-MH\d+)$", ck, re.I)
+    return m.group(1) if m else None
+
+
 def _build_tax_roll_index(tax_roll: dict):
     """Build exact and loose lookup tables from canonical/loose map-lot keys to
-    sorted lists of commitment-book records (primary land account first)."""
+    sorted lists of commitment-book records (primary land account first), including
+    -NL / -MH sub-accounts folded onto their parent land lot."""
     exact_idx: dict[str, list[dict]] = {}
     loose_idx: dict[str, list[dict]] = {}
     for rec in tax_roll["records"]:
         for ml in rec.get("map_lots", []):
             ck = ml["canonical_key"]
             lk = ml["loose_key"]
-            entry = {**rec, "_unit": ml.get("unit")}
+            is_nl = bool(ml.get("unit")) or bool(_parent_lot_key(ck))
+            entry = {**rec, "_unit": ml.get("unit"), "_is_sub": is_nl}
             exact_idx.setdefault(ck, []).append(entry)
             loose_idx.setdefault(lk, []).append(entry)
+            pck = _parent_lot_key(ck)
+            if pck:
+                plk = _parent_lot_key(lk) or pck
+                sub_tag = re.sub(rf"^{re.escape(pck)}-", "", ck, flags=re.I)
+                sub_entry = {**rec, "_unit": ml.get("unit") or sub_tag, "_is_sub": True}
+                exact_idx.setdefault(pck, []).append(sub_entry)
+                loose_idx.setdefault(plk, []).append(sub_entry)
 
     def sort_key(r):
-        # Prefer land/base parcel over unit-only (MH/NL) or building-only accounts
-        is_unit = 1 if r.get("_unit") else 0
+        is_sub = 1 if r.get("_is_sub") else 0
         has_land = 0 if (r.get("land_value") or 0) > 0 else 1
         has_ac = 0 if r.get("taxacres") is not None else 1
-        return (is_unit, has_land, has_ac, -(r.get("total_value") or 0), r["account"])
+        return (is_sub, has_land, has_ac, -(r.get("total_value") or 0), r["account"])
 
     for d in (exact_idx, loose_idx):
         for k in d:
-            d[k].sort(key=sort_key)
+            # Deduplicate accounts while keeping best sort order
+            seen = set()
+            deduped = []
+            for item in sorted(d[k], key=sort_key):
+                if item["account"] not in seen:
+                    seen.add(item["account"])
+                    deduped.append(item)
+            d[k] = deduped
     return exact_idx, loose_idx
 
 
@@ -97,7 +122,7 @@ def run():
         lbl_path = os.path.join(C.WORK_DIR, f"map_{s}.labels.json")
         labels = json.load(open(lbl_path)) if os.path.exists(lbl_path) else {}
         tr = georef[s]
-        sheet_mask = shape(priors["sheets"][s]["geometry_utm"]).buffer(45.0).intersection(cousub_utm)
+        sheet_mask = Polygon(priors["sheets"][s]["polygon_epsg26919"]).buffer(45.0).intersection(cousub_utm)
         for p in data["parcels"]:
             ext = _tx_ring(p["rings"][0], tr)
             holes = [_tx_ring(hr, tr) for hr in p["rings"][1:]]
@@ -162,13 +187,42 @@ def run():
         kept.append(item)
         kept_geoms.append(g)
 
-    print(f"Post-partition disjoint parcels: {len(kept)}", flush=True)
+    print(f"Post-partition disjoint polygons: {len(kept)}", flush=True)
+
+    # Dissolve multi-polygon lots that share the same (map, lot) into one MultiPolygon
+    # per parcel so every parcel matches the 2026 tax roll 1:1 with no duplicate accounts.
+    dissolved = []
+    by_lot: dict[tuple[str, str], list[dict]] = {}
+    for item in kept:
+        if item["lot"]:
+            by_lot.setdefault((item["sheet"], item["lot"]), []).append(item)
+        else:
+            dissolved.append(item)
+    for (s, lot), group in by_lot.items():
+        if len(group) == 1:
+            dissolved.append(group[0])
+        else:
+            u = _clean_utm_poly(unary_union([x["geom_utm"] for x in group]))
+            if u is None:
+                continue
+            # Pick representative metadata (prefer largest polygon with non-null map_acres)
+            rep = max(group, key=lambda x: (1 if x["map_acres"] is not None else 0, x["geom_utm"].area))
+            raws = " | ".join(dict.fromkeys(x["label_raw"] for x in group if x["label_raw"]))
+            dissolved.append({
+                **rep,
+                "geom_utm": u,
+                "orig_area": u.area,
+                "label_raw": raws,
+                "label_verified": any(x["label_verified"] for x in group),
+            })
+
+    print(f"Post-dissolve unique parcels: {len(dissolved)}", flush=True)
 
     # Convert to WGS84, snap to 7 dp, clip strictly inside cousub_geo, attach tax roll
     features = []
     unlabeled_seq = {}
     matched_accounts = set()
-    for item in kept:
+    for item in dissolved:
         s = item["sheet"]
         g_geo = G.to_geo(item["geom_utm"])
         g_geo = G.clean_wgs84(g_geo)
