@@ -5,8 +5,8 @@ import os
 PKG_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(os.path.dirname(PKG_DIR))
 
-SOURCE_URL = "https://townofwaldomaine.com/wp-content/uploads/2024/01/Full-Set.pdf"
-PDF_NAME = "Full-Set.pdf"
+SOURCE_URL = "https://townofwaldomaine.com/downloads/"
+PDF_NAME = "2026-maps"
 
 TOWN_NAME = "Waldo"
 STATE_ABBR = "ME"
@@ -28,14 +28,14 @@ COUSUB_GEO = os.path.join(REF_DIR, "waldo_boundary.geojson")
 EDGES_GEO = os.path.join(REF_DIR, "waldo_edges.geojson")
 ADDRESSES_GEO = os.path.join(REF_DIR, "waldo_addresses.geojson")
 
-# Map sheet -> PDF page (1-indexed) and raw image filename
+# Map sheet -> PDF page (1-indexed), raw 2026 image filename, and source PDF URL
 SHEETS = {
-    "1": {"page": 4, "image": "map_1.jpeg"},
-    "2": {"page": 5, "image": "map_2.jpeg"},
-    "3": {"page": 6, "image": "map_3.jpeg"},
-    "4": {"page": 7, "image": "map_4.jpeg"},
-    "5": {"page": 8, "image": "map_5.jpeg"},
-    "6": {"page": 9, "image": "map_6.jpeg"},
+    "1": {"page": 1, "image": "map_1_2026.jpeg", "url": "https://townofwaldomaine.com/wp-content/uploads/2026/10/1.pdf"},
+    "2": {"page": 1, "image": "map_2_2026.jpeg", "url": "https://townofwaldomaine.com/wp-content/uploads/2026/10/2.pdf"},
+    "3": {"page": 1, "image": "map_3_2026.jpeg", "url": "https://townofwaldomaine.com/wp-content/uploads/2026/10/3.pdf"},
+    "4": {"page": 1, "image": "map_4_2026.jpeg", "url": "https://townofwaldomaine.com/wp-content/uploads/2026/10/4.pdf"},
+    "5": {"page": 1, "image": "map_5_2026.jpeg", "url": "https://townofwaldomaine.com/wp-content/uploads/2026/10/5.pdf"},
+    "6": {"page": 1, "image": "map_6_2026.jpeg", "url": "https://townofwaldomaine.com/wp-content/uploads/2026/10/6.pdf"},
 }
 ALL_SHEETS = ["1", "2", "3", "4", "5", "6"]
 
