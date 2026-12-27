@@ -1,0 +1,270 @@
+{
+  "town": "Palmyra",
+  "state": "ME",
+  "county": "Somerset",
+  "county_geoid": "23025",
+  "cosbidfp": "2302556520",
+  "source_kind": "official_kml_plus_commitment_pdf",
+  "kml_url": "https://4a1b1e2a-906f-4969-8e26-d6a9ca3c78df.filesusr.com/ugd/85f57f_6df5ce8065ff4b20b2c5a70cde1c9126.kml?dn=Palmyra2021.kml",
+  "kml_vintage": "Palmyra2021.kml",
+  "commitment_url": "https://palmyratown.org/files/tax_assessing/2026%20Real%20Estate%20by%20Map%20and%20Lot",
+  "commitment_tax_year": 2026,
+  "commitment_mill_rate": 11.7,
+  "commitment_totals_exact_match": true,
+  "commitment_page_mismatches": 0,
+  "tree_growth_exact_match": true,
+  "parcels_total": 1369,
+  "dissolved_split_parcels": 29,
+  "duplicate_parcelids": 0,
+  "invalid_geoms": 0,
+  "empty_geoms": 0,
+  "tiny_parcel_holes_lt5m2": 0,
+  "pairwise_overlaps_gt0_01m2": 0,
+  "pairwise_overlaps_gt1m2": 0,
+  "pairwise_overlaps_gt5m2": 0,
+  "max_overlap_m2": 0.01,
+  "tiger_boundary_ac": 26499.41,
+  "ref_town_ac": 26520.2,
+  "parcel_sum_ac": 24818.75,
+  "parcel_union_ac": 24818.75,
+  "parcels_inside_tiger_ac": 24734.2,
+  "parcels_inside_tiger_pct": 93.34,
+  "parcels_outside_tiger_ac": 84.55,
+  "uncovered_tiger_ac_roads_water": 1765.21,
+  "roll_matched": 1291,
+  "roll_matched_by_acct": 1287,
+  "roll_matched_by_mbl_fallback": 4,
+  "roll_accounts_total": 1447,
+  "roll_only_accounts_total": 156,
+  "roll_only_with_acres_or_land_count": 51,
+  "roll_only_with_acres_or_land_sample": [
+    {
+      "account": 11,
+      "map_lot": "001-100",
+      "owner": "CENTRAL MAINE POWER",
+      "acres": null,
+      "net_assess": 8552410
+    },
+    {
+      "account": 51,
+      "map_lot": "009-030",
+      "owner": "CAMPBELL, MORGAN T",
+      "acres": 8.56,
+      "net_assess": 29470
+    },
+    {
+      "account": 63,
+      "map_lot": "001-037",
+      "owner": "SMITTY'S POINT",
+      "acres": 38.9,
+      "net_assess": 52140
+    },
+    {
+      "account": 115,
+      "map_lot": "002-007-001",
+      "owner": "PARSONS, KATHERINE N",
+      "acres": 1.0,
+      "net_assess": 102010
+    },
+    {
+      "account": 358,
+      "map_lot": "004-021",
+      "owner": "ROBINSON, ERIC L",
+      "acres": 41.68,
+      "net_assess": 233420
+    },
+    {
+      "account": 515,
+      "map_lot": "006-001",
+      "owner": "PERKINS, NATASHA D",
+      "acres": 0.62,
+      "net_assess": 135250
+    },
+    {
+      "account": 752,
+      "map_lot": "008-004-011",
+      "owner": "MCCALLUM, GARY P",
+      "acres": 3.4,
+      "net_assess": 135040
+    },
+    {
+      "account": 802,
+      "map_lot": "008-027",
+      "owner": "CENTRAL MAINE POWER",
+      "acres": 3.66,
+      "net_assess": 23590
+    },
+    {
+      "account": 872,
+      "map_lot": "008-059",
+      "owner": "RUSSELL, MICAH",
+      "acres": 99.0,
+      "net_assess": 84140
+    },
+    {
+      "account": 955,
+      "map_lot": "009-042",
+      "owner": "UNKNOWN",
+      "acres": 46.2,
+      "net_assess": 47520
+    },
+    {
+      "account": 1282,
+      "map_lot": "015-043-001",
+      "owner": "JOHNSTON, HARVEY D and",
+      "acres": 2.0,
+      "net_assess": 247280
+    },
+    {
+      "account": 1323,
+      "map_lot": "002-022-003",
+      "owner": "MAINE ELECTRIC POWER",
+      "acres": 1.0,
+      "net_assess": 18000
+    },
+    {
+      "account": 1328,
+      "map_lot": "010-006-A",
+      "owner": "TWEEDIE, BONNIE",
+      "acres": 4.1,
+      "net_assess": 169700
+    },
+    {
+      "account": 1358,
+      "map_lot": "005-087",
+      "owner": "TGL PALMYRA LLC",
+      "acres": 47.74,
+      "net_assess": 169640
+    },
+    {
+      "account": 1368,
+      "map_lot": "002-019-001",
+      "owner": "WITHEE, ANNETTE MAE",
+      "acres": 3.9,
+      "net_assess": 252890
+    },
+    {
+      "account": 1371,
+      "map_lot": "009-012 A",
+      "owner": "STEINER, JENNIFER",
+      "acres": 0.3,
+      "net_assess": 360
+    },
+    {
+      "account": 1379,
+      "map_lot": "001-037-004",
+      "owner": "WOODWORTH, FRANK L",
+      "acres": 2.1,
+      "net_assess": 21720
+    },
+    {
+      "account": 1380,
+      "map_lot": "003-039",
+      "owner": "GRIFFIN PROPERTIES, LLC",
+      "acres": 16.0,
+      "net_assess": 262450
+    },
+    {
+      "account": 1381,
+      "map_lot": "011-013-A",
+      "owner": "CHADBOURNE, IAN N",
+      "acres": 1.98,
+      "net_assess": 21580
+    },
+    {
+      "account": 1390,
+      "map_lot": "005-031-A",
+      "owner": "RANDALL, WILLIAM J",
+      "acres": 12.88,
+      "net_assess": 48300
+    },
+    {
+      "account": 1392,
+      "map_lot": "005-087-002",
+      "owner": "BURRILL, JOSHUA",
+      "acres": 53.3,
+      "net_assess": 60780
+    },
+    {
+      "account": 1429,
+      "map_lot": "001-063-004",
+      "owner": "WESLEY, LOUIS A",
+      "acres": 3.15,
+      "net_assess": 308940
+    },
+    {
+      "account": 1431,
+      "map_lot": "001-044-09-B",
+      "owner": "MERRILL, JOHNNY A SR",
+      "acres": 3.55,
+      "net_assess": 21060
+    },
+    {
+      "account": 1435,
+      "map_lot": "001-052-A",
+      "owner": "HOSTETLER, JOHN J",
+      "acres": 33.61,
+      "net_assess": 48970
+    },
+    {
+      "account": 1436,
+      "map_lot": "002-030-A",
+      "owner": "SOTO, JAVIER P",
+      "acres": 4.18,
+      "net_assess": 35020
+    },
+    {
+      "account": 1437,
+      "map_lot": "008-068-005-A",
+      "owner": "MAINE ELECTRIC POWER",
+      "acres": 2.0,
+      "net_assess": 30000
+    },
+    {
+      "account": 1444,
+      "map_lot": "005-078-B",
+      "owner": "LOVLEY PROPERTIES, LLC",
+      "acres": 25.0,
+      "net_assess": 64200
+    },
+    {
+      "account": 1454,
+      "map_lot": "012-005A",
+      "owner": "O'MELIA, DONNA",
+      "acres": 1.12,
+      "net_assess": 49380
+    },
+    {
+      "account": 1463,
+      "map_lot": "005-087-ON",
+      "owner": "BD Solar Palmyra LLC",
+      "acres": null,
+      "net_assess": 2786780
+    },
+    {
+      "account": 1475,
+      "map_lot": "005-022-005",
+      "owner": "NEWCOMB, TRAVIS",
+      "acres": 1.66,
+      "net_assess": 21190
+    }
+  ],
+  "owned_kml_only": 43,
+  "nodata_polygons": 20,
+  "unattributed_kml_lots": 15,
+  "with_owner": 1334,
+  "with_mailing_addr": 1335,
+  "with_situs_addr": 1334,
+  "with_total_value": 1335,
+  "with_tax_2026": 1291,
+  "with_book": 1275,
+  "with_sale_date": 1033,
+  "with_taxacres": 1335,
+  "with_tree_growth": 105,
+  "dedup_matched_net_assess": 215429230,
+  "roll_only_net_assess": 20464310,
+  "commitment_final_net_assess": 235893540,
+  "net_assess_reconcile_delta": 0,
+  "sum_parcel_row_net_assess": 216198130,
+  "qa_plot": "/mnt/big2/home/tjwebb/workspace/landstats/plat-map-digitizer/qa/palmyra/final_parcels_vs_tiger.png"
+}
