@@ -1,0 +1,174 @@
+{
+  "town": "Haynesville",
+  "state": "ME",
+  "county_geoid": "23003",
+  "cosbidfp": "2300332195",
+  "taxyear": 2026,
+  "n_parcels": 257,
+  "n_with_tax_account": 214,
+  "n_unique_tax_accounts_linked": 210,
+  "n_non_utility_tax_accounts": 210,
+  "tax_account_linkage_rate": 1.0,
+  "missing_tax_accounts": [],
+  "invalid_geoms": 0,
+  "empty_geoms": 0,
+  "duplicate_parcelids": [],
+  "overlap_pairs": 0,
+  "overlap_area_m2": 0.0,
+  "max_overlap_pair_m2": 0.0,
+  "small_parcel_holes_lt200m2": 1,
+  "small_coverage_holes_lt200m2": 68,
+  "town_acres_tiger": 26811.31,
+  "sum_calcacres": 26263.07,
+  "sum_taxacres_linked_accounts": 26974.2,
+  "town_boundary_iou": 0.9796,
+  "town_coverage_frac": 0.9796,
+  "area_ratio_n": 196,
+  "area_ratio_q1": 0.9495,
+  "area_ratio_median": 1.0083,
+  "area_ratio_q3": 1.0834,
+  "area_ratio_outliers_count": 19,
+  "area_ratio_outliers": [
+    {
+      "parcelid": "1-5-5",
+      "calcacres": 2.4954,
+      "taxacres": 0.71,
+      "ratio": 3.5146
+    },
+    {
+      "parcelid": "4-27",
+      "calcacres": 0.8227,
+      "taxacres": 0.25,
+      "ratio": 3.2908
+    },
+    {
+      "parcelid": "4-11-1",
+      "calcacres": 5.0045,
+      "taxacres": 2.0,
+      "ratio": 2.5023
+    },
+    {
+      "parcelid": "4-2",
+      "calcacres": 3.4775,
+      "taxacres": 38.4,
+      "ratio": 0.0906
+    },
+    {
+      "parcelid": "1-5-2",
+      "calcacres": 0.6974,
+      "taxacres": 4.15,
+      "ratio": 0.168
+    },
+    {
+      "parcelid": "5-1",
+      "calcacres": 1.0458,
+      "taxacres": 4.86,
+      "ratio": 0.2152
+    },
+    {
+      "parcelid": "4-35",
+      "calcacres": 10.8071,
+      "taxacres": 50.2,
+      "ratio": 0.2153
+    },
+    {
+      "parcelid": "4-35-1",
+      "calcacres": 20.1956,
+      "taxacres": 12.5,
+      "ratio": 1.6156
+    },
+    {
+      "parcelid": "4-9-1",
+      "calcacres": 4.1811,
+      "taxacres": 10.38,
+      "ratio": 0.4028
+    },
+    {
+      "parcelid": "4-15",
+      "calcacres": 0.221,
+      "taxacres": 0.54,
+      "ratio": 0.4093
+    },
+    {
+      "parcelid": "3-23-1",
+      "calcacres": 0.9423,
+      "taxacres": 2.04,
+      "ratio": 0.4619
+    },
+    {
+      "parcelid": "3-35-1",
+      "calcacres": 4.2235,
+      "taxacres": 8.8,
+      "ratio": 0.4799
+    },
+    {
+      "parcelid": "1-1",
+      "calcacres": 2.0192,
+      "taxacres": 1.37,
+      "ratio": 1.4739
+    },
+    {
+      "parcelid": "4-23",
+      "calcacres": 0.6578,
+      "taxacres": 0.45,
+      "ratio": 1.4618
+    },
+    {
+      "parcelid": "4-41-6",
+      "calcacres": 5.7519,
+      "taxacres": 10.18,
+      "ratio": 0.565
+    },
+    {
+      "parcelid": "4-5",
+      "calcacres": 7.4715,
+      "taxacres": 12.3,
+      "ratio": 0.6074
+    },
+    {
+      "parcelid": "3-33-1",
+      "calcacres": 1.1136,
+      "taxacres": 1.83,
+      "ratio": 0.6085
+    },
+    {
+      "parcelid": "4-34",
+      "calcacres": 25.6954,
+      "taxacres": 39.1,
+      "ratio": 0.6572
+    },
+    {
+      "parcelid": "4-19-1",
+      "calcacres": 3.3371,
+      "taxacres": 4.87,
+      "ratio": 0.6852
+    }
+  ],
+  "by_sheet": {
+    "1": {
+      "count": 12,
+      "linked": 12,
+      "calcacres": 194.19
+    },
+    "2": {
+      "count": 36,
+      "linked": 34,
+      "calcacres": 23228.53
+    },
+    "3": {
+      "count": 60,
+      "linked": 52,
+      "calcacres": 1325.94
+    },
+    "4": {
+      "count": 119,
+      "linked": 91,
+      "calcacres": 1386.64
+    },
+    "5": {
+      "count": 30,
+      "linked": 25,
+      "calcacres": 127.77
+    }
+  }
+}
