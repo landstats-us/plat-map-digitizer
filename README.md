@@ -262,3 +262,9 @@ python3 src/me_<town>/run_all.py      # full pipeline → output/<town>/
 
 See each town's README for source URLs, data quirks, the decisions behind its
 pipeline, and exact validation numbers.
+
+---
+
+## License
+
+Creative Commons Attribution-**NonCommercial** 4.0 International ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)) — see [LICENSE](LICENSE). For commercial licensing, contact [hello@landstats.com](mailto:hello@landstats.com).
