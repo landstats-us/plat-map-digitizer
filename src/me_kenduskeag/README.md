@@ -54,7 +54,7 @@ August 6, 2026), builds a zero-overlap shared-arc planar topology, and loads
    rotated-crop retry for elongated lots. Every non-on-roll polygon, duplicate
    label collision, and area outlier was visually audited against zoomed scan
    crops (`src/me_kenduskeag/label_overrides.json`: `128` dropped
-   road/stream/letter/well slivers, `259` verified lot overrides).
+   road/stream/letter/well slivers, `253` verified lot overrides).
 5. **Zero-leak shared-arc topology (`build_topology.py`):** Map `10` village
    parcels take strict priority over Map `5`'s cutout; cross-sheet `P/O` parts
    dissolve by `(map, lot)`. A `1.0 m/px` Euclidean Voronoi (`d_max = 3.5 m`,
