@@ -36,7 +36,9 @@ Commitment (by Name)** PDF.
    lines. ArcMap draws blue streams/swamps *on top of* black parcel lines, so
    `vectorize.py` repairs crossing gaps strictly inside `dilate(is_blue, 5)`.
    Non-parcel text-counter interior holes (`0`/`6`/`8`/`9` loops not enclosing
-   another parcel) are removed cleanly in `clip_merge.py` (325 removed).
+   another parcel) and elongated non-parcel trail slivers (`comp < 0.15`, e.g.,
+   2 woods-trail cutouts inside `5-27`) are removed cleanly in `clip_merge.py`
+   (**327** removed; only `3-50`'s genuine `3-50-10` enclave hole remains).
 4. **OCR + visual verification across 5 concurrent sheet workers.** Lot labels
    and acreages are read by local `glm-ocr` (`http://localhost:8000/v1/chat/completions`),
    then cross-checked against `tax_roll_2026.json` per sheet and visually
@@ -69,8 +71,8 @@ Exact dollar-for-dollar, penny-for-penny match against the PDF's printed
 | Final parcel features | **639** (0 duplicate `parcelid`s) |
 | Invalid / empty geometries | **0 / 0** |
 | Pairwise overlaps (> 1 m²) | **0** (`max = 0.00 m²`) |
-| Total area | **8,409.83 ac** (`95.51%` of 8,805.5 ac Index land; `92.61%` of 9,080.47 ac TIGER town) |
-| Containment | **100.0000%** (Index 2026) / **98.8969%** (TIGER 2024) |
+| Total area | **8,411.24 ac** (`95.52%` of 8,805.5 ac Index land; `92.63%` of 9,080.47 ac TIGER town) |
+| Containment | **100.0000%** (Index 2026) / **98.8971%** (TIGER 2024) |
 | Tax-roll linked parcels | **627 / 639** (all exact matches; 0 loose) |
 | Distinct tax-roll lots linked | **627 / 631 (99.37%)** |
 | Tax-roll accounts linked | **692 / 696 (99.43%)** |
@@ -86,7 +88,7 @@ Exact dollar-for-dollar, penny-for-penny match against the PDF's printed
 | Map 2 | 99 | 1,864.7 / 1,946.5 | 96 / 98 | 97 / 99 |
 | Map 3 | 158 | 1,887.8 / 1,978.9 | 151 / 152 | 160 / 161 |
 | Map 4 | 152 | 1,750.8 / 1,833.5 | 151 / 151 | 165 / 165 |
-| Map 5 | 96 | 1,365.6 / 1,424.9 | 96 / 96 | 134 / 134 |
+| Map 5 | 96 | 1,367.0 / 1,424.9 | 96 / 96 | 134 / 134 |
 
 ### Remaining unlinked tax-roll accounts (4 / 696)
 
@@ -108,6 +110,21 @@ Exact dollar-for-dollar, penny-for-penny match against the PDF's printed
 - `qa/belmont/georef_sheets_vs_tiger.png` — GeoPDF Index sheet polygons vs TIGER 2024
 - `qa/belmont/final_parcels_vs_tiger.png` — final 639 merged parcels vs TIGER 2024
 - Postgres table: **`acquire.belmont_me`** (639 rows, `EPSG:4326` `MultiPolygon`, GiST + attribute indexes)
+
+## Freshness & update audit (2026-12-27)
+
+- All 8 PDFs on `https://belmontme.org/taxinformation` match local `data/belmont/raw/`
+  byte-for-byte via SHA-256:
+  - `2026_RE_Tax_Commitment_-_Name.pdf` (269,410 B, `Last-Modified: Mon, 24 Aug 2026 13:45:47 GMT`, created `2026-08-04`)
+  - `2026_RE_Tax_Commitment_-_MapLot.pdf` (266,491 B, `Last-Modified: Mon, 24 Aug 2026 13:46:02 GMT`, created `2026-08-04`)
+  - `Index_2026.pdf` (1,330,854 B, `Last-Modified: Mon, 30 Nov 2026 16:30:30 GMT`, created `2026-11-30`)
+  - `Map_1_2026.pdf`..`Map_5_2026.pdf` (1,795,959–2,648,558 B, `Last-Modified: Mon, 30 Nov 2026 16:30:42–16:31:20 GMT`, created `2026-11-30`)
+- Probed 2027 URLs (`Index_2027.pdf`, `Map_1_2027.pdf`, `2027_RE_Tax_Commitment_-_Name.pdf`, `2027_RE_Tax_Commitment.pdf`) -> HTTP 404.
+- Checked `belmontme.org/revaluation` (2021 docs only), `/staffdirectory`, `/sitemap`,
+  `http://hamlinassociatesinc.com/` (Belmont not listed), `jeodonnell.com` (no Belmont),
+  ArcGIS Hub API & `gis.maine.gov` REST (no Belmont/Waldo parcel layer), and `www.jfryan.net` (DNS fail).
+  `maineassessment.com`, `nmgis.com`, and `maine.gov/dacf/.../Belmont.shtml` returned HTTP 403 (not bypassed).
+- Fixed interior-hole sliver guard in `clip_merge.py` (added compactness check `comp >= 0.15` for holes ≥ 2,000 m² containing no parcel), removing 2 elongated woods-trail cutouts inside `5-27` (3,470 m² `comp=0.0602` and 2,223 m² `comp=0.0639`; `5-27` `498.723 -> 500.131 ac`, `ST_NRings 3 -> 1`), re-ran `validate.py`, regenerated PathPatch hole-aware `qa/belmont/final_parcels_vs_tiger.png`, and reloaded `acquire.belmont_me` (`id integer primary key`).
 
 ## Running
 

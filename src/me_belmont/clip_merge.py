@@ -9,6 +9,7 @@ and write output/belmont/parcels.geojsonl + per-sheet GeoJSONLs.
 """
 from __future__ import annotations
 import json
+import math
 import os
 import sys
 import numpy as np
@@ -217,7 +218,8 @@ def run(clip_to_cousub: bool = False):
                     j != idx and hp.buffer(-0.5).intersects(all_u[j])
                     for j in u_tree.query(hp)
                 )
-                if has_parcel or hp.area >= 2000.0:
+                comp = (4.0 * math.pi * hp.area / (hp.length ** 2)) if hp.length > 0 else 0.0
+                if has_parcel or (hp.area >= 2000.0 and comp >= 0.15):
                     keep_h.append(h)
                 else:
                     holes_removed += 1
