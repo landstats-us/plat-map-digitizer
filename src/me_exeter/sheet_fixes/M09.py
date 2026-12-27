@@ -417,7 +417,18 @@ def build_verified():
                 bridged = bridged.difference(others)
             # Restore original unbuffered parts cleanly (avoid rounding shrinkage)
             merged = G.clean_polygonal(unary_union([bridged] + geoms))
-            out_polys = _poly_list(merged)
+            # Drop spurious creek-bridge pinch holes (< 500 m^2 and unoccupied by any other parcel)
+            out_polys = []
+            for p in _poly_list(merged):
+                kept_holes = []
+                for ring in p.interiors:
+                    hp = Polygon(ring)
+                    hole_m2 = _utm_acres(hp, tf) * 4046.8564224
+                    occ_m2 = 0.0 if others.is_empty else _utm_acres(hp.intersection(others), tf) * 4046.8564224
+                    if hole_m2 < 500.0 and occ_m2 < 1.0:
+                        continue
+                    kept_holes.append(ring.coords)
+                out_polys.append(Polygon(p.exterior.coords, kept_holes))
         else:
             out_polys = []
             for g in geoms:

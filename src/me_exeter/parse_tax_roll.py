@@ -203,12 +203,20 @@ def _parse_account_block(block: list, acct: int, page: int, start_y: float) -> d
     i = 0
     while i < len(remaining):
         ly, txt = remaining[i]
-        if i + 1 < len(remaining) and re.match(r"^\d{5}(?:[-\s]\d{4})?$", remaining[i + 1][1]):
-            parts = txt.split()
-            if parts and parts[-1].upper() in VALID_STATES:
-                merged.append((ly, f"{txt} {remaining[i + 1][1]}"))
-                i += 2
-                continue
+        if i + 1 < len(remaining):
+            nxt = remaining[i + 1][1]
+            if re.match(r"^\d{5}(?:[-\s]\d{4})?$", nxt):
+                parts = txt.split()
+                if parts and parts[-1].upper() in VALID_STATES:
+                    merged.append((ly, f"{txt} {nxt}"))
+                    i += 2
+                    continue
+            if re.match(r"^\d{4}$", nxt) and re.search(r"\s+[A-Za-z]{2}\s+\d{5}-$", txt):
+                parts = txt.split()
+                if len(parts) >= 2 and parts[-2].upper() in VALID_STATES:
+                    merged.append((ly, f"{txt}{nxt}"))
+                    i += 2
+                    continue
         merged.append((ly, txt))
         i += 1
     remaining = merged

@@ -66,27 +66,35 @@ cross-sheet `p/o` partials dissolved into MultiPolygons):
 | `M06` | 2.1237 | 1.0000 | 8.6 | 116 | 2,229.9 | 113 | 107 | 110 |
 | `M07` | 2.1437 | 1.0095 | 2.9 | 64 | 2,265.3 | 64 | 64 | 65 |
 | `M08` | 2.1242 | 1.0003 | 5.7 | 65 | 1,987.9 | 62 | 61 | 64 |
-| `M09` | 2.1417 | 1.0085 | 2.9 | 69 | 2,397.0 | 69 | 67 | 68 |
+| `M09` | 2.1417 | 1.0085 | 2.9 | 69 | 2,397.4 | 69 | 67 | 68 |
 | `M10` | 2.1235 | 1.0000 | 5.7 | 19 | 988.0 | 19 | 19 | 19 |
 | `M11` | 2.1247 | 1.0005 | 8.6 | 44 | 998.9 | 44 | 43 | 43 |
 | `M12` | 2.1290 | 1.0026 | 8.6 | 40 | 1,520.2 | 40 | 40 | 41 |
 | `M13` | 0.8497 | 1.0000 | 0.5 | 32 | 68.8 | 32 | 32 | 33 |
-| **Total** | — | — | **0.5–12.7** | **836** | **23,823.2** | **830 (99.3%)** | **818** | **845** |
+| **Total** | — | — | **0.5–12.7** | **836** | **23,823.5** | **830 (99.3%)** | **818** | **845** |
 
-## Final validation (`validate.py`)
+## Final validation (`validate.py` → `output/exeter/validation_report.json`)
 
 - **Parcels:** 836 (`Invalid/empty: 0`)
 - **Overlaps (> 1 m²):** **0** (`max = 0.00 m²`, post-rounding WGS84 subtraction pass)
+- **Interior holes:** **4** total, **0 unoccupied** (all 4 are real occupied parcel cutouts: `11-11-3` in `11-11-2`, `9-38-1` in `9-38`, `9-37` in `12-13`, `9-3-1` in `12-15-1`; see `qa/exeter/holes_qa.png`)
 - **Containment (TIGER Exeter):** **99.7874%**
-- **Total digitized area:** **23,823.18 ac / 24,695.35 ac** (**96.47%** of town;
-  roads and streams excluded)
+- **Total digitized area:** **23,823.52 ac / 24,679.79 ac ALAND** (**96.53%**; **96.47%** of 24,695.35 ac town; roads and streams excluded)
 - **With lot label:** 830 / 836 (99.3%)
 - **With taxacres:** 818 / 836 (97.8%)
 - **2026 commitment linkage:** 818 / 836 parcels, **843 / 846** map/lot accounts
   (`+ 2` recovered `no_ml` = **845 accounts**), **`$100,947,792 / $105,078,452`
   (96.07% total; 99.92% excluding `$4,048,000` in town-wide CMP/Emera utility lines)**
+- **Roll parsing completeness:** 850/850 accounts reconciled to the cent (`0` page mismatches, `0` missing city/state/ZIP)
 - **Geodesic `calcacres / taxacres` (`n = 818`):** median **`0.968`**, p10
   `0.825`, p90 `1.140`, **91.1% within ±25%**
+
+## 2026-12-27 update check & QA fixes
+
+- **Remote freshness verified:** All 15 local PDFs (`Exeter_Map_Index_2026.pdf`, `Exeter_Map_1..13_2026.pdf`, `2026_Tax_Commitment_Book.pdf`) matched the official town website (`townofexetermaine.com/services/documents/index.php`) byte-for-byte in size and SHA-256; no 2027 maps or commitment book exist (`404`). Map PDFs were last modified `2026-04-08` (internal `creationDate` `2026-02-27`), and the 2026 Commitment Book was last modified `2026-09-25` (`creationDate` `2026-09-25`). Checked Maine portals (`maineassessment.com`, `hamlinassociatesinc.com`, `nmgis.com`, `jeodonnell.com`, `wemapit.com`, Maine GeoLibrary / ArcGIS Hub) with no newer Exeter parcel data.
+- **ZIP+4 line-wrap fix (`parse_tax_roll.py`):** Merged 4-digit ZIP+4 suffixes following a trailing hyphen across lines (`PHIPPSBURG ME 04562-` + `4023`), fixing account `88` (`9-9-1`, `MABBETT, MARY ANN`, `15 SUNNY VIEW LN`, `PHIPPSBURG ME 04562-4023`, situs `EXETER ROAD`).
+- **M09 interior-hole sliver guard (`sheet_fixes/M09.py`):** Stripped unoccupied pinch holes `< 500 m²` left by creek bridging along meandering `TAXSTRM` bends, removing all 16 spurious holes (`9-8`: 6, `9-21-1`: 5, `9-20`: 4, `9-12`: 1; `+0.34 ac`).
+- **Validation & PathPatch QA (`validate.py`, `clip_merge.py`):** Upgraded `qa/exeter/georef_overview.png` to hole-aware `matplotlib.patches.PathPatch`, added `qa/exeter/holes_qa.png`, and added `output/exeter/validation_report.json` with interior-hole occupancy and `ALAND` coverage metrics. Reloaded `acquire.exeter_me` (`836` rows, `id integer primary key`).
 
 ## Key decisions & remaining gaps
 

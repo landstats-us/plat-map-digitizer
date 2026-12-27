@@ -83,31 +83,44 @@ def _pick_primary(recs: list[dict]):
     return ranked[0], ranked[1:]
 
 
+def _poly_to_pathpatch(poly: Polygon, **kwargs):
+    from matplotlib.path import Path
+    from matplotlib.patches import PathPatch
+    verts = []
+    codes = []
+    for ring in [poly.exterior] + list(poly.interiors):
+        coords = list(ring.coords)
+        if len(coords) < 4:
+            continue
+        verts.extend(coords)
+        codes.append(Path.MOVETO)
+        codes.extend([Path.LINETO] * (len(coords) - 2))
+        codes.append(Path.CLOSEPOLY)
+    return PathPatch(Path(verts, codes), **kwargs)
+
+
 def _render_overview(features: list[dict], town_bdy, roads):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
     minx, miny, maxx, maxy = town_bdy.bounds
     pad = 400.0
-    minx -= pad; miny -= pad; maxx += pad; maxy += pad
-    cell = 7.0
-    W = int(math.ceil((maxx - minx) / cell)) + 1
-    H = int(math.ceil((maxy - miny) / cell)) + 1
-    canvas = np.full((H, W, 3), 248, dtype=np.uint8)
-
-    def _px(x, y):
-        return (int(round((x - minx) / cell)), int(round((maxy - y) / cell)))
+    fig, ax = plt.subplots(figsize=(10, 10), dpi=160)
+    ax.set_facecolor("#f8f8f8")
 
     for r in roads:
         for ls in (r.geoms if hasattr(r, "geoms") else [r]):
             if isinstance(ls, LineString):
-                pts = np.array([_px(x, y) for x, y in ls.coords], dtype=np.int32)
-                cv2.polylines(canvas, [pts], False, (195, 195, 195), 1)
+                xs, ys = ls.xy
+                ax.plot(xs, ys, color="#c3c3c3", linewidth=0.5, zorder=1)
 
     palette = [
-        (170, 215, 170), (225, 190, 155), (185, 180, 225), (160, 215, 225),
-        (225, 215, 155), (215, 170, 215), (165, 225, 195), (225, 175, 175),
-        (195, 215, 165), (215, 195, 185), (175, 195, 225), (215, 185, 165),
-        (90, 120, 235),
+        "#aad7aa", "#9bbee1", "#e1b4b9", "#e1d7a0",
+        "#9bd7e1", "#d7aad7", "#c3e1a5", "#afafe1",
+        "#a5d7c3", "#b9c3d7", "#e1c3af", "#a5b9d7",
+        "#eb785a",
     ]
-    overlay = canvas.copy()
     by_sheet_pts = defaultdict(list)
     for ft in features:
         g = G.to_work(shape(ft["geometry"]))
@@ -116,26 +129,37 @@ def _render_overview(features: list[dict], town_bdy, roads):
         col = palette[idx % len(palette)]
         for poly in (g.geoms if hasattr(g, "geoms") else [g]):
             if isinstance(poly, Polygon):
-                pts = np.array([_px(x, y) for x, y in poly.exterior.coords], dtype=np.int32)
-                cv2.fillPoly(overlay, [pts], col)
-                cv2.polylines(canvas, [pts], True, (80, 80, 80), 1)
+                patch = _poly_to_pathpatch(
+                    poly, facecolor=col, edgecolor="#505050",
+                    linewidth=0.35, alpha=0.55, zorder=2,
+                )
+                ax.add_patch(patch)
                 c = poly.centroid
                 by_sheet_pts[s].append((c.x, c.y))
 
-    blended = cv2.addWeighted(overlay, 0.35, canvas, 0.65, 0)
     for s, pts in by_sheet_pts.items():
-        mx, my = _px(sum(x for x, _ in pts) / len(pts), sum(y for _, y in pts) / len(pts))
-        cv2.putText(blended, s, (mx - 14, my + 5), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 0, 180) if s == "M13" else (20, 20, 20), 2, cv2.LINE_AA)
+        mx = sum(x for x, _ in pts) / len(pts)
+        my = sum(y for _, y in pts) / len(pts)
+        ax.text(
+            mx, my, s, ha="center", va="center", fontsize=8.5, fontweight="bold",
+            color="#b40000" if s == "M13" else "#141414", zorder=5,
+        )
 
     b_g = town_bdy.boundary
     for ls in (b_g.geoms if hasattr(b_g, "geoms") else [b_g]):
         if isinstance(ls, LineString):
-            pts = np.array([_px(x, y) for x, y in ls.coords], dtype=np.int32)
-            cv2.polylines(blended, [pts], False, (0, 0, 220), 2)
+            xs, ys = ls.xy
+            ax.plot(xs, ys, color="#dc0000", linewidth=1.4, zorder=4)
 
+    ax.set_xlim(minx - pad, maxx + pad)
+    ax.set_ylim(miny - pad, maxy + pad)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.set_title(f"Exeter, ME — {len(features)} Digitized Parcels (PathPatch hole-aware)", fontsize=11, pad=6)
     out_png = os.path.join(C.QA_DIR, "georef_overview.png")
-    cv2.imwrite(out_png, blended)
-    print(f"Saved {out_png} ({W}x{H})")
+    fig.savefig(out_png, bbox_inches="tight", pad_inches=0.08, dpi=160)
+    plt.close(fig)
+    print(f"Saved {out_png} (PathPatch hole-aware)")
 
 
 def main():
