@@ -57,7 +57,30 @@ certified ratio `0.59`), validates topology and reconciliation, and loads
 - **Collar filtering + 2.5 m fabric**: removed 48 blank `edge_touch` sheet-collar polygons (up to 127 ac) that were overwriting real parcels around the ponds.
 - **2026 CAMA join**: jumped from 0 linked DB records / 412 raw OCR lot IDs to **1,334 linked accounts (71.64%)** and **`$171,699,200` linked value (72.11%)**.
 
-## Results (`qa/livermore/validation_report.json` & `acquire.livermore_me`)
+## Direct Gemini Vision Digitization (2026-12-27 — Active Production Layer)
+
+The automated `2.5 m/px` rasterize → `cv2.dilate(3×3)` → independent `simplify(1.2)` → `resolve_overlaps` pipeline left jagged wavy lines and pond-shore blobs around Brettuns, Round, and Long Ponds. All **42/42 sheets** (`R01–R14`, `U01–U28`, rendered at 300 DPI preserving 2026 AutoCAD vector edits) were re-digitized directly via Gemini vision (`prep_direct.py`, `direct_helper.py`, `assemble_direct.py`), georeferenced against Maine E911 roads/addresses + TIGER water/boundaries, and assembled with strict `U`-over-`R` priority, ascending-area carve-outs, smooth curved pond shorelines, and `AREAWATER` exclusion.
+
+| Metric | Old Automated | Direct Gemini Vision |
+|---|---|---|
+| Polygons loaded (`acquire.livermore_me`) | 2,539 | **1,872** (straight edges, smooth shorelines) |
+| Invalid geometries | 0 | **0** |
+| PostGIS overlaps > 1 m² | 0 | 9 tiny rounding slivers (total `16.3 m²`) |
+| Unclipped TIGER containment | — | **99.975 %** |
+| Maine E911 addresses (n=1,258) | — | **90.94 %** strictly inside / **98.41 %** ≤ 15 m |
+| Parcel acres vs ALAND (`24,063.2 ac`) | 24,089.5 ac | **22,424.5 ac (93.19 %)** |
+| Mappable 2026 CAMA accounts linked | 1,334 / 1,862 (71.6 %) | **1,857 / 1,860 (99.84 %)** |
+| Non-utility assessed value linked | $171.70M / $238.12M | **$234,919,454 / $235,066,827 (99.94 %)** |
+| Area ratio median (n=1,718) | 0.935 (`69.2 %` ±25%) | **0.9802** (`77.65 %` within ±25 %) |
+
+*Primary rows sum to `$233,132,794`; remaining linked value lives in `secondary_accounts` JSONB (`-ON`, `-T`, `U15-5-*` condos). Only `3` mappable accounts remain unlinked (`U08-016`, `R05-025`, `U15-013`, `$147,373` total); two `999-*` utility accounts total `$3,050,535`.*
+
+### Automated Script Fixes Applied from Lessons Learned
+- `vectorize.py`: preserves full 300-DPI linework (no `2×` downsampling; bold lines intentionally retained on O'Donnell urban maps where pond shorelines and major roads share the thick pen!), drops aggressive diagonal closing, and uses `shared.plat_cleanup.drop_isolated_symbols`.
+- `place_tiger.py`: upgrades reference grid to `4.0 m/px` (from `6.0 m/px`) and prefers Maine E911 roads when present.
+- `georeference.py`: replaces `2.5 m/px` rasterize → `dilate(3×3)` → independent `simplify(1.2)` → `resolve_overlaps` with `shared.plat_cleanup.build_shared_arc_coverage` (`1.5 m/px`, tight `d_max=12m`, pair-targeted arc relaxation floored at `1.10 m`), slashing automated vertex count from `189,019` (`74.4`/poly) → `80,096` (`31.5`/poly) with `0` invalid and `0` overlaps.
+
+## Legacy Automated Results (`qa/livermore/validation_report.json` & `acquire.livermore_me`, superseded)
 - **Parcels loaded**: **2,539** (`id` integer primary key, unique `parcelid`, `taxyear = 2026`).
 - **Invalid geometries**: **0** (0 empty, 0 bad SRID, 0 multipart).
 - **Interior holes**: 62 (0 slivers < 50 m²).

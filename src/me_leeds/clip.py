@@ -16,7 +16,8 @@ Key upgrades over the legacy clip.py:
      smallest-area-first / difference pass after gap-fill vectorization!).
 """
 from __future__ import annotations
-import json, os
+import json, os, sys
+import argparse
 import numpy as np
 import cv2
 cv2.setNumThreads(1)
@@ -28,9 +29,12 @@ from scipy.ndimage import distance_transform_edt, find_objects
 import config as C
 import geo_utils as G
 import sheet_layout as L
+sys.path.insert(0, os.path.dirname(C.PKG_DIR))
+from shared.plat_cleanup import build_shared_arc_coverage
 
 MIN_PIECE_M2 = 200.0        # ~0.05 ac (keeps small Map 15 lakefront lots!)
-FILL_RES_M = 4.0            # raster resolution for gap-fill grow
+TOPO_RES_M = 1.5            # shared-arc Voronoi resolution (upgraded from 4.0 m/px!)
+TOPO_D_MAX_M = 15.0         # tight crack-sealing cap (replaces giant 260m Voronoi blobs!)
 M_PER_FT = C.M_PER_FT
 
 
@@ -38,7 +42,8 @@ def load_fit():
     return json.load(open(os.path.join(C.GEOREF_DIR, "fit.json")))
 
 
-def make_to_utm(sheet, fit):
+def make_to_utm(sheet, fit, work_dir=None):
+    work_dir = work_dir or C.WORK_DIR
     tr = fit["sheets"][sheet]
     R = np.asarray(tr["R"], float)
     center = np.asarray(tr["center_utm"], float)
@@ -52,7 +57,7 @@ def make_to_utm(sheet, fit):
         ly = (Hf * 0.5 - (a[:, 1] - oy)) * mpp
         return (R @ np.column_stack([lx, ly]).T).T + center
 
-    m = json.load(open(os.path.join(C.WORK_DIR, f"{sheet}.polys.json")))
+    m = json.load(open(os.path.join(work_dir, f"{sheet}.polys.json")))
     return to_utm, m
 
 
@@ -145,8 +150,8 @@ def _within_sheet_disjoint(items):
     return out
 
 
-def _load_sheet_polys(s, fit):
-    to_utm, m = make_to_utm(s, fit)
+def _load_sheet_polys(s, fit, work_dir=None):
+    to_utm, m = make_to_utm(s, fit, work_dir=work_dir)
     items = []
     for p in m["parcels"]:
         try:
@@ -167,9 +172,9 @@ def _load_sheet_polys(s, fit):
     return _within_sheet_disjoint(items)
 
 
-def assemble(fit, cell_by_num, land):
+def assemble(fit, cell_by_num, land, work_dir=None):
     # 1) Map 15 inset first — takes STRICT priority wherever it sits inside LAND!
-    m15_items = _load_sheet_polys("15", fit)
+    m15_items = _load_sheet_polys("15", fit, work_dir=work_dir)
     m15_parcels = []
     for g, props in m15_items:
         gc = _poly_only(g.intersection(land))
@@ -185,7 +190,7 @@ def assemble(fit, cell_by_num, land):
         cell = cell_by_num.get(s)
         if cell is None or cell.is_empty:
             continue
-        items = _load_sheet_polys(s, fit)
+        items = _load_sheet_polys(s, fit, work_dir=work_dir)
         cnt_s = 0
         for g, props in items:
             try:
@@ -234,7 +239,7 @@ def _enforce_zero_overlaps(parcels):
     return out
 
 
-def fill_gaps(parcels, land, max_grow_m=80.0, res=FILL_RES_M):
+def fill_gaps(parcels, land, max_grow_m=80.0, res=4.0):
     """Grow disjoint parcels within LAND up to max_grow_m to close road corridors,
     match-line seams, and tiny gaps — NEVER crossing water and NEVER swallowing
     large unvectorized regions (> 80 m from any drawn parcel)."""
@@ -356,7 +361,14 @@ def to_feature(p, pid):
 
 
 def main():
-    fit = load_fit()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--work-dir", default=C.WORK_DIR)
+    ap.add_argument("--out-dir", default=C.OUTPUT_DIR)
+    ap.add_argument("--fit-path", default=os.path.join(C.GEOREF_DIR, "fit.json"))
+    args = ap.parse_args()
+    os.makedirs(args.out_dir, exist_ok=True)
+
+    fit = json.load(open(args.fit_path))
     cousub = G.load_cousub_utm()
     water = G.load_water_utm()
     land = cousub.difference(water.buffer(0)) if not water.is_empty else cousub
@@ -368,35 +380,50 @@ def main():
     print(f"  {len(cell_by_num)} base sheet cells", flush=True)
 
     print("Assembling Map 15 inset + base sheets 1..14...", flush=True)
-    parcels = assemble(fit, cell_by_num, land)
-    print(f"  {len(parcels)} parcels before gap-fill", flush=True)
+    parcels = assemble(fit, cell_by_num, land, work_dir=args.work_dir)
+    print(f"  {len(parcels)} parcels before shared-arc topology cleanup", flush=True)
 
-    print("Gap-filling within LAND (max_grow=260m; water excluded)...", flush=True)
-    parcels = fill_gaps(parcels, land, max_grow_m=260.0)
-    print(f"  {len(parcels)} parcels after gap-fill", flush=True)
-
-    print("Enforcing 0 overlaps > 1 m^2...", flush=True)
-    parcels = _enforce_zero_overlaps(parcels)
-    print(f"  {len(parcels)} parcels final", flush=True)
+    # Replace legacy 4.0 m/px max_grow=260m Voronoi blobs + independent approxPolyDP
+    # with tight zero-leak 1.5 m/px shared-arc topology + straight-edge collapse!
+    print(f"Running shared-arc topology (res={TOPO_RES_M}m, d_max={TOPO_D_MAX_M}m; water excluded)...", flush=True)
+    items_topo = [
+        {
+            **{k: v for k, v in p.items() if k != "poly"},
+            "geom": p["poly"],
+            "priority": 0 if p["sheet"] == "15" else 1,
+            "is_urban": p["sheet"] == "15",
+        }
+        for p in parcels
+    ]
+    cleaned, stats = build_shared_arc_coverage(
+        items_topo,
+        land_utm=land,
+        water_utm=None,
+        res_m=TOPO_RES_M,
+        d_max_m=TOPO_D_MAX_M,
+        base_tol_m=2.2,
+        urban_tol_m=1.15,
+        straight_tol_m=2.8,
+        straight_frac=0.015,
+        min_area_m2=150.0,
+    )
+    print(f"  topology stats: {stats}", flush=True)
+    parcels = [{**{k: v for k, v in r.items() if k not in ("geom", "priority", "is_urban")}, "poly": r["geom"]} for r in cleaned]
 
     # Sort deterministically by (int(sheet), centroid y desc, x asc)
     parcels.sort(key=lambda p: (int(p["sheet"]), -p["poly"].centroid.y, p["poly"].centroid.x))
     feats = [to_feature(p, i + 1) for i, p in enumerate(parcels)]
-    G.write_geojsonl(feats, os.path.join(C.OUTPUT_DIR, "parcels.geojsonl"))
-    G.write_geojsonl(feats, os.path.join(C.OUTPUT_DIR, "parcels_raw.geojsonl"))
-    # Clear stale per-sheet files before writing
-    for fn in os.listdir(C.OUTPUT_DIR):
-        if fn.startswith("parcels_") and fn.endswith(".geojsonl") and fn not in ("parcels_raw.geojsonl", "parcels_view.geojsonl", "parcels_joined.geojsonl"):
-            os.remove(os.path.join(C.OUTPUT_DIR, fn))
+    G.write_geojsonl(feats, os.path.join(args.out_dir, "parcels.geojsonl"))
+    G.write_geojsonl(feats, os.path.join(args.out_dir, "parcels_raw.geojsonl"))
     by_sheet = {}
     for f in feats:
         by_sheet.setdefault(f["properties"]["sheet"], []).append(f)
     for s, fs in by_sheet.items():
-        G.write_geojsonl(fs, os.path.join(C.OUTPUT_DIR, f"parcels_{s}.geojsonl"))
-    json.dump({"n_parcels": len(parcels), "n_cells": len(cell_by_num),
+        G.write_geojsonl(fs, os.path.join(args.out_dir, f"parcels_{s}.geojsonl"))
+    json.dump({"n_parcels": len(parcels), "n_cells": len(cell_by_num), "topology": stats,
                "by_sheet": {s: len(by_sheet[s]) for s in sorted(by_sheet, key=int)}},
-              open(os.path.join(C.GEOREF_DIR, "placed.json"), "w"), indent=2)
-    print(f"Wrote output/leeds/parcels.geojsonl ({len(feats)}) + {len(by_sheet)} per-sheet files", flush=True)
+              open(os.path.join(args.out_dir, "placed.json"), "w"), indent=2)
+    print(f"Wrote {args.out_dir}/parcels.geojsonl ({len(feats)}) + {len(by_sheet)} per-sheet files", flush=True)
     print("By sheet:", {s: len(by_sheet[s]) for s in sorted(by_sheet, key=int)}, flush=True)
 
 

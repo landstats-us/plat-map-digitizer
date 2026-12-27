@@ -13,8 +13,10 @@ Key 2026 upgrades:
   * Planar partition (0 overlaps > 1 m^2) + set_precision(1e-7) + make_valid (0 invalid).
 """
 from __future__ import annotations
+import argparse
 import json
 import os
+import sys
 import numpy as np
 import cv2
 from scipy import ndimage
@@ -24,17 +26,14 @@ from shapely.strtree import STRtree
 from shapely.validation import make_valid
 import config as C
 import geo_utils as G
+sys.path.insert(0, os.path.dirname(C.PKG_DIR))
+from shared.plat_cleanup import build_shared_arc_coverage
 
-RES = 2.5                 # m/px (sharper small village/lakefront lots)
+RES = 1.5                 # m/px shared-arc topology grid (replaces 2.5 m/px dilate+revectorize!)
+D_MAX_M = 12.0            # tight crack-sealing distance (never smears blobs across ponds!)
 PAD = 60.0                # m pad around the cousub bbox
 MIN_PARCEL_M2 = 160.0     # drop fabric fragments below ~0.04 ac
-SIMPLIFY_M = 1.2          # polygon simplify tolerance (m)
 MAX_SEED_ACRES = 350.0    # largest real Livermore CAMA lot is 309 ac (R04-011)
-URBAN_FILL_DILATE_M = 12.0  # tight footprint around REAL non-collar U parcels
-SLIVER_SHORT_M_RURAL = 14.0
-SLIVER_SHORT_M_URBAN = 9.0
-SLIVER_ASPECT_SHORT_M = 25.0
-SLIVER_ASPECT = 8.0
 
 
 def rot(td):
@@ -91,7 +90,8 @@ def _is_collar(sheet: str, kind: str, p: dict, cama_ac: dict) -> bool:
     return False
 
 
-def load_placed(placement):
+def load_placed(placement, work_dir=None):
+    work_dir = work_dir or C.WORK_DIR
     cama_ac = _load_cama_acres()
     parcels = []
     sheets = list(placement["sheets"].keys())
@@ -99,7 +99,7 @@ def load_placed(placement):
     n_collar = 0
     for s in sheets:
         pl = placement["sheets"][s]
-        m = json.load(open(os.path.join(C.WORK_DIR, f"{s}.polys.json")))
+        m = json.load(open(os.path.join(work_dir, f"{s}.polys.json")))
         H = m["face_wh"][1]
         ftpx = m["ft_per_px"]
         fn = sheet_world_fn(pl)
@@ -190,81 +190,53 @@ def _paint_parcels(idxs, parcels, vor, cou_mask, topx, GH, GW):
     return label
 
 
-def build():
-    placement = json.load(open(os.path.join(C.GEOREF_DIR, "placement.json")))
+def build(work_dir=None, out_dir=None, placement_path=None):
+    work_dir = work_dir or C.WORK_DIR
+    out_dir = out_dir or C.OUTPUT_DIR
+    placement_path = placement_path or os.path.join(C.GEOREF_DIR, "placement.json")
+    os.makedirs(out_dir, exist_ok=True)
+
+    placement = json.load(open(placement_path))
     cou = G.load_cousub_utm()
     if not cou.is_valid:
         cou = cou.buffer(0)
     water = G.load_water_utm()
-    b = cou.bounds
-    gx0, gy0, gx1, gy1 = b[0] - PAD, b[1] - PAD, b[2] + PAD, b[3] + PAD
-    GW = int((gx1 - gx0) / RES) + 1
-    GH = int((gy1 - gy0) / RES) + 1
-    grid = {"gx0": gx0, "gy1": gy1, "GW": GW, "GH": GH}
-    topx = _topx_fn(grid)
-    print(f"  grid {GW}x{GH} @ {RES} m  ({GW * GH / 1e6:.1f} Mpx)")
 
-    cou_mask = np.zeros((GH, GW), np.uint8)
-    _rasterize(cou, topx, 1, cou_mask)
-    water_mask = np.zeros((GH, GW), np.uint8)
-    if not water.is_empty:
-        _rasterize(water, topx, 1, water_mask)
-    land_mask = (cou_mask > 0) & (water_mask == 0)
-
-    parcels, sheets = load_placed(placement)
-    kinds = {s: placement["sheets"][s].get("kind", "rural") for s in sheets}
-    R_parc = [gi for gi, p in enumerate(parcels) if p["kind"] == "rural"]
-    U_parc = [gi for gi, p in enumerate(parcels) if p["kind"] == "urban"]
+    parcels, sheets = load_placed(placement, work_dir=work_dir)
+    R_parc = [p for p in parcels if p["kind"] == "rural"]
+    U_parc = [p for p in parcels if p["kind"] == "urban"]
     print(f"  {len(parcels)} placed real parcels  ({len(R_parc)} rural, {len(U_parc)} urban)")
 
-    # ---- rural fabric ----
-    R_centres = [(si + 1, placement["sheets"][s]["center_utm"]) for si, s in enumerate(sheets) if kinds[s] == "rural"]
-    vor = _voronoi(R_centres, GH, GW, grid)
-    label = _paint_parcels(R_parc, parcels, vor, cou_mask, topx, GH, GW)
-    label[water_mask > 0] = 0
-    label[cou_mask == 0] = 0
-    empty = land_mask & (label == 0)
-    if empty.any():
-        _, (yi, xi) = ndimage.distance_transform_edt(label == 0, return_indices=True)
-        grown = label[yi, xi]
-        label[empty] = grown[empty]
-    label[water_mask > 0] = 0
-    label[cou_mask == 0] = 0
-
-    # ---- urban overlay (tight footprints around REAL non-collar U parcels!) ----
-    if U_parc:
-        U_centres = [(si + 1, placement["sheets"][s]["center_utm"]) for si, s in enumerate(sheets) if kinds[s] == "urban"]
-        uvor = _voronoi(U_centres, GH, GW, grid)
-        ulabel = _paint_parcels(U_parc, parcels, uvor, cou_mask, topx, GH, GW)
-        ulabel[water_mask > 0] = 0
-        ulabel[cou_mask == 0] = 0
-        d = max(1, int(round(URBAN_FILL_DILATE_M / RES)))
-        foot = cv2.dilate((ulabel > 0).astype(np.uint8), np.ones((2 * d + 1, 2 * d + 1), np.uint8))
-        # Do NOT blindly fill giant pond-spanning holes inside foot; only fill small internal road gaps
-        foot = foot & land_mask
-        ufill = ulabel.copy()
-        need = (foot > 0) & (ufill == 0)
-        if need.any() and (ufill > 0).any():
-            # Grow only up to URBAN_FILL_DILATE_M into road gaps (don't swallow adjacent rural lots!)
-            dist_u, (yi, xi) = ndimage.distance_transform_edt(ufill == 0, return_indices=True)
-            near = need & (dist_u * RES <= URBAN_FILL_DILATE_M * 1.1)
-            ug = ufill[yi, xi]
-            ufill[near] = ug[near]
-        # Composite: ONLY replace R where ufill > 0 (never create empty holes!)
-        mask_u = (ufill > 0) & land_mask
-        label[mask_u] = ufill[mask_u]
-        print(f"  urban overlay: replaced {int(mask_u.sum()) * RES * RES / 4046.86:.0f} ac")
-
-    feats = revectorize(label, parcels, grid)
-    print(f"  re-vectorised -> {len(feats)} fabric polygons")
-    kept = resolve_overlaps(feats)
-    print(f"  partitioned -> {len(kept)} disjoint parcels")
-    kept = dissolve_slivers(kept)
-    print(f"  after sliver merge -> {len(kept)} parcels")
+    # Replace legacy 2.5 m/px rasterize -> cv2.dilate(3x3) -> independent simplify(1.2)
+    # -> resolve_overlaps (which caused jagged wavy borders & Brettuns/Round Pond blobs!)
+    # with tight 1.5 m/px shared-arc topology + straight-edge collapse!
+    items_topo = [
+        {
+            **{k: v for k, v in p.items() if k != "poly"},
+            "geom": p["poly"],
+            "priority": 0 if p["kind"] == "urban" else 1,
+            "is_urban": p["kind"] == "urban",
+        }
+        for p in parcels
+    ]
+    kept, stats = build_shared_arc_coverage(
+        items_topo,
+        land_utm=cou,
+        water_utm=water if not water.is_empty else None,
+        res_m=RES,
+        d_max_m=D_MAX_M,
+        base_tol_m=2.2,
+        urban_tol_m=1.15,
+        straight_tol_m=2.8,
+        straight_frac=0.015,
+        min_area_m2=MIN_PARCEL_M2,
+        min_hole_m2=50.0,
+    )
+    print(f"  shared-arc topology: {stats}")
 
     out = []
-    for p in sorted(kept, key=lambda z: -z["poly"].area):
-        g = p["poly"].intersection(cou)
+    for p in sorted(kept, key=lambda z: -z["geom"].area):
+        g = p["geom"]
         for gg in (g.geoms if g.geom_type in ("MultiPolygon", "GeometryCollection") else [g]):
             if gg.geom_type != "Polygon" or gg.area < MIN_PARCEL_M2:
                 continue
@@ -280,18 +252,6 @@ def build():
             for gp in (geo.geoms if geo.geom_type in ("MultiPolygon", "GeometryCollection") else [geo]):
                 if getattr(gp, "geom_type", "") != "Polygon" or gp.is_empty or gp.area <= 0:
                     continue
-                if gp.interiors:
-                    keep_holes = []
-                    for hr in gp.interiors:
-                        try:
-                            if G.geodesic_area_m2(Polygon(hr)) >= 50.0:
-                                keep_holes.append(hr.coords)
-                        except Exception:
-                            pass
-                    if len(keep_holes) != len(gp.interiors):
-                        gp = make_valid(Polygon(gp.exterior.coords, keep_holes))
-                        if gp.geom_type != "Polygon":
-                            continue
                 if G.geodesic_area_m2(gp) < MIN_PARCEL_M2:
                     continue
                 out.append({"type": "Feature", "properties": {
@@ -304,19 +264,19 @@ def build():
                     "area_acres_scale": round(p["area_acres_scale"], 3),
                     "edge_touch": bool(p["edge_touch"])}, "geometry": mapping(gp)})
 
-    G.write_geojsonl(out, os.path.join(C.OUTPUT_DIR, "parcels.geojsonl"))
-    G.write_geojsonl(out, os.path.join(C.OUTPUT_DIR, "parcels_raw.geojsonl"))
+    G.write_geojsonl(out, os.path.join(out_dir, "parcels.geojsonl"))
+    G.write_geojsonl(out, os.path.join(out_dir, "parcels_raw.geojsonl"))
     by_sheet = {}
     for f in out:
         by_sheet.setdefault(f["properties"]["sheet"], []).append(f)
     for s, fs in by_sheet.items():
-        G.write_geojsonl(fs, os.path.join(C.OUTPUT_DIR, f"parcels_{s}.geojsonl"))
+        G.write_geojsonl(fs, os.path.join(out_dir, f"parcels_{s}.geojsonl"))
     json.dump({
-        "theta_deg": placement["theta_deg"], "res_m": RES, "n_placed": len(parcels),
-        "n_rural": len(R_parc), "n_urban": len(U_parc),
-        "n_fabric": len(feats), "n_parcels": len(out),
-    }, open(os.path.join(C.GEOREF_DIR, "transforms.json"), "w"), indent=1)
-    print(f"Wrote output/livermore/parcels.geojsonl ({len(out)} parcels)")
+        "theta_deg": placement.get("theta_deg"), "res_m": RES, "d_max_m": D_MAX_M,
+        "n_placed": len(parcels), "n_rural": len(R_parc), "n_urban": len(U_parc),
+        "n_parcels": len(out), "topology": stats,
+    }, open(os.path.join(out_dir, "transforms.json"), "w"), indent=1)
+    print(f"Wrote {out_dir}/parcels.geojsonl ({len(out)} parcels)")
     return out
 
 
@@ -468,7 +428,12 @@ def resolve_overlaps(feats, min_area_m2=MIN_PARCEL_M2):
 
 
 def main():
-    build()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--work-dir", default=C.WORK_DIR)
+    ap.add_argument("--out-dir", default=C.OUTPUT_DIR)
+    ap.add_argument("--placement", default=os.path.join(C.GEOREF_DIR, "placement.json"))
+    args = ap.parse_args()
+    build(work_dir=args.work_dir, out_dir=args.out_dir, placement_path=args.placement)
 
 
 if __name__ == "__main__":

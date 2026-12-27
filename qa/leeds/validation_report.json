@@ -1,155 +1,91 @@
 {
-  "source": {
-    "maps_url": "https://townofleeds.com/tax-information/",
-    "maps_vintage": "2026-08-17 (uploaded 2026-09-29, 15 sheets; Map 15 is 1\"=200' inset of Map 12)",
-    "tax_roll_url": "https://townofleeds.com/wp-content/uploads/2026/09/2027-Commitment-book.pdf",
-    "tax_roll_vintage": "2027 Real Estate Tax Commitment Book (08/20/2026, mil rate 12.700)"
-  },
-  "validity": {
-    "n_parcels": 3224,
-    "invalid_geoms": 0,
-    "multipart": 0,
-    "with_parcelid": 1293,
-    "unique_parcelids": 1120,
-    "duplicate_parcelids": 139,
-    "duplicate_parcelids_sample": [
-      [
-        "1-20",
-        5
-      ],
-      [
-        "4-10",
-        5
-      ],
-      [
-        "1-10",
-        4
-      ],
-      [
-        "4-11",
-        4
-      ],
-      [
-        "7-4",
-        4
-      ],
-      [
-        "11-17",
-        4
-      ],
-      [
-        "11-4",
-        4
-      ],
-      [
-        "13-50",
-        4
-      ],
-      [
-        "1-37",
-        3
-      ],
-      [
-        "1-50",
-        3
-      ],
-      [
-        "5-15",
-        3
-      ],
-      [
-        "6-2",
-        3
-      ],
-      [
-        "6-11",
-        3
-      ],
-      [
-        "7-20",
-        3
-      ],
-      [
-        "8-11",
-        3
-      ]
-    ],
-    "by_sheet": {
-      "M01": 337,
-      "M02": 161,
-      "M03": 156,
-      "M04": 330,
-      "M05": 139,
-      "M06": 255,
-      "M07": 170,
-      "M08": 328,
-      "M09": 256,
-      "M10": 49,
-      "M11": 278,
-      "M12": 310,
-      "M13": 271,
-      "M14": 85,
-      "M15": 99
-    }
-  },
-  "overlaps": {
-    "overlapping_pairs_gt_1m2": 0,
-    "overlap_m2": 0.0,
-    "overlap_acres": 0.0,
-    "max_overlap_m2": 0.0
-  },
-  "containment_coverage": {
-    "n_features": 3224,
-    "area_method": "geodesic (GRS80 ellipsoid)",
-    "containment_pct_inside_cousub": 100.0,
-    "parcels_mostly_outside": 0,
-    "acres_sum_geodesic": 23492.9,
-    "acres_vs_aland_pct": 91.65,
-    "coverage_pct_of_land": 91.65,
-    "coverage_pct_of_cousub": 84.56,
-    "cousub_geodesic_acres": 27783.8,
-    "land_ALAND_acres": 25634.2,
-    "water_AWATER_acres": 2149.6,
-    "digitized_in_town_acres": 23478.9
-  },
-  "tax_roll_link": {
-    "tax_year": 2027,
-    "mil_rate": 12.7,
-    "commitment_date": "08/20/2026",
-    "roll_reconciliation_exact": true,
-    "roll_total_accounts": 1703,
-    "roll_mappable_accounts": 1700,
-    "roll_unique_base_parcelids": 1660,
-    "roll_total_value": 365690600,
-    "linked_accounts": 1019,
-    "linked_accounts_pct_of_mappable": 59.94,
-    "linked_accounts_pct_of_total": 59.84,
-    "linked_value": 180995600,
-    "linked_value_pct": 49.49,
-    "linked_polygons": 1159,
-    "match_types": {
-      "exact_partial": 128,
-      "exact": 907,
-      "unmatched": 2065,
-      "exact_p3_partial": 26,
-      "squashed_ocr": 2,
-      "exact_p3": 57,
-      "fuzzy_ocr_p3": 1,
-      "fuzzy_ocr_partial": 1,
-      "exact_p2_partial": 8,
-      "exact_p2": 19,
-      "cross_map_po": 1,
-      "cross_map_po_partial": 2,
-      "fuzzy_ocr": 1,
-      "exact_p3r": 6
-    }
-  },
-  "georef": {
-    "method": "tiger_in_town_chamfer_grid_plus_map15_inset",
-    "median_chamfer_m": 30.7,
-    "mean_chamfer_m": 33.7,
-    "mean_hit_30m_pct": 70.7,
-    "theta_deg": 0.0,
-    "scale_ft_per_in": 507.0
+  "method": "direct_gemini_vision",
+  "sheets_loaded": 15,
+  "sheets_missing": [],
+  "features": 1668,
+  "invalid": 0,
+  "parcel_acres": 23284.36,
+  "aland_acres": 25618.84,
+  "aland_pct": 90.89,
+  "unclipped_tiger_containment_pct": 99.684,
+  "e911_total": 1107,
+  "e911_inside_pct": 88.44,
+  "e911_within_15m_pct": 98.1,
+  "area_ratio_n": 1607,
+  "area_ratio_median": 0.9763,
+  "area_ratio_within_25pct": 70.01,
+  "roll_reconciliation": {
+    "mappable_accounts": 1700,
+    "linked_accounts": 1691,
+    "linked_pct": 99.47,
+    "linked_value": 302321800,
+    "mappable_total_value": 302537300,
+    "linked_value_pct": 99.93,
+    "unlinked_count": 9,
+    "unlinked_sample": [
+      {
+        "acct": 1604,
+        "base": "5-1",
+        "ac": null,
+        "val": 120500,
+        "owner": "BLACK, KEITH; BLACK, MELISSA"
+      },
+      {
+        "acct": 1860,
+        "base": "1-58-C",
+        "ac": 2.5,
+        "val": 46000,
+        "owner": "BAUER, ROBERT A"
+      },
+      {
+        "acct": 363,
+        "base": "15-53",
+        "ac": 0.12,
+        "val": 43700,
+        "owner": "LAPTEWICZ, JAMES P; LAPTEWICZ, KATHRYN L"
+      },
+      {
+        "acct": 1050,
+        "base": "13-33",
+        "ac": 2.5,
+        "val": 3000,
+        "owner": "BRANDYWINE FARM"
+      },
+      {
+        "acct": 194,
+        "base": "5-24",
+        "ac": 2.0,
+        "val": 1800,
+        "owner": "BORNSTEIN, BRUCE"
+      },
+      {
+        "acct": 333,
+        "base": "6-6-A",
+        "ac": 5.0,
+        "val": 500,
+        "owner": "SWENGEL, THOMAS R"
+      },
+      {
+        "acct": 2069,
+        "base": "6-24A",
+        "ac": null,
+        "val": 0,
+        "owner": "LEEDS ROUTE 106 SOLAR LLC"
+      },
+      {
+        "acct": 984,
+        "base": "12-23-B",
+        "ac": 1.0,
+        "val": 0,
+        "owner": "NORTH LEEDS CHURCH,"
+      },
+      {
+        "acct": 2095,
+        "base": "8-51",
+        "ac": null,
+        "val": 0,
+        "owner": "WIEGMAN, JAN B S; WIEGMAN, VERONICA S"
+      }
+    ]
   }
 }

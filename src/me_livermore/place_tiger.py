@@ -22,13 +22,14 @@ import os
 import sys
 import numpy as np
 import cv2
+from pyproj import Transformer
 from shapely.geometry import shape
 from shapely.ops import unary_union
 import config as C
 import geo_utils as G
 import index_layout as IL
 
-REF_RES = 6.0     # m/px
+REF_RES = 4.0     # m/px (upgraded from 6.0 m/px for sharper urban/pond registration)
 PAD_M = 2000.0
 DT_CLIP = 80.0
 
@@ -39,6 +40,13 @@ def rot(td: float) -> np.ndarray:
 
 
 def load_roads_utm():
+    e911_path = os.path.join(C.REF_DIR, "e911_roads_livermore.geojson")
+    if os.path.exists(e911_path):
+        tf = Transformer.from_crs("EPSG:4326", "EPSG:26919", always_xy=True)
+        from shapely.ops import transform as shp_transform
+        d = json.load(open(e911_path))
+        geoms = [shp_transform(tf.transform, shape(f["geometry"])) for f in d["features"] if f.get("geometry")]
+        return unary_union(geoms)
     if not os.path.exists(C.ROADS_UTM):
         raise FileNotFoundError(f"Missing {C.ROADS_UTM}")
     d = json.load(open(C.ROADS_UTM))

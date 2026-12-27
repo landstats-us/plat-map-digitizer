@@ -1,114 +1,49 @@
 {
-  "validity": {
-    "invalid_geoms": 0,
-    "multipart": 0,
-    "total_interior_holes": 62,
-    "interior_hole_slivers_lt_50m2": 0,
-    "duplicate_parcelids": 0
-  },
-  "global_fit": {
-    "theta_deg": 8.5,
-    "res_m": 2.5,
-    "n_placed": 2741,
-    "n_rural": 1764,
-    "n_urban": 977,
-    "n_fabric": 2559,
-    "n_parcels": 2539
-  },
-  "area_reconciliation": {
-    "n": 845,
-    "median_ratio": 0.943,
-    "mean_ratio": 1.096,
-    "median_abs_pct_err": 9.0,
-    "within_10pct": 446,
-    "within_25pct": 626,
-    "pct_within_25": 74.1
-  },
-  "area_reconciliation_cama": {
-    "n": 1249,
-    "median_ratio": 0.935,
-    "mean_ratio": 1.23,
-    "median_abs_pct_err": 10.8,
-    "within_10pct": 605,
-    "within_25pct": 864,
-    "pct_within_25": 69.2
-  },
-  "overlaps": {
-    "overlapping_pairs_gt_1m2": 0,
-    "overlap_m2": 0.0,
-    "overlap_acres": 0.0,
-    "max_overlap_m2": 0.0
-  },
-  "georeferenced": {
-    "n_features": 2539,
-    "area_method": "geodesic (GRS80 ellipsoid)",
-    "containment_pct_inside_cousub": 100.0,
-    "parcels_mostly_outside": 0,
-    "acres_vs_aland_pct": 100.05,
-    "town_coverage_pct_of_cousub": 95.55,
-    "town_coverage_pct_of_land": 100.05,
-    "cousub_geodesic_acres": 25212.6,
-    "in_town_water_acres": 1135.7,
-    "land_acres": 24076.9,
-    "digitized_total_acres": 24089.5,
-    "digitized_in_town_acres": 24089.4
-  },
-  "boundary_match": {
-    "land_uncovered_acres": 4.6,
-    "land_uncovered_pct": 0.02,
-    "land_perimeter_within_5m_pct": 100.0,
-    "note": "water-adjacent perimeter excluded (parcels stop at water, not the line in it)"
-  },
-  "tax_roll_join": {
-    "total_parcels": 2539,
-    "unique_parcelids": 2539,
-    "tax_roll_accounts_total": 1862,
-    "tax_roll_accounts_non_utility": 1860,
-    "linked_primary_accounts": 1316,
-    "linked_secondary_on_accounts": 18,
-    "linked_total_accounts": 1334,
-    "linked_accounts_pct_of_total": 71.64,
-    "linked_primary_pct_of_non_utility": 70.75,
-    "linked_value_dollars": 171699200,
-    "total_roll_value_dollars": 238117362,
-    "linked_value_pct": 72.11,
-    "utility_999_unmapped_value": 3050535,
-    "by_match_type": {
-      "exact_lot": 1265,
-      "fuzzy_lot": 20,
-      "candidate_lot": 31
-    },
-    "median_area_ratio_linked": 0.935
-  },
-  "tax_roll_reconciliation": {
-    "tax_year": 2026,
-    "commitment_date": "2026-09-22",
-    "tax_rate": 0.02095,
-    "certified_ratio": 0.59,
-    "reconciliation": {
-      "summary_count": 1862,
-      "cards_fetched": 1862,
-      "cards_missing": 0,
-      "unique_keys": 1862,
-      "unique_trio_accounts": 1862,
-      "summary_land_value": 85315154,
-      "summary_building_value": 152802208,
-      "summary_total_value": 238117362,
-      "cards_land_value": 85315154,
-      "cards_building_value": 152802208,
-      "cards_total_value": 238117362,
-      "cards_exempt_value": 19228061,
-      "cards_net_taxable_value": 218889301,
-      "cards_committed_tax": 4585731.19,
-      "expected_tax_at_mill_rate": 4585730.86,
-      "diff_vs_summary_total": 0,
-      "diff_tax_vs_rate": 0.33,
-      "tax_rate_mismatches_gt_5c": 0,
-      "sample_mismatches": [],
-      "on_building_accounts": 23,
-      "utility_999_accounts": 2,
-      "tree_growth_accounts": 81,
-      "with_taxacres": 1862
-    }
+  "method": "direct_gemini_vision",
+  "sheets_loaded": 42,
+  "sheets_missing": [],
+  "features": 1872,
+  "invalid": 0,
+  "parcel_acres": 22424.53,
+  "aland_acres": 24063.17,
+  "aland_pct": 93.19,
+  "unclipped_tiger_containment_pct": 99.975,
+  "e911_total": 1258,
+  "e911_inside_pct": 90.94,
+  "e911_within_15m_pct": 98.41,
+  "area_ratio_n": 1718,
+  "area_ratio_median": 0.9802,
+  "area_ratio_within_25pct": 77.65,
+  "roll_reconciliation": {
+    "mappable_accounts": 1860,
+    "linked_accounts": 1857,
+    "linked_pct": 99.84,
+    "linked_value": 234919454,
+    "mappable_total_value": 235066827,
+    "linked_value_pct": 99.94,
+    "unlinked_count": 3,
+    "unlinked_sample": [
+      {
+        "acct": 632,
+        "key": "U08-016",
+        "ac": 0.18,
+        "val": 123098,
+        "owner": "HANSON ELSIE; C/O IVY ANTHONY"
+      },
+      {
+        "acct": 419,
+        "key": "R05-025",
+        "ac": 21.0,
+        "val": 17625,
+        "owner": "TIMBERLAKE SAMUEL"
+      },
+      {
+        "acct": 1675,
+        "key": "U15-013",
+        "ac": 0.0,
+        "val": 6650,
+        "owner": "MAINE"
+      }
+    ]
   }
 }

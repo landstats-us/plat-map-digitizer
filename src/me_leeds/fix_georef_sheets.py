@@ -37,41 +37,42 @@ def filter_tiger_in_town(tiger, pad_m=150.0):
     return out
 
 
-def refine_bounded(sh_data, tiger_in, prior_xy, g_sp=1.02, g_th=-0.1, search_xy=650, step_c=100):
+def refine_bounded(sh_data, tiger_in, prior_xy, g_sp=1.000, g_th=-0.5, search_xy=650, step_c=100):
     px0, py0 = float(prior_xy[0]), float(prior_xy[1])
     best = (999.0,)
-    # Coarse pass (fast)
-    for th in [-1.2, -0.4, 0.2, 0.8]:
-        for s in [0.99, 1.015, 1.04]:
+    # Coarse pass — widened theta [-3.2, +2.0] (M10 true rot is -2.06 deg!) and
+    # unbiased nominal scale prior 1.000 (M10 is 0.987, M14 is ~1.001, NOT 1.015!).
+    for th in [-3.0, -2.0, -1.0, 0.0, 1.0, 2.0]:
+        for s in [0.97, 0.99, 1.00, 1.015, 1.03]:
             for dx in range(-search_xy, search_xy + 1, step_c):
                 for dy in range(-search_xy, search_xy + 1, step_c):
-                    md, hr, n = GR._eval_sheet(sh_data, tiger_in, px0 + dx, py0 + dy, s, th, tier="coarse")
+                    md, hr, n, _ = GR._eval_sheet(sh_data, tiger_in, px0 + dx, py0 + dy, s, th, tier="coarse")
                     if n < 30:
                         continue
                     # gentle prior toward grid prediction & nominal scale/theta
-                    val = md + 2.0 * abs(th - g_th) + 120.0 * abs(s - g_sp) + 0.008 * np.hypot(dx, dy)
+                    val = md + 1.2 * abs(th - g_th) + 90.0 * abs(s - g_sp) + 0.008 * np.hypot(dx, dy)
                     if val < best[0]:
                         best = (val, md, px0 + dx, py0 + dy, s, th, hr, n)
     _, _, bcx, bcy, bs, bth, _, _ = best
     # Medium pass
     best = (999.0,)
     for th in np.arange(bth - 0.8, bth + 0.81, 0.4):
-        for s in np.arange(max(0.96, bs - 0.025), min(1.07, bs + 0.026), 0.012):
+        for s in np.arange(max(0.97, bs - 0.025), min(1.03, bs + 0.026), 0.01):
             for dx in range(-120, 121, 30):
                 for dy in range(-120, 121, 30):
-                    md, hr, n = GR._eval_sheet(sh_data, tiger_in, bcx + dx, bcy + dy, s, th, tier="mid")
-                    val = md + 2.0 * abs(th - g_th) + 120.0 * abs(s - g_sp)
+                    md, hr, n, _ = GR._eval_sheet(sh_data, tiger_in, bcx + dx, bcy + dy, s, th, tier="mid")
+                    val = md + 1.2 * abs(th - g_th) + 90.0 * abs(s - g_sp)
                     if val < best[0]:
                         best = (val, md, bcx + dx, bcy + dy, s, th, hr, n)
     _, _, bcx, bcy, bs, bth, _, _ = best
     # Fine pass (full TIGER points in town)
     best = (999.0,)
     for th in np.arange(bth - 0.4, bth + 0.41, 0.2):
-        for s in np.arange(bs - 0.01, bs + 0.011, 0.005):
+        for s in np.arange(max(0.97, bs - 0.01), min(1.03, bs + 0.011), 0.005):
             for dx in range(-30, 31, 10):
                 for dy in range(-30, 31, 10):
-                    md, hr, n = GR._eval_sheet(sh_data, tiger_in, bcx + dx, bcy + dy, s, th, tier="full")
-                    val = md + 1.5 * abs(th - g_th) + 100.0 * abs(s - g_sp)
+                    md, hr, n, _ = GR._eval_sheet(sh_data, tiger_in, bcx + dx, bcy + dy, s, th, tier="full")
+                    val = md + 1.0 * abs(th - g_th) + 80.0 * abs(s - g_sp)
                     if val < best[0]:
                         best = (val, md, bcx + dx, bcy + dy, s, th, hr, n)
     _, md, cx, cy, s, th, hr, n = best
@@ -122,13 +123,13 @@ def main():
     priors["7"] = [413600.0, 4903100.0]
 
     for s in ["1", "2", "3", "4", "5", "7", "10", "14"]:
-        transforms[s] = refine_bounded(sheets_data[s], tiger_in, priors[s], g_sp=1.015, g_th=-0.1, search_xy=650, step_c=130)
+        transforms[s] = refine_bounded(sheets_data[s], tiger_in, priors[s], g_sp=1.000, g_th=-0.5, search_xy=650, step_c=130)
 
     # Re-evaluate locked sheets against IN-TOWN TIGER for clean reporting
     for s in sorted(KEEP_LOCKED, key=int):
         tr = transforms[s]
-        md, hr, n = GR._eval_sheet(sheets_data[s], tiger_in, tr["center_utm"][0], tr["center_utm"][1],
-                                   tr["scale"], tr["theta_deg"], tier="full")
+        md, hr, n, _ = GR._eval_sheet(sheets_data[s], tiger_in, tr["center_utm"][0], tr["center_utm"][1],
+                                      tr["scale"], tr["theta_deg"], tier="full")
         tr["mean_d_m"] = round(md, 2)
         tr["hit_30m_pct"] = round(hr * 100, 1)
         tr["n_tiger_pts"] = int(n)

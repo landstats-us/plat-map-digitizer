@@ -74,7 +74,30 @@ with the **2027 Real Estate Tax Commitment Book** (dated `08/20/2026`, mil rate
    EPSG:4326 `MultiPolygon`, `geom` GiST and `parcelid` btree indexes, schema
    aligned with `acquire.etna_me`).
 
-## Final Results (`acquire.leeds_me`, `qa/leeds/validation_report.json`)
+## Direct Gemini Vision Digitization (2026-12-27 — Active Production Layer)
+
+The automated watershed + `max_grow=260m` pipeline split large parcels along thick Sewall zoning curves (`3,224` polygons vs `1,660` roll lots) and left rounded Voronoi blob gaps and misalignments (`M04`, `M03`, `M01`, `M14`, `M15`). All **15/15 sheets** were re-digitized directly at native `12200×10000` (400 DPI) resolution via Gemini vision (`prep_direct.py`, `direct_helper.py`, `assemble_direct.py`), georeferenced against Maine E911 roads/addresses + TIGER rail/water/boundaries, and assembled with strict `M15`-over-`M12` priority, ascending-area carve-outs, cross-sheet `P/O` continuation recovery (`P/O 7-6`, etc. at `priority=2` with `is_partial=true`), and `AREAWATER` exclusion.
+
+| Metric | Old Automated | Direct Gemini Vision |
+|---|---|---|
+| Polygons loaded (`acquire.leeds_me`) | 3,224 | **1,668** (`7.5` verts/poly, `p50=6`, `p90=13`) |
+| Invalid geometries | 0 | **0** |
+| PostGIS overlaps > 1 m² | 0 | 20 tiny rounding slivers (total `44.4 m²`, max `5.91 m²`) |
+| Unclipped TIGER containment | — | **99.684 %** |
+| Maine E911 addresses (n=1,107) | — | **88.44 %** strictly inside / **98.10 %** ≤ 15 m |
+| Parcel acres vs ALAND (`25,618.8 ac`) | 23,492.9 ac (91.7 %) | **23,284.4 ac (90.89 %)** |
+| Mappable FY27 accounts linked | 1,019 / 1,700 (59.94 %) | **1,691 / 1,700 (99.47 %)** |
+| Non-utility assessed value linked | $181.00M / $365.69M | **$302,321,800 / $302,537,300 (99.93 %)** |
+| Area ratio median (n=1,607) | — | **0.9763** (`70.01 %` within ±25 %) |
+
+*Primary rows sum to `$291,640,100`; `$10,681,700` lives in `secondary_accounts` JSONB (incl. `14-23-SOLAR`, Angel Cove Condos `10-13-*`, Riverbend RV `12-37-*`). Three unmapped utility accounts total `$63,153,300` (CMP, NECEC, Brookfield Hydro). Nine unlinked non-utility accounts total `$215,500`.*
+
+### Automated Script Fixes Applied from Lessons Learned
+- [`src/shared/plat_cleanup.py`](../shared/plat_cleanup.py): added full-res Sewall bold zoning-line detection (`strip_bold_zoning_lines`), `merge_watershed_across_band` (keeps bold lines sealed during watershed, then Union-Find merges basins split across the zoning band — zero crossing-angle leaks!), and `build_shared_arc_coverage` (1.5 m/px tight `d_max=15m` Euclidean Voronoi + pair-targeted arc relaxation floored at `1.10 m` with Chaikin smoothing — cuts Leeds V2 vertices to `22.9`/poly and eliminates `260 m` blobs).
+- `vectorize.py`: uses `merge_watershed_across_band` at 200 DPI effective (`4,145 → 3,221` pre-assembly, `2,546` post-clip) and fixes `CONTAINER` filter to require `enclosed_area >= 25%` of parent area (restored `+769 ac` on `M06` and `+3,244 ac` on `M10`).
+- `georeference.py` + `fix_georef_sheets.py`: prefers Maine E911 roads, strips bold zoning ink prior to chamfer matching, restricts TIGER features to `cousub + 150 m`, replaces `mean_d` with Gaussian inlier sum (cannot cheat by sliding off town edge), fixes `M15` `getRotationMatrix2D` sign (`74.2 m / +6.34° → 8.5 m / +0.54°`!), removes the `1.015` scale bias, and adds a zero-hardcode Pass 2 self-locking grid (`med_th=-0.80°`). Benchmarked against all 15 Gemini ground-truth transforms: interior/locked sheets hit **`8.5–77.9 m`** (`M15=8.5 m`, `M12=13.5 m`, `M13=22.2 m`, `M06=24.0 m`, `M09=43.1 m`, `M11=77.9 m`); Sewall's non-uniform `±610 m` column shifts (e.g., `col 2` sits ~2.5–2.7 km east of `col 1` rather than ~3.5 km) still pull sparse edge sheets (`M01–M05, M07, M08, M10, M14`) off-center in fully automated grid mode (median `264.5 m`, max `1,139.6 m`).
+
+## Legacy Automated Results (`acquire.leeds_me`, superseded)
 
 | Metric | Value |
 |---|---|

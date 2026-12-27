@@ -20,6 +20,8 @@ import numpy as np
 import cv2
 from scipy import ndimage
 import config as C
+sys.path.insert(0, os.path.dirname(C.PKG_DIR))
+from shared.plat_cleanup import drop_isolated_symbols
 
 # Rural vs urban thresholds
 CORE_RADIUS_FT_RURAL = 16.0
@@ -40,10 +42,11 @@ def load_frame(sheet):
 
 
 def build_walls(face, dpi, flattened, is_urban=False):
-    # Work at 2x smaller resolution? No, 150 dpi is 4x faster and preserves 1px lines via MIN pool!
-    # Wait: use exact max-ink downsampling (min of 2x2 gray) so hairline 1px boundaries NEVER vanish.
+    # Preserve native 300 DPI linework on O'Donnell sheets (do NOT strip bold lines —
+    # Brettuns/Round/Long Pond shorelines and Hwy 4 / Old Rte 108 share the thick pen!).
+    # Use 200 dpi equiv only if huge (> 9600 px); 9000x7200 runs cleanly at full res.
     H, W = face.shape
-    ds = 2 if max(H, W) > 5000 else 1
+    ds = 2 if max(H, W) > 9600 else 1
     if ds == 2:
         Hh, Wh = (H // 2) * 2, (W // 2) * 2
         f2 = face[:Hh, :Wh].reshape(Hh // 2, 2, Wh // 2, 2).min(axis=(1, 3))
@@ -64,13 +67,11 @@ def build_walls(face, dpi, flattened, is_urban=False):
             lut[i] = 0
     ink = lut[lbl]
 
-    # Bridge hairline gaps + dashed lot lines (H, V, and mild close)
-    k = max(3, int(round(edpi / 75)))
+    # Mild H/V gap closing (dropped aggressive diagonal closing which fused swamp tufts/text!)
+    k = max(3, int(round(edpi / 95)) | 1)
     ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
     closed = cv2.morphologyEx(ink, cv2.MORPH_CLOSE, ker)
-    dash = max(5, int(round(edpi / 22)))
-    if dash % 2 == 0:
-        dash += 1
+    dash = max(5, int(round(edpi / 30)) | 1)
     hk = cv2.getStructuringElement(cv2.MORPH_RECT, (dash, 1))
     vk = cv2.getStructuringElement(cv2.MORPH_RECT, (1, dash))
     wall = (
@@ -78,26 +79,13 @@ def build_walls(face, dpi, flattened, is_urban=False):
         | cv2.morphologyEx(closed, cv2.MORPH_CLOSE, hk)
         | cv2.morphologyEx(closed, cv2.MORPH_CLOSE, vk)
     )
-    # Diagonal short close (fast at 150 dpi!) for slanted dashed lot lines
-    dd = max(5, int(round(edpi / 28)))
-    if dd % 2 == 0:
-        dd += 1
-    d1 = np.eye(dd, dtype=np.uint8)
-    d2 = np.fliplr(d1)
-    wall = wall | cv2.morphologyEx(closed, cv2.MORPH_CLOSE, d1) | cv2.morphologyEx(closed, cv2.MORPH_CLOSE, d2)
 
     # Drop isolated text / digit / swamp-tuft blobs that are NOT connected to any wall line
-    nC, lbl2, st, _ = cv2.connectedComponentsWithStats(wall, 8)
-    lut2 = np.zeros(nC, dtype=np.uint8)
-    min_span = int(edpi * (0.28 if is_urban else 0.24))
-    min_area = int(edpi * (1.2 if is_urban else 0.9))
-    for i in range(1, nC):
-        bw = st[i, cv2.CC_STAT_WIDTH]
-        bh = st[i, cv2.CC_STAT_HEIGHT]
-        ar = st[i, cv2.CC_STAT_AREA]
-        if max(bw, bh) >= min_span or ar >= min_area:
-            lut2[i] = 1
-    wall_clean = lut2[lbl2]
+    wall_clean = drop_isolated_symbols(
+        wall,
+        min_span_px=int(edpi * (0.28 if is_urban else 0.24)),
+        min_area_px=int(edpi * (1.2 if is_urban else 0.9)),
+    )
     return wall_clean, f2, ds
 
 
@@ -112,7 +100,7 @@ def _rings_from_mask(m, ds):
     ei = max(tops, key=lambda i: cv2.contourArea(cnts[i]))
     ext = cnts[ei]
     peri = cv2.arcLength(ext, True)
-    eps = max(1.0, 0.0012 * peri)
+    eps = max(0.8, 0.0008 * peri)
 
     def simp(c):
         a = cv2.approxPolyDP(c, eps, True).reshape(-1, 2)
@@ -132,7 +120,9 @@ def _rings_from_mask(m, ds):
     return ext_s, holes, ext
 
 
-def vectorize(sheet, dbg=False):
+def vectorize(sheet, dbg=False, work_dir=None):
+    work_dir = work_dir or C.WORK_DIR
+    os.makedirs(work_dir, exist_ok=True)
     meta = load_frame(sheet)
     dpi = meta["dpi"]
     fr = meta["frame_px"]
@@ -238,7 +228,7 @@ def vectorize(sheet, dbg=False):
         "rejected": rej,
         "parcels": polys,
     }
-    with open(os.path.join(C.WORK_DIR, f"{sheet}.polys.json"), "w") as f:
+    with open(os.path.join(work_dir, f"{sheet}.polys.json"), "w") as f:
         json.dump(out, f)
 
     if dbg:
@@ -257,11 +247,21 @@ def vectorize(sheet, dbg=False):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    dbg = "--dbg" in sys.argv
-    sheets = args or C.PARCEL_SHEETS
+    args = sys.argv[1:]
+    dbg = "--dbg" in args
+    work_dir = None
+    sheets = []
+    i = 0
+    while i < len(args):
+        if args[i] == "--work-dir" and i + 1 < len(args):
+            work_dir = args[i + 1]; i += 2
+        elif args[i].startswith("--"):
+            i += 1
+        else:
+            sheets.append(args[i]); i += 1
+    sheets = sheets or C.PARCEL_SHEETS
     for s in sheets:
-        o = vectorize(s, dbg=dbg)
+        o = vectorize(s, dbg=dbg, work_dir=work_dir)
         print(
             f"{s:5}: {o['n_parcels']:4d} parcels  total~{o['total_acres']:9.1f} ac  "
             f"ft/px={o['ft_per_px']:.4f}  {'FLAT' if o['flattened'] else '1bit'}  rej={o['rejected']}",

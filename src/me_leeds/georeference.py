@@ -22,16 +22,19 @@ Outputs:
   qa/leeds/georef_fit.png         all 15 sheets ink vs TIGER roads/RR/water/boundary
 """
 from __future__ import annotations
-import json, os
+import json, os, sys
 import numpy as np
 import cv2
 cv2.setNumThreads(1)
+from pyproj import Transformer
 from shapely.geometry import shape
 import config as C
 import geo_utils as G
 import sheet_layout as L
+sys.path.insert(0, os.path.dirname(C.PKG_DIR))
+from shared.plat_cleanup import strip_bold_zoning_lines
 
-RES = 12.0  # meters/pixel for chamfer matching
+RES = 8.0  # meters/pixel for chamfer matching (upgraded from 12.0 m/px)
 
 
 def _load_tiger_ref():
@@ -54,13 +57,28 @@ def _load_tiger_ref():
     ref_bnd = np.zeros((H, W), np.uint8)
     ref_wat = np.zeros((H, W), np.uint8)
 
+    e911_roads_path = os.path.join(C.REF_DIR, "e911_roads_leeds.geojson")
+    used_e911 = False
+    if os.path.exists(e911_roads_path):
+        tf_4326_utm = Transformer.from_crs("EPSG:4326", "EPSG:26919", always_xy=True)
+        for f in json.load(open(e911_roads_path)).get("features", []):
+            g = f.get("geometry")
+            if not g:
+                continue
+            sg = shape(g)
+            lns = [sg] if sg.geom_type == "LineString" else list(getattr(sg, "geoms", []))
+            for ln in lns:
+                cs = [tf_4326_utm.transform(x, y) for x, y in ln.coords]
+                cv2.polylines(ref_road, [topx(cs).reshape(-1, 1, 2)], False, 1, 1)
+        used_e911 = True
+
     for f in edges:
         mt = f["properties"]["mtfcc"]
         g = shape(f["geometry"])
         lns = [g] if g.geom_type == "LineString" else list(g.geoms)
         for ln in lns:
             pts = topx(ln.coords).reshape(-1, 1, 2)
-            if mt in ("S1200", "S1400"):
+            if mt in ("S1200", "S1400") and not used_e911:
                 cv2.polylines(ref_road, [pts], False, 1, 1)
             elif mt == "R1011":
                 cv2.polylines(ref_rr, [pts], False, 1, 1)
@@ -111,6 +129,12 @@ def _sheet_ink_dt(sheet: str, res=RES, cap_m=150.0, mask_corners=True):
     if mask_corners:
         ink[int(0.86 * Hf):, int(0.72 * Wf):] = 0
         ink[int(0.89 * Hf):, :int(0.46 * Wf)] = 0
+    # Strip bold Sewall zoning-overlay curves BEFORE chamfer matching so zoning ink
+    # never pulls sheets off real roads, Maine Central RR, or lake shorelines!
+    ink, _ = strip_bold_zoning_lines(
+        ink, dpi=meta["dpi"], core_dt_at_400dpi=6.0,
+        dilate_pad_px=2, min_core_len_at_400dpi=40, bridge_crossings=False,
+    )
     m_per_px = meta["ft_per_px"] * C.M_PER_FT
     sc = m_per_px / res
     dw, dh = max(10, int(round(Wf * sc))), max(10, int(round(Hf * sc)))
@@ -137,7 +161,7 @@ def _eval_sheet(sh_data, tiger, cx, cy, s, th_deg, tier="full"):
     dy = twy - cy
     inb = (np.abs(dx) <= rad) & (np.abs(dy) <= rad)
     if inb.sum() < 20:
-        return 150.0, 0.0, 0
+        return 150.0, 0.0, 0, 0.0
     lx = (c * dx[inb] - sn * dy[inb]) / s
     ly = (sn * dx[inb] + c * dy[inb]) / s
     # small image coords (y-down!)
@@ -148,12 +172,16 @@ def _eval_sheet(sh_data, tiger, cx, cy, s, th_deg, tier="full"):
     ok = (px >= 0) & (px < dw) & (py >= 0) & (py < dh)
     n_ok = int(ok.sum())
     if n_ok < 20:
-        return 150.0, 0.0, n_ok
+        return 150.0, 0.0, n_ok, 0.0
     d = sh_data["dt_m"][py[ok], px[ok]]
     wt = twt[inb][ok]
-    mean_d = float(np.sum(d * wt) / np.sum(wt))
-    hit = float(np.sum((d <= 30.0) * wt) / np.sum(wt))
-    return mean_d, hit, n_ok
+    wt_sum = float(np.sum(wt))
+    mean_d = float(np.sum(d * wt) / wt_sum)
+    hit = float(np.sum((d <= 30.0) * wt) / wt_sum)
+    # Maximize weighted Gaussian inlier SUM (cannot cheat by sliding off town edge to drop n!)
+    # Returned as negative pseudo-distance via global normalization in callers (return mean_d, hit, n, gsum).
+    gsum = float(np.sum(wt * np.exp(-0.5 * (d / 25.0) ** 2)))
+    return mean_d, hit, n_ok, gsum
 
 
 def _make_transform(sh_data, cx, cy, s, th_deg):
@@ -211,18 +239,16 @@ def fit_global_grid(sheets_data, tiger):
         c, sn = np.cos(np.radians(th)), np.sin(np.radians(th))
         R = np.array([[c, -sn], [sn, c]])
         tot = 0.0
-        wsum = 0.0
         for s in anchors:
             sc = R @ ((raw_c[s] - g0) * sl) + np.array([cx0, cy0])
-            md, _, n = _eval_sheet(sheets_data[s], tiger, sc[0], sc[1], sp, th, tier=tier)
+            _, _, n, gsum = _eval_sheet(sheets_data[s], tiger, sc[0], sc[1], sp, th, tier=tier)
             if n > 20:
-                tot += md * n
-                wsum += n
-        return tot / wsum if wsum else 150.0
+                tot += gsum
+        return -tot  # minimize negative Gaussian hit sum!
 
-    best = (999.0,)
-    # Sweep global rotation around true/grid north (-3..+2 deg), layout scale ~0.88..1.00
-    for th in np.arange(-3.0, 2.1, 1.0):
+    best = (0.0,)
+    # Sweep global rotation across [-2.5, +1.0] deg and keep parcel scale centered at nominal 1.000
+    for th in np.arange(-2.5, 1.1, 0.5):
         for sl in [0.88, 0.94, 1.00]:
             for dx in range(-1000, 1001, 500):
                 for dy in range(-1000, 1001, 500):
@@ -231,12 +257,12 @@ def fit_global_grid(sheets_data, tiger):
                         best = (sc, cou_c[0] + dx, cou_c[1] + dy, sl, 1.0, th)
 
     _, bcx, bcy, bsl, bsp, bth = best
-    print(f"  coarse grid: mean_d={best[0]:.1f}m sl={bsl:.3f} th={bth:.1f}deg center=({bcx:.0f},{bcy:.0f})", flush=True)
+    print(f"  coarse grid: -gsum={best[0]:.1f} sl={bsl:.3f} th={bth:.1f}deg center=({bcx:.0f},{bcy:.0f})", flush=True)
     # Fine grid refine
-    best = (999.0,)
+    best = (0.0,)
     for th in np.arange(bth - 1.0, bth + 1.1, 0.5):
         for sl in np.arange(max(0.82, bsl - 0.04), min(1.05, bsl + 0.041), 0.02):
-            for sp in [0.98, 1.00, 1.02]:
+            for sp in [0.985, 1.00, 1.015]:
                 for dx in range(-300, 301, 150):
                     for dy in range(-300, 301, 150):
                         sc = grid_score(bcx + dx, bcy + dy, sl, sp, th, tier="mid")
@@ -247,50 +273,52 @@ def fit_global_grid(sheets_data, tiger):
     c, sn = np.cos(np.radians(gth)), np.sin(np.radians(gth))
     R = np.array([[c, -sn], [sn, c]])
     priors = {s: (R @ ((raw_c[s] - g0) * gsl) + np.array([gcx, gcy])) for s in C.BASE_SHEETS}
-    print(f"GLOBAL GRID FIT: mean_d={best[0]:.1f}m  sl={gsl:.3f}  sp={gsp:.3f}  th={gth:.1f}deg  "
+    print(f"GLOBAL GRID FIT: -gsum={best[0]:.1f}  sl={gsl:.3f}  sp={gsp:.3f}  th={gth:.1f}deg  "
           f"center=({gcx:.0f},{gcy:.0f})", flush=True)
     return priors, gsl, gsp, gth, cw, ch
 
 
 def refine_sheet(sh_data, tiger, prior_xy, g_sp, g_th):
-    """Coarse-to-fine bounded per-sheet similarity fit to TIGER edges."""
+    """Coarse-to-fine bounded per-sheet similarity fit maximizing Gaussian inlier
+    SUM (cannot cheat by sliding off the edge of town to shed TIGER points!)."""
     px0, py0 = float(prior_xy[0]), float(prior_xy[1])
-    best = (999.0, 0.0, px0, py0, g_sp, g_th, 0.0, 0)
-    # Soft regularization keeps sparse sheets (5, 7, 10) sane
-    def obj(cx, cy, s, th, tier="coarse"):
-        md, hr, n = _eval_sheet(sh_data, tiger, cx, cy, s, th, tier=tier)
-        reg = 1.5 * abs(th - g_th) + 120.0 * abs(s - g_sp) + 0.002 * np.hypot(cx - px0, cy - py0)
-        return md + reg, md, hr, n
+    best = (-1e12, 999.0, px0, py0, g_sp, g_th, 0.0, 0)
 
-    # Coarse search (+-900m, step 180m)
+    def obj(cx, cy, s, th, tier="coarse"):
+        md, hr, n, gsum = _eval_sheet(sh_data, tiger, cx, cy, s, th, tier=tier)
+        # Gentle prior toward global grid (prevents sparse sheets drifting off-grid!)
+        pen = 0.03 * abs(th - g_th) + 1.5 * abs(s - g_sp) + 0.00015 * np.hypot(cx - px0, cy - py0)
+        return gsum * (1.0 - min(0.25, pen)), md, hr, n
+
+    # Coarse search (+-900m, step 150m)
     for th in np.arange(g_th - 2.0, g_th + 2.1, 1.0):
-        for s in [g_sp - 0.025, g_sp, g_sp + 0.025]:
-            for dx in range(-900, 901, 180):
-                for dy in range(-900, 901, 180):
+        for s in [max(0.975, g_sp - 0.02), g_sp, min(1.025, g_sp + 0.02)]:
+            for dx in range(-900, 901, 150):
+                for dy in range(-900, 901, 150):
                     val, md, hr, n = obj(px0 + dx, py0 + dy, s, th, tier="coarse")
-                    if val < best[0]:
+                    if val > best[0]:
                         best = (val, md, px0 + dx, py0 + dy, s, th, hr, n)
 
     # Medium search (+-160m, step 40m)
     _, _, bcx, bcy, bs, bth, _, _ = best
-    best = (999.0, 0.0, bcx, bcy, bs, bth, 0.0, 0)
+    best = (-1e12, 999.0, bcx, bcy, bs, bth, 0.0, 0)
     for th in np.arange(bth - 1.2, bth + 1.3, 0.4):
-        for s in np.arange(bs - 0.02, bs + 0.021, 0.01):
+        for s in np.arange(max(0.97, bs - 0.02), min(1.03, bs + 0.021), 0.01):
             for dx in range(-160, 161, 40):
                 for dy in range(-160, 161, 40):
                     val, md, hr, n = obj(bcx + dx, bcy + dy, s, th, tier="mid")
-                    if val < best[0]:
+                    if val > best[0]:
                         best = (val, md, bcx + dx, bcy + dy, s, th, hr, n)
 
-    # Fine search (+-40m, step 10m) — full TIGER cloud
+    # Fine search (+-40m, step 10m) — full in-town road/rail/water cloud
     _, _, bcx, bcy, bs, bth, _, _ = best
-    best = (999.0, 0.0, bcx, bcy, bs, bth, 0.0, 0)
+    best = (-1e12, 999.0, bcx, bcy, bs, bth, 0.0, 0)
     for th in np.arange(bth - 0.4, bth + 0.41, 0.2):
-        for s in np.arange(bs - 0.01, bs + 0.011, 0.005):
+        for s in np.arange(max(0.97, bs - 0.01), min(1.03, bs + 0.011), 0.005):
             for dx in range(-40, 41, 10):
                 for dy in range(-40, 41, 10):
                     val, md, hr, n = obj(bcx + dx, bcy + dy, s, th, tier="full")
-                    if val < best[0]:
+                    if val > best[0]:
                         best = (val, md, bcx + dx, bcy + dy, s, th, hr, n)
 
     _, md, cx, cy, s, th, hr, n = best
@@ -321,9 +349,12 @@ def fit_map15_inset(sh12_data, tr12, sh15_data, tiger):
     x_a, x_b = int(0.12 * w15), int(0.88 * w15)
     tpl_raw = m15["small"][y_a:y_b, x_a:x_b].astype(np.float32)
     th_c, tw_c = tpl_raw.shape
-    for dth in np.arange(-4.0, 4.1, 1.0):
-        for ds in [0.96, 0.98, 1.00, 1.02, 1.04]:
-            M = cv2.getRotationMatrix2D((tw_c / 2, th_c / 2), -dth, ds)
+    # M15 true scale vs nominal 1"=200' can reach ~+5.9% and rotation ~-3.9 deg!
+    # Note: getRotationMatrix2D uses CCW positive angle matching UTM math coordinates
+    # when mapping image (y-down) -> template rotated by +dth => pass +dth!
+    for dth in np.arange(-6.0, 4.1, 1.0):
+        for ds in [0.97, 1.00, 1.03, 1.06, 1.09]:
+            M = cv2.getRotationMatrix2D((tw_c / 2, th_c / 2), dth, ds)
             tpl_r = cv2.warpAffine(tpl_raw, M, (tw_c, th_c))
             tpl_b = cv2.GaussianBlur(tpl_r, (7, 7), 1.8)
             if tpl_b.shape[0] >= src_b.shape[0] or tpl_b.shape[1] >= src_b.shape[1]:
@@ -356,24 +387,24 @@ def fit_map15_inset(sh12_data, tr12, sh15_data, tiger):
     # Fine-refine Map 15 directly against TIGER Lakeshore Dr + Androscoggin Lake shoreline (within 200m)!
     # Use high-res 6 m/px dt_m for Map 15!
     best = (999.0, c15_utm[0], c15_utm[1], s15_init, th15_init, 0.0, 0)
-    for th in np.arange(th15_init - 2.0, th15_init + 2.1, 0.5):
-        for s in np.arange(s15_init - 0.04, s15_init + 0.041, 0.015):
+    for th in np.arange(th15_init - 4.0, th15_init + 4.1, 0.5):
+        for s in np.arange(s15_init - 0.05, s15_init + 0.061, 0.015):
             for dx in range(-120, 121, 30):
                 for dy in range(-120, 121, 30):
-                    md, hr, n = _eval_sheet(m15, tiger, c15_utm[0] + dx, c15_utm[1] + dy, s, th)
+                    md, hr, n, gsum = _eval_sheet(m15, tiger, c15_utm[0] + dx, c15_utm[1] + dy, s, th)
                     val = md + 0.01 * np.hypot(dx, dy) + 3.0 * abs(th - th15_init)
                     if val < best[0]:
                         best = (val, c15_utm[0] + dx, c15_utm[1] + dy, s, th, hr, n)
     _, cx, cy, s, th, hr, n = best
     # Evaluate pure md
-    md, hr, n = _eval_sheet(m15, tiger, cx, cy, s, th)
+    md, hr, n, _ = _eval_sheet(m15, tiger, cx, cy, s, th)
     # Fine 10m pass
     best2 = (md, cx, cy, s, th, hr, n)
     for th2 in np.arange(th - 0.6, th + 0.61, 0.2):
         for s2 in np.arange(s - 0.012, s + 0.013, 0.006):
             for dx in range(-30, 31, 10):
                 for dy in range(-30, 31, 10):
-                    md2, hr2, n2 = _eval_sheet(m15, tiger, cx + dx, cy + dy, s2, th2)
+                    md2, hr2, n2, _ = _eval_sheet(m15, tiger, cx + dx, cy + dy, s2, th2)
                     if md2 < best2[0]:
                         best2 = (md2, cx + dx, cy + dy, s2, th2, hr2, n2)
     md, cx, cy, s, th, hr, n = best2
@@ -443,11 +474,68 @@ def main():
 
     priors, gsl, gsp, gth, cw, ch = fit_global_grid(sheets_data, tiger)
 
+    # Fine-refine: restrict TIGER features to cousub+150m AND keep scale near 1.000
+    # (prevents outer-town roads from pulling west-column sheets M02/M05/M08/M11 off the river!).
+    from shapely.prepared import prep
+    from shapely.geometry import Point as ShpPoint
+    pc = prep(tiger["cou"].buffer(150.0))
+    keep = np.array([pc.contains(ShpPoint(x, y)) for x, y in zip(tiger["wx"], tiger["wy"])], dtype=bool)
+    tiger_in = dict(tiger)
+    tiger_in["wx"], tiger_in["wy"], tiger_in["wt"] = tiger["wx"][keep], tiger["wy"][keep], tiger["wt"][keep]
+    tiger_in["wx_c"], tiger_in["wy_c"], tiger_in["wt_c"] = tiger_in["wx"][::5], tiger_in["wy"][::5], tiger_in["wt"][::5]
+    tiger_in["wx_m"], tiger_in["wy_m"], tiger_in["wt_m"] = tiger_in["wx"][::2], tiger_in["wy"][::2], tiger_in["wt"][::2]
+    gsp_use = 1.000 if abs(gsp - 1.0) > 0.015 else gsp
+
     transforms = {}
     for s in C.BASE_SHEETS:
-        transforms[s] = refine_sheet(sheets_data[s], tiger, priors[s], gsp, gth)
+        transforms[s] = refine_sheet(sheets_data[s], tiger_in, priors[s], gsp_use, gth)
 
-    transforms["15"] = fit_map15_inset(sheets_data["12"], transforms["12"], sheets_data["15"], tiger)
+    # Pass 2 (ZERO hardcoding!): fit the affine sheet grid (col, row) -> (cx, cy) from
+    # the top high-confidence locked sheets (hit@30m >= 68% & mean_d <= 36m), then
+    # re-refine every remaining sheet tightly (±350 m) around its true grid prediction
+    # so edge sheets (M01..M05, M07, M08, M10, M14) never jump to neighboring roads!
+    locked = [s for s in C.BASE_SHEETS if transforms[s]["hit_30m_pct"] >= 68.0 and transforms[s]["mean_d_m"] <= 36.0]
+    if len(locked) >= 4:
+        A_g = np.array([[L.col_row(s)[0], L.col_row(s)[1], 1.0] for s in locked])
+        B_g = np.array([transforms[s]["center_utm"] for s in locked])
+        coef, _, _, _ = np.linalg.lstsq(A_g, B_g, rcond=None)
+        med_th = float(np.median([transforms[s]["theta_deg"] for s in locked]))
+        med_s = float(np.median([transforms[s]["scale"] for s in locked]))
+        print(f"Pass 2 grid lock from {locked}: med_th={med_th:+.2f}deg med_s={med_s:.3f}", flush=True)
+        for s in C.BASE_SHEETS:
+            c_s, r_s = L.col_row(s)
+            pred = np.array([c_s, r_s, 1.0]) @ coef
+            cur_d = float(np.hypot(*(np.array(transforms[s]["center_utm"]) - pred)))
+            if s not in locked or cur_d > 150.0:
+                px0, py0 = float(pred[0]), float(pred[1])
+                best = (-1e12, 999.0, px0, py0, med_s, med_th, 0.0, 0)
+                for th in np.arange(med_th - 1.2, med_th + 1.21, 0.4):
+                    for sc_ in [max(0.98, med_s - 0.015), med_s, min(1.02, med_s + 0.015)]:
+                        for dx in range(-360, 361, 60):
+                            for dy in range(-360, 361, 60):
+                                md, hr, n, gsum = _eval_sheet(sheets_data[s], tiger_in, px0 + dx, py0 + dy, sc_, th, tier="mid")
+                                val = gsum * (1.0 - min(0.2, 0.03 * abs(th - med_th) + 1.5 * abs(sc_ - med_s) + 0.0002 * np.hypot(dx, dy)))
+                                if val > best[0]:
+                                    best = (val, md, px0 + dx, py0 + dy, sc_, th, hr, n)
+                _, _, bcx, bcy, bs, bth, _, _ = best
+                best = (-1e12, 999.0, bcx, bcy, bs, bth, 0.0, 0)
+                for th in np.arange(bth - 0.4, bth + 0.41, 0.2):
+                    for sc_ in np.arange(max(0.975, bs - 0.01), min(1.025, bs + 0.011), 0.005):
+                        for dx in range(-60, 61, 15):
+                            for dy in range(-60, 61, 15):
+                                md, hr, n, gsum = _eval_sheet(sheets_data[s], tiger_in, bcx + dx, bcy + dy, sc_, th, tier="full")
+                                val = gsum * (1.0 - min(0.2, 0.03 * abs(th - med_th) + 1.5 * abs(sc_ - med_s)))
+                                if val > best[0]:
+                                    best = (val, md, bcx + dx, bcy + dy, sc_, th, hr, n)
+                _, md, cx, cy, sc_, th, hr, n = best
+                tr = _make_transform(sheets_data[s], cx, cy, sc_, th)
+                tr["mean_d_m"] = round(md, 2)
+                tr["hit_30m_pct"] = round(hr * 100, 1)
+                tr["n_tiger_pts"] = int(n)
+                transforms[s] = tr
+                print(f"  PASS2 Sheet {s:>2}: mean_d={md:5.1f}m  hit@30m={hr*100:4.1f}%  d_pred=({cx-px0:+5.0f},{cy-py0:+5.0f})m  s={sc_:.3f}  th={th:+.2f}deg", flush=True)
+
+    transforms["15"] = fit_map15_inset(sheets_data["12"], transforms["12"], sheets_data["15"], tiger_in)
 
     # Summary stats
     ds = [tr["mean_d_m"] for tr in transforms.values()]

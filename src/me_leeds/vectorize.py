@@ -32,6 +32,8 @@ from shapely.geometry import Polygon, Point
 from shapely.prepared import prep
 from shapely import STRtree
 import config as C
+sys.path.insert(0, os.path.dirname(C.PKG_DIR))
+from shared.plat_cleanup import strip_bold_zoning_lines, drop_isolated_symbols, merge_watershed_across_band
 
 
 def _meta(sheet):
@@ -65,7 +67,9 @@ def textblock_walls(ink, H, W, dpi):
     return keep
 
 
-def vectorize(sheet, dbg=False):
+def vectorize(sheet, dbg=False, work_dir=None, strip_zoning=True):
+    work_dir = work_dir or C.WORK_DIR
+    os.makedirs(work_dir, exist_ok=True)
     meta = _meta(sheet)
     dpi_full = meta["dpi"]
     x0, y0, x1, y1 = [int(v) for v in meta["neatline_px"]]
@@ -76,26 +80,39 @@ def vectorize(sheet, dbg=False):
     face_full = gray_full[oy:y1 - pad, ox:x1 - pad]
     Hf, Wf = face_full.shape
 
-    # Run watershed at 150 dpi effective (0.5x on 300dpi render = ~1.0 m/px on 500ft maps,
-    # ~0.4 m/px on 200ft Map 15). 4x faster and preserves full parcel topology; rings are
-    # scaled right back to full-image 300dpi pixel coords.
-    work_scale = min(1.0, 150.0 / dpi_full)
+    # Detect bold Sewall zoning-overlay curves (LR/RR/PA/RP/GR/SP/250'/75'/500'/1000')
+    # at FULL resolution, but KEEP them in place during watershed so crossing angles
+    # never punch holes that leak rural/lakefront lots into the background! After
+    # watershed seals every parcel, merge basins whose shared crack lies on `band`.
+    ink_full = (face_full < C.INK_THRESH).astype(np.uint8)
+    band_full = None
+    zoning_removed_pct = 0.0
+    if strip_zoning:
+        cleaned_preview, band_full = strip_bold_zoning_lines(
+            ink_full, dpi=dpi_full, core_dt_at_400dpi=6.0,
+            dilate_pad_px=2, min_core_len_at_400dpi=40, bridge_crossings=False,
+        )
+        zoning_removed_pct = 100.0 * (int(ink_full.sum()) - int(cleaned_preview.sum())) / max(1, int(ink_full.sum()))
+
+    # Run watershed at 200 dpi effective (sharper than 150 dpi for dense village lots
+    # and Map 15 lakefront parcels); rings are scaled back to full-image pixel coords.
+    work_scale = min(1.0, 200.0 / dpi_full)
     if work_scale < 0.99:
         W = int(round(Wf * work_scale))
         H = int(round(Hf * work_scale))
-        # INTER_AREA preserves thin 1-bit lines as dark gray so threshold < 210 catches every wall!
+        ink = (cv2.resize(ink_full.astype(np.float32), (W, H), interpolation=cv2.INTER_AREA) > 0.09).astype(np.uint8)
+        band_w = (cv2.resize(band_full.astype(np.float32), (W, H), interpolation=cv2.INTER_AREA) > 0.15).astype(np.uint8) if band_full is not None else None
         face = cv2.resize(face_full, (W, H), interpolation=cv2.INTER_AREA)
-        ink_thresh = 215
         dpi = dpi_full * work_scale
         ft_per_px = ft_per_px_full / work_scale
     else:
         face, H, W = face_full, Hf, Wf
-        ink_thresh = C.INK_THRESH
+        ink = ink_full
+        band_w = band_full
         dpi = dpi_full
         ft_per_px = ft_per_px_full
     inv_sc = 1.0 / work_scale
 
-    ink = (face < ink_thresh).astype(np.uint8)
     # clear tiny specks (text dots / noise) that fragment linework
     n, lbl, stats, _ = cv2.connectedComponentsWithStats(ink, 8)
     speck = max(3, int((dpi / 300) ** 2 * 6))
@@ -103,7 +120,7 @@ def vectorize(sheet, dbg=False):
     if len(small):
         ink[np.isin(lbl, small)] = 0
 
-    # seal boundary gaps so watershed walls are continuous
+    # Seal hairline + dashed frontage gaps (keep dpi/24 so dashed town/lot lines hold!)
     k = max(3, int(dpi / 90) | 1)
     closed = cv2.morphologyEx(ink, cv2.MORPH_CLOSE,
                               cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
@@ -112,18 +129,32 @@ def vectorize(sheet, dbg=False):
     vk = cv2.getStructuringElement(cv2.MORPH_RECT, (1, dash))
     walls = closed | cv2.morphologyEx(closed, cv2.MORPH_CLOSE, hk) \
                    | cv2.morphologyEx(closed, cv2.MORPH_CLOSE, vk)
+    # Drop isolated swamp tufts, lot digits, and dimension text NOT attached to parcel lines
+    walls = drop_isolated_symbols(
+        walls,
+        min_span_px=max(26, int(dpi * 0.24)),
+        min_area_px=max(110, int(dpi * 1.0)),
+    )
     # seal title block / legend so they don't become parcels
-    tb = textblock_walls(ink, H, W, dpi)
+    tb = textblock_walls((face < C.INK_THRESH).astype(np.uint8), H, W, dpi)
     walls = walls | tb
     bg = (walls == 0).astype(np.uint8)
 
     # watershed: cores over the whole background -> markers -> tile the sheet
     D = cv2.distanceTransform(bg, cv2.DIST_L2, 5)
-    neck = max(3, int(dpi / 55))
+    neck = max(3, int(dpi / 50))
     cores = (D > neck).astype(np.uint8)
     ncores, cmark = cv2.connectedComponents(cores)
     markers = cmark.astype(np.int32)
-    cv2.watershed(cv2.cvtColor(face, cv2.COLOR_GRAY2BGR), markers)
+    cv2.watershed(cv2.cvtColor((bg * 255).astype(np.uint8), cv2.COLOR_GRAY2BGR), markers)
+
+    # Merge adjacent non-background basins split ONLY by a bold zoning-overlay curve!
+    zmerged = 0
+    if band_w is not None:
+        markers, zmerged = merge_watershed_across_band(
+            markers, band_w, max_basin_px=int(0.25 * H * W),
+            shared_band_thresh=0.45, min_shared_px=5, dilate_px=7,
+        )
 
     min_area = max(40, int(C.MIN_PARCEL_FT2 / (ft_per_px ** 2)))
     max_area = int(0.93 * H * W)
@@ -235,8 +266,12 @@ def vectorize(sheet, dbg=False):
                 keep.append(polys[gi]); continue
             pg = prep(g)
             cand = tree.query(g)
-            cnt = sum(1 for j in cand if j != gi and pg.contains(cents[j]))
-            if cnt >= C.CONTAINER_MIN_ENCLOSED:
+            enclosed = [j for j in cand if j != gi and pg.contains(cents[j])]
+            # Only drop true containers (sheet background / zoning rings where enclosed
+            # parcels account for >= 25% of area or >= 10 child parcels) — never drop
+            # a real 100-acre rural lot just because it contains 4 tiny swamp/cemetery loops!
+            enc_area = sum(polys[j]["px_area"] for j in enclosed)
+            if len(enclosed) >= C.CONTAINER_MIN_ENCLOSED and (enc_area >= 0.25 * polys[gi]["px_area"] or len(enclosed) >= 10):
                 rej["container"] += 1
             else:
                 keep.append(polys[gi])
@@ -244,10 +279,12 @@ def vectorize(sheet, dbg=False):
 
     out = {"sheet": sheet, "dpi": dpi_full, "work_dpi": dpi, "neatline_px": meta["neatline_px"],
            "face_origin_px": [ox, oy], "face_wh": [Wf, Hf], "ft_per_px": ft_per_px_full,
+           "zoning_strip": bool(strip_zoning), "zoning_removed_pct": round(zoning_removed_pct, 1),
+           "zoning_merges": int(zmerged),
            "n_parcels": len(polys),
            "total_acres": round(sum(p["area_acres_scale"] for p in polys), 1),
            "rejected": rej, "parcels": polys}
-    with open(os.path.join(C.WORK_DIR, f"{sheet}.polys.json"), "w") as f:
+    with open(os.path.join(work_dir, f"{sheet}.polys.json"), "w") as f:
         json.dump(out, f)
 
     if dbg:
@@ -265,15 +302,26 @@ def vectorize(sheet, dbg=False):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    dbg = "--dbg" in sys.argv
-    sheets = args or C.PARCEL_SHEETS
+    args = sys.argv[1:]
+    dbg = "--dbg" in args
+    no_strip = "--no-strip-zoning" in args
+    work_dir = None
+    sheets = []
+    i = 0
+    while i < len(args):
+        if args[i] == "--work-dir" and i + 1 < len(args):
+            work_dir = args[i + 1]; i += 2
+        elif args[i].startswith("--"):
+            i += 1
+        else:
+            sheets.append(args[i]); i += 1
+    sheets = sheets or C.PARCEL_SHEETS
     tot = 0
     for s in sheets:
-        o = vectorize(s, dbg=dbg)
+        o = vectorize(s, dbg=dbg, work_dir=work_dir, strip_zoning=not no_strip)
         tot += o["n_parcels"]
         print(f"{s:>3} {o['n_parcels']:4d} parcels  ~{o['total_acres']:8.1f} ac  "
-              f"ft/px={o['ft_per_px']:.4f}  rej={o['rejected']}", flush=True)
+              f"ft/px={o['ft_per_px']:.4f}  zstrip={o['zoning_removed_pct']:.1f}%  zmerge={o['zoning_merges']}  rej={o['rejected']}", flush=True)
     print(f"TOTAL parcels (pre-assembly): {tot}", flush=True)
 
 
