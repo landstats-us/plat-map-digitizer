@@ -33,6 +33,8 @@ All towns are in Maine. Boundary reference is the Census 2024 TIGER cousub
 | **Winterport** | [`me_winterport`](src/me_winterport/README.md) | Waldo (86760) | Aerial Survey & Photo 2023 | Vector | 2,190 | 99.9999% | 91.0% land |
 | **Belmont** | [`me_belmont`](src/me_belmont/README.md) | Waldo (04125) | ArcMap GeoPDF 2026 | Raster+GeoPDF (300 dpi color) | 639 | 100%⁴ | 95.5% land⁴ |
 | **Prospect** | [`me_prospect`](src/me_prospect/README.md) | Waldo (61210) | ArcGIS Pro 2026 GeoPDF | Vector (GeoPDF) | 605 | 99.89%⁵ | 96.8% land⁵ |
+| **Morrill** | [`me_morrill`](src/me_morrill/README.md) | Waldo (47245) | CAI / ArcMap GeoPDF 2024 | Vector (GeoPDF) | 591 | 99.2%⁶ | 93.8%⁶ |
+| **Waldo** | `me_waldo` | Waldo (79480) | O'Donnell 1977 / upd. 2026 | Raster (grayscale scan) | 688 | 100% | 97.5%⁴ |
 
 ⁴ Belmont's 2026 ArcMap GeoPDFs carry embedded `/VP` `/Measure /Subtype /GEO`
 viewports (0.05–0.31 m residual, `1" = 500'`). Containment is 100% against the
@@ -48,7 +50,14 @@ unclipped against TIGER 2024's generalized town line (`99.8941%` containment,
 `96.8%` of `ALAND`), linking 617/620 map/lot accounts (`99.52%`) and `99.95%`
 of real-estate parcel value (`$107.52M / $107.57M` excluding town-wide CMP
 utility account `01-99`).
-| **Waldo** | `me_waldo` | Waldo (79480) | O'Donnell 1977 / upd. 2026 | Raster (grayscale scan) | 688 | 100% | 97.5%⁴ |
+
+⁶ Morrill's 11 CAI Technologies GeoPDFs (April 2024) are pure born-digital
+vector PDFs with `0.03–0.28 m` affine residuals (`1" = 400'`, village inset
+`mo11` at `1" = 200'`). Authoritative CAI `Town Boundary` is preserved
+(`99.22%` inside TIGER 2024, which shifts south on the north border).
+`596/601` distinct lots (`99.17%` incl. secondary/post-2024 splits; `578/601`
+primary) and `99.97%` of non-utility parcel value (`$90.52M / $90.55M`) are
+linked to the reconciled 2026 Real Estate Tax Commitment Book.
 
 ² Coverage is of **land** (cousub − water): Leeds is 7.7% water (Androscoggin Lake) and
 Otisfield 9.75% (Thompson Lake + ponds), excluded via TIGER AREAWATER and not parcelled.
