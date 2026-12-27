@@ -1,94 +1,83 @@
 {
-  "global_fit": {
-    "s_idx": 9.781979835050496,
-    "B": [
-      921271.6018589971,
-      154197.7350685718
-    ],
-    "deltas": {
-      "Map01": [
-        69.79290548211429,
-        270.025136075099
-      ],
-      "Map03": [
-        37.181480144150555,
-        -301.228764787229
-      ],
-      "Map04": [
-        -3.7230155817233026,
-        -224.3792305215611
-      ],
-      "Map05": [
-        -37.32872983533889,
-        139.5006164588558
-      ],
-      "Map06": [
-        193.04468365432695,
-        220.83431224664673
-      ],
-      "Map11": [
-        12.477175296167843,
-        -274.9789743110887
-      ],
-      "Map16": [
-        -286.5167952030897,
-        -96.39041386108147
-      ],
-      "Map20": [
-        -61.92005192977376,
-        -152.07281706520007
-      ],
-      "Map22": [
-        95.71369331807364,
-        -22.145250973349903
-      ],
-      "Map24": [
-        -69.16210645192768,
-        -112.73946432571393
-      ],
-      "Map29": [
-        94.05855543504003,
-        -103.3292027147254
-      ],
-      "Map31": [
-        94.49178467469756,
-        -41.76959237389383
-      ],
-      "Map33": [
-        104.08227644604631,
-        -105.79316206809017
-      ]
+  "maps_source": "https://www.farmingdalemaine.org/index.asp?SEC=1669CBB4-D22B-4FA7-A38F-65D7C1185D74",
+  "maps_vintage": "April 1, 2026",
+  "roll_source": "https://www.farmingdalemaine.org/vertical/sites/%7B32B44972-31FB-40C4-A8E7-7D872AE7C7A6%7D/uploads/2027_RE_Alpha_Tax_Commitment_Book.pdf",
+  "roll_vintage": "FY2026/2027 (committed 2026-08-05, mil rate 11.500, 2026 revaluation)",
+  "roll_reconciliation": {
+    "pages": 249,
+    "page_mismatches": 0,
+    "totals": {
+      "accounts": 1454,
+      "unique_accounts": 1454,
+      "land_value": 141527500,
+      "building_value": 327355700,
+      "exempt_value": 42095800,
+      "total_value": 426787400,
+      "tax_amount": 4908055.1
     },
-    "n_gcp_sheets": 13,
-    "rotation_deg": 0.0,
-    "ft_per_idx_pt": 32.093,
-    "gcp_median_resid_m": 107.0,
-    "median_m": 107.0,
-    "rms_m": 172.2,
-    "method": "cousub-boundary GCP bundle (Index transform refit from town-line locks)"
+    "expected_final_totals": {
+      "land_value": 141527500,
+      "building_value": 327355700,
+      "exempt_value": 42095800,
+      "total_value": 426787400,
+      "tax_amount": 4908055.1
+    },
+    "reconciled": true
+  },
+  "global_fit": {
+    "method": "Index vector template match (all 33 sheets) + TIGER road similarity fit",
+    "rotation_deg": -13.02,
+    "scale_ft_per_idx_pt": 30.5685,
+    "vp_scale_ft_per_idx_pt": 30.55931,
+    "road_median_resid_m": 9.3
   },
   "validity": {
-    "invalid_repaired": 0,
-    "multipart": 0
-  },
-  "capture": {
-    "n_labels": 2226,
-    "captured": 1387,
-    "capture_pct": 62.3
+    "invalid_geoms": 0,
+    "multipart_gt1": 0,
+    "interior_holes": 27,
+    "duplicate_parcelids": 0
   },
   "overlaps": {
-    "overlapping_pairs": 0,
+    "overlaps_gt_1m2": 0,
+    "overlap_m2": 0.0,
     "overlap_acres": 0.0
   },
   "georeferenced": {
-    "n_features": 784,
+    "n_features": 1293,
     "area_method": "geodesic (GRS80 ellipsoid)",
     "containment_pct_inside_cousub": 100.0,
     "parcels_mostly_outside": 0,
-    "town_coverage_pct": 34.1,
     "cousub_geodesic_m2": 29902444.52,
     "cousub_geodesic_acres": 7389.1,
+    "cousub_aland_acres": 7193.1,
     "cousub_ALAND_plus_AWATER_m2": 29902441,
-    "digitized_in_town_acres": 2521.5
+    "digitized_total_acres": 6787.1,
+    "digitized_in_town_acres": 6787.0,
+    "acres_vs_aland_pct": 94.4,
+    "town_coverage_pct": 91.9
+  },
+  "join": {
+    "total_parcels": 1293,
+    "dropped_unlabeled_slivers": 135,
+    "linked_parcels": 954,
+    "linked_secondary_accounts": 71,
+    "linked_total_accounts": 1025,
+    "roll_total_accounts": 1454,
+    "roll_primary_map_accounts": 1439,
+    "linked_accounts_pct": 70.5,
+    "linked_primary_value": 259999800,
+    "linked_secondary_value": 5326400,
+    "linked_total_value": 265326200,
+    "roll_total_value": 426787400,
+    "linked_value_pct": 62.2,
+    "duplicate_parcelids": 0,
+    "match_reasons": {
+      "exact": 878,
+      "unmatched": 339,
+      "lot_ocr": 31,
+      "house_area": 41,
+      "lot_ocr24": 2,
+      "po_match": 2
+    }
   }
 }

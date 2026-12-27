@@ -1,23 +1,19 @@
 """Central configuration for the Farmingdale, ME plat-map digitizer.
 
-Farmingdale's 2024 tax maps (revised April 1, 2024) are a *vector* GIS product like
-the neighbouring Pittston layer, but the parcels are NOT closed fill polygons — they
-are FACES of a shared-edge black line network (the Somerville situation). The title
-block declares the maps are plotted on the "MAINE STATE PLANE COORDINATE GRID; WEST
-ZONE; NAD 1983; US FEET" base, north-up, so:
+Farmingdale's April 1, 2026 tax maps (bundled PDFs on farmingdalemaine.org) are
+monochrome vector GIS sheets (black parcel/townline/road strokes + blue water).
+Parcels are FACES of a shared-edge black line network (0.72 pt parcel/road walls,
+1.08 pt town/map-limit lines). The title block declares Maine State Plane West,
+NAD 1983, US Feet — rotated -13.02 deg from page-up (matches the red north arrow
+on every sheet and fits TIGER roads to median 9.3 m).
 
-  * page -> ground is a pure scale + translation (NO rotation) when we work in the
-    maps' own CRS, Maine State Plane West (EPSG:26984).  We exploit that: assemble
-    sheets by shared parcels, then fit the fabric to the Census cousub by a small
-    rigid transform (translation + a tiny residual rotation).
-  * detail sheets are 1in = 200ft (inland, Map01..Map20) or 1in = 100ft (the dense
-    village along the Kennebec, Map21..Map33); the Index is 1in = 1000ft.
+Exact PDF /VP /Measure scales:
+  * Index (Map00Index_Final.pdf): 30.55931 ft/pt (~1in = 2200 ft)
+  * Map01..Map20 ("1in = 200ft" printed): 6.11186 ft/pt (~1in = 440 ft, exact 5:1)
+  * Map21..Map33 ("1in = 100ft" printed): 3.05593 ft/pt (~1in = 220 ft, exact 10:1)
 
-All data/output/QA is namespaced under data/farmingdale, output/farmingdale,
-qa/farmingdale so it never collides with the sibling town layers.
-
-Modules import siblings flatly (`import config as C`); run from this folder or via
-run_all.py (which adds this dir to the subprocess path).
+Tax roll: FY2026/2027 Real Estate Tax Commitment Book (committed 08/05/2026,
+mil rate 11.500, 2026 town-wide revaluation, 1,454 accounts reconciled to $0.00).
 """
 from __future__ import annotations
 import os
@@ -48,14 +44,36 @@ PARCEL_SHEETS = SHEETS_200 + SHEETS_100
 INDEX_SHEET = "Index"
 ALL_SHEETS = [INDEX_SHEET] + PARCEL_SHEETS
 
-# CRITICAL: the PRINTED scale is wrong. The title block reads "1 INCH = 200 FEET" but
-# the plotted scale bar measures 200 ft = 32.7 pt, i.e. the maps were photo-reduced to
-# ~1 INCH = 440 FEET (a 2.20x reduction of the labelled 1975 O'Donnell scale — the same
-# trap the Windsor layer hit, where 400 was really 500). The village "100 FEET" sheets
-# reduce identically to ~1 INCH = 220 FEET. Calibrated from the scale bar, NOT the label.
-FT_PER_PT_200 = 200.0 / 32.7      # 6.116 ground ft per PDF point  (~440 ft/in)
-FT_PER_PT_100 = FT_PER_PT_200 / 2.0   # 3.058  (~220 ft/in)
-FT_PER_PT_INDEX = 1000.0 / 72.0  # placeholder; the Index scale is solved in georeference
+# Exact /VP /Measure scales (ft per PDF point), verified against TIGER roads (0.03% match)
+FT_PER_PT_200 = 6.11186             # Map01..Map20 (~440 ft/in, 2.20x reduced)
+FT_PER_PT_100 = 3.05593             # Map21..Map33 (~220 ft/in, 2.20x reduced)
+FT_PER_PT_INDEX = 30.55931          # Index (~2200 ft/in, exact 5x / 10x ratios)
+GRID_ROTATION_DEG = -13.020         # clockwise rotation from page-up to Maine SP West grid north
+
+# Official April 2026 map bundle URLs and FY2026/2027 tax commitment book URL
+MAPS_PAGE_URL = "https://www.farmingdalemaine.org/index.asp?SEC=1669CBB4-D22B-4FA7-A38F-65D7C1185D74"
+MAPS_BASE_URL = (
+    "https://www.farmingdalemaine.org/vertical/sites/"
+    "%7B32B44972-31FB-40C4-A8E7-7D872AE7C7A6%7D/uploads/"
+)
+TAX_ROLL_URL = MAPS_BASE_URL + "2027_RE_Alpha_Tax_Commitment_Book.pdf"
+TAX_YEAR = 2027                     # FY2026/2027 ("2027 Tax Commitment", assessed as of April 1, 2026)
+
+SHEET_BUNDLE_MAP = {
+    **{f"Map{n:02d}": "Maps_1_to_4.pdf" for n in range(1, 5)},
+    **{f"Map{n:02d}": "Maps_5_to_8.pdf" for n in range(5, 9)},
+    **{f"Map{n:02d}": "Maps_9_to_12.pdf" for n in range(9, 13)},
+    **{f"Map{n:02d}": "Maps_13_to_16.pdf" for n in range(13, 17)},
+    **{f"Map{n:02d}": "Maps_17_to_20.pdf" for n in range(17, 21)},
+    **{f"Map{n:02d}": "Maps_21_to_24.pdf" for n in range(21, 25)},
+    **{f"Map{n:02d}": "Maps_25_to_28.pdf" for n in range(25, 29)},
+    **{f"Map{n:02d}": "Maps_29_to_31.pdf" for n in range(29, 32)},
+    **{f"Map{n:02d}": "Maps_32_to_33.pdf" for n in range(32, 34)},
+}
+
+
+def sheet_source_url(sheet: str) -> str:
+    return MAPS_BASE_URL + SHEET_BUNDLE_MAP.get(sheet, "Map00Index_Final.pdf")
 
 def ft_per_pt(sheet: str) -> float:
     if sheet == INDEX_SHEET:

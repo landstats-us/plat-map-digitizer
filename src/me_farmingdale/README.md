@@ -1,160 +1,69 @@
 # Farmingdale, ME — Plat Map Digitizer
 
-Turns the Town of Farmingdale, Maine **2024 tax maps** (vector PDFs) into
-**georeferenced parcel geometries** (newline-delimited GeoJSON), using the U.S.
-Census county subdivision (`cousubfp=24670`, Farmingdale town, Kennebec County) as the
-georeferencing reference, and validates the result against the plats and that boundary.
+Turns the Town of Farmingdale, Maine **April 1, 2026 tax maps** (monochrome vector PDFs)
+into a seamless, georeferenced parcel layer joined with the **FY2026/2027 Real Estate Tax
+Commitment Book** (`taxyear = 2027`, committed August 5, 2026 after the 2026 town-wide
+revaluation), validated against Census TIGER (`cousubfp=24670`, `geoid=2301124670`,
+Kennebec County), and loaded into `acquire.farmingdale_me`.
 
-Source: <https://www.farmingdalemaine.org/> → Tax Maps (Nov. 2024): 33 detail sheets +
-an Index, all revised April 1, 2024.
+## Official Sources
 
----
+- **Tax Maps (April 1, 2026)**: <https://www.farmingdalemaine.org/index.asp?SEC=1669CBB4-D22B-4FA7-A38F-65D7C1185D74>
+  - `Map00Index_Final.pdf` + 9 multi-page bundles (`Maps_1_to_4.pdf` through `Maps_32_to_33.pdf`, 33 detail sheets total), split into `data/farmingdale/pdfs_2026/sheets/`.
+  - Note: earlier November 2024 individual PDFs remain under `data/farmingdale/pdfs/` and are used strictly as semantic masks (red = north-arrow template to drop; gray = road ROW edges).
+- **Real Estate Tax Commitment Book (FY2026/2027)**: <https://www.farmingdalemaine.org/vertical/sites/%7B32B44972-31FB-40C4-A8E7-7D872AE7C7A6%7D/uploads/2027_RE_Alpha_Tax_Commitment_Book.pdf>
+  - Committed `2026-08-05`, mil rate `11.500`, 249 pages, **1,454 accounts** reconciled to `$0.00` on every page and grand total:
+    - Land: `$141,527,500`
+    - Building: `$327,355,700`
+    - Exempt: `$42,095,800`
+    - Net Assessment: `$426,787,400`
+    - Tax: `$4,908,055.10`
 
-## What the data actually is (and why the pipeline is shaped this way)
+## Key Technical Findings (2026 Upgrade)
 
-Farmingdale's tax maps are **vector PDFs**, but — unlike the neighbouring Pittston layer
-where each parcel is a closed filled polygon — **a parcel here is a FACE of a shared-edge
-black line network** (the Somerville situation). They share the 1970s John E. O'Donnell &
-Associates survey lineage, re-plotted onto the Maine GIS orthophoto base.
-
-| Aspect | Finding | Consequence |
-|---|---|---|
-| Parcel linework | **black vector strokes (width 0.72 pt)** forming a shared-edge network; dense 0.36-pt strokes are lot-number glyphs | **polygonize** the wall network into faces; ignore the 0.36 text strokes |
-| Labels | **no extractable font text** | lot ids recovered by **OCR** of the rendered sheet |
-| Scale | the title block says `1″=200′` (village `1″=100′`) but the plotted **scale bar measures 200 ft = 32.7 pt ⇒ the maps are really ≈`1″=440′` / `1″=220′`** (a 2.20× photo-reduction) | **calibrate from the scale bar, never the printed label** (same trap as Windsor's 400→500) |
-| CRS | title block: *"Maine State Plane Coordinate Grid; West Zone; NAD 1983; US Feet"*, north-up; **no embedded `/GEO`** | work in **EPSG:26984** (Maine SP West); page→ground is pure scale + translation, **rotation = 0** |
-| Tiling | 33 detail sheets that **do NOT share parcels** (0 shared-parcel stitch edges) — they tile without overlap | can't stitch like Pittston; place each sheet by the **Index** sheet layout |
-| Town line | the **brown (0.72,0.54,0) line** = the municipal boundary (follows Cobbossee Stream on the W, the Kennebec on the E) | fit it to the cousub for the global anchor + per-sheet snap |
-| Area | **geodesic** (GRS80 ellipsoid), never planar | all real-world areas via `pyproj.Geod` |
-
-### Key findings
-
-1. **The printed scale is wrong by 2.20×.** The scale bar is authoritative: 200 ft = 32.7 pt
-   ⇒ `FT_PER_PT = 6.116` (≈`1″=440′`). Using the labelled 200′ made every parcel 2.2× too
-   small and left the sheets as isolated islands; the scale bar fixed coverage ~5×.
-2. **The linework is a network, not closed polygons.** Faces are recovered by polygonizing
-   the black walls + road ROW + water + the brown town line, with **endpoint-bridging** to
-   close the hairline gaps (corners, dashed lines) that otherwise stop large lots closing.
-   **Roads and text are kept out of the parcels** by three filters:
-   - *text* — the 0.36-pt lot-number/dimension glyphs are never added to the wall network,
-     and the big road/place-name LABELS (MANCHESTER, WEST GARDINER, HALLOWELL, street names),
-     which *are* drawn at the 0.72-pt parcel width, have their polygonized letter-counters
-     dropped by a **median-edge filter** (letter strokes are ≈8–12 ft; a real lot edge is
-     ≥ ~30 ft — rotation-invariant, so it catches angled labels too);
-   - *gray roads* — a face whose boundary lies mostly on the **gray** road right-of-way is
-     dropped (the Turnpike casing; a real road-fronting lot keeps only one side on the road);
-   - *black road/ROW corridors* — the **local** roads (Northern Ave, the discontinued Bowman
-     St, parcel-frontage ROW gaps) and the **State-of-Maine / former Maine Central railroad
-     ROW** along the Kennebec are drawn with the *same black stroke as parcels*, so they show
-     up as the thin face *between* their two edge-lines. These are dropped by a geometry test
-     — **very elongated (OBB aspect ratio ≥ 5) AND narrow (OBB width < 80 ft) AND no lot
-     label on the face** — which a per-face visual QA confirmed removes 14/14 such corridors
-     while sparing the one genuine narrow remnant lot (whose own label hugs it).
-3. **Sheets don't share parcels**, so they're placed by the **Index** (a reviewed
-   `SHEET_CENTERS_FRAC` lookup — OCR of the bold cell numbers is unreliable on the 1000′
-   Index, the same problem the Newfield layer hit). The Index-cell scale is *solved*, not
-   assumed.
-4. **Border parcels are clipped to the cousub exactly**, so any parcel that straddles the
-   municipal line takes that line as its outer edge (containment → 100 %).
-5. **Measure area on the ellipsoid.** Cousub geodesic area = **29,902,444 m² (7,389 ac)**,
-   matching Census ALAND+AWATER (29,902,441 m²) to 3 m².
+1. **Grid rotation is `-13.020°` (NOT `0.0°`).** Every sheet's red north arrow points `-13.02°` from page-up (Maine State Plane West grid north). Fitting the Index road network to TIGER `tiger.edges` (`S1100`, `S1200`, `S1400`) recovered **`rot = -13.020°`** and **`scale = 30.5685 ft/pt`** (within `0.03%` of the embedded PDF `/VP /Measure /X = 30.55931 ft/pt`), with **`9.3 m` median road residual**.
+2. **Embedded `/VP /Measure` scales are authoritative** (maps are photo-reduced `2.20×` from the printed label):
+   - `Index`: `30.55931 ft/pt` (~`1″ = 2200′`)
+   - `Map01..Map20`: `6.11186 ft/pt` (~`1″ = 440′`, exact `5:1` to Index)
+   - `Map21..Map33`: `3.05593 ft/pt` (~`1″ = 220′`, exact `10:1` to Index)
+3. **All 33 detail sheets lock onto `Map00Index_Final.pdf` to sub-pixel precision** (`0.6–13.5 m`) via template cross-correlation + vector ICP (`data/farmingdale/georef/index_match_2026.json`).
+4. **Full-page seamless polygonization replaces per-sheet clipping.** Assembling all 33 sheets into one `EPSG:26984` network before polygonizing closes cross-sheet rural parcels, avoids cropping `Map12`, `Map13`, `Map18`, `Map23`, and `Map31` at the old hardcoded `x=238` neatline, strips repeated template furniture (`>= 3` sheets) plus 2024 red north arrows, splits street-leaked mega-faces along TIGER roads, and applies a safe interior-hole sliver guard (filling empty holes `< 800 m²` only when unoccupied by another parcel). Town coverage jumped from **`34.1%` (784 parcels)** to **`91.9%` (`94.4%` vs `ALAND`, 1,293 parcels)** with **`0` overlaps > `1 m²`** and **`0` invalid geometries**.
+5. **Cached local `glm-ocr` (`<= 3` concurrent workers) + Trio roll reconciliation.** Masked polygon crops are OCR'd via `http://localhost:8000/v1/chat/completions` (`model: glm-ocr`, cached in `data/farmingdale/work/glm_parcel_labels.json`) across 3 passes (primary sheet, secondary covering sheets, hi-res large lots `>= 4 ac`), combined with cached 2024 Tesseract tokens (`data/farmingdale/work/*.ocr.json`), and matched globally using normalized lot codes (including `-A`/`-B`/`-F` sublots and glued house+lot tokens), `situs_addr` house numbers, and geodesic `calcacres` vs `taxacres`. Secondary `-"ON"` (solar/storage) and leased-land/MHP sub-accounts are attached in `secondary_accounts` JSONB.
 
 ## Pipeline (`src/me_farmingdale/`)
 
-```
-download → extract → index → georeference → validate → build_app
-```
-
-```bash
-pip install -r ../../requirements.txt     # + system: gdal, poppler, tesseract
-cd src/me_farmingdale
-python3 download.py        # stage 0 (network): 34 PDFs + Census cousub 24670
-python3 run_all.py         # stages 1-5
-```
-
-| Module | Role |
+| Script | Role |
 |---|---|
-| `config.py` | paths, sheet lists, **scale-bar-calibrated** scales, vector palette, FIPS, CRS |
-| `download.py` | fetch the 33 tax-map PDFs + Index; extract the cousub (WGS84 / UTM19N / SP-West) |
-| `extract.py` | polygonize the black wall network (+road/water/town-line closing edges, endpoint-bridging) → parcel faces; **reject ROADS** (gray-ROW fraction + a thin-elongated-corridor test for black-stroked roads/railroad ROW) and **TEXT** (0.36-pt glyphs never added; label letter-counters dropped by a median-edge filter); OCR lot ids |
-| `index.py` | place every sheet in one ground frame via the reviewed Index cell-centre lookup (`index.py verify` renders the check) |
-| `georeference.py` | solve the Index→cousub scale from the brown town line; use the **cousub boundary as GCPs** — snap each perimeter sheet's drawn town-line onto the cousub for an absolute per-sheet lock; painter's-algorithm disjoint resolution; **exact clip to cousub**; → WGS84 GeoJSONL |
-| `geo_utils.py` | CRS transforms, **geodesic area**, similarity/ICP, GeoJSONL IO |
-| `validate.py` | parcel capture (lot labels inside a parcel), overlaps, containment, town coverage — all geodesic |
-| `build_app.py` | Leaflet `viewer.html` + thinned `parcels_view.geojsonl` + boundary |
-| `qa_overlay.py` | per-sheet extraction overlays + the whole fabric over the cousub |
+| `config.py` | Paths, April 2026 bundle URLs, FY26/27 roll URL, exact `/VP` scales, `-13.020°` rotation, FIPS |
+| `parse_commitment.py` | Parse `2027_RE_Alpha_Tax_Commitment_Book.pdf` -> `data/farmingdale/roll/commitment_2027.json` (100% page + grand-total reconciliation) |
+| `build_fabric.py` | Assemble all 33 April 2026 sheets into seamless `EPSG:26984`, polygonize, drop road/rail/water/letter-counter corridors, guard interior holes -> `data/farmingdale/work/clean_faces_spwest.geojsonl` |
+| `label_and_join.py` | Cached `glm-ocr` (`max_workers=3`) + 2024 OCR tokens + global roll assignment + disjoint enforcement -> `output/farmingdale/parcels.geojsonl` |
+| `qa_report.py` | Render `qa/farmingdale/final_parcels_vs_tiger.png` (`PathPatch + Path([exterior, *interiors])`), write `qa/farmingdale/validation_report.json`, update `output/farmingdale/parcels_view.geojsonl` |
+| `load_db.py` | Load `acquire.farmingdale_me` (`id integer PRIMARY KEY`, `MultiPolygon` `EPSG:4326`, GiST + btree indexes) and verify counts/validity/overlaps |
 
-## Outputs (`output/farmingdale/`)
-
-Parcels are **newline-delimited GeoJSON** (`.geojsonl`): one RFC-7946 `Feature` per line,
-coords rounded to 7 dp, read natively by GDAL `GeoJSONSeq` / QGIS / BigQuery
-(`ogr2ogr out.gpkg parcels.geojsonl`).
-
-- `parcels.geojsonl` — unique parcels, WGS84, with `lot_id`, `area_acres_geom` (geodesic),
-  `area_acres_scale` (map-scale), `sheet`
-- `parcels_<MapNN>.geojsonl` — per source sheet
-- `viewer.html` — interactive Leaflet map; `farmingdale_boundary.geojson` — the cousub
-
-```bash
-cd output/farmingdale && python3 -m http.server 8000   # → http://localhost:8000/viewer.html
-```
+*(Legacy 2024 scripts `download.py`, `extract.py`, `index.py`, `assemble.py`, `georeference.py`, `validate.py`, `qa_overlay.py`, `build_app.py`, `run_all.py` remain in the directory for reference.)*
 
 ## Results (measured — see `qa/farmingdale/validation_report.json`)
 
-- **Parcels**: **784** in-town parcels (902 raw faces → 876 disjoint → 784 after the exact
-  cousub clip), 536 with an OCR'd lot id.
-- **Containment**: **100 %** of digitized parcel area lies inside the cousub (border
-  parcels are clipped to the municipal line exactly).
-- **Overlaps**: **0 pairs** — disjoint by construction (painter's-algorithm resolution).
-- **Road / text false positives**: a per-face visual QA of all 33 sheets reduced the
-  baseline of **5 road + ~40 text** false positives to **≈0** — the median-edge filter
-  clears the label letter-counters, and the thin-corridor filter clears the black-stroked
-  road & railroad-ROW corridors. The only residue is **two paper-street / ROW strips
-  absorbed into an adjacent parcel** (Map06 Caldwell Dr, Map25 24′ ROW), where a *dashed*
-  road line has gaps and so fails to cut the face — these inflate one neighbouring parcel
-  rather than standing as phantom road-parcels (see limitations).
-- **Parcel capture**: a visual QA of all 33 sheets (one agent per sheet) put the **median
-  captured fraction at ≈75–80 %** of the parcels drawn on each sheet; the OCR-label proxy
-  is **62 %** (1387 of 2226 lot labels fall inside a captured parcel).
-- **Town coverage**: ≈**34 %** of the town *area* is covered by parcels — the balance is
-  road right-of-way, the Kennebec River + Cobbossee Stream + ponds, and large rural/forest
-  tracts whose boundaries extend off-sheet (see limitations).
-- **Geodesic area**: cousub = **29,902,444 m² (7,389 ac)** on the GRS80 ellipsoid.
+| Metric | 2024 Baseline | April 2026 + FY26/27 Upgrade |
+|---|---:|---:|
+| Parcels | 784 | **1,293** |
+| Geodesic parcel area | 2,521.5 ac | **6,787.1 ac** |
+| Acres vs TIGER `ALAND` (7,193.1 ac) | 35.1% | **94.4%** |
+| Total town coverage (incl. water) | 34.1% | **91.9%** |
+| TIGER cousub containment | 100.0% | **100.0%** |
+| Overlaps `> 1 m²` | 0 | **0** (`0.0 m²`) |
+| Invalid geometries | 0 | **0** |
+| Duplicate `parcelid` | — | **0** |
+| Interior holes preserved | 0 | **27** |
+| Linked primary parcels (owner/value) | 0 (no roll) | **954** (+ **71** secondary = **1,025 / 1,454** roll accounts, **70.5%**) |
+| Linked assessed value | — | **`$265,326,200` / `$426,787,400`** (**62.2%** total; **70.3%** excl. `$49.53M` CMP transmission utility) |
+| Tax year | — | **`2027`** (FY2026/2027, assessed Apr 1, 2026) |
+| DB table | *(none)* | **`acquire.farmingdale_me`** |
 
-### Using the cousub boundary as GCPs
+## Known Limitations
 
-The Census boundary is the only ground truth available, so it is used as the control:
-1. its overall extent solves the Index-cell scale (where the sheets sit);
-2. **each perimeter sheet's drawn town-line is snapped onto it** (13 sheets locked), giving
-   those sheets an absolute position rather than just an Index-layout estimate;
-3. **every parcel is clipped to it exactly**, so border parcels coincide with the line.
-
-Only the ~13 sheets that actually touch the boundary can be GCP-locked directly; the ~20
-interior sheets have no boundary of their own, so they keep the Index-layout placement
-(re-fitting the whole layout from the few perimeter locks scattered the interior sheets
-and cost coverage, so it was not used). The town-line lock residual (~107 m) is the
-inherent gap between the *drawn* municipal line — which traces the Cobbossee Stream / Kennebec
-River centrelines — and the generalized TIGER boundary; the exact clip makes border parcels
-match TIGER regardless.
-
-## Honest limitations
-
-The maps carry **no embedded ground control** and the detail sheets **do not share
-parcels**, so interior placement rests on the Index cell layout (~130 m); perimeter sheets
-are locked to the cousub boundary (GCPs). The
-dominant coverage gap is **large rural parcels**: their boundaries are long, gapped, and
-frequently run off the sheet edge onto a neighbour, so they don't close into a face — the
-northern third of the town (sheets 16–19) is the sparsest. Small/medium developed lots are
-captured well and trace the drawn boundaries closely. Treat the output as a high-fidelity
-digitized approximation for visualization and relative analysis, **not** a survey-grade
-cadastre. Coverage-by-area is far below the parcel-capture rate because much of Farmingdale
-is water, road, and large undeveloped tracts rather than discrete small parcels.
-
-Two **dashed paper-streets / ROW strips** (Map06 Caldwell Dr curve, Map25 the labelled
-"24′ ROW") are *absorbed into the adjacent parcel* rather than left white: a dashed line has
-gaps, so it does not cut a closed face during polygonization, and the abutting lot's fill
-grows across it. The road-corridor filter only removes a road that polygonizes into its *own*
-thin face; it cannot carve a dashed strip back out of a parcel it merged into. The effect is
-a slightly over-sized neighbouring parcel, not a phantom road-parcel. Reliably splitting these
-would require treating dashed road centrelines as cutting barriers, which risks fragmenting
-genuine parcels, so it is left as a known minor over-merge.
+- **Unmapped utility corridors:** `Central Maine Power` transmission account (`09-016-A`, `$49,530,600`, `11.6%` of total roll value), `Summit Natural Gas` (`00-000`, `$589,200`), and `Buckeye Pipe` (`40-13`) do not correspond to single discrete parcel polygons.
+- **Unmatched polygons (`339` / `1,293`):** Primarily large rural woodland tracts whose labels were tiny/obscured or spanned multiple sheets, dense village lots where OCR merged neighboring digits/dimensions, and a few utility/ROW/easement remnants.
+- **Merged / unclosed edge cases:** A few large rural parcels (e.g., SW `Map01`, `Map02`, `Map12`, `Map13`) remain merged where interior division lines are dashed or gapped across sheet boundaries; `Map29` `Browns Island` (`29-007`) is present as an unmatched island polygon.
+- **Not a survey-grade cadastre:** Georeferenced via Index vector match + TIGER roads (`9.3 m` median road residual); suitable for land-analytics and visualization.
