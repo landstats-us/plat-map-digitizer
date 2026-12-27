@@ -1,0 +1,154 @@
+{
+  "town": "Medway",
+  "state": "ME",
+  "county_geoid": "23019",
+  "cosbidfp": "2301945005",
+  "n_parcels": 837,
+  "duplicate_parcelids": 0,
+  "invalid_geoms": 0,
+  "empty_geoms": 0,
+  "pairwise_overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.0,
+  "overlap_sample": [],
+  "interior_holes_lt_50m2": 0,
+  "total_area_ac": 22429.98,
+  "town_tiger_area_ac": 26330.44,
+  "coverage_pct_of_tiger": 85.19,
+  "containment_pct_tiger": 98.9877,
+  "with_lot_label": 700,
+  "with_taxacres": 644,
+  "linked_parcels": 645,
+  "exact_match_parcels": 641,
+  "linked_accounts": 809,
+  "total_accounts_all": 914,
+  "total_accounts_non_utility": 910,
+  "linked_account_pct_non_utility": 88.9,
+  "linked_value": 43960100,
+  "total_value_all": 59681300,
+  "total_value_non_utility": 50135200,
+  "linked_value_pct_non_utility": 87.68,
+  "linked_tax": 1062176.38,
+  "total_tax_all": 1442304.86,
+  "total_tax_non_utility": 1211289.24,
+  "area_ratio_n": 644,
+  "area_ratio_median": 0.919,
+  "area_ratio_p10": 0.321,
+  "area_ratio_p90": 1.611,
+  "area_ratio_within_25pct": 54.2,
+  "by_sheet": {
+    "1": {
+      "parcels": 7,
+      "area_ac": 14344.4,
+      "linked_parcels": 7,
+      "linked_accounts": 11
+    },
+    "2": {
+      "parcels": 30,
+      "area_ac": 723.3,
+      "linked_parcels": 22,
+      "linked_accounts": 25
+    },
+    "3": {
+      "parcels": 57,
+      "area_ac": 1208.4,
+      "linked_parcels": 41,
+      "linked_accounts": 45
+    },
+    "4": {
+      "parcels": 26,
+      "area_ac": 680.0,
+      "linked_parcels": 19,
+      "linked_accounts": 21
+    },
+    "5": {
+      "parcels": 40,
+      "area_ac": 1132.0,
+      "linked_parcels": 21,
+      "linked_accounts": 27
+    },
+    "6": {
+      "parcels": 73,
+      "area_ac": 1078.9,
+      "linked_parcels": 49,
+      "linked_accounts": 75
+    },
+    "7": {
+      "parcels": 70,
+      "area_ac": 628.7,
+      "linked_parcels": 39,
+      "linked_accounts": 46
+    },
+    "8": {
+      "parcels": 17,
+      "area_ac": 331.0,
+      "linked_parcels": 16,
+      "linked_accounts": 17
+    },
+    "9": {
+      "parcels": 20,
+      "area_ac": 435.0,
+      "linked_parcels": 9,
+      "linked_accounts": 53
+    },
+    "10": {
+      "parcels": 3,
+      "area_ac": 273.4,
+      "linked_parcels": 3,
+      "linked_accounts": 4
+    },
+    "11": {
+      "parcels": 13,
+      "area_ac": 285.3,
+      "linked_parcels": 5,
+      "linked_accounts": 12
+    },
+    "12": {
+      "parcels": 106,
+      "area_ac": 325.7,
+      "linked_parcels": 89,
+      "linked_accounts": 101
+    },
+    "13": {
+      "parcels": 78,
+      "area_ac": 128.0,
+      "linked_parcels": 68,
+      "linked_accounts": 79
+    },
+    "14": {
+      "parcels": 39,
+      "area_ac": 154.9,
+      "linked_parcels": 38,
+      "linked_accounts": 48
+    },
+    "15": {
+      "parcels": 61,
+      "area_ac": 256.7,
+      "linked_parcels": 56,
+      "linked_accounts": 56
+    },
+    "16": {
+      "parcels": 105,
+      "area_ac": 194.7,
+      "linked_parcels": 83,
+      "linked_accounts": 104
+    },
+    "17": {
+      "parcels": 43,
+      "area_ac": 153.1,
+      "linked_parcels": 40,
+      "linked_accounts": 42
+    },
+    "18": {
+      "parcels": 13,
+      "area_ac": 31.3,
+      "linked_parcels": 11,
+      "linked_accounts": 13
+    },
+    "19": {
+      "parcels": 36,
+      "area_ac": 64.9,
+      "linked_parcels": 29,
+      "linked_accounts": 30
+    }
+  }
+}
