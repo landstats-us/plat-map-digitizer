@@ -1,0 +1,275 @@
+{
+  "total_parcels": 2539,
+  "unique_parcelids": 2539,
+  "tax_roll_accounts_total": 1862,
+  "tax_roll_accounts_non_utility": 1860,
+  "linked_primary_accounts": 1316,
+  "linked_secondary_on_accounts": 18,
+  "linked_total_accounts": 1334,
+  "linked_accounts_pct_of_total": 71.64,
+  "linked_primary_pct_of_non_utility": 70.75,
+  "linked_value_dollars": 171699200,
+  "total_roll_value_dollars": 238117362,
+  "linked_value_pct": 72.11,
+  "utility_999_unmapped_value": 3050535,
+  "by_match_type": {
+    "exact_lot": 1265,
+    "fuzzy_lot": 20,
+    "candidate_lot": 31
+  },
+  "median_area_ratio_linked": 0.935,
+  "per_sheet": {
+    "R01": {
+      "cama": 127,
+      "polys": 162,
+      "linked": 86,
+      "pct": 67.7
+    },
+    "R02": {
+      "cama": 122,
+      "polys": 152,
+      "linked": 80,
+      "pct": 65.6
+    },
+    "R03": {
+      "cama": 95,
+      "polys": 109,
+      "linked": 62,
+      "pct": 65.3
+    },
+    "R04": {
+      "cama": 43,
+      "polys": 67,
+      "linked": 36,
+      "pct": 83.7
+    },
+    "R05": {
+      "cama": 60,
+      "polys": 76,
+      "linked": 44,
+      "pct": 73.3
+    },
+    "R06": {
+      "cama": 97,
+      "polys": 123,
+      "linked": 62,
+      "pct": 63.9
+    },
+    "R07": {
+      "cama": 104,
+      "polys": 186,
+      "linked": 67,
+      "pct": 64.4
+    },
+    "R08": {
+      "cama": 88,
+      "polys": 112,
+      "linked": 51,
+      "pct": 58.0
+    },
+    "R09": {
+      "cama": 93,
+      "polys": 156,
+      "linked": 65,
+      "pct": 69.9
+    },
+    "R10": {
+      "cama": 80,
+      "polys": 106,
+      "linked": 58,
+      "pct": 72.5
+    },
+    "R11": {
+      "cama": 99,
+      "polys": 142,
+      "linked": 68,
+      "pct": 68.7
+    },
+    "R12": {
+      "cama": 84,
+      "polys": 143,
+      "linked": 55,
+      "pct": 65.5
+    },
+    "R13": {
+      "cama": 64,
+      "polys": 87,
+      "linked": 46,
+      "pct": 71.9
+    },
+    "R14": {
+      "cama": 24,
+      "polys": 29,
+      "linked": 16,
+      "pct": 66.7
+    },
+    "U01": {
+      "cama": 10,
+      "polys": 21,
+      "linked": 6,
+      "pct": 60.0
+    },
+    "U02": {
+      "cama": 9,
+      "polys": 18,
+      "linked": 8,
+      "pct": 88.9
+    },
+    "U03": {
+      "cama": 20,
+      "polys": 25,
+      "linked": 18,
+      "pct": 90.0
+    },
+    "U04": {
+      "cama": 16,
+      "polys": 24,
+      "linked": 14,
+      "pct": 87.5
+    },
+    "U05": {
+      "cama": 11,
+      "polys": 17,
+      "linked": 9,
+      "pct": 81.8
+    },
+    "U06": {
+      "cama": 22,
+      "polys": 34,
+      "linked": 22,
+      "pct": 100.0
+    },
+    "U07": {
+      "cama": 29,
+      "polys": 34,
+      "linked": 26,
+      "pct": 89.7
+    },
+    "U08": {
+      "cama": 56,
+      "polys": 74,
+      "linked": 44,
+      "pct": 78.6
+    },
+    "U09": {
+      "cama": 7,
+      "polys": 19,
+      "linked": 6,
+      "pct": 85.7
+    },
+    "U10": {
+      "cama": 14,
+      "polys": 23,
+      "linked": 11,
+      "pct": 78.6
+    },
+    "U11": {
+      "cama": 52,
+      "polys": 75,
+      "linked": 42,
+      "pct": 80.8
+    },
+    "U12": {
+      "cama": 17,
+      "polys": 25,
+      "linked": 16,
+      "pct": 94.1
+    },
+    "U13": {
+      "cama": 53,
+      "polys": 69,
+      "linked": 44,
+      "pct": 83.0
+    },
+    "U14": {
+      "cama": 9,
+      "polys": 17,
+      "linked": 6,
+      "pct": 66.7
+    },
+    "U15": {
+      "cama": 31,
+      "polys": 36,
+      "linked": 20,
+      "pct": 64.5
+    },
+    "U16": {
+      "cama": 32,
+      "polys": 51,
+      "linked": 31,
+      "pct": 96.9
+    },
+    "U17": {
+      "cama": 8,
+      "polys": 13,
+      "linked": 7,
+      "pct": 87.5
+    },
+    "U18": {
+      "cama": 18,
+      "polys": 20,
+      "linked": 14,
+      "pct": 77.8
+    },
+    "U19": {
+      "cama": 24,
+      "polys": 29,
+      "linked": 20,
+      "pct": 83.3
+    },
+    "U20": {
+      "cama": 18,
+      "polys": 22,
+      "linked": 13,
+      "pct": 72.2
+    },
+    "U21": {
+      "cama": 39,
+      "polys": 52,
+      "linked": 32,
+      "pct": 82.1
+    },
+    "U22": {
+      "cama": 11,
+      "polys": 14,
+      "linked": 10,
+      "pct": 90.9
+    },
+    "U23": {
+      "cama": 21,
+      "polys": 33,
+      "linked": 16,
+      "pct": 76.2
+    },
+    "U24": {
+      "cama": 22,
+      "polys": 20,
+      "linked": 9,
+      "pct": 40.9
+    },
+    "U25": {
+      "cama": 30,
+      "polys": 39,
+      "linked": 23,
+      "pct": 76.7
+    },
+    "U26": {
+      "cama": 25,
+      "polys": 32,
+      "linked": 20,
+      "pct": 80.0
+    },
+    "U27": {
+      "cama": 42,
+      "polys": 36,
+      "linked": 25,
+      "pct": 59.5
+    },
+    "U28": {
+      "cama": 11,
+      "polys": 17,
+      "linked": 8,
+      "pct": 72.7
+    }
+  }
+}

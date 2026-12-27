@@ -1,6 +1,6 @@
 """Central configuration for the Livermore, ME plat-map digitizer.
 
-Livermore's 2025 tax maps are John E. O'Donnell & Associates (Auburn, ME)
+Livermore's 2026 tax maps are John E. O'Donnell & Associates (Auburn, ME)
 plots in the SAME lineage as Windsor's / Cornish's: each sheet is a large-format
 page whose parcel LINEWORK is a baked raster image (1-bit CCITT linework on most
 sheets, a flattened RGB raster on some), NOT extractable vectors. So parcels are
@@ -35,7 +35,10 @@ import os
 PKG_DIR = os.path.dirname(os.path.abspath(__file__))            # src/me_livermore
 ROOT = os.path.dirname(os.path.dirname(PKG_DIR))                 # project root
 TOWN = "livermore"
-PREFIX = "Livermore 2025 "        # PDF basename prefix; sheet + ".PDF" appended
+PREFIX = "Livermore 2026 "        # PDF basename prefix; sheet + ".PDF" appended
+SOURCE_URL = "https://jeodonnell.com/cama/livermore/"
+TAX_YEAR = 2026
+DB_TABLE = "acquire.livermore_me"
 
 DATA_DIR = os.path.join(ROOT, "data", TOWN)
 PDF_DIR = os.path.join(DATA_DIR, "pdfs")
@@ -43,10 +46,11 @@ RASTER_DIR = os.path.join(DATA_DIR, "raster")
 WORK_DIR = os.path.join(DATA_DIR, "work")
 GEOREF_DIR = os.path.join(DATA_DIR, "georef")
 REF_DIR = os.path.join(DATA_DIR, "reference")
+TAX_ROLL_DIR = os.path.join(DATA_DIR, "tax_roll")
 SHARED_REF_DIR = os.path.join(ROOT, "data", "reference")        # shared TIGER shapefile
 OUTPUT_DIR = os.path.join(ROOT, "output", TOWN)
 QA_DIR = os.path.join(ROOT, "qa", TOWN)
-for _d in (PDF_DIR, RASTER_DIR, WORK_DIR, GEOREF_DIR, REF_DIR, OUTPUT_DIR, QA_DIR):
+for _d in (PDF_DIR, RASTER_DIR, WORK_DIR, GEOREF_DIR, REF_DIR, TAX_ROLL_DIR, OUTPUT_DIR, QA_DIR):
     os.makedirs(_d, exist_ok=True)
 
 # ---- sheets ----
@@ -56,15 +60,19 @@ PARCEL_SHEETS = RURAL_SHEETS + URBAN_SHEETS
 OVERVIEW_SHEETS = ["Cover", "Index", "Overall"]
 ALL_SHEETS = OVERVIEW_SHEETS + PARCEL_SHEETS
 
-# Sheets flattened to a single RGB image (n_img=1, ~4500x3600 @150dpi: no 1-bit
-# linework layer, no vector text, no /Measure dict). Determined by probe.py. The
-# remaining sheets are 1-bit CCITT linework (n_img=2, ~17600x14100 @600dpi) with a
-# sparse vector-text layer and a /Measure scale. render.py rasterizes both to
-# grayscale so vectorization is uniform; this set only switches the ink threshold,
-# the OCR-only label path, and the scale fallback.
+# Sheets flattened to a single RGB image (n_img=1, ~9000x7200 @300dpi in 2026: no 1-bit
+# linework layer, no vector text, no /Measure dict). Determined by probing all 45 2026 PDFs.
+# U19, U20, U21, U24 were upgraded in July 2026 to 1-bit CCITT linework with /Measure dicts.
 FLATTENED_SHEETS = {"Cover", "Index", "Overall",
                     "U02", "U04", "U05", "U06", "U08", "U12", "U14", "U15", "U17",
-                    "U18", "U19", "U20", "U21", "U23", "U24", "U28"}
+                    "U18", "U23", "U28"}
+
+# Sheets whose 2026 PDF differs from 2025 (updated July 2026 or upgraded to 9000x7200).
+UPDATED_2026_SHEETS = [
+    "R01", "R02", "R03", "R04", "R06", "R07", "R08", "R11", "R12",
+    "U02", "U04", "U05", "U06", "U08", "U12", "U14", "U15", "U17",
+    "U18", "U19", "U20", "U21", "U23", "U24", "U25", "U28",
+]
 
 # scale: feet of ground per inch of paper. Authoritative source is each sheet's
 # embedded /Measure dict (rural C=6.94439 -> 1in=500ft; urban C=1.38888 ->
@@ -94,6 +102,11 @@ COUSUB_UTM = os.path.join(REF_DIR, "livermore_utm19n.geojson")
 TIGER_WATER_SHP = os.path.join(SHARED_REF_DIR, f"tl_2024_23{COUNTYFP}_areawater.shp")
 WATER_GEO = os.path.join(REF_DIR, "livermore_water_4326.geojson")
 WATER_UTM = os.path.join(REF_DIR, "livermore_water_utm19n.geojson")
+ROADS_UTM = os.path.join(REF_DIR, "livermore_roads_utm19n.geojson")
+JEO_SUMMARY_JSON = os.path.join(TAX_ROLL_DIR, "jeo_cama_summary.json")
+JEO_CARDS_JSONL = os.path.join(TAX_ROLL_DIR, "jeo_cards.jsonl")
+TAX_ROLL_JSON = os.path.join(TAX_ROLL_DIR, "livermore_2026_tax_roll.json")
+PARCELS_GEOJSONL = os.path.join(OUTPUT_DIR, "parcels.geojsonl")
 
 # ---- CRS ----
 CRS_GEO = "EPSG:4326"        # output GeoJSON (WGS84)

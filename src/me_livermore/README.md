@@ -1,113 +1,77 @@
 # Livermore, ME — Plat-Map Digitizer
 
-Digitizes the **Town of Livermore, Maine** (Androscoggin County) 2025 tax maps into
-georeferenced, newline-delimited GeoJSON parcel geometries, anchored to the U.S. Census
-county-subdivision boundary (**cousubfp = 40665**, GEOID 2300140665) and validated for
-no-overlap, containment, coverage, area and edge-tiling.
+Digitizes the **Town of Livermore, Maine** (Androscoggin County, GEOID `2300140665`,
+`cousubfp = 40665`) **2026** tax maps, joins them to the **2026** John E. O'Donnell &
+Associates CAMA real estate tax roll (committed `2026-09-22`, tax rate `0.020950`,
+certified ratio `0.59`), validates topology and reconciliation, and loads
+`acquire.livermore_me`.
 
-> Sibling layer to `me_windsor` / `me_cornish` / `me_newfield` etc. in the same repo;
-> all data/output/QA is namespaced under `data/livermore`, `output/livermore`,
-> `qa/livermore`. Not to be confused with the separate **Livermore Falls** (cousubfp 40770).
+> All data/output/QA is namespaced under `data/livermore`, `output/livermore`,
+> `qa/livermore`. Not to be confused with separate **Livermore Falls** (`cousubfp = 40770`).
 
 ## Data sources
-- **Tax maps**: https://jeodonnell.com/cama/livermore/ — 45 PDFs by John E. O'Donnell &
-  Associates (Auburn, ME), 2025, hosted on `jeo-cama-files.s3.amazonaws.com/livermore/`:
-  `Cover`, `Index`, `Overall`, `R01..R14` (rural, **1in = 500ft**), `U01..U28` (urban
-  village blow-ups, **1in = 100ft**). 30×24 in pages.
-  - The parcel **linework is a baked raster** (1-bit CCITT @~600 dpi on most sheets, a
-    flattened RGB image @150 dpi on some) — *not* extractable vector paths. So parcels
-    are recovered by image processing + OCR (the Windsor/Cornish/Newfield raster path).
-  - Scale is read from each sheet's embedded PDF `/Measure` dict (rural C≈6.944 → 500
-    ft/in; urban C≈1.389 → 100 ft/in); flattened sheets fall back to the group scale.
-- **Boundary / water**: Census TIGER 2024 `tl_2024_23_cousub` (Livermore = 40665) and
-  `tl_2024_23001_areawater` (Androscoggin County, clipped to the cousub). Cousub geodesic
-  area = **25,212.6 ac** (land 24,076.9 ac; in-town water 1,135.7 ac ≈ 4.5%, mostly the
-  Androscoggin River on the east + Round/Long/Brettuns Ponds).
+- **Tax maps (2026)**: <https://jeodonnell.com/cama/livermore/> — 45 PDFs hosted on
+  `jeo-cama-files.s3.amazonaws.com/livermore/` (`Livermore 2026 <sheet>.PDF`):
+  `Cover`, `Index`, `Overall`, `R01..R14` (rural, **1 in = 500 ft**), `U01..U28`
+  (urban village blow-ups, **1 in = 100 ft**).
+  - 14 sheets updated July 2026 (`2026-07-14`): `R01–R04, R06–R08, R11–R12, U19–U21,
+    U24–U25` (`U19, U20, U21, U24` upgraded from flattened scans to 1-bit CCITT 600 dpi
+    AutoCAD Map 3D 2023 plots with `/Measure` dicts and vector text).
+  - 14 flattened sheets (`Index, Overall, U02, U04–U06, U08, U12, U14–U15, U17–U18,
+    U23, U28`) upgraded from 4500×3600 grayscale to **9000×7200 RGB** (~300 dpi).
+  - No GeoPDF `/GPTS` viewports; parcel linework is baked raster inside each sheet.
+  - Maine GeoLibrary (`Maine_Parcels_Organized_Towns/FeatureServer/10`) does **not**
+    contain Livermore (`TOWN='Livermore'` returns 0 features; only Livermore Falls is present).
+- **2026 Real Estate Tax Roll (CAMA)**: <https://jeodonnell.com/cama/livermore/>
+  - Embedded summary table (`jeo_cama_summary.json`) + all **1,862** individual property
+    assessment cards (`jeo_cards.jsonl`, 0 fetch errors).
+  - Reconciles to **$0 difference**: 1,862/1,862 accounts, 1,862 unique Trio Account #s,
+    land `$85,315,154` + building `$152,802,208` = total real value **`$238,117,362`**,
+    exempt `$19,228,061`, net taxable `$218,889,301`, committed tax **`$4,585,731.19`**
+    (expected at `0.020950` mill rate: `$4,585,730.86`, `$0.33` rounding difference;
+    0 mismatches > `$0.05`). Includes 23 `-ON` building-only accounts, 2 `999-*` utility
+    accounts (`$3,050,535`), and 81 Tree Growth accounts.
+- **Boundary / water / roads**: Census TIGER 2024 `tl_2024_23_cousub` (`40665`),
+  `tl_2024_23001_areawater`, and `tl_2024_23001_roads` (clipped to `data/livermore/reference/`).
+  Cousub geodesic area = **25,212.6 ac** (land 24,076.9 ac; water 1,135.7 ac ≈ 4.5%).
 
-## Pipeline (`run_all.py`)
+## Pipeline (`src/me_livermore/`)
 | stage | module | what it does |
 |---|---|---|
-| 0 | `download.py` | fetch the 45 PDFs; extract cousub (40665) + in-town water |
-| 1 | `render.py` | rasterize each sheet to grayscale @300 dpi; detect the neatline frame |
-| 2 | `calibrate.py` | read the true plot scale from each `/Measure` dict |
-| 3 | `vectorize.py` | **lots-to-centreline watershed** → parcel polygons (rings + holes) |
-| 4 | `labels.py` | lot id / acreage from the vector-text layer + Tesseract OCR |
-| 5 | `assemble.py` | place the 14 rural sheets: Index-prior layout + global pose fit |
-| 5b | `place_urban.py` | place the 28 urban sheets by chamfer to the rural line grid |
-| 6 | `georeference.py` | Voronoi clip + gap-fill + urban overlay + planar partition → GeoJSONL |
-| 7 | `validate.py` | overlaps, containment, coverage, area recon, boundary match |
-| 8 | `build_app.py` | Leaflet viewer + thinned GeoJSON + boundary |
+| 0 | `download.py` | fetch 2026 PDFs; extract TIGER cousub & water |
+| 0b | `fetch_cama.py` | fetch all 1,862 2026 JEO CAMA property cards |
+| 0c | `parse_tax_roll.py` | reconcile counts/values/tax and normalize map-lot aliases |
+| 1 | `render.py` | rasterize sheets @ 300 dpi + detect neatline frames (fixed `U02/U08/U23/U28` via dilated projection) |
+| 2 | `calibrate.py` | read true plot scale from embedded `/Measure` dict |
+| 3 | `vectorize.py` | **clean-wall watershed**: close hairline+dashed gaps, drop isolated text/speck blobs before DT seeding & watershed so text never splits lots or spawns noise blobs (`0.25 ac` rural floor, `0.04 ac` urban floor) |
+| 4 | `labels.py` | exact PDF vector text + cached local **`glm-ocr`** (capped at 3 concurrent workers) over masked interior parcel crops |
+| 5 | `index_layout.py`, `place_tiger.py` | register `Index_2026` to TIGER (0.88 px / ~9 m error), read exact UTM priors for all 42 sheets across all **4 village clusters** (`U01–U06`, `U07–U12`, `U13–U24`, `U25–U28`), then fit per-sheet `(cx, cy, theta)` via `cv2.matchTemplate` Gaussian-kernel chamfer against TIGER roads + water + boundary |
+| 6 | `georeference.py` | `RES=2.5 m/px` seamless fabric: drop 48 blank sheet-collar polygons, two-pass Voronoi+empty-fill compositing, tight 12 m urban footprint, planar partition, protect labeled lots in `dissolve_slivers()`, drop interior-hole slivers < 50 m², `set_precision(1e-7)` + `make_valid` |
+| 7 | `join_tax_roll.py` | multi-pass per-sheet join (`exact_lot`, `candidate_lot`, `fuzzy_lot`, `-ON` secondary attachment) with `map_acres/taxacres` collision disambiguation and unique `parcelid` enforcement |
+| 8 | `validate.py`, `render_qa.py` | strict validation (overlaps > 1 m², interior-hole slivers, duplicate `parcelid`, geodesic areas) + `qa/livermore/final_parcels_vs_tiger.png` (`matplotlib PathPatch` + `Path([exterior, *interiors])`) |
+| 9 | `load_db.py` | load `acquire.livermore_me` (`id integer primary key`, valid EPSG:4326 `MultiPolygon`) |
 
-Run: `cd src/me_livermore && python3 run_all.py` (add `download` to also fetch). QA
-overlays via `python3 qa_overlay.py`.
+## Key 2026 improvements over 2025 draft
+- **Fixed urban cluster placement**: the 2025 pipeline crammed all 28 `U` sheets into 2 fake points (up to 5.9 km off!). All 42 sheets now register individually against TIGER 2024 roads, water, and town boundary across the 4 true village clusters (including `U08` at `-35.5°`, `U15` at `+47.5°`, `U27` at `+63.5°`, `U28` at `+48°`, `R01` at `-11°`, `R03–R14` at `+6.5°..+11°`).
+- **Clean-wall vectorization**: cut rural junk fragmentation by ~2–3× (e.g., `R09`: 521 → 177 polygons) and recovered full village blocks (`U08`: 13 → 84 polygons, `U13`: 17 → 77).
+- **Collar filtering + 2.5 m fabric**: removed 48 blank `edge_touch` sheet-collar polygons (up to 127 ac) that were overwriting real parcels around the ponds.
+- **2026 CAMA join**: jumped from 0 linked DB records / 412 raw OCR lot IDs to **1,334 linked accounts (71.64%)** and **`$171,699,200` linked value (72.11%)**.
 
-## Method highlights
-- **Vectorize = lots-to-centreline watershed** (Newfield/Parsonsfield lineage, chosen to
-  satisfy *both* ≥90 % coverage *and* "no roads/text as parcels"): bridge gaps → distance-
-  transform the white space → seed one core per lot (cores split at the narrow road/
-  boundary necks) → `cv2.watershed` tiles the whole face into disjoint basins → **reject**
-  road corridors (long & narrow), text/lettering (small & low-compactness) and slivers.
-  Rejected land is reabsorbed into the flanking lots by the gap-fill, so roads become part
-  of adjacent lots (never their own parcel) and coverage stays high.
-- **Placement (no GCPs)**: rural sheets sit at their Index-label positions (a reviewed
-  lookup in `index_layout.py`) at true plot scale; a single global rotation θ≈−2° +
-  translation is solved by maximising the count of settled lots inside the cousub. Urban
-  sheets are chamfer-matched to a line-reference grid built from the placed rural sheets.
-- **Fabric (`georeference.py`)** is a single seamless raster tiling that *guarantees* the
-  hard requirements by construction: per-sheet **Voronoi** clip (no cross-sheet double-
-  count) → **gap-fill** every empty land pixel to its nearest lot → **urban overlay**
-  (high-detail U parcels replace coarse R inside village footprints) → clip to the cousub
-  and drop water → re-vectorise (1-px grow so neighbours overlap) → **first-wins planar
-  partition** so adjacent parcels *share* their boundary exactly (touch, zero overlap),
-  across former map seams too → **dissolve slivers** (any &lt;14 m-wide or long-and-narrow
-  road-casing/boundary sliver is merged into its longest-adjacent lot). Areas are
-  **geodesic** (GRS80 ellipsoid).
-
-## Results (`qa/livermore/validation_report.json`)
-- **3,511 parcels** (14 rural + 28 urban sheets), WGS84 GeoJSONL.
-- **Overlaps: 0 pairs / 0 ac.**
-- **Containment: 100 %** of parcel area inside the cousub (target ≥99 %).
-- **Coverage: 95.5 % of the cousub / 100 % of land** (target ≥90 %).
-- **Edge tiling (reqs 7–8):** uncovered land **0.06 %** (15.5 ac of thin residue);
-  **100 %** of the *land* portion of the town perimeter is within 5 m of a parcel (water-
-  adjacent perimeter excluded — parcels correctly stop at the river/ponds). Adjacent
-  parcels share edges; edge lots run to the town line.
-- **No roads/text as parcels (req 6):** road-like geometries (aspect &gt;6, &lt;25 m wide)
-  = **0.11 %**; text-like = 0.03 %.
-- **Area reconciliation** (digitized map-scale area vs OCR'd "X AC" labels, n≈300):
-  **median ratio 0.96, median abs error ≈12 %**, ~62 % within ±25 %.
-- 0 invalid geometries; areas measured geodesically.
-- **Independently audited** by a 6-agent adversarial workflow (each re-derives a metric
-  from scratch): all six dimensions PASS (overlaps, containment, coverage, edge-tiling,
-  no-roads/text, CRS/identity); cousub area cross-checks Census ALAND+AWATER to ~10 m².
-
-## Requirement mapping
-1. ✅ all 45 PDFs downloaded (`download.py`).
-2. ✅ cousub 40665 extracted as the reference.
-3. ✅ newline-delimited GeoJSON parcels built from the plat linework, in the cousub frame.
-4. ✅ 0 overlaps; parcels align to the town boundary; areas reconciled to labels (median 0.96).
-5. ✅ **ellipsoidal** (geodesic GRS80) areas; **100 %** contained; **95.5 %/100 % land** coverage.
-6. ✅ roads & alphanumeric labels rejected in `vectorize.py` (never emitted as parcels).
-7. ✅ open/edge lots extend to the map/town edge (gap-fill to the cousub; 100 % land perimeter).
-8. ✅ one continuous fabric → adjacent parcels touch with no gaps (0.06 % land uncovered).
-
-## Output (`output/livermore/`)
-- `parcels.geojsonl` — one RFC-7946 Feature per line (props: `id, sheet, kind, lot_id,
-  acreage_label, area_acres_geom` [geodesic], `area_acres_scale` [map-scale], `edge_touch`).
-- `parcels_<sheet>.geojsonl` — per-sheet; `parcels_view.geojsonl` — thinned + `qflag`.
-- `livermore_boundary.geojson` — the exact cousub parcels were clipped to (WGS84).
-- `area_reconciliation.csv`, `viewer.html` (Leaflet). Serve: `cd output/livermore &&
-  python3 -m http.server 8000` → `viewer.html`.
+## Results (`qa/livermore/validation_report.json` & `acquire.livermore_me`)
+- **Parcels loaded**: **2,539** (`id` integer primary key, unique `parcelid`, `taxyear = 2026`).
+- **Invalid geometries**: **0** (0 empty, 0 bad SRID, 0 multipart).
+- **Interior holes**: 62 (0 slivers < 50 m²).
+- **Overlaps > 1 m²**: **0 pairs / 0.0 m²** (verified in both Shapely and PostGIS).
+- **Containment**: **100.0%** inside TIGER 2024 cousub `40665`.
+- **Acres vs TIGER ALAND**: **100.05%** (`24,089.5 ac` PostGIS geodesic vs `24,076.9 ac` land; 95.55% of full cousub incl. water).
+- **Boundary match**: **0.02%** land uncovered (`4.6 ac`); **100.0%** of land perimeter within 5 m.
+- **Area reconciliation**:
+  - OCR acreage (`n=845`): median ratio **0.943**, mean **1.096**, median abs error **9.0%**, **74.1%** within ±25%.
+  - Linked CAMA `taxacres` (`n=1,249`): median ratio **0.935**, median abs error **10.8%**, **69.2%** within ±25%.
+- **Tax-roll link**: **1,316** primary parcels (`exact_lot`: 1,265, `candidate_lot`: 31, `fuzzy_lot`: 20) + **18** linked `-ON` building secondary accounts = **1,334 / 1,862 accounts (71.64%)**; **`$171,418,308` primary + `$280,892` secondary = `$171,699,200 / $238,117,362` (72.11%)**.
+  (Two unmapped `999-*` utility accounts total `$3,050,535`.)
 
 ## Limitations (honest)
-- **Placement is approximate** — these O'Donnell sheets carry no ground-control or grid
-  ticks, so inter-sheet registration is best-effort (Index-prior + pose fit + chamfer);
-  absolute parcel positions can be off by tens–hundreds of metres. The fabric is a
-  visualization-grade digitization, not survey-grade.
-- **Coverage runs to road centrelines** — the lots-to-centreline watershed + gap-fill
-  assign road/right-of-way land to the flanking lots, so individual lot footprints/areas
-  run a little large (the price of ≥90 % coverage with no standalone road polygons).
-- **Urban sheets** are placed by chamfer (self-similar village blow-ups can register
-  imperfectly); village detail is improved over rural-only but locally approximate.
-- A handful of large rural lots with gappy drawn boundaries get **merged** by the
-  watershed (the area-recon outliers, ratio ≫1); the median area is unaffected.
+- No embedded GeoPDF `/GPTS` ground control or grid ticks — placement is TIGER-anchored per-sheet chamfer matching at true plot scale, generally within tens of meters along roads/shorelines rather than survey-grade.
+- Lots-to-centreline watershed + gap-fill absorbs road corridors into flanking lots.
+- Remaining unmatched parcels are primarily cemeteries, unassessed strips, subdivisions where dashed lines merged/split slightly, or rotated/crowded lot labels that `glm-ocr` could not disambiguate cleanly.

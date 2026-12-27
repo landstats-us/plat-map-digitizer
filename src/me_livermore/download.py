@@ -1,11 +1,11 @@
-"""Stage 0: download the Town of Livermore, ME 2025 tax-map PDFs and extract the
+"""Stage 0: download the Town of Livermore, ME 2026 tax-map PDFs and extract the
 Census TIGER county-subdivision boundary for Livermore (cousubfp=40665,
 Androscoggin County).
 
 Source page:  https://jeodonnell.com/cama/livermore/
 The 45 PDFs are hosted on the vendor's S3 bucket with clean, predictable names
-"Livermore 2025 <sheet>.PDF" (space-separated; .PDF uppercase in the URL). We save
-them locally as "Livermore 2025 <sheet>.pdf" (matching config.pdf_path).
+"Livermore 2026 <sheet>.PDF" (space-separated; .PDF uppercase in the URL). We save
+them locally as "Livermore 2026 <sheet>.pdf" (matching config.pdf_path).
 """
 from __future__ import annotations
 import os, subprocess, urllib.request, urllib.parse
