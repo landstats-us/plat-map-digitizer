@@ -1,0 +1,204 @@
+{
+  "town": "Eagle Lake",
+  "state": "ME",
+  "county": "Aroostook",
+  "county_geoid": "23003",
+  "cosbidfp": "2300319420",
+  "source_kind": "official_kmz_plus_property_tax_cards_pdf",
+  "kmz_url": "https://e830e27b-e31b-4953-af10-b1800a879538.filesusr.com/ugd/987e43_747bc7779f504498808b44fcd1cdb6e0.kmz?dn=EagleLakeParcels2024.kmz",
+  "tax_cards_url": "https://www.townofeaglelake.org/property-tax-cards/",
+  "tax_maps_url": "https://www.townofeaglelake.org/tax-maps/",
+  "parcels_total": 920,
+  "dissolved_split_parcels": 4,
+  "duplicate_parcelids": 0,
+  "invalid_geoms": 0,
+  "empty_geoms": 0,
+  "tiny_parcel_holes_lt5m2": 0,
+  "pairwise_overlaps_gt0_01m2": 0,
+  "pairwise_overlaps_gt1m2": 0,
+  "pairwise_overlaps_gt5m2": 0,
+  "max_overlap_m2": 0.0001,
+  "tiger_boundary_ac": 25248.92,
+  "ref_town_ac": 25269.4,
+  "parcel_sum_ac": 23597.73,
+  "parcel_union_ac": 23597.73,
+  "parcels_inside_tiger_ac": 23385.82,
+  "parcels_inside_tiger_pct": 92.62,
+  "parcels_outside_tiger_ac": 211.91,
+  "uncovered_tiger_ac": 1863.1,
+  "card_accounts_total": 902,
+  "card_matched_by_account": 822,
+  "card_matched_by_mbl_backfill": 64,
+  "card_multi_lot_backfilled": 52,
+  "card_only_accounts_count": 38,
+  "card_only_accounts_sample": [
+    {
+      "account": 19,
+      "map_lot": "15-008-1",
+      "owner": "STATE OF MAINE",
+      "card_total": 0
+    },
+    {
+      "account": 122,
+      "map_lot": "32-011",
+      "owner": "CORRIVEAU, RENO A",
+      "card_total": 169800
+    },
+    {
+      "account": 231,
+      "map_lot": "34-1 LEAS",
+      "owner": "ROOSEVELT CONFERENCE CENTER",
+      "card_total": 0
+    },
+    {
+      "account": 305,
+      "map_lot": "15-073",
+      "owner": "PELLETIER, HEATHER A",
+      "card_total": 76200
+    },
+    {
+      "account": 381,
+      "map_lot": "06-008-A",
+      "owner": "MARTIN, JOHN L",
+      "card_total": 22900
+    },
+    {
+      "account": 465,
+      "map_lot": "03-008-1",
+      "owner": "MARTIN, RICHARD",
+      "card_total": 21200
+    },
+    {
+      "account": 502,
+      "map_lot": "05-014",
+      "owner": "c/o JD IRVING LIMITED",
+      "card_total": 600
+    },
+    {
+      "account": 531,
+      "map_lot": "03-013-B",
+      "owner": "KILBRIDE, MARIE S",
+      "card_total": 19700
+    },
+    {
+      "account": 559,
+      "map_lot": "06-023-1A",
+      "owner": "PARADIS, DOLORES L",
+      "card_total": 300
+    },
+    {
+      "account": 588,
+      "map_lot": "23-002",
+      "owner": "PELLETIER, DIANE",
+      "card_total": 83200
+    },
+    {
+      "account": 591,
+      "map_lot": "22-009",
+      "owner": "VOISINE, KERRY",
+      "card_total": 48500
+    },
+    {
+      "account": 682,
+      "map_lot": "28-026-A",
+      "owner": "MALMBORG, MICHAEL F (TRUSTEE)",
+      "card_total": 12200
+    },
+    {
+      "account": 712,
+      "map_lot": "31-013-1A",
+      "owner": "DAIGLE, GILLES R",
+      "card_total": 0
+    },
+    {
+      "account": 812,
+      "map_lot": "29-017",
+      "owner": "CHARETTE, ROBERT L",
+      "card_total": 10600
+    },
+    {
+      "account": 817,
+      "map_lot": "22-008",
+      "owner": "GUY, PHILIBERT E",
+      "card_total": 89600
+    },
+    {
+      "account": 825,
+      "map_lot": "19-001",
+      "owner": "KERN, JOHN",
+      "card_total": 0
+    },
+    {
+      "account": 847,
+      "map_lot": "06-029-1",
+      "owner": "EAGLE LAKE WATER & SEWER DIST.",
+      "card_total": 0
+    },
+    {
+      "account": 851,
+      "map_lot": "06-035-1",
+      "owner": "SOUCIE FAMILY FIREWOOD, INC.",
+      "card_total": 0
+    },
+    {
+      "account": 857,
+      "map_lot": "15-041-1",
+      "owner": "TOWN OF EAGLE LAKE",
+      "card_total": 0
+    },
+    {
+      "account": 860,
+      "map_lot": "15-082-2",
+      "owner": "TOWN OF EAGLE LAKE",
+      "card_total": 0
+    },
+    {
+      "account": 867,
+      "map_lot": "16-019-1",
+      "owner": "LABBE EARTHWORKS",
+      "card_total": 19900
+    },
+    {
+      "account": 878,
+      "map_lot": "06-032-3",
+      "owner": "NORTHERN ME GENERAL HOSPITAL",
+      "card_total": 0
+    },
+    {
+      "account": 900,
+      "map_lot": "06-032-1",
+      "owner": "EAGLE LAKE WATER & SEWER DIST.",
+      "card_total": 0
+    },
+    {
+      "account": 906,
+      "map_lot": "12",
+      "owner": "TAGGETT, DALE",
+      "card_total": 0
+    },
+    {
+      "account": 909,
+      "map_lot": "12",
+      "owner": "LOZIER, ROBERT",
+      "card_total": 0
+    }
+  ],
+  "owned_kmz_only": 5,
+  "unowned_or_special": 29,
+  "with_tax_account": 891,
+  "with_owner": 891,
+  "with_co_owner": 463,
+  "with_mailing_addr": 879,
+  "with_situs_addr": 776,
+  "with_total_value": 839,
+  "with_book": 873,
+  "with_sale_date": 711,
+  "with_sale_price": 327,
+  "with_year_built": 540,
+  "with_taxacres": 833,
+  "sum_land_value": 36344600,
+  "sum_building_value": 72382800,
+  "sum_exempt_value": 31218100,
+  "sum_total_value": 77485800,
+  "qa_plot": "/mnt/big2/home/tjwebb/workspace/landstats/plat-map-digitizer/qa/eaglelake/final_parcels_vs_tiger.png"
+}
