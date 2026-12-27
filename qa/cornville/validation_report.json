@@ -1,0 +1,110 @@
+{
+  "town": "Cornville",
+  "county_geoid": "23025",
+  "cosbidfp": "2302514555",
+  "n_parcels": 1121,
+  "duplicate_parcelids": 0,
+  "invalid": 0,
+  "empty": 0,
+  "total_vertices": 45216,
+  "interior_holes": 29,
+  "overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.0,
+  "total_acres": 23179.91,
+  "town_acres": 26201.56,
+  "coverage_pct": 88.47,
+  "containment_pct": 100.0,
+  "with_lot": 874,
+  "with_taxacres": 845,
+  "linked_parcels": 847,
+  "linked_accounts": 857,
+  "total_real_accounts": 1022,
+  "pct_accounts_linked": 83.86,
+  "linked_value": 125195920,
+  "total_roll_value": 147055305,
+  "pct_value_linked": 85.14,
+  "linked_tax": 1182617.09,
+  "total_roll_tax": 1383294.97,
+  "pct_tax_linked": 85.49,
+  "area_ratio_stats": {
+    "n": 845,
+    "median": 0.91,
+    "p10": 0.4568,
+    "p90": 1.5341,
+    "within_25pct": 60.24
+  },
+  "by_sheet": {
+    "1": {
+      "parcels": 113,
+      "acres": 1874.97,
+      "labeled": 101,
+      "linked": 100
+    },
+    "2": {
+      "parcels": 81,
+      "acres": 2236.85,
+      "labeled": 71,
+      "linked": 71
+    },
+    "3": {
+      "parcels": 53,
+      "acres": 1583.6,
+      "labeled": 46,
+      "linked": 43
+    },
+    "4": {
+      "parcels": 78,
+      "acres": 1881.47,
+      "labeled": 65,
+      "linked": 65
+    },
+    "5": {
+      "parcels": 102,
+      "acres": 1739.04,
+      "labeled": 76,
+      "linked": 74
+    },
+    "6": {
+      "parcels": 111,
+      "acres": 2157.7,
+      "labeled": 90,
+      "linked": 87
+    },
+    "7": {
+      "parcels": 71,
+      "acres": 1903.65,
+      "labeled": 55,
+      "linked": 51
+    },
+    "8": {
+      "parcels": 95,
+      "acres": 2191.71,
+      "labeled": 73,
+      "linked": 66
+    },
+    "9": {
+      "parcels": 113,
+      "acres": 1818.41,
+      "labeled": 75,
+      "linked": 72
+    },
+    "10": {
+      "parcels": 66,
+      "acres": 1329.04,
+      "labeled": 45,
+      "linked": 44
+    },
+    "11": {
+      "parcels": 92,
+      "acres": 2316.8,
+      "labeled": 74,
+      "linked": 71
+    },
+    "12": {
+      "parcels": 146,
+      "acres": 2146.74,
+      "labeled": 103,
+      "linked": 103
+    }
+  }
+}
