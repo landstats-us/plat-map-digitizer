@@ -1,0 +1,52 @@
+{
+  "town": "Canaan, ME",
+  "cosubfp": "2302509935",
+  "n_parcels": 1926,
+  "n_duplicate_parcelids": 0,
+  "n_invalid": 0,
+  "n_empty": 0,
+  "n_sliver_holes": 2,
+  "sliver_holes_sample": [
+    {
+      "pid": "2-UNLAB-027",
+      "area_m2": 156.88,
+      "compact": 0.312
+    },
+    {
+      "pid": "U1-27B",
+      "area_m2": 228.05,
+      "compact": 0.142
+    }
+  ],
+  "n_overlaps_gt_1m2": 0,
+  "max_overlap_m2": 0.24,
+  "overlaps_sample": [],
+  "total_acres": 24312.22,
+  "tiger_town_acres": 26939.97,
+  "town_coverage_pct": 90.25,
+  "tiger_containment_pct": 100.0,
+  "n_with_lot": 1391,
+  "match_counts": {
+    "exact": 945,
+    "loose": 365,
+    "multi_lot_part": 42,
+    "unmatched": 574
+  },
+  "n_accounts_linked": 1507,
+  "n_accounts_total": 1666,
+  "n_accounts_non_utility": 1665,
+  "linked_pct_non_utility": 90.51,
+  "primary_value_linked": 183427800,
+  "total_value_linked": 198634500,
+  "non_utility_book_value": 218399600,
+  "total_book_value": 222741800,
+  "value_linked_pct_non_utility": 90.95,
+  "value_linked_pct_total": 89.18,
+  "area_ratio": {
+    "n": 1308,
+    "median": 0.999,
+    "p10": 0.626,
+    "p90": 1.258,
+    "within_25pct": 76.4
+  }
+}
