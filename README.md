@@ -35,6 +35,7 @@ All towns are in Maine. Boundary reference is the Census 2024 TIGER cousub
 | **Prospect** | [`me_prospect`](src/me_prospect/README.md) | Waldo (61210) | ArcGIS Pro 2026 GeoPDF | Vector (GeoPDF) | 603 | 99.89%⁵ | 99.6% land⁵ |
 | **Morrill** | [`me_morrill`](src/me_morrill/README.md) | Waldo (47245) | CAI / ArcMap GeoPDF 2024 | Vector (GeoPDF) | 591 | 99.2%⁶ | 93.8%⁶ |
 | **Waldo** | `me_waldo` | Waldo (79480) | O'Donnell 1977 / upd. 2026 | Raster (grayscale scan) | 688 | 100% | 97.5%⁴ |
+| **Stockton Springs** | [`me_stocktonsprings`](src/me_stocktonsprings/README.md) | Waldo (74475) | ArcGIS GeoPDF 2025 | Vector (GeoPDF) | 1,535 | 99.86%⁷ | 95.4% land⁷ |
 
 ⁴ Belmont's 2026 ArcMap GeoPDFs carry embedded `/VP` `/Measure /Subtype /GEO`
 viewports (0.05–0.31 m residual, `1" = 500'`). Containment is 100% against the
@@ -81,6 +82,14 @@ midline growth + non-road gap/sliver partition, 12,049.1 ac / 97.5% coverage,
 commitment book (586 / 589 parcel accounts = 99.5%; median single-lot area ratio
 1.030, 87.7% within ±25%). Loaded into `acquire.waldo_me` and squashed/enriched/published
 in county `23027`.
+
+⁷ Stockton Springs' 15 ArcGIS GeoPDFs (`R1`–`R7`, `U1`, `U2`, `U34`, `U5`–`U9`,
+issued `4/1/2025`) carry embedded `/VP` indirect `/Measure /Subtype /GEO`
+viewports in Maine East State Plane feet (`0.0267–0.2797 m` affine residual in
+EPSG:26919). Zero overlaps (`max = 0.00 m²`), `99.8570%` TIGER containment,
+`95.4%` of `ALAND` (`11,985.50 / 12,568.0 ac`), **1,635/1,642** 2026 commitment
+accounts linked (`99.57%`), and **`99.97%` of assessed value
+(`$288.08M / $288.16M`)**. Loaded into `acquire.stocktonsprings_me`.
 
 ---
 
