@@ -1,0 +1,335 @@
+{
+  "town": "Frenchville",
+  "county_geoid": "23003",
+  "cosbidfp": "2300326735",
+  "parcel_count": 1012,
+  "unique_parcelids": 1012,
+  "duplicate_parcelids": 0,
+  "invalid_geoms": 0,
+  "empty_geoms": 0,
+  "overlap_pairs_gt_0_1m2": 6,
+  "overlap_area_m2": 0.884,
+  "overlap_samples": [
+    [
+      "01-015",
+      "02-029",
+      0.13
+    ],
+    [
+      "04-014",
+      "06-021",
+      0.13
+    ],
+    [
+      "06-020 A",
+      "14-024",
+      0.11
+    ],
+    [
+      "08-049 A",
+      "10-033",
+      0.12
+    ],
+    [
+      "09-001",
+      "10-025",
+      0.15
+    ],
+    [
+      "11-013 G",
+      "20-014 A",
+      0.24
+    ]
+  ],
+  "interior_holes_total": 584,
+  "interior_sliver_holes_lt_200m2": 576,
+  "sum_calcacres": 17697.63,
+  "town_ref_acres": 18534.04,
+  "parcel_union_acres": 17684.37,
+  "coverage_of_cousub_pct": 93.62,
+  "outside_cousub_acres": 346.0,
+  "book_accounts_total": 1057,
+  "book_unique_parcelids": 1029,
+  "matched_map_parcels": 1007,
+  "matched_book_pct": 97.86,
+  "multi_label_review_count": 9,
+  "area_ratio_median": 1.005,
+  "area_ratio_p10": 0.817,
+  "area_ratio_p90": 1.276,
+  "area_ratio_within_09_11_pct": 58.52,
+  "area_ratio_within_08_125_pct": 79.56,
+  "area_ratio_outliers_count": 114,
+  "area_ratio_outliers": [
+    {
+      "parcelid": "20-014 A",
+      "map": "20",
+      "taxacres": 0.43,
+      "calcacres": 5.3963,
+      "area_ratio": 12.55,
+      "note": null
+    },
+    {
+      "parcelid": "21-015",
+      "map": "21",
+      "taxacres": 0.45,
+      "calcacres": 4.3834,
+      "area_ratio": 9.741,
+      "note": null
+    },
+    {
+      "parcelid": "17-008 A",
+      "map": "17",
+      "taxacres": 0.4,
+      "calcacres": 0.0458,
+      "area_ratio": 0.114,
+      "note": null
+    },
+    {
+      "parcelid": "21-041",
+      "map": "21",
+      "taxacres": 4.3,
+      "calcacres": 0.5272,
+      "area_ratio": 0.123,
+      "note": null
+    },
+    {
+      "parcelid": "16-002",
+      "map": "16",
+      "taxacres": 1.24,
+      "calcacres": 0.1574,
+      "area_ratio": 0.127,
+      "note": null
+    },
+    {
+      "parcelid": "10-045",
+      "map": "10",
+      "taxacres": 20.0,
+      "calcacres": 104.8177,
+      "area_ratio": 5.241,
+      "note": null
+    },
+    {
+      "parcelid": "09-015 B",
+      "map": "9",
+      "taxacres": 25.0,
+      "calcacres": 4.7892,
+      "area_ratio": 0.192,
+      "note": null
+    },
+    {
+      "parcelid": "10-021 E",
+      "map": "10",
+      "taxacres": 1.0,
+      "calcacres": 3.6562,
+      "area_ratio": 3.656,
+      "note": null
+    },
+    {
+      "parcelid": "20-015",
+      "map": "20",
+      "taxacres": 0.2,
+      "calcacres": 0.7267,
+      "area_ratio": 3.633,
+      "note": null
+    },
+    {
+      "parcelid": "11-018",
+      "map": "11",
+      "taxacres": 7.0,
+      "calcacres": 25.3602,
+      "area_ratio": 3.623,
+      "note": null
+    },
+    {
+      "parcelid": "09-004",
+      "map": "9",
+      "taxacres": 0.75,
+      "calcacres": 0.2173,
+      "area_ratio": 0.29,
+      "note": null
+    },
+    {
+      "parcelid": "10-016 G",
+      "map": "10",
+      "taxacres": 3.0,
+      "calcacres": 10.2263,
+      "area_ratio": 3.409,
+      "note": null
+    },
+    {
+      "parcelid": "17-015",
+      "map": "17",
+      "taxacres": 0.2,
+      "calcacres": 0.6711,
+      "area_ratio": 3.356,
+      "note": null
+    },
+    {
+      "parcelid": "21-017",
+      "map": "21",
+      "taxacres": 4.32,
+      "calcacres": 1.374,
+      "area_ratio": 0.318,
+      "note": null
+    },
+    {
+      "parcelid": "14-009",
+      "map": "14",
+      "taxacres": 1.74,
+      "calcacres": 0.5846,
+      "area_ratio": 0.336,
+      "note": null
+    },
+    {
+      "parcelid": "13-011 A",
+      "map": "13",
+      "taxacres": 0.32,
+      "calcacres": 0.9004,
+      "area_ratio": 2.814,
+      "note": null
+    },
+    {
+      "parcelid": "17-002",
+      "map": "17",
+      "taxacres": 0.33,
+      "calcacres": 0.1174,
+      "area_ratio": 0.356,
+      "note": null
+    },
+    {
+      "parcelid": "08-052 B",
+      "map": "8",
+      "taxacres": 10.0,
+      "calcacres": 27.793,
+      "area_ratio": 2.779,
+      "note": null
+    },
+    {
+      "parcelid": "03-001",
+      "map": "3",
+      "taxacres": 66.0,
+      "calcacres": 175.9549,
+      "area_ratio": 2.666,
+      "note": null
+    },
+    {
+      "parcelid": "14-015 A",
+      "map": "14",
+      "taxacres": 3.0,
+      "calcacres": 1.1318,
+      "area_ratio": 0.377,
+      "note": null
+    },
+    {
+      "parcelid": "05-028",
+      "map": "5",
+      "taxacres": 4.5,
+      "calcacres": 1.7419,
+      "area_ratio": 0.387,
+      "note": null
+    },
+    {
+      "parcelid": "10-023 A",
+      "map": "10",
+      "taxacres": 0.5,
+      "calcacres": 0.2061,
+      "area_ratio": 0.412,
+      "note": null
+    },
+    {
+      "parcelid": "12-033",
+      "map": "12",
+      "taxacres": 2.5,
+      "calcacres": 6.0345,
+      "area_ratio": 2.414,
+      "note": null
+    },
+    {
+      "parcelid": "06-008 A",
+      "map": "6",
+      "taxacres": 1.0,
+      "calcacres": 2.3596,
+      "area_ratio": 2.36,
+      "note": null
+    },
+    {
+      "parcelid": "08-060",
+      "map": "8",
+      "taxacres": 29.66,
+      "calcacres": 69.3318,
+      "area_ratio": 2.338,
+      "note": null
+    },
+    {
+      "parcelid": "11-016 B",
+      "map": "11",
+      "taxacres": 0.5,
+      "calcacres": 1.1395,
+      "area_ratio": 2.279,
+      "note": null
+    },
+    {
+      "parcelid": "06-022 H-1",
+      "map": "6",
+      "taxacres": 0.92,
+      "calcacres": 0.4093,
+      "area_ratio": 0.445,
+      "note": null
+    },
+    {
+      "parcelid": "11-003",
+      "map": "11",
+      "taxacres": 1.5,
+      "calcacres": 3.2942,
+      "area_ratio": 2.196,
+      "note": null
+    },
+    {
+      "parcelid": "12-022",
+      "map": "12",
+      "taxacres": 0.25,
+      "calcacres": 0.5461,
+      "area_ratio": 2.184,
+      "note": null
+    },
+    {
+      "parcelid": "13-001",
+      "map": "13",
+      "taxacres": 3.81,
+      "calcacres": 8.3162,
+      "area_ratio": 2.183,
+      "note": null
+    }
+  ],
+  "missing_from_map": [
+    "03-020 A",
+    "03-030",
+    "03-040",
+    "05-013 A",
+    "05-032",
+    "05-046 A",
+    "05-047 A",
+    "06-015 A",
+    "06-020 C",
+    "07-005",
+    "07-007",
+    "07-033 B",
+    "08-059",
+    "08-060 C",
+    "09-017 A",
+    "09-017 B",
+    "09-017 C",
+    "09-017 D",
+    "10-036 B",
+    "10-036 J",
+    "13-008",
+    "15-016"
+  ],
+  "extra_on_map": [
+    "06-008 D",
+    "10-001",
+    "10-001 B",
+    "21-029 A-1",
+    "21-036 A"
+  ]
+}
