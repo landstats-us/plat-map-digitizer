@@ -60,7 +60,8 @@ def main():
     print(f"With taxacres:     {with_ta}/{len(feats)} ({100*with_ta/len(feats):.1f}%)")
     print(
         f"Linked 2022 roll:  {linked_p}/{len(feats)} parcels | "
-        f"{recon['linked_2022_accounts']}/{recon['roll22_maps1_8_accounts']} M01-M08 accts | "
+        f"{recon['linked_2022_accounts_m1_8']}/{recon['roll22_maps1_8_accounts']} M01-M08 accts "
+        f"(all incl. M09: {recon['linked_2022_accounts_total']}/{recon['roll22_total_accounts']}) | "
         f"${recon['roll22_value_linked']:,}/${recon['roll22_value_total']:,} ({recon['roll22_value_pct']:.2f}%)"
     )
     print(f"Linked 2026 roll:  {recon['linked_2026_accounts']} accounts")

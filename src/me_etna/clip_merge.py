@@ -18,9 +18,45 @@ import geo_utils as G
 
 DEED_BP_RE = re.compile(r"\bB\s*(\d+)\s*P\s*(\d+)\b", re.I)
 
-# Optional explicit overrides populated after per-sheet subagent verification
-ACCOUNT_OVERRIDE_BY_PID: dict[str, list[int]] = {}
-EXTRA_SECONDARY_BY_PID: dict[str, list[int]] = {}
+# Explicit verified account overrides (replace auto-match) and shared multi-lot links
+# (do NOT strip the account from its primary lot's own exact22 match).
+ACCOUNT_OVERRIDE_BY_PID: dict[str, list[int]] = {
+    "1-12.1": [12],        # 001-012.1 (leading zero before decimal)
+    "1-20.1": [1009],      # 001-020.1 (merged into 1-20 in 2026)
+    "2-51-1": [995],       # 002-051.1 (map prints 51-1; merged into 2-51 in 2026)
+}
+SHARED_ACCOUNT_BY_PID: dict[str, list[int]] = {
+    "4-5": [71],           # Z-hooked across Fickett Rd to 4-3 (004-003, 129 ac)
+    "4-8-1": [368],        # Combined with 4-7 in 2022 (004-007 & 008-1); split in 2026
+    "5-23-3": [793, 804],  # Billed with 5-23-2 (005-023-2, 30 ac) + trailer 5-23-3T
+    "6-2": [628],          # 006-002-3&11 (318 ac across 6-2, 6-3, 6-11)
+    "6-3": [628],          # 006-002-3&11
+    "6-11": [628],         # 006-002-3&11
+    "6-20-1": [110],       # 006-019&020-001 (23 ac across 6-19, 6-20-1)
+}
+# Verified unmapped sub-accounts, trailers, cell towers, and leased cottages attached to host lot
+EXTRA_SECONDARY_BY_PID: dict[str, list[int]] = {
+    "1-20": [525],         # 1-20T trailer
+    "3-16": [418],         # 3-16-1 unmapped 2021 split (51 ac)
+    "4-4": [1011],         # 4-4B SBA cell tower ($221,360)
+    "4-12": [981],         # 4-12A (2.7 ac, same owner/situs as 4-12, unmapped)
+    "5-9": [336],          # 5-9B improvement sub-account
+    "5-11-3": [323, 703],  # 5-11-3T trailer + 5-11-3B ($348,160, 2.0 ac unmapped)
+    "5-23-1": [960, 949],  # 5-23-1A trailer + 5-23-1D SBA cell tower ($190,180)
+    "5-23-2": [702],       # 5-23-2T trailer
+    "5-31": [1037],        # 5-31A improvement sub-account
+    "6-8-3": [764, 765, 766],  # 6-8-3-ON1/ON2/ON3 leased pads on 6-8-3
+    "7-46": [989],         # 7-46-A improvement sub-account
+    "8-2": [884, 746],     # 8-2A (1.0 ac unsplit) + 8-2T trailer
+    "8-9-1": [357],        # 8-9 (2.05 ac unsplit inside 8-9-1)
+    "8-41-2": [852],       # 8-38-11 (25.47 ac unsplit between 38-11 and 41-2)
+    "8-94": [898],         # 8-94A (0.87 ac unsplit inside 8-94)
+    "8-100-5": [895, 896], # 8-100A + 8-100B American Tower ($143,590)
+}
+# Verified cross-sheet P/O rekeys: (source_sheet, lot_canon) -> (target_map_num, target_lot_canon)
+REKEY_BY_SHEET_LOT: dict[tuple[str, str], tuple[str, str]] = {
+    ("M04", "1"): ("3", "1"),  # M04 lot 1 (242.56 ac) + M03 P/O 3-1 (59.91 ac) = 003-001 (314 ac, 0.963x)
+}
 
 
 def _index_roll(roll_json: dict):
@@ -97,9 +133,6 @@ def _render_overview(features: list[dict], town_bdy, roads):
             if isinstance(poly, Polygon):
                 pts = np.array([_px(x, y) for x, y in poly.exterior.coords], dtype=np.int32)
                 cv2.fillPoly(overlay, [pts], col)
-                for h in poly.interiors:
-                    hpts = np.array([_px(x, y) for x, y in h.coords], dtype=np.int32)
-                    cv2.fillPoly(overlay, [hpts], (248, 248, 248))
                 cv2.polylines(canvas, [pts], True, (80, 80, 80), 1)
                 c = poly.centroid
                 by_sheet_pts[s].append((c.x, c.y))
@@ -163,14 +196,19 @@ def main():
             clipped = G.clean_polygonal(poly.intersection(town_bdy.buffer(30.0)))
             if clipped is None or clipped.area < 20.0:
                 continue
+            target_mn = str(p["target_map_num"]).strip() if p.get("target_map_num") else sd["map_num"]
+            lc_val = p.get("lot_canon")
+            rekey = REKEY_BY_SHEET_LOT.get((s, (lc_val or "").upper()))
+            if rekey is not None:
+                target_mn, lc_val = rekey
             raw_items.append({
                 "sheet": s,
-                "map_num": sd["map_num"],
-                "map_code": sd["map_code"],
-                "lot_canon": p.get("lot_canon"),
+                "map_num": target_mn,
+                "map_code": f"{int(target_mn):02d}" if target_mn.isdigit() else sd["map_code"],
+                "lot_canon": lc_val,
                 "lot_raw": p.get("lot_raw"),
                 "map_acres": p.get("map_acres"),
-                "is_partial": bool(p.get("is_partial", False)),
+                "is_partial": bool(p.get("is_partial", False)) or (rekey is not None),
                 "note": p.get("note", ""),
                 "geom": clipped,
             })
@@ -234,6 +272,13 @@ def main():
         accepted_geoms.append(g)
         accepted_items.append(it)
 
+    # Attach all 48 Map 9 Camp Etna leased-cottage accounts (excl. parent 9-1) onto host lot 9-1
+    m9_cottages = [
+        r["account"] for r in roll22["records"]
+        if (r.get("map_lot") or {}).get("map_num") == "9" and r["parcelid"].upper() != "9-1"
+    ]
+    EXTRA_SECONDARY_BY_PID["9-1"] = m9_cottages
+
     claimed_override_accts = {a for accts in ACCOUNT_OVERRIDE_BY_PID.values() for a in accts}
     unlab_seq = Counter()
     final_features = []
@@ -253,6 +298,9 @@ def main():
         if pid.upper() in ACCOUNT_OVERRIDE_BY_PID:
             recs22 = [by_acct22[a] for a in ACCOUNT_OVERRIDE_BY_PID[pid.upper()] if a in by_acct22]
             match_kind = "override"
+        elif pid.upper() in SHARED_ACCOUNT_BY_PID:
+            recs22 = [by_acct22[a] for a in SHARED_ACCOUNT_BY_PID[pid.upper()] if a in by_acct22]
+            match_kind = "shared"
         else:
             exact22 = [r for r in by_pid22.get(pid.upper(), []) if r["account"] not in claimed_override_accts]
             match_kind = "exact" if exact22 else "unmatched"
@@ -339,7 +387,8 @@ def main():
 
     _render_overview(final_features, town_bdy, roads)
 
-    ml22 = [r for r in roll22["records"] if r.get("map_lot") and int(r["map_lot"]["map_num"]) <= 8]
+    ml22_all = [r for r in roll22["records"] if r.get("map_lot")]
+    ml22 = [r for r in ml22_all if int(r["map_lot"]["map_num"]) <= 8]
     val22_linked = sum(by_acct22[a]["total_value"] for a in linked22 if a in by_acct22)
     val22_total = roll22["final_totals"]["total"]
     unlinked22 = [
@@ -351,7 +400,8 @@ def main():
         "total_parcels": len(final_features),
         "with_lot_label": sum(1 for f in final_features if f["properties"]["lot"]),
         "linked_parcels": sum(1 for f in final_features if f["properties"]["tax_account"] is not None),
-        "linked_2022_accounts": len(linked22),
+        "linked_2022_accounts_total": len(linked22),
+        "linked_2022_accounts_m1_8": sum(1 for r in ml22 if r["account"] in linked22),
         "roll22_maps1_8_accounts": len(ml22),
         "roll22_total_accounts": roll22["record_count"],
         "roll22_value_linked": val22_linked,
@@ -365,7 +415,9 @@ def main():
 
     print(
         f"Wrote {len(final_features)} parcels to {C.PARCELS_GEOJSONL}\n"
-        f"  2022 roll (M01-M08): {len(linked22)}/{len(ml22)} (${val22_linked:,}/${val22_total:,} = {recon['roll22_value_pct']:.2f}%)\n"
+        f"  2022 roll (M01-M08): {recon['linked_2022_accounts_m1_8']}/{len(ml22)} "
+        f"(all incl. M09: {len(linked22)}/{roll22['record_count']}; "
+        f"${val22_linked:,}/${val22_total:,} = {recon['roll22_value_pct']:.2f}%)\n"
         f"  2026 roll enriched:  {len(linked26)} accounts"
     )
 

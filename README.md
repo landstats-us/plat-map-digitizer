@@ -41,6 +41,7 @@ All towns are in Maine. Boundary reference is the Census 2024 TIGER cousub
 | **Newport** | [`me_newport`](src/me_newport/README.md) | Penobscot (49065) | QGIS Vector 2025 (`1"=500'/100'`) | Vector (outlined text) | 2,183 | 99.59%⁹ | 77.0%⁹ |
 | **Stetson** | `me_stetson` | Penobscot (74055) | O'Donnell 1976 / upd. 2014 (`1"=500'/100'`) | Raster (1-bit CCITT) | 1,024 | 100%¹⁰ | 97.7% land¹⁰ |
 | **Exeter** | [`me_exeter`](src/me_exeter/README.md) | Penobscot (24110) | Plisga & Day 2026 (`1"=500'/200'`) | Vector (CAD) | 836 | 99.79%¹¹ | 96.47%¹¹ |
+| **Etna** | [`me_etna`](src/me_etna/README.md) | Penobscot (23865) | Perry Land Surveying 2022 (`1"=400'`) | Vector (CAD) | 790 | 99.73%¹² | 94.77%¹² |
 
 ⁴ Belmont's 2026 ArcMap GeoPDFs carry embedded `/VP` `/Measure /Subtype /GEO`
 viewports (0.05–0.31 m residual, `1" = 500'`). Containment is 100% against the
@@ -153,6 +154,19 @@ Hill Rd / Exeter Rd SW ROW corner (`0.00–0.97 m`). Zero overlaps (`max = 0.00 
 **843/846** map/lot accounts (`+ 2` recovered `no_ml` = **845 accounts**), and
 **`$100.95M / $105.08M` (96.07% total; 99.92% excluding `$4.05M` CMP/Emera
 utilities)**. Loaded into `acquire.exeter_me`.
+
+¹² Etna's 8 Perry Land Surveying AutoCAD vector PDFs (`Map-1-2022.pdf`–
+`Map-8-2022.pdf`, `Map-5-2022-1.pdf`, June 17, 2022) are stitched via their
+distinct solid overlap hatch masks (`0.28 pt` / `0.47 m` max loop-closure
+residual across `M02`–`M08`; `M01`'s `92.07%` plot scale recovered to
+`1.086131×`, `0.00 pt` median error vs `M02`) and rigidly fitted to TIGER
+`2301923865` (`theta = +11.723°`, `med_road = 14.3 m`). Zero overlaps
+(`max = 0.00 m²`), `99.7268%` containment, `94.77%` of town area
+(`15,071.31 / 15,903.68 ac`; remainder = I-95/road ROWs + Etna Pond),
+**856/860** 2022 commitment accounts linked (`807/810` `M01`–`M08` + `49/49`
+Camp Etna Map 9 on `9-1`; **`94.73%` total, `99.72%` excl. CMP `099-001`**),
+and **780** accounts enriched from the 2026 book (area ratio median `1.000`,
+`87.5%` within ±25%). Loaded into `acquire.etna_me`.
 
 ---
 
