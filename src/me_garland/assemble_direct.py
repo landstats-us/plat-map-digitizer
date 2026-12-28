@@ -28,6 +28,14 @@ OUT_DIR = os.path.join(ROOT, "output/garland")
 QA_DIR = os.path.join(ROOT, "qa/garland")
 SHEETS = [str(i) for i in range(1, 14)]
 RAW_ONLY_SHEETS = {"2"}  # 10-px snap weld introduced 15 overlaps up to 398 px² on sheet 2
+# Grid adjacency for 3x4 main grid (1-3, 4-6, 7-9, 10-12) + village inset 13
+ADJ_SHEETS = {
+    "1": {"1", "2", "4", "5", "13"}, "2": {"1", "2", "3", "4", "5", "6", "13"}, "3": {"2", "3", "5", "6"},
+    "4": {"1", "2", "4", "5", "7", "8", "13"}, "5": {"1", "2", "3", "4", "5", "6", "7", "8", "9", "13"}, "6": {"2", "3", "5", "6", "8", "9"},
+    "7": {"4", "5", "7", "8", "10", "11"}, "8": {"4", "5", "6", "7", "8", "9", "10", "11", "12"}, "9": {"5", "6", "8", "9", "11", "12"},
+    "10": {"7", "8", "10", "11"}, "11": {"7", "8", "9", "10", "11", "12"}, "12": {"8", "9", "11", "12"},
+    "13": {"1", "2", "4", "5", "13"},
+}
 MAPS_URL = "https://www.garlandmaine.net/taxassessor"
 ROLL_URL = "https://www.maineassessment.com/_files/ugd/85f57f_1f608222301d4ae0bf028969d03b175c.pdf"
 M2_PER_ACRE = 4046.8564224
@@ -125,10 +133,22 @@ def main():
             if g is None: continue
             lr = str(p.get("lot") or "").strip()
             own_sh = sh
-            m_po = re.match(r"^P/?O\s+(\d+)[-/\s]+(.+)$", lr.upper())
-            if m_po: own_sh, lr_clean = m_po.group(1), m_po.group(2)
-            # Never strip leading "<sh>-" from own-sheet sub-lots like 3-1, 5-1, 5-2, 11-1!
-            else: lr_clean = lr.upper().strip()
+            lr_u = lr.upper().strip()
+            m_po_cross = re.match(r"^P/?O\s+(\d+)[-/\s]+(.+)$", lr_u)
+            m_po_own = re.match(r"^P/?O\s+(.+)$", lr_u)
+            if m_po_cross and m_po_cross.group(1) in ADJ_SHEETS.get(sh, {sh}):
+                own_sh, lr_clean = m_po_cross.group(1), m_po_cross.group(2).strip()
+            elif m_po_own:
+                # Own-sheet split portion (e.g. Map 10's "p/o 1-5" -> 10-1-5, "p/o 1" -> 10-1, "p/o 9" -> 10-9).
+                # Keep "P/O 7" on Map 10 separated as P/O 7 when it does not match a split lot on Map 10.
+                cand = m_po_own.group(1).strip()
+                if sh == "10" and cand == "7":
+                    lr_clean = lr_u
+                else:
+                    lr_clean = cand
+            else:
+                # Never strip leading "<sh>-" from own-sheet sub-lots like 3-1, 5-1, 5-2, 11-1!
+                lr_clean = lr_u
             nl = norm_lot(lr_clean)
             # Clip unlabeled neighbor-edge polygons on rural sheets to the sheet exterior
             # (keep labeled lots unclipped, and skip sheet 13 which holds 13-1..3 south of pond).

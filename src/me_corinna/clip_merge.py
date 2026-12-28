@@ -5,6 +5,7 @@ import json
 import math
 import os
 import re
+import sys
 from collections import Counter
 import cv2
 import numpy as np
@@ -15,6 +16,9 @@ import config as C
 import geo_utils as G
 from georeference import transform_pts
 from parse_tax_roll import canonical_map_lot, loose_lot_key
+
+sys.path.insert(0, os.path.dirname(C.PKG_DIR))
+from shared.plat_cleanup import build_shared_arc_coverage, count_vertices_and_spikes
 
 SHEET_PRIORITY = {f"{i:02d}": (50 if i <= 12 else 100) for i in range(1, 23)}
 LOT_ALIASES: dict[tuple[str, str], tuple[str, str]] = {}
@@ -171,28 +175,30 @@ def run():
             })
 
     print(f"Transformed & clipped to cousub: {len(items)} raw sheet polygons")
-    items.sort(key=lambda it: (-it["prio"], 0 if it["is_matched"] else 1, it["orig_area"]))
-
-    claimed_geoms, claimed_keys, tree, tree_dirty, carved = [], [], None, True, []
+    # Build zero-overlap, zero-invalid, shared-arc planar fabric directly from sheet polygons:
+    # village insets (13-22, priority=0) override rural sheets (01-12, priority=1);
+    # d_max_m=4.5 closes the 300-dpi barrier-dilation gaps between adjacent parcels while keeping road ROWs open.
+    cov_items = []
     for it in items:
-        g = it["geom"]
-        my_key = (it["owner_map"], it["lot"]) if it["lot"] else None
-        if claimed_geoms:
-            if tree_dirty:
-                tree = STRtree(claimed_geoms)
-                tree_dirty = False
-            sub = [claimed_geoms[hi] for hi in tree.query(g)
-                   if not (my_key is not None and claimed_keys[hi] == my_key) and g.intersects(claimed_geoms[hi])]
-            if sub:
-                g = _clean_utm(g.difference(unary_union(sub)), min_part_m2=20.0)
-                if g is None or (g.area < 0.03 * it["orig_area"] and g.area < 120.0):
-                    continue
-        it["geom"] = g
-        carved.append(it)
-        claimed_geoms.append(g)
-        claimed_keys.append(my_key)
-        tree_dirty = True
-    print(f"After overlap carving: {len(carved)} polygons")
+        cov_items.append({
+            **it,
+            "priority": 0 if int(it["sheet"]) >= 13 else 1,
+            "is_urban": int(it["sheet"]) >= 13,
+        })
+    carved, cov_stats = build_shared_arc_coverage(
+        cov_items,
+        land_utm=cousub_utm,
+        water_utm=None,
+        res_m=1.5,
+        d_max_m=4.5,
+        base_tol_m=3.5,
+        urban_tol_m=1.0,
+        straight_tol_m=4.5,
+        straight_frac=0.015,
+        min_area_m2=20.0,
+        min_hole_m2=50.0,
+    )
+    print(f"Shared-arc coverage: {cov_stats}")
 
     grouped, unkeyed = {}, []
     for it in carved:
@@ -210,6 +216,7 @@ def run():
         merged.append({
             "owner_map": om, "lot": lt, "sheet": best["sheet"],
             "sheets": sorted({x["sheet"] for x in plist}), "geom": u,
+            "is_urban": int(best["sheet"]) >= 13,
             "confidence": best["confidence"],
             "notes": "; ".join(sorted({x["notes"] for x in plist if x["notes"]}))[:400],
             "raw_label": best["raw_label"],
@@ -217,9 +224,18 @@ def run():
     for it in unkeyed:
         merged.append({
             "owner_map": it["owner_map"], "lot": it["lot"], "sheet": it["sheet"],
-            "sheets": [it["sheet"]], "geom": it["geom"], "confidence": it["confidence"],
+            "sheets": [it["sheet"]], "geom": it["geom"], "is_urban": int(it["sheet"]) >= 13,
+            "confidence": it["confidence"],
             "notes": it["notes"][:400], "raw_label": it["raw_label"],
         })
+
+    # Re-clip strictly inside cousub boundary (shared-arc smoothing stays within tolerance)
+    for m in merged:
+        g_c = _clean_utm(m["geom"].intersection(cousub_utm), min_part_m2=15.0)
+        if g_c is not None:
+            m["geom"] = g_c
+    after_vs = count_vertices_and_spikes([m["geom"] for m in merged])
+    print(f"Final merged vertex/spike stats: {after_vs}")
 
     features, used_pids, seen_accts, match_counts, un_idx = [], set(), set(), Counter(), 0
     for m in merged:

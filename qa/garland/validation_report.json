@@ -1,7 +1,7 @@
 {
   "method": "direct_gemini_vision",
   "sheets_loaded": 13,
-  "features": 1051,
+  "features": 1049,
   "polygons": 1236,
   "vertices": 12856,
   "verts_per_poly": 10.4,
@@ -15,7 +15,7 @@
   "e911_inside_pct": 95.91,
   "e911_within_15m_pct": 99.55,
   "area_ratio_median": 0.9882,
-  "area_ratio_within_25pct": 82.43,
+  "area_ratio_within_25pct": 82.64,
   "roll_reconciliation": {
     "mappable": 969,
     "linked": 965,

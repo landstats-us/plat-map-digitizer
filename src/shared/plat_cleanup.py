@@ -452,7 +452,8 @@ def build_shared_arc_coverage(
     present_labels = {int(v) for v in np.unique(label) if v > 0}
     arcs = _extract_shared_arcs(label, gx0, gy1, res_m)
 
-    # Initial per-arc settings (tighter tolerance on urban arcs; disable straight-collapse on water edges)
+    # Initial per-arc settings (tighter tolerance on urban arcs; allow straight-collapse
+    # on road/outer edges too when chord deviation is tiny so straight roads don't staircase)
     arc_tols = []
     arc_smooth = []
     arc_straight = []
@@ -462,7 +463,12 @@ def build_shared_arc_coverage(
         is_bdy = (l < 0) or (r < 0)
         arc_tols.append(urban_tol_m if is_u else base_tol_m)
         arc_smooth.append(True)
-        arc_straight.append(not is_bdy and not arc["closed"])
+        arc_straight.append(not arc["closed"])
+    arc_st_tols = [
+        (urban_tol_m * 1.1 if ((a["left"] in urban_lbl) or (a["right"] in urban_lbl))
+         else (min(straight_tol_m, 2.0) if ((a["left"] < 0) or (a["right"] < 0)) else straight_tol_m))
+        for a in arcs
+    ]
 
     def build_subset(subset_labels: set[int]) -> dict[int, Any]:
         lines: dict[int, list[LineString]] = defaultdict(list)
@@ -476,7 +482,7 @@ def build_shared_arc_coverage(
                 closed=arc["closed"],
                 smooth=arc_smooth[ai],
                 allow_straight_collapse=arc_straight[ai],
-                straight_tol_m=straight_tol_m,
+                straight_tol_m=arc_st_tols[ai],
                 straight_frac=straight_frac,
             )
             if len(pts) < 2:
@@ -615,6 +621,313 @@ def build_shared_arc_coverage(
         "d_max_m": d_max_m,
     }
     return clean_out, stats
+
+
+# ---------------------------------------------------------------------------
+# 2b. Pure-vector shared-arc simplifier (removes raster stair-stepping with
+#     zero rasterization drift while keeping shared edges bit-for-bit identical)
+# ---------------------------------------------------------------------------
+
+def simplify_vector_shared_arcs(
+    items: list[dict[str, Any]],
+    rural_tol_m: float = 2.0,
+    urban_tol_m: float = 0.85,
+    straight_tol_m: float = 2.6,
+    straight_frac: float = 0.015,
+    grid_m: float = 0.05,
+    min_area_m2: float = 15.0,
+    max_relax_passes: int = 3,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Simplify already-carved, non-overlapping UTM polygons using shared-arc
+    endpoint-pinned Douglas-Peucker + straight-chord collapse.
+
+    Each item must have `geom` (Polygon/MultiPolygon in projected meters) and
+    optional `is_urban` (bool). Returns `(new_items, stats)` with original
+    metadata preserved and shared edges simplified identically on both sides.
+    """
+    if not items:
+        return [], {"n_in": 0, "n_out": 0}
+
+    def qpt(c) -> tuple[int, int]:
+        return (int(round(c[0] / grid_m)), int(round(c[1] / grid_m)))
+
+    def uqpt(k: tuple[int, int]) -> tuple[float, float]:
+        return (k[0] * grid_m, k[1] * grid_m)
+
+    # 1. Extract quantized rings per item -> part -> ring
+    item_rings: list[list[list[list[tuple[int, int]]]]] = []
+    edge_owners: dict[tuple[tuple[int, int], tuple[int, int]], set[int]] = defaultdict(set)
+    adj_nodes: dict[tuple[int, int], set[tuple[int, int]]] = defaultdict(set)
+
+    for idx, it in enumerate(items):
+        g = set_precision(make_valid(it["geom"]), grid_m)
+        mp = to_multipolygon(make_valid(g))
+        parts_out = []
+        if mp is not None:
+            for poly in mp.geoms:
+                if poly.area < min_area_m2:
+                    continue
+                rings_out = []
+                for ring in [poly.exterior] + list(poly.interiors):
+                    raw = [qpt(c) for c in list(ring.coords)[:-1]]
+                    dedup: list[tuple[int, int]] = []
+                    for pt in raw:
+                        if not dedup or pt != dedup[-1]:
+                            dedup.append(pt)
+                    while len(dedup) > 1 and dedup[-1] == dedup[0]:
+                        dedup.pop()
+                    if len(dedup) < 3:
+                        continue
+                    rings_out.append(dedup)
+                    m = len(dedup)
+                    for k in range(m):
+                        u, v = dedup[k], dedup[(k + 1) % m]
+                        if u == v:
+                            continue
+                        ek = (u, v) if u < v else (v, u)
+                        edge_owners[ek].add(idx)
+                        adj_nodes[u].add(v)
+                        adj_nodes[v].add(u)
+                if rings_out:
+                    parts_out.append(rings_out)
+        item_rings.append(parts_out)
+
+    # 2. Identify fixed nodes (junctions where degree != 2 or incident owner set changes)
+    fixed_nodes: set[tuple[int, int]] = set()
+    for node, nbrs in adj_nodes.items():
+        if len(nbrs) != 2:
+            fixed_nodes.add(node)
+        else:
+            nb = list(nbrs)
+            e1 = (node, nb[0]) if node < nb[0] else (nb[0], node)
+            e2 = (node, nb[1]) if node < nb[1] else (nb[1], node)
+            if edge_owners[e1] != edge_owners[e2]:
+                fixed_nodes.add(node)
+
+    # 3. Walk every undirected edge into maximal topological arcs
+    visited: set[tuple[tuple[int, int], tuple[int, int]]] = set()
+    arcs: list[dict[str, Any]] = []
+    # Map each directed edge (u, v) -> (arc_id, reversed_flag)
+    edge_to_arc: dict[tuple[tuple[int, int], tuple[int, int]], tuple[int, bool]] = {}
+
+    def _ek(u, v):
+        return (u, v) if u < v else (v, u)
+
+    def _store_arc(pts_q: list[tuple[int, int]], closed: bool, owners_set: set[int]):
+        aid = len(arcs)
+        arcs.append({"pts_q": pts_q, "closed": closed, "owners": owners_set, "scale": 1.0})
+        n = len(pts_q)
+        lim = n - 1
+        for k in range(lim):
+            u, v = pts_q[k], pts_q[k + 1]
+            edge_to_arc[(u, v)] = (aid, False)
+            edge_to_arc[(v, u)] = (aid, True)
+
+    # Open arcs starting at fixed nodes
+    for node in fixed_nodes:
+        for nb in adj_nodes[node]:
+            ek = _ek(node, nb)
+            if ek in visited:
+                continue
+            visited.add(ek)
+            path = [node, nb]
+            cur, prev = nb, node
+            owners_set = edge_owners[ek]
+            while cur not in fixed_nodes:
+                nexts = [x for x in adj_nodes[cur] if x != prev]
+                if not nexts:
+                    break
+                nxt = nexts[0]
+                nek = _ek(cur, nxt)
+                if nek in visited:
+                    break
+                visited.add(nek)
+                path.append(nxt)
+                prev, cur = cur, nxt
+            _store_arc(path, False, owners_set)
+
+    # Closed loops with no fixed nodes (e.g., isolated islands / parcels)
+    for ek, owners_set in edge_owners.items():
+        if ek in visited:
+            continue
+        u, v = ek
+        visited.add(ek)
+        path = [u, v]
+        cur, prev = v, u
+        while True:
+            nexts = [x for x in adj_nodes[cur] if x != prev]
+            if not nexts:
+                break
+            nxt = nexts[0]
+            if nxt == u:
+                path.append(u)
+                break
+            nek = _ek(cur, nxt)
+            if nek in visited:
+                break
+            visited.add(nek)
+            path.append(nxt)
+            prev, cur = cur, nxt
+        _store_arc(path, path[0] == path[-1], owners_set)
+
+    # 4. Simplify each arc once (relax scale=0 for any arc involved in conflict)
+    def _build_arc_coords(arc: dict[str, Any]) -> list[tuple[float, float]]:
+        pts_m = [uqpt(p) for p in arc["pts_q"]]
+        if arc["scale"] <= 0.0:
+            return pts_m
+        is_urb = any(bool(items[o].get("is_urban")) for o in arc["owners"])
+        tol = (urban_tol_m if is_urb else rural_tol_m) * arc["scale"]
+        st_tol = (urban_tol_m * 1.25 if is_urb else straight_tol_m) * arc["scale"]
+        return _simplify_arc_pts(
+            pts_m,
+            tol=tol,
+            closed=arc["closed"],
+            smooth=False,
+            allow_straight_collapse=True,
+            straight_tol_m=st_tol,
+            straight_frac=straight_frac,
+        )
+
+    def _rebuild_all(simp_arcs: list[list[tuple[float, float]]]):
+        out_geoms = []
+        for idx in range(len(items)):
+            parts = []
+            for part_rings in item_rings[idx]:
+                rebuilt_rings = []
+                for ring in part_rings:
+                    m = len(ring)
+                    coords: list[tuple[float, float]] = []
+                    seen_arc = None
+                    k = 0
+                    # Walk ring edges emitting each contiguous arc run once
+                    runs: list[tuple[int, bool]] = []
+                    while k < m:
+                        u, v = ring[k], ring[(k + 1) % m]
+                        if u == v:
+                            k += 1
+                            continue
+                        info = edge_to_arc.get((u, v))
+                        if info is None:
+                            k += 1
+                            continue
+                        if not runs or runs[-1] != info:
+                            runs.append(info)
+                        k += 1
+                    # Handle wrap-around merge when last run == first run
+                    if len(runs) > 1 and runs[0] == runs[-1]:
+                        runs.pop()
+                    for aid, rev in runs:
+                        seg = simp_arcs[aid][::-1] if rev else simp_arcs[aid]
+                        if not coords:
+                            coords.extend(seg)
+                        else:
+                            coords.extend(seg[1:])
+                    if len(coords) >= 4:
+                        if coords[0] != coords[-1]:
+                            coords.append(coords[0])
+                        rebuilt_rings.append(coords)
+                if rebuilt_rings:
+                    try:
+                        p = Polygon(rebuilt_rings[0], rebuilt_rings[1:])
+                        if not p.is_valid:
+                            p = make_valid(p)
+                        mp = to_multipolygon(p)
+                        if mp is not None:
+                            parts.extend([pp for pp in mp.geoms if pp.area >= min_area_m2])
+                    except Exception:
+                        pass
+            if parts:
+                u = unary_union(parts) if len(parts) > 1 else parts[0]
+                out_geoms.append(to_multipolygon(make_valid(u)))
+            else:
+                out_geoms.append(None)
+        return out_geoms
+
+    simp_arcs = [_build_arc_coords(a) for a in arcs]
+    rebuilt = _rebuild_all(simp_arcs)
+
+    # 5. Iterative relaxation for any invalid polygon or overlap > 1 m² —
+    #    relax ONLY the specific arc(s) touching each conflicting intersection
+    #    (not every arc belonging to the neighboring polygons).
+    arc_lines = [LineString([uqpt(p) for p in a["pts_q"]]) for a in arcs]
+    owner_to_arcs: dict[int, list[int]] = defaultdict(list)
+    for aid, a in enumerate(arcs):
+        for o in a["owners"]:
+            owner_to_arcs[o].append(aid)
+
+    for _pass in range(max_relax_passes):
+        bad_arcs: set[int] = set()
+        valid_idxs = [i for i, g in enumerate(rebuilt) if g is not None]
+        for i in range(len(items)):
+            if rebuilt[i] is None or not rebuilt[i].is_valid:
+                bad_arcs.update(owner_to_arcs[i])
+        if valid_idxs:
+            vgeoms = [rebuilt[i] for i in valid_idxs]
+            st = STRtree(vgeoms)
+            for a_pos, i in enumerate(valid_idxs):
+                for b_pos in st.query(vgeoms[a_pos]):
+                    if b_pos <= a_pos:
+                        continue
+                    j = valid_idxs[b_pos]
+                    try:
+                        inter = vgeoms[a_pos].intersection(vgeoms[b_pos])
+                        if inter.area <= 1.0:
+                            continue
+                        inter_buf = inter.buffer(1.0)
+                        hit_any = False
+                        for aid in set(owner_to_arcs[i]) | set(owner_to_arcs[j]):
+                            if arcs[aid]["scale"] > 0.0 and arc_lines[aid].intersects(inter_buf):
+                                bad_arcs.add(aid)
+                                hit_any = True
+                        if not hit_any:
+                            bad_arcs.update(owner_to_arcs[i])
+                            bad_arcs.update(owner_to_arcs[j])
+                    except Exception:
+                        bad_arcs.update(owner_to_arcs[i])
+                        bad_arcs.update(owner_to_arcs[j])
+        if not bad_arcs:
+            break
+        changed = False
+        for aid in bad_arcs:
+            a = arcs[aid]
+            if a["scale"] > 0.0:
+                a["scale"] = 0.0
+                simp_arcs[aid] = _build_arc_coords(a)
+                changed = True
+        if not changed:
+            break
+        rebuilt = _rebuild_all(simp_arcs)
+
+    # Final fallback: replace any still-None/invalid item with original cleaned geom
+    out_items = []
+    for idx, it in enumerate(items):
+        g = rebuilt[idx]
+        if g is None or g.is_empty or not g.is_valid:
+            g = to_multipolygon(make_valid(it["geom"]))
+        if g is not None and not g.is_empty:
+            out_items.append({**it, "geom": g})
+
+    # Final stats
+    ov_final = 0
+    invalid = sum(1 for r in out_items if not r["geom"].is_valid)
+    st = STRtree([r["geom"] for r in out_items])
+    for i in range(len(out_items)):
+        for j in st.query(out_items[i]["geom"]):
+            if j <= i:
+                continue
+            if out_items[i]["geom"].intersection(out_items[j]["geom"]).area > 1.0:
+                ov_final += 1
+    vs = count_vertices_and_spikes([r["geom"] for r in out_items])
+    relaxed_arcs = sum(1 for a in arcs if a["scale"] == 0.0)
+    return out_items, {
+        "n_in": len(items),
+        "n_out": len(out_items),
+        "n_arcs": len(arcs),
+        "relaxed_arcs": relaxed_arcs,
+        "invalid": invalid,
+        "overlaps_gt1m2": ov_final,
+        **vs,
+    }
 
 
 # ---------------------------------------------------------------------------
