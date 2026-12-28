@@ -1,35 +1,51 @@
 {
+  "method": "ink_basins_plus_penciled_cuts_coverage_simplify_plus_cama_cards",
   "town": "Edinburg",
   "county_geoid": "23019",
   "cosbidfp": "2301922710",
-  "n_parcels": 146,
+  "n_parcels": 152,
   "duplicate_parcelids": 0,
   "invalid": 0,
   "overlaps_gt_1m2": 0,
-  "max_overlap_m2": 0.0,
-  "total_acres": 21995.64,
-  "cousub_acres": 22405.88,
-  "containment_tiger_pct": 99.9999,
-  "with_lot": 146,
-  "with_taxacres": 143,
-  "tax_roll_linked_parcels": 143,
-  "primary_accounts_linked": 143,
+  "max_overlap_m2": 0.3721,
+  "vertices_before": 16459,
+  "vertices": 4201,
+  "verts_per_poly": 27.64,
+  "spikes_lt_25deg_before": 51,
+  "spikes_lt_25deg": 53,
+  "total_acres": 21984.8,
+  "cousub_acres": 22388.3,
+  "e911_inside_pct": 98.28,
+  "e911_within_15m_pct": 100.0,
   "accounts_linked": 159,
   "total_accounts": 161,
-  "land_accounts_linked": 158,
-  "land_accounts_total": 158,
-  "primary_value": 18311346,
-  "assessment_linked": 19236006,
+  "land_accounts_linked": 159,
+  "land_accounts_total": 159,
+  "linked_value": 19236006,
   "total_book_value": 19597346,
-  "total_book_value_linked_pct": 98.16,
+  "linked_value_pct": 98.16,
   "tax_linked": 256451.06,
   "total_book_tax": 261654.36,
-  "total_book_tax_linked_pct": 98.01,
+  "tax_linked_pct": 98.01,
   "area_ratio_median": 0.944,
-  "area_ratio_p10": 0.529,
-  "area_ratio_p90": 1.267,
-  "within_25_pct": 68.5,
-  "unlinked_count": 2,
+  "area_ratio_p10": 0.5478,
+  "area_ratio_p90": 1.233,
+  "within_25_pct": 68.03,
+  "cama_coverage": {
+    "situs_addr": 71,
+    "book_page": 40,
+    "sale_amt": 16,
+    "sale_date": 38,
+    "usedesc": 148,
+    "bldgsqft": 78,
+    "numfloors": 79,
+    "fullbaths": 35,
+    "halfbaths": 15,
+    "heating": 70,
+    "roofcover": 70,
+    "foundation": 70,
+    "siding": 70
+  },
   "unlinked_accounts": [
     {
       "account": 37,
@@ -45,32 +61,5 @@
       "total_value": 357340,
       "acres": 0.0
     }
-  ],
-  "by_sheet": {
-    "1": {
-      "parcels": 18,
-      "calc_acres": 19753.27,
-      "tax_linked": 17
-    },
-    "2": {
-      "parcels": 1,
-      "calc_acres": 261.18,
-      "tax_linked": 1
-    },
-    "3": {
-      "parcels": 25,
-      "calc_acres": 280.67,
-      "tax_linked": 25
-    },
-    "4": {
-      "parcels": 48,
-      "calc_acres": 790.4,
-      "tax_linked": 47
-    },
-    "5": {
-      "parcels": 54,
-      "calc_acres": 910.07,
-      "tax_linked": 53
-    }
-  }
+  ]
 }
