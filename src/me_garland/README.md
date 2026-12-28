@@ -158,16 +158,16 @@ neighbor-edge polygons on rural sheets `1`–`12` are clipped to `sheet_polys.js
 
 | Metric | Previous (automated) | Direct Gemini Vision |
 |---|---:|---:|
-| Features / polygons | 1,107 | **1,051** (1,236 polygons) |
-| Vertices / polygon | 40.1 | **10.4** (12,856 verts, 164 spikes `< 25°`) |
+| Features / polygons | 1,107 | **1,049** (after `ADJ_SHEETS` P/O guard) |
+| Vertices / polygon | 40.1 | **12.3** live (avg `st_npoints` on `publish.parcel_layer`) |
 | Invalid geometries | 0 | **0** |
-| Parcel acres | 22,608.8 ac | **23,653.1 ac** (`24,039.3 ac` live incl. 10 border rows) |
+| Parcel acres | 22,608.8 ac | **23,653.1 ac** (`23,709.5 ac` live incl. 2 border rows; 8 Bangor orphans removed) |
 | Unclipped TIGER containment | — | **99.763%** |
 | E911 inside / ≤ 15 m | — | **95.91% / 99.55%** |
 | Mapped roll accounts linked | 945 / 969 (97.52%) | **965 / 969 (99.59%)** (`965/967 = 99.79%` non-utility) |
 | Non-utility assessed value | — | **$86.56M / $86.57M (99.98%)** (`97.60%` incl. 2 utilities) |
-| Area ratio median (`calc / book`) | 0.898 (79.3% ±25%) | **0.9882 (82.43% ±25%)** |
-| Live `publish.parcel_cousub_coverage` `w_cov` | 60.56 | **63.46 (+2.90)** (`1,061` rows, `0` missing `ownertype`) |
+| Area ratio median (`calc / book`) | 0.898 (79.3% ±25%) | **0.9882 (82.64% ±25%)** |
+| Live `publish.parcel_cousub_coverage` `w_cov` | 60.56 | **63.75 (+3.19)** (`1,051` rows, `0` owned missing `ownertype`, `max_bbox_ac = 894.1`) |
 
 Only 4 mapped accounts remain unlinked: town-wide utilities `13-99-99-98` (VERSANT
 POWER, `$1.80M`) and `13-99-99-97` (CMP, `$316K`), plus `2-43-3` (`9.6 ac`, `$9,600`,

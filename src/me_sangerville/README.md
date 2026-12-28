@@ -85,3 +85,38 @@ Digitizes all 23 tax-map sheets (`INDEX.pdf` + `MAP 1.pdf`–`MAP 23.pdf`, prepa
 - A few rural/village lots merged across faint/dashed internal lines (`3-28-1` encloses `25`, `26-1`, `26-2`, `28`, `29`; `22-28-31` encloses `22-32` Charles A. Dean Memorial Hospital `$1,951,990` and `23-27`; `22-9` encloses `22-12` Sangerville–Guilford Water District `$697,730`; `8-206` merged `9`/`10`/`14`). Adding surgical line splits in `SEAM_CLOSURES` would split these and lift account/value linkage above `90%`.
 - Four small white gaps remain visible in `final_parcels_vs_tiger.png`: `M4` lot `7` (Parkman border), `M5` lots `14`/`17` (SW of Center Pond), `M6` edge, and `M12` lot `2` (`P/O 11-19-2`).
 - `M19` lot `14-2` (`$452,490`, 6.51 ac) and `M20` lot `7` (`$310,900`, 11.0 ac) leaked off their outer edges and can be closed with 2 additional seam lines.
+
+## Direct Gemini Vision Re-Digitization (2026-12-27)
+
+All 23 sheets (`1`–`23`) were re-digitized directly from `raw.png` via Gemini vision
+with analytical straight-line fitting and shared corner intersections
+(`src/me_sangerville/prep_direct.py`, `direct_helper.py`, `assemble_direct.py`),
+closing the SW-of-Center-Pond ~180 ac gap (`5-7`, `5-14`, `5-14-1`, `5-14-2`), fixing
+large prior Chamfer georef offsets on `14` (~453 m S), `15` (~710 m NW), `17` (~73 m N),
+`18` (~650 m S onto wrong shore), `19` (~150 m N), and `21`–`23` (7–41 m), and adding
+`3` ↔ `12` (`P/O 12-36` RR = `27.03 / 26.6 ac`) and `10` ↔ `18` (`P/O 18-9` = `3.46 / 3.57 ac`)
+to `ADJ_SHEETS`.
+
+| Metric | Previous (automated) | Direct Gemini Vision |
+|---|---:|---:|
+| Features / polygons | 1,174 | **1,247** (1,293 polygons) |
+| Vertices / polygon | 38.6 (`avg_pts` 40.6 live) | **13.08** (`16,916` verts, `135` spikes `< 25°`; live `avg_pts` **14.6**) |
+| Invalid geometries | 0 | **0** |
+| Parcel acres | 23,525.8 ac | **23,616.5 ac** (`23,635.1 ac` live) |
+| Unclipped TIGER containment | — | **99.889%** |
+| E911 inside / ≤ 15 m | — | **79.53% / 99.21%** |
+| Mapped roll accounts linked | 1,072 / 1,263 (84.88%) | **1,251 / 1,263 (99.05%)** |
+| Assessed value linked | $148.03M / $175.57M (84.32%) | **$174.74M / $175.57M (99.53%)** |
+| Area ratio median (`calc / book`) | 1.031 (74.32% ±25%) | **0.9906 (81.54% ±25%)** |
+| Live `publish.parcel_cousub_coverage` `w_cov` | 56.63 | **61.10 (+4.47)** (`1,248` rows, `0` owned missing `ownertype`) |
+
+Only 12 roll accounts remain unlinked: 7 off-sheet `16-*` back lots (`$695K`), `10-26-2`
+(undrawn split inside `10-26`), and 4 small `7-*` accounts (`7-44-1`, `7-34-1`, `7-67`, `7-53-21`).
+
+## Repro
+
+```bash
+python3 src/me_sangerville/prep_direct.py
+python3 src/me_sangerville/assemble_direct.py
+python3 src/me_sangerville/load_db.py
+```

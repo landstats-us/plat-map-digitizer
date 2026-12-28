@@ -69,11 +69,33 @@ Digitizes all **14 tax map sheets** (plus `INDEX.pdf`, 1975 James W. Sewall Comp
 - Map `12` registered cleanly at `θ = +13.60°` (`+2°` more CCW than Maps `1`–`11`), matching the tilted scan of that sheet along Atkinson/Bradford lines and North/Libby Rds.
 - Note on `data/charleston/` and `output/charleston/`: `qa/charleston/final_parcels_vs_tiger.png` shows `100%` containment and clean road/brook corridors.
 
+## Direct Gemini Vision Re-Digitization (2026-12-27)
+
+All 14 sheets (`1`–`14`) were re-digitized directly from `raw.png` via Gemini vision
+with analytical straight-line fitting and shared corner intersections
+(`src/me_charleston/prep_direct.py`, `direct_helper.py`, `assemble_direct.py`),
+eliminating jagged raster edges and random notches. Village sheets `13` (`med=0.76 m`)
+and `14` (`med=0.41 m`) were refit to E911 road centerlines and matchline corners.
+
+| Metric | Previous (automated) | Direct Gemini Vision |
+|---|---:|---:|
+| Features / polygons | 939 | **886** (904 polygons) |
+| Vertices / polygon | 28.0 (`avg_pts` 30.4 live) | **9.7** (`8,765` verts, `44` spikes `< 25°`; live `avg_pts` **10.9**) |
+| Invalid geometries | 0 | **0** |
+| Parcel acres | 25,240.0 ac | **25,340.0 ac** (`25,360.3 ac` live) |
+| Unclipped TIGER containment | — | **99.78%** |
+| E911 inside / ≤ 15 m | — | **92.82% / 99.45%** |
+| Mapped roll accounts linked | 833 / 926 (89.96%) | **923 / 926 (99.68%)** |
+| Assessed value linked | $161.37M / $174.45M (92.50%) | **$174.06M / $174.45M (99.77%)** |
+| Area ratio median (`calc / book`) | 1.016 (79.7% ±25%) | **1.0062 (84.31% ±25%)** |
+| Live `publish.parcel_cousub_coverage` `w_cov` | 56.48 | **63.98 (+7.50)** (`886` rows, `0` owned missing `ownertype`) |
+
+Only 3 sub-accounts remain unlinked: `2-37-3-99`, `2-37-2-99`, and `4-21-1-89`.
+
 ## Repro
 
 ```bash
 cd src/me_charleston
-python3 parse_tax_roll.py && python3 calibrate.py && python3 vectorize.py --dbg
-python3 georeference.py && python3 ocr_labels.py
-python3 build_topology.py && python3 validate.py && python3 load_db.py
+python3 parse_tax_roll.py && python3 prep_direct.py
+python3 assemble_direct.py && python3 load_db.py
 ```

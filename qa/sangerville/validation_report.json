@@ -1,172 +1,112 @@
 {
-  "town": "Sangerville",
-  "county_geoid": "23021",
-  "cosbidfp": "2302165865",
-  "n_parcels": 1174,
+  "method": "direct_gemini_vision",
+  "sheets_loaded": 23,
+  "features": 1247,
+  "polygons": 1293,
+  "vertices": 16916,
+  "verts_per_poly": 13.08,
+  "spikes_lt_25deg": 135,
   "invalid": 0,
-  "empty": 0,
-  "total_vertices": 47705,
-  "interior_holes": 10,
-  "overlaps_gt_1m2": 0,
-  "max_overlap_m2": 0.0,
-  "total_acres": 23525.84,
-  "town_acres": 25396.47,
-  "coverage_pct": 92.63,
-  "containment_pct": 100.0,
-  "with_lot": 1096,
-  "with_taxacres": 1060,
-  "linked_parcels": 1061,
-  "linked_accounts": 1072,
-  "total_real_accounts": 1263,
-  "pct_accounts_linked": 84.88,
-  "linked_value": 148030338,
-  "total_roll_value": 175568036,
-  "pct_value_linked": 84.32,
-  "area_ratio_stats": {
-    "n": 1059,
-    "median": 1.0308,
-    "p10": 0.6971,
-    "p90": 1.4188,
-    "within_25pct": 74.32
-  },
-  "by_sheet": {
-    "1": {
-      "parcels": 67,
-      "acres": 1500.42,
-      "labeled": 65,
-      "linked": 63
-    },
-    "2": {
-      "parcels": 58,
-      "acres": 1973.79,
-      "labeled": 50,
-      "linked": 49
-    },
-    "3": {
-      "parcels": 53,
-      "acres": 1747.3,
-      "labeled": 44,
-      "linked": 44
-    },
-    "4": {
-      "parcels": 101,
-      "acres": 2403.92,
-      "labeled": 96,
-      "linked": 96
-    },
-    "5": {
-      "parcels": 70,
-      "acres": 2070.83,
-      "labeled": 68,
-      "linked": 68
-    },
-    "6": {
-      "parcels": 32,
-      "acres": 1701.95,
-      "labeled": 27,
-      "linked": 26
-    },
-    "7": {
-      "parcels": 120,
-      "acres": 2142.21,
-      "labeled": 115,
-      "linked": 107
-    },
-    "8": {
-      "parcels": 64,
-      "acres": 2367.05,
-      "labeled": 60,
-      "linked": 59
-    },
-    "9": {
-      "parcels": 76,
-      "acres": 2184.27,
-      "labeled": 68,
-      "linked": 65
-    },
-    "10": {
-      "parcels": 75,
-      "acres": 1193.02,
-      "labeled": 65,
-      "linked": 58
-    },
-    "11": {
-      "parcels": 84,
-      "acres": 2221.08,
-      "labeled": 79,
-      "linked": 79
-    },
-    "12": {
-      "parcels": 66,
-      "acres": 1604.9,
-      "labeled": 56,
-      "linked": 55
-    },
-    "13": {
-      "parcels": 25,
-      "acres": 25.43,
-      "labeled": 25,
-      "linked": 23
-    },
-    "14": {
-      "parcels": 12,
-      "acres": 7.3,
-      "labeled": 12,
-      "linked": 11
-    },
-    "15": {
-      "parcels": 24,
-      "acres": 16.1,
-      "labeled": 24,
-      "linked": 24
-    },
-    "16": {
-      "parcels": 25,
-      "acres": 26.25,
-      "labeled": 24,
-      "linked": 23
-    },
-    "17": {
-      "parcels": 23,
-      "acres": 16.76,
-      "labeled": 23,
-      "linked": 21
-    },
-    "18": {
-      "parcels": 14,
-      "acres": 24.03,
-      "labeled": 13,
-      "linked": 13
-    },
-    "19": {
-      "parcels": 15,
-      "acres": 45.55,
-      "labeled": 15,
-      "linked": 15
-    },
-    "20": {
-      "parcels": 18,
-      "acres": 65.76,
-      "labeled": 18,
-      "linked": 18
-    },
-    "21": {
-      "parcels": 49,
-      "acres": 47.33,
-      "labeled": 46,
-      "linked": 43
-    },
-    "22": {
-      "parcels": 31,
-      "acres": 52.66,
-      "labeled": 31,
-      "linked": 29
-    },
-    "23": {
-      "parcels": 72,
-      "acres": 87.82,
-      "labeled": 72,
-      "linked": 72
-    }
+  "residual_overlaps_gt025m2": 71,
+  "residual_overlap_m2": 95.02,
+  "parcel_acres": 23616.54,
+  "unclipped_tiger_containment_pct": 99.889,
+  "e911_inside_pct": 79.53,
+  "e911_within_15m_pct": 99.21,
+  "area_ratio_median": 0.9906,
+  "area_ratio_within_25pct": 81.54,
+  "roll_reconciliation": {
+    "mappable": 1263,
+    "linked": 1251,
+    "linked_pct": 99.05,
+    "linked_value": 174744036,
+    "mappable_total_value": 175568036,
+    "linked_value_pct": 99.53,
+    "unlinked_sample": [
+      {
+        "pid": "16-28",
+        "acct": 161,
+        "ac": 0.69,
+        "val": 298540,
+        "owner": "CENTER POND 4, LLC"
+      },
+      {
+        "pid": "16-29",
+        "acct": 1196,
+        "ac": 0.5,
+        "val": 179350,
+        "owner": "TILTON, DANIEL & / TILTON, ELIZABETH"
+      },
+      {
+        "pid": "16-13-2",
+        "acct": 308,
+        "ac": 1.38,
+        "val": 160350,
+        "owner": "DEPEW, WAYNE"
+      },
+      {
+        "pid": "10-26-2",
+        "acct": 949,
+        "ac": 60.0,
+        "val": 58660,
+        "owner": "POTTER, L. MEGAN"
+      },
+      {
+        "pid": "7-44-1",
+        "acct": 638,
+        "ac": 2.0,
+        "val": 48000,
+        "owner": "KIMBALL, KAMRON L. & / KIMBALL, JULIE M."
+      },
+      {
+        "pid": "16-11-1",
+        "acct": 557,
+        "ac": 12.3,
+        "val": 26850,
+        "owner": "HICKEY, JOHN & ELAINE / C/O LESLIE DOHERTY"
+      },
+      {
+        "pid": "16-13-1",
+        "acct": 360,
+        "ac": 5.82,
+        "val": 21800,
+        "owner": "EDGERLY, MARVIN A. & / EDGERLY, DONNA N."
+      },
+      {
+        "pid": "16-12-1",
+        "acct": 936,
+        "ac": 0.58,
+        "val": 9830,
+        "owner": "PIERCE, ANGELA C. LIVING TRUST / PIERCE, ANGELA C. TRUSTEE"
+      },
+      {
+        "pid": "7-34-1",
+        "acct": 224,
+        "ac": 0.35,
+        "val": 8500,
+        "owner": "COBB, AMBER"
+      },
+      {
+        "pid": "16-17-1",
+        "acct": 71,
+        "ac": 0.41,
+        "val": 7940,
+        "owner": "BOTT, JOSEPH M. / BOTT, NANCY C."
+      },
+      {
+        "pid": "7-67",
+        "acct": 525,
+        "ac": 1.02,
+        "val": 2180,
+        "owner": "HARMS, GEORGE H. III & ELAINE A. / CAHILL, LINDA JEAN"
+      },
+      {
+        "pid": "7-53-21",
+        "acct": 762,
+        "ac": 0.06,
+        "val": 2000,
+        "owner": "MANHANOCK POND ASSOCIATION / C/O RICHARD BELL"
+      }
+    ]
   }
 }
