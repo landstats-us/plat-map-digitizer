@@ -138,3 +138,16 @@ python3 render_qa.py            # qa/otisfield/final_parcels_vs_tiger.png
 python3 build_app.py            # output/otisfield/viewer.html
 PGHOST=graybase PGDATABASE=landstats PGUSER=claude python3 load_db.py
 ```
+
+---
+
+## Direct Gemini Vision Re-Digitization (`2026-12-27`, live)
+
+Replaced the jagged 150-DPI watershed + unbounded `4.0 m/px` Voronoi output (`3,029` polygons, `554` sharp spikes `< 25°`, `69.5%` linked, `w_cov = 38.30`) with direct Gemini vision reading across all **35 parcel sheets** (`R01–R13` at `500 ft/in`, `U01–U19`/`U09A` at `100 ft/in`, `U20`/`U21` at `200 ft/in`, rendered at 300 DPI via `prep_direct.py`, traced with `direct_helper.py`, assembled via `assemble_direct.py` with `U03/transform_inset.json`, `P/O` cross-sheet mapping, and preservation of all 8 Thompson Lake islands).
+
+- **DB table:** `acquire.otisfield_me` — **`2,004` rows**, `0` invalid, `0` empty, `23,992.8 ac` (`93.93%` of ALAND)
+- **Live `publish.parcel_layer` / `publish.parcel_cousub_coverage` (`2301755960`):** `w_cov` **`38.30` → `66.00` (`+27.70`)**, `2,004` rows, `0` invalid, `0` missing `ownertype` (`1,918/1,918`), `taxyear = 2026`
+- **Geometry & alignment:** `8.2` verts/poly (`16,371` verts vs `35,925`), `99.774%` unclipped TIGER containment, `98.61%` E911 ≤ 15 m (`88.7%` inside), area ratio median **`0.9777`** (`77.51%` ±25%, `n = 1,796`)
+- **FY27 roll reconciliation:** **`1,946 / 1,953` (`99.64%`)** mapped accounts linked (excl. 3 town-wide utilities), **`$677,741,345 / $677,747,225` (`100.00%`, only `$5,880` unlinked)** assessed value (primary + secondary JSONB incl. `-ON` / `-LEASE` / unmapped sub-accounts)
+- **Automated scripts upgraded:** `vectorize.py` (native 300 DPI, `drop_isolated_symbols`, Leeds container area-ratio guard) and `georeference.py` (`shared.plat_cleanup.build_shared_arc_coverage`, `1.5 m/px`, `d_max = 15 m`).
+- **QA:** `qa/otisfield/final_parcels_vs_tiger.png`, `qa/otisfield/direct_zoom_panels.png`, `qa/otisfield/validation_report.json`.

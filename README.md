@@ -37,7 +37,7 @@ All towns are in Maine. Boundary reference is the Census 2024 TIGER cousub
 | **Charleston** | [`me_charleston`](src/me_charleston/README.md) | Penobscot (12105) | `DONE` | Scanned raster PDF | 939 | 25,240.0 | 833/926 RE accts (89.96%) |
 | **Chebeague Island** | [`me_chebeagueisland`](src/me_chebeagueisland/README.md) | Cumberland (12300) | `DONE` | Vector PDF / GeoPDF | 840 | 2,117.9 | 700/701 (99.86%) |
 | **Chester** | [`me_chester`](src/me_chester/README.md) | Penobscot (12525) | `DONE` | Scanned raster PDF | 487 | 27,763.5 | 489/511 RE accts (95.69%) |
-| **Cornish** | [`me_cornish`](src/me_cornish/README.md) | York (14485) | `DONE` | Raster (mixed 1-bit/RGB) — O'Donnell 2024 | 2,069 | 12,957.9 | 91.3% ALAND (100% inside); 2026 roll 733/1,043 accts (70.3%), 74.7% val ($203.92M) |
+| **Cornish** | [`me_cornish`](src/me_cornish/README.md) | York (14485) | `DONE` | Raster (mixed 1-bit/RGB) — O'Donnell 2024 (direct Gemini vision, 15 sheets) | 1,026 | 13,199.6 | 93.0% ALAND (99.6% unclipped TIGER, 98.6% E911 ≤15m); 2026 roll 1,025/1,043 (98.27%), 99.29% val |
 | **Cornville** | [`me_cornville`](src/me_cornville/README.md) | Somerset (14555) | `DONE` | Scanned raster PDF | 1,121 | 23,179.9 | 857/1022 RE accts (83.86%) |
 | **Eagle Lake** | [`me_eaglelake`](src/me_eaglelake/README.md) | Aroostook (19420) | `DONE` | KMZ | 920 | 23,616.2 | 891/920 owned (96.8%); 0 invalid, 0 overlaps >0.01 m2 in EPSG:26919; $77.49M total (2024 KMZ + 2021-... |
 | **Edinburg** | [`me_edinburg`](src/me_edinburg/README.md) | Penobscot (22710) | `DONE` | Scanned raster PDF | 146 | 21,995.6 | 158/158 land accts (100.00%) |
@@ -76,7 +76,7 @@ All towns are in Maine. Boundary reference is the Census 2024 TIGER cousub
 | **Oakfield** | [`me_oakfield`](src/me_oakfield/README.md) | Aroostook (54385) | `PARTIAL` | Scanned raster PDF | 1,314 | 18,832.3 | 439/755 (58.15%; 61.14% avail) (63.4% val); 0 invalid, 0 overlaps >0.05 m2; missing Maps 09 (24 accts) & 22A (13 accts); ... |
 | **Orient** | [`me_orient`](src/me_orient/README.md) | Aroostook (55435) | `DONE` | Scanned raster PDF | 312 | 22,648.7 | 299/446 lots (67.0%; 311/312 polys); 0 invalid, 0 overlaps (0.0 m2); 99.78% of land ex-lakes; 134 unclosed/small l... |
 | **Otis** | [`me_otis`](src/me_otis/README.md) | Hancock (55890) | `DONE` | ArcGIS FeatureServer | 1,041 | 16,430.0 | 1040/1040 (100.00%) (100.0% val); 0 invalid, 0 overlaps >1 m2; 100% accounts/value/tax ($220.93M / $2.34M) reco... |
-| **Otisfield** | [`me_otisfield`](src/me_otisfield/README.md) | Oxford (55960) | `DONE` | Raster (mixed 1-bit/RGB) — O'Donnell 2026 | 3,029 | 23,574.8 | 92.3% ALAND (99.95% inside); FY27 roll 1,358/1,953 mapped (69.5%), 71.7% val |
+| **Otisfield** | [`me_otisfield`](src/me_otisfield/README.md) | Oxford (55960) | `DONE` | Raster (mixed 1-bit/RGB) — O'Donnell 2026 (direct Gemini vision, 35 sheets) | 2,004 | 23,992.8 | 93.9% ALAND (99.77% unclipped TIGER, 98.6% E911 ≤15m); FY27 roll 1,946/1,953 (99.64%), 100.0% val |
 | **Palmyra** | [`me_palmyra`](src/me_palmyra/README.md) | Somerset (56520) | `DONE` | KML | 1,369 | 24,838.1 | 1291/1447 accts (89.2%) |
 | **Parkman** | [`me_parkman`](src/me_parkman/README.md) | Piscataquis (56765) | `DONE` | Scanned raster PDF | 1,261 | 27,519.1 | 776/945 RE accts (82.12%) |
 | **Parsonsfield** | [`me_parsonsfield`](src/me_parsonsfield/README.md) | York (56870) | `DONE` | Raster (scanned 1970) — 2025 Tax Maps (37 panels) | 3,727 | 20,224.3 | 53.7% ALAND (100% clipped); 2026 roll 1,133/1,800 accts (62.9%), 70.6% val |

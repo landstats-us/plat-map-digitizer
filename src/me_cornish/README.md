@@ -112,9 +112,16 @@ python3 load_db.py
 
 - The 2024 PDFs remain the latest publicly accessible maps (the town's 2026-11
   AxisGIS viewer is reCAPTCHA-gated with a private ArcGIS item).
-- `R01-54` (208.5 ac) and some dense urban lots (`U02`, `U03`) are fragmented or
-  clipped at sheet/road corridors in the raster watershed output and remain honestly
-  unmatched rather than force-matched with implausible area ratios (e.g., `U05-8` CMP
-  parcel `$3.25M` / 34.9 ac was left unmatched rather than linked to a 1.12 ac fragment).
 - `build_fabric.py` leaves genuine non-parcel spaces (Haley Pond, river corridors,
   wide road rights-of-way, and small open-boundary gaps) un-filled.
+
+---
+
+## Direct Gemini Vision Re-Digitization (`2026-12-27`, squashed)
+
+Replaced the automated raster watershed output (`2,069` polygons, `733/1,043 = 70.3%` linked, `74.7%` value) with direct Gemini vision reading across all **15 parcel sheets** (`R01–R08` at `500 ft/in`, `U01–U07` at `100 ft/in`, 300 DPI via `prep_direct.py`, traced via `direct_helper.py`, assembled via `assemble_direct.py` including `P/O R03-31` + `P/O R01-34B` closing the central `159.4 ac` gap).
+
+- **DB table:** `acquire.cornish_me` — **`1,026` rows**, `0` invalid, `13,199.7 ac` (`93.03%` of ALAND), squashed into `combine.parcel_squashed_23031` (pending York County `23031` publish with Parsonsfield + Newfield)
+- **Geometry & alignment:** `8.1` verts/poly, `99.607%` unclipped TIGER containment, `98.64%` E911 ≤ 15 m (`92.61%` inside), area ratio median **`0.9783`** (`77.44%` ±25%)
+- **2026 roll reconciliation:** **`1,025 / 1,043` (`98.27%`)** accounts linked, **`$271,118,600 / $273,068,000` (`99.29%`)** assessed value (`$270.30M` primary + secondary JSONB)
+- **QA:** `qa/cornish/final_parcels_vs_tiger.png`, `qa/cornish/validation_report.json`.

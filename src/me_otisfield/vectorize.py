@@ -32,11 +32,14 @@ from shapely.prepared import prep
 from shapely import STRtree
 import config as C
 
+sys.path.insert(0, os.path.dirname(C.PKG_DIR))
+from shared.plat_cleanup import drop_isolated_symbols
+
 cv2.setNumThreads(2)
 
-# Work scale factor relative to cached 300-dpi PNGs (0.5 -> 150 dpi; 4x faster,
-# keeps ~0.67 ft/px on 1"=100' urban and ~3.33 ft/px on 1"=500' rural).
-WORK_STEP = 2
+# Default work scale relative to cached 300-dpi PNGs (1 = native 300 dpi so thin
+# lines and diagonal parcel corners survive intact without 2x downsampling).
+WORK_STEP = 1
 
 
 def _sheet_meta(sheet: str):
@@ -89,8 +92,10 @@ def textblock_walls(ink: np.ndarray, H: int, W: int, dpi: float):
     return keep
 
 
-def vectorize(sheet: str, dbg: bool = False):
+def vectorize(sheet: str, dbg: bool = False, work_dir: str | None = None, work_step: int = WORK_STEP):
     t0 = time.time()
+    out_work = work_dir or C.WORK_DIR
+    os.makedirs(out_work, exist_ok=True)
     meta = _sheet_meta(sheet)
     full_dpi = float(meta["dpi"])
     is_u = sheet.startswith("U")
@@ -102,24 +107,27 @@ def vectorize(sheet: str, dbg: bool = False):
     neat = _safe_neatline(gray_full, meta)
     ox, oy, x1, y1 = neat
 
-    # Update cached frame.json with fixed neatline + scale
-    meta["frame_px"] = neat
-    meta["neatline_fixed"] = True
-    json.dump(meta, open(os.path.join(C.RASTER_DIR, f"{sheet}.frame.json"), "w"), indent=2)
+    # Update cached frame.json only when running in default work dir
+    if not work_dir and not meta.get("neatline_fixed"):
+        meta["frame_px"] = neat
+        meta["neatline_fixed"] = True
+        json.dump(meta, open(os.path.join(C.RASTER_DIR, f"{sheet}.frame.json"), "w"), indent=2)
 
-    # Downsample 2x to 150 dpi (max/min? INTER_AREA preserves thin dark ink lines nicely!)
     crop = gray_full[oy:y1, ox:x1]
-    W_work = max(100, crop.shape[1] // WORK_STEP)
-    H_work = max(100, crop.shape[0] // WORK_STEP)
-    # Use min-pooling in 2x2 blocks on 1-bit crisp sheets so 1px lines never vanish!
-    h_trim = (crop.shape[0] // WORK_STEP) * WORK_STEP
-    w_trim = (crop.shape[1] // WORK_STEP) * WORK_STEP
-    if not is_flat:
-        face = crop[:h_trim, :w_trim].reshape(H_work, WORK_STEP, W_work, WORK_STEP).min(axis=(1, 3))
+    if work_step == 1:
+        face = crop
+        H, W = face.shape
     else:
-        face = cv2.resize(crop[:h_trim, :w_trim], (W_work, H_work), interpolation=cv2.INTER_AREA)
-    H, W = face.shape
-    dpi = full_dpi / WORK_STEP
+        W_work = max(100, crop.shape[1] // work_step)
+        H_work = max(100, crop.shape[0] // work_step)
+        h_trim = (crop.shape[0] // work_step) * work_step
+        w_trim = (crop.shape[1] // work_step) * work_step
+        if not is_flat:
+            face = crop[:h_trim, :w_trim].reshape(H_work, work_step, W_work, work_step).min(axis=(1, 3))
+        else:
+            face = cv2.resize(crop[:h_trim, :w_trim], (W_work, H_work), interpolation=cv2.INTER_AREA)
+        H, W = face.shape
+    dpi = full_dpi / work_step
     ft_per_px = meta["scale_ft_per_in"] / dpi
 
     # Binarize: flattened RGB needs higher threshold (200) to keep anti-aliased lines solid
@@ -130,32 +138,44 @@ def vectorize(sheet: str, dbg: bool = False):
     if len(sm):
         ink[np.isin(lbl, sm)] = 0
 
-    closed = cv2.morphologyEx(ink, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)))
+    sc = 2.0 / work_step
+    k_ell = max(3, int(round(3 * sc)) | 1)
+    closed = cv2.morphologyEx(ink, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k_ell, k_ell)))
+    # NOTE: do NOT strip bold lines on O'Donnell urban maps — pond shorelines and
+    # major highways share the thick pen weight.
     if not is_u:
-        # Bridge dashed rural property/lot lines
-        hk = cv2.getStructuringElement(cv2.MORPH_RECT, (7, 1))
-        vk = cv2.getStructuringElement(cv2.MORPH_RECT, (1, 7))
+        k_len = max(7, int(round(7 * sc)) | 1)
+        hk = cv2.getStructuringElement(cv2.MORPH_RECT, (k_len, 1))
+        vk = cv2.getStructuringElement(cv2.MORPH_RECT, (1, k_len))
         walls = closed | cv2.morphologyEx(closed, cv2.MORPH_CLOSE, hk) | cv2.morphologyEx(closed, cv2.MORPH_CLOSE, vk)
     else:
-        # Urban sheets: light directional close closes tiny text breaks along lots
-        hk = cv2.getStructuringElement(cv2.MORPH_RECT, (5, 1))
-        vk = cv2.getStructuringElement(cv2.MORPH_RECT, (1, 5))
+        k_len = max(5, int(round(5 * sc)) | 1)
+        hk = cv2.getStructuringElement(cv2.MORPH_RECT, (k_len, 1))
+        vk = cv2.getStructuringElement(cv2.MORPH_RECT, (1, k_len))
         walls = closed | cv2.morphologyEx(closed, cv2.MORPH_CLOSE, hk) | cv2.morphologyEx(closed, cv2.MORPH_CLOSE, vk)
+
+    # Drop isolated text digits and swamp symbols after dash closing so dashed lines survive
+    walls = drop_isolated_symbols(
+        walls,
+        min_span_px=max(12, int(round(12 * sc))),
+        min_area_px=max(20, int(round(20 * sc * sc))),
+    )
 
     tb = textblock_walls(ink, H, W, dpi)
     walls = walls | tb
     bg = (walls == 0).astype(np.uint8)
 
     D = cv2.distanceTransform(bg, cv2.DIST_L2, 5)
-    # Adaptive neck (px @ 150 dpi): verified visually on U11, U02, R10, R12, U20
+    # Adaptive neck scaled physically to work DPI (baseline tuned @ 150 dpi)
     if not is_u:
-        neck = 5 if not is_flat else 4
+        base_neck = 5 if not is_flat else 4
     elif sheet in ("U20", "U21"):
-        neck = 7
+        base_neck = 7
     elif is_flat:
-        neck = 14
+        base_neck = 14
     else:
-        neck = 10
+        base_neck = 10
+    neck = max(3, int(round(base_neck * sc)))
 
     cores = (D > neck).astype(np.uint8)
     ncores, cmark = cv2.connectedComponents(cores)
@@ -204,7 +224,7 @@ def vectorize(sheet: str, dbg: bool = False):
         def simp_full(c):
             sc = cv2.approxPolyDP(c, max(0.9, 0.0014 * cv2.arcLength(c, True)), True).reshape(-1, 2)
             # Map back to FULL 300-dpi image coords
-            return (sc + np.array([ox2, oy2])) * WORK_STEP + np.array([ox, oy])
+            return (sc + np.array([ox2, oy2])) * work_step + np.array([ox, oy])
 
         outers = [m for m in range(len(cnts)) if hier[m][3] == -1]
         oi = max(outers, key=lambda m: cv2.contourArea(cnts[m]))
@@ -261,22 +281,23 @@ def vectorize(sheet: str, dbg: bool = False):
             rej["degenerate"] += 1
             continue
         rings = [ext.tolist()] + holes
-        cx_full = (bx + bw / 2.0 + ox2) * WORK_STEP + ox
-        cy_full = (by + bh / 2.0 + oy2) * WORK_STEP + oy
+        cx_full = (bx + bw / 2.0 + ox2) * work_step + ox
+        cy_full = (by + bh / 2.0 + oy2) * work_step + oy
         polys.append({
             "id": int(i),
             "rings": rings,
-            "px_area": round(px_area_work * (WORK_STEP ** 2), 1),
+            "px_area": round(px_area_work * (work_step ** 2), 1),
             "area_acres_scale": round(area_ac, 3),
             "centroid_px": [round(float(cx_full), 1), round(float(cy_full), 1)],
             "n_vertices": int(len(ext)),
             "n_holes": len(holes),
-            "dmax_px": round(dmax * WORK_STEP, 1),
+            "dmax_px": round(dmax * work_step, 1),
             "compact": round(compact, 3),
             "edge_touch": bool(touches),
         })
 
-    # Container filter (drop outer frame/lake basins enclosing >= 4 parcel centroids)
+    # Container filter with Leeds area-ratio guard: do NOT drop real large rural
+    # parcels merely because they enclose >=4 tiny swamp/cemetery/island loops.
     rej["container"] = 0
     if len(polys) > 1:
         geoms, cents = [], []
@@ -296,17 +317,20 @@ def vectorize(sheet: str, dbg: bool = False):
                 keep.append(polys[gi])
                 continue
             pg = prep(g)
-            cnt = sum(1 for j in tree.query(g) if j != gi and pg.contains(cents[j]))
-            if cnt >= C.CONTAINER_MIN_ENCLOSED:
-                rej["container"] += 1
-            else:
-                keep.append(polys[gi])
+            enclosed = [int(j) for j in tree.query(g) if int(j) != gi and pg.contains(cents[int(j)])]
+            if len(enclosed) >= C.CONTAINER_MIN_ENCLOSED:
+                enc_area = sum(geoms[j].area for j in enclosed if geoms[j] is not None)
+                if enc_area >= 0.25 * g.area or len(enclosed) >= 10:
+                    rej["container"] += 1
+                    continue
+            keep.append(polys[gi])
         polys = keep
 
     out = {
         "sheet": sheet,
         "dpi": int(full_dpi),
         "work_dpi": int(dpi),
+        "work_step": int(work_step),
         "neatline_px": neat,
         "face_origin_px": [ox, oy],
         "face_wh": [x1 - ox, y1 - oy],
@@ -320,7 +344,7 @@ def vectorize(sheet: str, dbg: bool = False):
         "rejected": rej,
         "parcels": polys,
     }
-    with open(os.path.join(C.WORK_DIR, f"{sheet}.polys.json"), "w") as f:
+    with open(os.path.join(out_work, f"{sheet}.polys.json"), "w") as f:
         json.dump(out, f)
 
     if dbg:
@@ -328,28 +352,38 @@ def vectorize(sheet: str, dbg: bool = False):
         prev[tb > 0] = (255, 220, 180)
         for p in polys:
             for ri, ring in enumerate(p["rings"]):
-                pts = ((np.array(ring, float) - np.array([ox, oy])) / WORK_STEP).astype(np.int32)
+                pts = ((np.array(ring, float) - np.array([ox, oy])) / work_step).astype(np.int32)
                 cv2.polylines(prev, [pts], True, (0, 0, 255) if ri else (0, 160, 0), 2)
-        sc = 1600 / max(H, W)
-        prev = cv2.resize(prev, (int(W * sc), int(H * sc)))
+        sc_img = 1600 / max(H, W)
+        prev = cv2.resize(prev, (int(W * sc_img), int(H * sc_img)))
         d = os.path.join(C.QA_DIR, "vectorize")
         os.makedirs(d, exist_ok=True)
         cv2.imwrite(os.path.join(d, f"{sheet}.poly.png"), prev)
 
     dt = time.time() - t0
     print(f"{sheet:>4} {len(polys):3d} polys  tot={out['total_acres']:7.1f}ac  "
-          f"max={out['max_acres']:6.1f}ac  neck={neck:2d}  thr={thr}  "
+          f"max={out['max_acres']:6.1f}ac  neck={neck:2d}  thr={thr}  step={work_step}  "
           f"{dt:4.1f}s  rej={rej}", flush=True)
     return out
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    dbg = "--dbg" in sys.argv
-    sheets = args or C.PARCEL_SHEETS
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("sheets", nargs="*")
+    ap.add_argument("--dbg", action="store_true")
+    ap.add_argument("--work-dir", default=None)
+    ap.add_argument("--step", type=int, default=WORK_STEP, choices=(1, 2))
+    args = ap.parse_args()
+    sheets = args.sheets or C.PARCEL_SHEETS
     tot = 0
     for s in sheets:
-        o = vectorize(s, dbg=(dbg or s in ("R06", "R10", "R12", "U02", "U09", "U11", "U20")))
+        o = vectorize(
+            s,
+            dbg=(args.dbg or (not args.work_dir and s in ("R06", "R10", "R12", "U02", "U09", "U11", "U20"))),
+            work_dir=args.work_dir,
+            work_step=args.step,
+        )
         tot += o["n_parcels"]
     print(f"TOTAL parcels (pre-assembly): {tot}", flush=True)
 

@@ -1,81 +1,77 @@
 {
-  "validity": {
-    "n_parcels": 3029,
-    "invalid_geoms": 0,
-    "empty_geoms": 0,
-    "multipart": 0,
-    "hole_slivers": 0,
-    "with_lot_id": 1481,
-    "with_map_acreage": 952,
-    "with_taxacres": 1260
-  },
-  "placement": {
-    "method": "tiger_2024_roads_water_situs_anchored",
-    "n_parcels": 3029,
-    "n_sheets": 35,
-    "n_linked": 1351,
-    "n_with_acreage": 952,
-    "n_with_lot": 1351,
-    "content_rot_deg": 45.0
-  },
-  "overlaps": {
-    "overlapping_pairs_gt_1m2": 0,
-    "overlapping_pairs_gt_50m2": 0,
-    "overlap_m2": 0.0,
-    "overlap_acres": 0.0,
-    "max_overlap_m2": 0.0
-  },
-  "containment_coverage": {
-    "n_features": 3029,
-    "area_method": "geodesic (GRS80 ellipsoid)",
-    "containment_pct_inside_cousub": 99.953,
-    "parcels_mostly_outside": 0,
-    "coverage_pct_of_land": 92.21,
-    "coverage_pct_of_cousub": 83.22,
-    "acres_vs_aland_pct": 92.26,
-    "cousub_geodesic_acres": 28316.0,
-    "land_ALAND_acres": 25553.8,
-    "water_AWATER_acres": 2762.2,
-    "digitized_sum_geodesic_acres": 23574.8,
-    "digitized_in_town_acres": 23554.0
-  },
-  "tax_roll_linkage": {
-    "total_roll_accounts": 1956,
-    "mapped_roll_accounts": 1953,
-    "linked_accounts": 1358,
-    "linked_accounts_pct_of_total": 69.43,
-    "linked_accounts_pct_of_mapped": 69.53,
-    "linked_value": 485940425,
-    "total_re_value": 696016355,
-    "mapped_re_value": 677747225,
-    "linked_value_pct_of_total": 69.82,
-    "linked_value_pct_of_mapped": 71.7,
-    "duplicate_parcelids": 0,
-    "duplicate_parcelid_examples": [],
-    "boilerplate_owner_hits": 0,
-    "parcels_by_match_status": {
-      "exact": 1344,
-      "unmatched": 130,
-      "shared": 7,
-      "unlabeled": 1548
-    }
-  },
-  "acreage_reconciliation": {
-    "vs_taxacres": {
-      "n": 1260,
-      "median_ratio": 0.755,
-      "mean_ratio": 1.113,
-      "within_25pct": 502,
-      "pct_within_25": 39.8,
-      "median_abs_pct_err": 33.5
-    },
-    "vs_map_label": {
-      "n": 952,
-      "median_ratio": 0.812,
-      "mean_ratio": 0.844,
-      "within_25pct": 443,
-      "pct_within_25": 46.5,
-      "median_abs_pct_err": 27.4
-    }
+  "method": "direct_gemini_vision",
+  "sheets_loaded": 35,
+  "sheets_missing": [],
+  "features": 2004,
+  "invalid": 0,
+  "parcel_acres": 23992.8,
+  "aland_acres": 25543.16,
+  "aland_pct": 93.93,
+  "unclipped_tiger_containment_pct": 99.774,
+  "e911_total": 1221,
+  "e911_inside_pct": 88.7,
+  "e911_within_15m_pct": 98.61,
+  "area_ratio_n": 1796,
+  "area_ratio_median": 0.9777,
+  "area_ratio_within_25pct": 77.51,
+  "roll_reconciliation": {
+    "mappable_accounts": 1953,
+    "linked_accounts": 1946,
+    "linked_pct": 99.64,
+    "linked_value": 677741345,
+    "mappable_total_value": 677747225,
+    "linked_value_pct": 100.0,
+    "unlinked_count": 7,
+    "unlinked_sample": [
+      {
+        "acct": 270,
+        "pid": "R03-54",
+        "ac": 20.0,
+        "val": 5880,
+        "owner": "CORNELIUSEN, PHILIP R"
+      },
+      {
+        "acct": 641,
+        "pid": "R09-36",
+        "ac": null,
+        "val": 0,
+        "owner": "CHICKERING, FRANCES, & / BRENDA L / CHICKERING, ROBERT K"
+      },
+      {
+        "acct": 269,
+        "pid": "R01-22-G",
+        "ac": null,
+        "val": 0,
+        "owner": "KIMBALL, ROBERT B III"
+      },
+      {
+        "acct": 1614,
+        "pid": "R07-18-P",
+        "ac": null,
+        "val": 0,
+        "owner": "LIBBY, LEAH L / MENEZES, MACKENZIE P"
+      },
+      {
+        "acct": 725,
+        "pid": "U09A-20",
+        "ac": null,
+        "val": 0,
+        "owner": "ROGERS FAMILY TRUST / ROGERS, CHRISTOPHER & LAURA J TRUSTEES"
+      },
+      {
+        "acct": 1360,
+        "pid": "R05-14",
+        "ac": null,
+        "val": 0,
+        "owner": "THOMAS,LESTER F INTER / VIVOS TRUST"
+      },
+      {
+        "acct": 1125,
+        "pid": "U05-7-C",
+        "ac": null,
+        "val": 0,
+        "owner": "WICKER, DEBORAH"
+      }
+    ]
   }
 }

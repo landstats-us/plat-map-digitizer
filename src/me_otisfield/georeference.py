@@ -20,6 +20,7 @@ from collections import defaultdict
 import json
 import os
 import re
+import sys
 import numpy as np
 import cv2
 import shapely
@@ -30,12 +31,17 @@ from scipy.ndimage import distance_transform_edt, find_objects
 import config as C
 import geo_utils as G
 
+sys.path.insert(0, os.path.dirname(C.PKG_DIR))
+from shared.plat_cleanup import build_shared_arc_coverage
+
 MIN_PIECE_M2 = 120.0
 MIN_HOLE_M2 = 45.0
 MIN_HOLE_COMPACT = 0.045
-FILL_RES_M = 4.0
+FILL_RES_M = 1.5
+D_MAX_FILL_M = 15.0
 M_PER_FT = C.M_PER_FT
 
+WORK_DIR_ACTIVE = C.WORK_DIR
 ROLL_JSON = os.path.join(C.WORK_DIR, "tax_roll_2027.json")
 MAPS_URL = "https://jeodonnell.com/cama/otisfield/"
 ROLL_URL = "https://otisfieldparcelreview.org/docs/2027_RE_Commitment.pdf"
@@ -69,7 +75,7 @@ def _rot_mat(deg: float):
 
 
 def _polys(sheet):
-    return json.load(open(os.path.join(C.WORK_DIR, f"{sheet}.polys.json")))
+    return json.load(open(os.path.join(WORK_DIR_ACTIVE, f"{sheet}.polys.json")))
 
 
 def neatline_center(m):
@@ -580,6 +586,17 @@ def join_tax_roll(parcels):
 
 
 def main():
+    import argparse
+    global WORK_DIR_ACTIVE
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--work-dir", default=None)
+    ap.add_argument("--out-dir", default=None)
+    ap.add_argument("--legacy-fill", action="store_true")
+    args = ap.parse_args()
+    WORK_DIR_ACTIVE = args.work_dir or C.WORK_DIR
+    out_dir = args.out_dir or C.OUTPUT_DIR
+    os.makedirs(out_dir, exist_ok=True)
+
     idx, centers, rots, default_theta = load_index()
     cousub = G.load_cousub_utm()
     water = G.load_water_utm()
@@ -591,14 +608,41 @@ def main():
     parcels = assemble(centers, rots, default_theta, land)
     print(f"  {len(parcels)} parcels assembled (urban-over-rural, seam priority)", flush=True)
 
-    parcels = ensure_strict_disjoint(parcels, None)
-    print(f"  {len(parcels)} parcels after pre-fill strict 0-overlap cleanup", flush=True)
-
-    parcels = fill_gaps(parcels, land)
-    print(f"  {len(parcels)} parcels after land gap-fill", flush=True)
-
-    parcels = ensure_strict_disjoint(parcels, None)
-    print(f"  {len(parcels)} parcels after post-fill strict 0-overlap planar cleanup", flush=True)
+    topo_stats = None
+    if args.legacy_fill:
+        parcels = ensure_strict_disjoint(parcels, None)
+        print(f"  {len(parcels)} parcels after pre-fill strict 0-overlap cleanup", flush=True)
+        parcels = fill_gaps(parcels, land, res=4.0)
+        print(f"  {len(parcels)} parcels after legacy unbounded land gap-fill", flush=True)
+        parcels = ensure_strict_disjoint(parcels, None)
+        print(f"  {len(parcels)} parcels after post-fill strict 0-overlap planar cleanup", flush=True)
+    else:
+        cov_items = []
+        for p in parcels:
+            is_u = p["kind"] == "urban"
+            has_lot = bool(p.get("lot_canon"))
+            prio = 0 if (is_u and has_lot) else (1 if is_u else (2 if has_lot else 3))
+            cov_items.append({
+                **{k: v for k, v in p.items() if k != "poly"},
+                "geom": p["poly"],
+                "priority": prio,
+                "is_urban": is_u,
+            })
+        clean, topo_stats = build_shared_arc_coverage(
+            cov_items,
+            cousub,
+            water_utm=water if not water.is_empty else None,
+            res_m=FILL_RES_M,
+            d_max_m=D_MAX_FILL_M,
+            base_tol_m=2.2,
+            urban_tol_m=1.15,
+            straight_tol_m=2.8,
+            straight_frac=0.015,
+            min_area_m2=MIN_PIECE_M2,
+            min_hole_m2=MIN_HOLE_M2,
+        )
+        parcels = [{**{k: v for k, v in r.items() if k != "geom"}, "poly": r["geom"]} for r in clean]
+        print(f"  {len(parcels)} parcels after shared-arc topology builder: {topo_stats}", flush=True)
 
     join_tax_roll(parcels)
     n_linked = sum(1 for p in parcels if p["attrs"]["tax_account"] is not None)
@@ -615,14 +659,15 @@ def main():
             "geometry": mapping(geom),
         })
 
-    G.write_geojsonl(feats, os.path.join(C.OUTPUT_DIR, "parcels.geojsonl"), ndigits=8)
-    G.write_geojsonl(feats, os.path.join(C.OUTPUT_DIR, "parcels_raw.geojsonl"), ndigits=8)
+    G.write_geojsonl(feats, os.path.join(out_dir, "parcels.geojsonl"), ndigits=8)
+    G.write_geojsonl(feats, os.path.join(out_dir, "parcels_raw.geojsonl"), ndigits=8)
     by_sheet = defaultdict(list)
     for f in feats:
         by_sheet[f["properties"]["source_sheet"]].append(f)
     for s, fs in by_sheet.items():
-        G.write_geojsonl(fs, os.path.join(C.OUTPUT_DIR, f"parcels_{s}.geojsonl"), ndigits=8)
+        G.write_geojsonl(fs, os.path.join(out_dir, f"parcels_{s}.geojsonl"), ndigits=8)
 
+    placed_path = os.path.join(C.GEOREF_DIR, "placed.json") if not args.out_dir else os.path.join(out_dir, "placed.json")
     json.dump({
         "method": idx.get("method"),
         "n_parcels": len(parcels),
@@ -631,8 +676,9 @@ def main():
         "n_with_acreage": sum(1 for p in parcels if p["attrs"]["map_acres"]),
         "n_with_lot": sum(1 for p in parcels if p["attrs"]["lot"]),
         "content_rot_deg": default_theta,
-    }, open(os.path.join(C.GEOREF_DIR, "placed.json"), "w"), indent=1)
-    print(f"Wrote output/otisfield/parcels.geojsonl ({len(feats)} features, {len(by_sheet)} sheets)", flush=True)
+        "shared_arc_stats": topo_stats,
+    }, open(placed_path, "w"), indent=1)
+    print(f"Wrote {out_dir}/parcels.geojsonl ({len(feats)} features, {len(by_sheet)} sheets)", flush=True)
 
 
 if __name__ == "__main__":
