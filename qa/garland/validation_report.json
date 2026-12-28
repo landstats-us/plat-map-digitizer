@@ -1,128 +1,57 @@
 {
-  "n_parcels": 1107,
-  "duplicate_parcelids": 0,
+  "method": "direct_gemini_vision",
+  "sheets_loaded": 13,
+  "features": 1051,
+  "polygons": 1236,
+  "vertices": 12856,
+  "verts_per_poly": 10.4,
+  "spikes_lt_25deg": 164,
   "invalid": 0,
-  "overlaps_gt_1m2": 0,
-  "max_overlap_m2": 0.0,
-  "total_acres": 22608.76,
-  "cousub_acres": 24281.03,
-  "containment_tiger_pct": 99.9171,
-  "with_lot": 1002,
-  "with_taxacres": 936,
-  "tax_roll_linked_parcels": 936,
-  "exact_matches": 936,
-  "loose_matches": 0,
-  "primary_lots_linked": 936,
-  "all_lots_linked": 944,
-  "distinct_lots_total": 968,
-  "accounts_linked": 945,
-  "parcel_accounts": 969,
-  "total_accounts": 977,
-  "primary_value": 84488270,
-  "assessment_linked": 85203980,
-  "parcel_book_value": 88685670,
-  "total_book_value": 88974400,
-  "parcel_value_linked_pct": 96.07,
-  "total_book_value_linked_pct": 95.76,
-  "tax_linked": 1209896.49,
-  "parcel_book_tax": 1259336.5,
-  "total_book_tax": 1263436.46,
-  "area_ratio_median": 0.898,
-  "area_ratio_p10": 0.647,
-  "area_ratio_p90": 1.062,
-  "within_25_pct": 79.3,
-  "unlinked_count": 24,
-  "by_sheet": {
-    "1": {
-      "parcels": 176,
-      "calc_acres": 2230.1,
-      "primary_lots_linked": 168,
-      "all_lots_linked": 169,
-      "lots_total": 173
-    },
-    "2": {
-      "parcels": 102,
-      "calc_acres": 1632.1,
-      "primary_lots_linked": 92,
-      "all_lots_linked": 93,
-      "lots_total": 95
-    },
-    "3": {
-      "parcels": 114,
-      "calc_acres": 2084.0,
-      "primary_lots_linked": 110,
-      "all_lots_linked": 110,
-      "lots_total": 110
-    },
-    "4": {
-      "parcels": 90,
-      "calc_acres": 1845.1,
-      "primary_lots_linked": 75,
-      "all_lots_linked": 76,
-      "lots_total": 82
-    },
-    "5": {
-      "parcels": 35,
-      "calc_acres": 1219.4,
-      "primary_lots_linked": 33,
-      "all_lots_linked": 34,
-      "lots_total": 36
-    },
-    "6": {
-      "parcels": 102,
-      "calc_acres": 1896.5,
-      "primary_lots_linked": 83,
-      "all_lots_linked": 83,
-      "lots_total": 83
-    },
-    "7": {
-      "parcels": 57,
-      "calc_acres": 1670.0,
-      "primary_lots_linked": 46,
-      "all_lots_linked": 46,
-      "lots_total": 47
-    },
-    "8": {
-      "parcels": 94,
-      "calc_acres": 2444.6,
-      "primary_lots_linked": 76,
-      "all_lots_linked": 77,
-      "lots_total": 77
-    },
-    "9": {
-      "parcels": 91,
-      "calc_acres": 2100.3,
-      "primary_lots_linked": 56,
-      "all_lots_linked": 56,
-      "lots_total": 57
-    },
-    "10": {
-      "parcels": 80,
-      "calc_acres": 2013.8,
-      "primary_lots_linked": 71,
-      "all_lots_linked": 72,
-      "lots_total": 74
-    },
-    "11": {
-      "parcels": 44,
-      "calc_acres": 1362.2,
-      "primary_lots_linked": 35,
-      "all_lots_linked": 35,
-      "lots_total": 37
-    },
-    "12": {
-      "parcels": 55,
-      "calc_acres": 1906.9,
-      "primary_lots_linked": 36,
-      "all_lots_linked": 38,
-      "lots_total": 39
-    },
-    "13": {
-      "parcels": 67,
-      "calc_acres": 203.8,
-      "primary_lots_linked": 55,
-      "all_lots_linked": 55,
-      "lots_total": 58
-    }
+  "residual_overlaps_gt025m2": 173,
+  "residual_overlap_m2": 272.81,
+  "parcel_acres": 23653.07,
+  "unclipped_tiger_containment_pct": 99.763,
+  "unlabeled_count": 4,
+  "e911_inside_pct": 95.91,
+  "e911_within_15m_pct": 99.55,
+  "area_ratio_median": 0.9882,
+  "area_ratio_within_25pct": 82.43,
+  "roll_reconciliation": {
+    "mappable": 969,
+    "linked": 965,
+    "linked_pct": 99.59,
+    "linked_value": 86557290,
+    "mappable_total_value": 88685670,
+    "linked_value_pct": 97.6,
+    "unlinked_sample": [
+      {
+        "pid": "13-99-99-98",
+        "acct": 775,
+        "ac": null,
+        "val": 1796200,
+        "owner": "VERSANT POWER"
+      },
+      {
+        "pid": "13-99-99-97",
+        "acct": 776,
+        "ac": null,
+        "val": 316200,
+        "owner": "Central Maine Power Co."
+      },
+      {
+        "pid": "2-43-3",
+        "acct": 1251,
+        "ac": 9.6,
+        "val": 9600,
+        "owner": "ROBINSON, RYAN F"
+      },
+      {
+        "pid": "1-33-10",
+        "acct": 1228,
+        "ac": 30.0,
+        "val": 6380,
+        "owner": "CROUCH, TERRELL"
+      }
+    ]
   }
 }

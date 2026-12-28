@@ -144,14 +144,40 @@ Exact penny-for-penny match against PDF `Final Totals`:
 - `qa/garland/final_parcels_vs_tiger.png` — final 1,107 parcels vs TIGER 2024
 - Postgres table: **`acquire.garland_me`** (`1,107` rows, `EPSG:4326` `MultiPolygon`, GiST + attribute indexes)
 
+## Direct Gemini Vision Re-Digitization (2026-12-27)
+
+All 13 sheets (`1`–`13`) were re-digitized directly from `raw.png` via Gemini vision
+(`src/me_garland/prep_direct.py`, `direct_helper.py`, `assemble_direct.py`) to
+eliminate jagged raster-watershed edges and clipped parcels (including repairing
+`2-47-1`'s missing north L-arm, `10-21`'s southern triangle to Dover Rd, the
+`6-25-2` roll typo on account `1194`, own-sheet sub-lot prefix handling for
+`3-1`/`5-1`/`5-2`/`11-1`, and `-0-1` sub-account nesting on `8-12`, `10-2`, `5-11`).
+Sheet `2` uses `parcels_raw.json` (avoiding 10-px snap slivers); unlabeled
+neighbor-edge polygons on rural sheets `1`–`12` are clipped to `sheet_polys.json`
+(`+0.5 m` buffer).
+
+| Metric | Previous (automated) | Direct Gemini Vision |
+|---|---:|---:|
+| Features / polygons | 1,107 | **1,051** (1,236 polygons) |
+| Vertices / polygon | 40.1 | **10.4** (12,856 verts, 164 spikes `< 25°`) |
+| Invalid geometries | 0 | **0** |
+| Parcel acres | 22,608.8 ac | **23,653.1 ac** (`24,039.3 ac` live incl. 10 border rows) |
+| Unclipped TIGER containment | — | **99.763%** |
+| E911 inside / ≤ 15 m | — | **95.91% / 99.55%** |
+| Mapped roll accounts linked | 945 / 969 (97.52%) | **965 / 969 (99.59%)** (`965/967 = 99.79%` non-utility) |
+| Non-utility assessed value | — | **$86.56M / $86.57M (99.98%)** (`97.60%` incl. 2 utilities) |
+| Area ratio median (`calc / book`) | 0.898 (79.3% ±25%) | **0.9882 (82.43% ±25%)** |
+| Live `publish.parcel_cousub_coverage` `w_cov` | 60.56 | **63.46 (+2.90)** (`1,061` rows, `0` missing `ownertype`) |
+
+Only 4 mapped accounts remain unlinked: town-wide utilities `13-99-99-98` (VERSANT
+POWER, `$1.80M`) and `13-99-99-97` (CMP, `$316K`), plus `2-43-3` (`9.6 ac`, `$9,600`,
+behind `2-43`) and `1-33-10` (`30.0 ac`, `$6,380`, undrawn on Map 1).
+
 ## Running
 
 ```bash
-python3 src/me_garland/parse_tax_roll.py  # Parse & reconcile 2025 commitment book
-python3 src/me_garland/georef.py          # Georef legend + sheets 1..13
-python3 src/me_garland/vectorize.py --dbg # RGB color-separated vectorization
-python3 src/me_garland/ocr_labels.py      # Red-channel glm-ocr (<=4 workers)
-python3 src/me_garland/clip_merge.py      # Dissolve, sliver guard, zero-overlap, join roll
-python3 src/me_garland/validate.py        # Independent geometry & linkage checks
-python3 src/me_garland/load_db.py         # Load acquire.garland_me
+python3 src/me_garland/parse_tax_roll.py   # Parse & reconcile 2025 commitment book
+python3 src/me_garland/prep_direct.py      # Prepare E911/water/gridded sheet PNGs
+python3 src/me_garland/assemble_direct.py  # Assemble 13 sheets, clip/dissolve, join roll
+python3 src/me_garland/load_db.py          # Load acquire.garland_me
 ```
