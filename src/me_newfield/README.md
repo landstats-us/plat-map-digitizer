@@ -66,6 +66,41 @@ Key modules:
   - Linked assessed value: **$464,534,200 / $594,579,900** (**78.13%**)
 - **QA artifacts**: `qa/newfield/final_parcels_vs_tiger.png`, `qa/newfield/validation_report.json`, `output/newfield/area_reconciliation.csv`
 
+## Direct Gemini Vision Re-Digitization (2026-12-27)
+
+All 63 tax sheets (`Map_1`–`Map_63`) were re-digitized directly from `raw.png` via
+Gemini vision (`src/me_newfield/prep_direct.py`, `direct_helper.py`,
+`assemble_direct.py`), replacing jagged watershed polygons with straight shared-arc
+geometries, cross-sheet `P/O` continuation parsing (`P/O 18-21` Game Management
+Area across Maps 33/34/40/41/42/55/56, `P/O 21-1`, `P/O 35-9`, `P/O 36-1`,
+`P/O 57-1/57-2`, `P/O 58-1/58-4`, etc.), and an `ISLAND_LOTS` guard preserving 8
+real shoreline/island lots (`57-9`, `61-13/14`, `62-99`, `63-55/56/66/67`) that
+generalized Census `AREAWATER` completely erased.
+
+| Metric | Previous (automated) | Direct Gemini Vision |
+|---|---:|---:|
+| Polygons | 3,344 | **1,817** (`1,819` live incl. 2 border rows) |
+| Vertices / polygon | — | **7.84** (14,242 verts, 85 spikes `< 25°`) |
+| Invalid geometries | 0 | **0** |
+| Parcel acres (`% ALAND`) | 19,857.3 ac (96.15%) | **18,448.7 ac (89.35%)** (`18,453.4 ac` live) |
+| Unclipped TIGER containment | 100.00% clipped | **99.86%** unclipped |
+| E911 inside / ≤ 15 m | — | **93.62% / 99.07%** |
+| Mappable roll accounts linked | 1,379 / 1,768 (78.00%) | **1,760 / 1,767 (99.60%)** |
+| Assessed value linked | $464.5M / $594.6M (78.13%) | **$588.34M / $590.28M (99.67%)** |
+| Area ratio median (`calc / tax`) | 0.924 (66.4% ±25%) | **0.9679 (76.81% ±25%)** |
+| Live `publish.parcel_cousub_coverage` `w_cov` | 36.11 | **66.29 (+30.18)** (`1,819` rows, `0` missing `ownertype`) |
+
+Only 7 mappable accounts remain unlinked (`45-15`, `32-4-1-3-A`, `54-70-1`,
+`49-8`, `49-8-1`, `20-42`, `17-12`) — all post-1977 splits, `NO PARCEL` notes, or
+the combined `49-8-2` lot on the 1977 scan. Remaining narrow white strips are
+untraced `M.L.` overlap margins between adjacent 1977 sheets.
+
+```bash
+python3 src/me_newfield/prep_direct.py      # Prepare E911/water/gridded sheet PNGs
+python3 src/me_newfield/assemble_direct.py  # Assemble 63 sheets, parse P/O, join roll
+python3 src/me_newfield/load_db.py          # Load acquire.newfield_me
+```
+
 ## Limitations
 
 - The 1977 tax maps are ~144 dpi raster scans without embedded coordinates; sheet placement relies on the fitted Index silhouette (`RMS = 86.2 m`) and uniform scale-bar calibration (`ft/px ≈ 1.487`).

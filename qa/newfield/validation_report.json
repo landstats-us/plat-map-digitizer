@@ -1,91 +1,72 @@
 {
-  "global_fit": {
-    "scale_m_per_px": 3.4036453384839356,
-    "R": [
-      [
-        0.9921078640355845,
-        -0.1253873443324757
-      ],
-      [
-        0.12538734433247573,
-        0.9921078640355843
-      ]
-    ],
-    "t": [
-      336020.4684920689,
-      4837586.260521926
-    ],
-    "rms_m": 86.2,
-    "median_m": 64.4,
-    "rotation_deg": 7.203,
-    "init_deg": -4,
-    "n_src": 1200
-  },
-  "validity": {
-    "invalid_repaired": 0,
-    "multipart": 0
-  },
-  "n_parcels": 3344,
-  "area_reconciliation": {
-    "n": 735,
-    "median_ratio": 0.924,
-    "mean_ratio": 0.976,
-    "median_abs_pct_err": 11.5,
-    "within_10pct": 345,
-    "within_25pct": 488,
-    "pct_within_25": 66.4
-  },
-  "overlaps": {
-    "overlapping_pairs": 0,
-    "overlap_acres": 0.0,
-    "overlaps_gt_1m2": 0,
-    "overlaps_gt_1m2_m2_total": 0.0,
-    "any_overlap_pairs": 0,
-    "any_overlap_m2_total": 0.0,
-    "any_overlap_m2_max": 0.0
-  },
-  "georeferenced": {
-    "n_features": 3344,
-    "area_method": "geodesic (GRS80 ellipsoid)",
-    "containment_pct_inside_cousub": 100.0,
-    "parcels_mostly_outside": 0,
-    "town_coverage_pct": 92.8,
-    "acres_vs_aland_pct": 96.15,
-    "cousub_aland_acres": 20652.5,
-    "cousub_geodesic_m2": 86597222.27,
-    "cousub_geodesic_acres": 21398.6,
-    "cousub_ALAND_plus_AWATER_m2": 86597215,
-    "digitized_in_town_acres": 19857.3
-  },
-  "tax_roll_join": {
-    "tax_year": 2026,
-    "reconciled": true,
-    "roll_accounts": 1768,
-    "roll_total_value": 594579900,
-    "linked_parcel_rows": 1379,
-    "linked_distinct_accounts": 1379,
-    "linked_accounts_pct": 78.0,
-    "linked_value": 464534200,
-    "linked_value_pct": 78.13,
-    "with_parcelid": 1389,
-    "distinct_parcelid": 1389,
-    "duplicate_parcelid_rows": 0
-  },
-  "db_load": {
-    "table": "acquire.newfield_me",
-    "rows": 3344,
-    "distinct_id": 3344,
-    "invalid_geoms": 0,
-    "empty_geoms": 0,
-    "overlaps_gt_1m2_postgis": 0,
-    "duplicate_parcelids": 0,
-    "boilerplate_owners": 0,
-    "tax_year": 2026,
-    "linked_distinct_accounts": 1379,
-    "combined_alias_rows": 10,
-    "with_owner": 1389,
-    "sum_total_value": 464534200,
-    "pct_of_roll_value": 78.13,
-    "sum_calcacres": 19863.8
+  "method": "direct_gemini_vision",
+  "sheets_loaded": 63,
+  "features": 1817,
+  "polygons": 1817,
+  "vertices": 14242,
+  "verts_per_poly": 7.84,
+  "spikes_lt_25deg": 85,
+  "invalid": 0,
+  "residual_overlaps_gt025m2": 77,
+  "residual_overlap_m2": 118.67,
+  "parcel_acres": 18448.66,
+  "aland_acres": 20648.0,
+  "aland_pct": 89.35,
+  "unclipped_tiger_containment_pct": 99.86,
+  "e911_inside_pct": 93.62,
+  "e911_within_15m_pct": 99.07,
+  "area_ratio_median": 0.9679,
+  "area_ratio_within_25pct": 76.81,
+  "roll_reconciliation": {
+    "mappable": 1767,
+    "linked": 1760,
+    "linked_pct": 99.6,
+    "linked_value": 588341900,
+    "mappable_total_value": 590276600,
+    "linked_value_pct": 99.67,
+    "unlinked_sample": [
+      {
+        "pid": "45-15",
+        "ac": 2.35,
+        "val": 468200,
+        "owner": "BRIDGES, BRANDON M"
+      },
+      {
+        "pid": "32-4-1-3-A",
+        "ac": 4.44,
+        "val": 441200,
+        "owner": "SIMMONS, MELISSA R ; SIMMONS, RICHARD A"
+      },
+      {
+        "pid": "54-70-1",
+        "ac": 5.37,
+        "val": 409400,
+        "owner": "ELWELL, DAVID J ; ELWELL, MAUREEN M"
+      },
+      {
+        "pid": "49-8-1",
+        "ac": 3.99,
+        "val": 315200,
+        "owner": "MOORES, TRAVIS M"
+      },
+      {
+        "pid": "49-8",
+        "ac": 5.56,
+        "val": 228900,
+        "owner": "MOORES, ROBERT D ; MOORES, DONNA M"
+      },
+      {
+        "pid": "20-42",
+        "ac": 0.55,
+        "val": 71500,
+        "owner": "REED, BRUCE"
+      },
+      {
+        "pid": "17-12",
+        "ac": 0.05,
+        "val": 300,
+        "owner": "STANDISH CONGREGATIONAL ; CHURCH, UCC"
+      }
+    ]
   }
 }

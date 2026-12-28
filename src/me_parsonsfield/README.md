@@ -83,6 +83,40 @@ QA plot: [`qa/parsonsfield/final_parcels_vs_tiger.png`](../../qa/parsonsfield/fi
 
 ---
 
+## Direct Gemini Vision Re-Digitization (2026-12-27)
+
+All 37 panels (`R1`–`R21`, `U1`–`U5`, `U6a`/`U6b`, `U7a`/`U7b`, `U8`–`U14`) were
+re-digitized directly from scanned plates via Gemini vision
+(`src/me_parsonsfield/prep_direct.py`, `direct_helper.py`, `assemble_direct.py`),
+recovering the un-enclosed Scott Paper / Leavitt Forest mega-tracts (`R4-20`,
+`R9-25`, `R10-5`, `R11-17`, `R12-21`, `R15-9`, `R17-37` + `P/O R17-37`),
+cross-sheet continuations (`P/O R-6-29`, `P/O R-18-13`, `U6b P/O 024/025`), and
+Ossipee River islands (`U1` lots `3` and `5-B`).
+
+| Metric | Previous (v2 automated) | Direct Gemini Vision |
+|---|---:|---:|
+| Polygons | 3,727 | **1,824** |
+| Vertices / polygon | — | **10.0** (18,233 verts, 178 spikes `< 25°`) |
+| Invalid geometries | 0 | **0** |
+| Parcel acres (`% ALAND`) | 20,224.3 ac (53.66%) | **35,032.4 ac (93.17%)** (`35,040.0 ac` live) |
+| Unclipped TIGER containment | 99.72% | **99.866%** |
+| E911 inside / ≤ 15 m | — | **89.94% / 98.42%** |
+| Roll accounts linked | 1,133 / 1,800 (62.94%) | **1,792 / 1,800 (99.56%)** |
+| Assessed value linked | $155.3M / $220.1M (70.56%) | **$219.96M / $220.14M (99.92%)** |
+| Area ratio median (`calc / tax`) | 0.793 (44.7% ±25%) | **0.9792 (74.83% ±25%)** |
+| Live `publish.parcel_cousub_coverage` `w_cov` | 28.95 | **65.44 (+36.49)** (`1,824` rows, `0` missing `ownertype`) |
+
+Only 8 roll accounts remain unlinked (6 blank-acreage/$0 accounts plus `R07-007`
+`$91.6K` and `R07-008` `$88.9K` absorbed into `R07-006`). Blank white gaps visible
+inside `R13`, `R15`, `R16`, `R19`, and `R21` correspond to unlabeled blank/swamp
+areas on the 1970 scans.
+
+```bash
+python3 src/me_parsonsfield/prep_direct.py      # Prepare E911/water/gridded panel PNGs
+python3 src/me_parsonsfield/assemble_direct.py  # Assemble 37 panels, parse P/O, join roll
+python3 src/me_parsonsfield/load_db.py          # Load acquire.parsonsfield_me
+```
+
 ## Honest Limitations
 
 - **Un-enclosed mega-tracts:** Large timberland tracts with wide dashed/open sheet-edge matchlines (principally Scott Paper Co. Compartments #1–#7 on `R10`, `R11`, `R12`, `R15`, `R16`, `R17` plus `R13` lot `2` / `54` and `R4`) remain open in the raster linework, accounting for most of the uncaptured town area (very few E911 structures sit in those areas).

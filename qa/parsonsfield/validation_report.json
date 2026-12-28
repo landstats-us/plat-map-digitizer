@@ -1,38 +1,78 @@
 {
-  "cousub_geoid": "2303156870",
-  "cousub_area_m2": 155170475.17,
-  "cousub_area_acres": 38343.5,
-  "tiger_aland_acres": 37687.1,
-  "n_parcels": 3727,
-  "n_unmatched_polygons": 2594,
-  "digitized_area_acres_geodesic": 20224.3,
-  "acres_vs_aland_pct": 53.66,
-  "coverage_pct_of_cousub": 52.74,
-  "containment_raw_pct": 99.72,
-  "containment_clipped_pct": 100.0,
-  "overlaps_gt_1m2": 0,
-  "overlap_area_m2": 0.0,
-  "invalid_geoms": 0,
-  "duplicate_parcelids": {},
-  "tax_year": 2026,
-  "roll_total_accounts": 1800,
-  "roll_total_value": 220138443,
-  "roll_reconciled": true,
-  "linked_accounts": 1133,
-  "linked_accounts_pct": 62.94,
-  "linked_value": 155321775,
-  "linked_value_pct": 70.56,
-  "linked_taxacres": 16110.2,
-  "area_ratio_median": 0.793,
-  "area_ratio_within_25pct": 44.7,
-  "match_breakdown": {
-    "unmatched": 2594,
-    "ocr+e911": 311,
-    "e911_pip": 316,
-    "e911_near": 148,
-    "ocr_exact": 341,
-    "acreage_match": 17
-  },
-  "solved_panels": 37,
-  "unsolved_panels": []
+  "method": "direct_gemini_vision",
+  "panels_loaded": 37,
+  "features": 1824,
+  "polygons": 1824,
+  "vertices": 18233,
+  "verts_per_poly": 10.0,
+  "spikes_lt_25deg": 178,
+  "invalid": 0,
+  "residual_overlaps_gt025m2": 91,
+  "residual_overlap_m2": 92.11,
+  "parcel_acres": 35032.36,
+  "aland_acres": 37598.81,
+  "aland_pct": 93.17,
+  "unclipped_tiger_containment_pct": 99.866,
+  "e911_inside_pct": 89.94,
+  "e911_within_15m_pct": 98.42,
+  "area_ratio_median": 0.9792,
+  "area_ratio_within_25pct": 74.83,
+  "roll_reconciliation": {
+    "total": 1800,
+    "linked": 1792,
+    "linked_pct": 99.56,
+    "linked_value": 219957940,
+    "total_value": 220138443,
+    "linked_value_pct": 99.92,
+    "unlinked_sample": [
+      {
+        "pid": "R07-007",
+        "ac": 0.23,
+        "val": 91562,
+        "owner": "MILLER-HOPE, ZACHARY; MILLER-HOPE, ALEXANDRA B"
+      },
+      {
+        "pid": "R07-008",
+        "ac": 0.23,
+        "val": 88941,
+        "owner": "HASTY, STEPHEN E; HASTY, SHARON S"
+      },
+      {
+        "pid": "R19-008-009",
+        "ac": null,
+        "val": 0,
+        "owner": "ALLEN, ABNER"
+      },
+      {
+        "pid": "R14-007-003",
+        "ac": null,
+        "val": 0,
+        "owner": "BELL, MICHAEL D; CAPOBIANCO, JODI A"
+      },
+      {
+        "pid": "U04-038",
+        "ac": null,
+        "val": 0,
+        "owner": "HEG 27 FEDERAL ROAD LLC"
+      },
+      {
+        "pid": "U04-041",
+        "ac": null,
+        "val": 0,
+        "owner": "HEG 27 FEDERAL ROAD LLC"
+      },
+      {
+        "pid": "R08-037",
+        "ac": 8.66,
+        "val": 0,
+        "owner": "NATE SELLS REAL ESTATE LLC"
+      },
+      {
+        "pid": "R08-023",
+        "ac": null,
+        "val": 0,
+        "owner": "SARGENT, KEITH A; AHLQUIST, MAIJA K"
+      }
+    ]
+  }
 }
