@@ -7,6 +7,8 @@
 - If `git push` is rejected because the remote moved, fetch and merge/rebase cleanly and push again (never force-push).
 - A task is not complete while your changes remain uncommitted or unpushed; include the pushed commit hash(es) in your final report.
 
+- **Delete all throwaway probe files when finished:** any temporary probe script (`_probe*`, `probe_*.py`, `*_probe*.py`, `_pf*_probe*`, `_rayjob_*.py`, and other one-off `_*.py` helpers) and its dumps (`_*.html`, `_*.json`, `_*.txt`, `_*.out`, `_*.sql`) must be deleted as soon as you finish using it — before ending your task. Never leave probe files behind and never commit them; move anything worth keeping into a real module or test first.
+
 <!-- OPENWIKI:START -->
 
 ## OpenWiki
